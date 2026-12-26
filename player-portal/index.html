@@ -100,6 +100,20 @@ makeReq=function(type){
  if(type==='FREE PLAY')localStorage.setItem('lg_free_claimed',new Date().toISOString());
 };
 </script>
+
+<script>
+const _make2=makeReq;
+makeReq=function(type){_make2(type);
+ const refMatch=lastReq.match(/Reference: ([^\n]+)/);
+ const body=new URLSearchParams();
+ body.append('entry.177036121',type);
+ body.append('entry.2059074653',refMatch?refMatch[1]:'');
+ body.append('entry.1470218985',lastReq);
+ fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse',{method:'POST',mode:'no-cors',body})
+ .then(()=>{rtext.innerText=lastReq+'\n\n✅ Sent automatically to Lagertha support. Keep your reference number.'})
+ .catch(()=>{rtext.innerText=lastReq+'\n\n⚠️ Auto-send failed. Use Emergency Contact below.'});
+};
+</script>
 <section class="card"><h2>🎰 Games</h2><p>Juwa • Milky Way • Juwa 2.0 • Game Vault • Fire Kirin • Orion Stars • Panda Master • River Sweeps • Vegas Sweeps • Game Room • VBLink</p></section>
 
 <section class="card"><h2>🚨 Emergency Contact — Only If The System Is Not Working</h2>
