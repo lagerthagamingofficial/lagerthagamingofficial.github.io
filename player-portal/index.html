@@ -153,7 +153,7 @@ function ref(){return 'LG-'+Date.now().toString(36).toUpperCase()}
 function makeReq(type){const name=document.getElementById('pname').value||'Player';
 const game=type==='DEPOSIT'?dgame.value:type==='CASHOUT'?cgame.value:pgame.value;
 const amt=type==='DEPOSIT'?damt.value:type==='CASHOUT'?camt.value:'3';
-lastReq=type+' REQUEST\nName: '+name+'\nGmail: '+(document.getElementById('pgmail')?.value||document.getElementById('lemail')?.value||'-')+'\nState: '+(document.getElementById('pstate')?.value||'-')+'\nGame: '+game+'\nAmount: $'+amt+'\nReference: '+ref()+'\nDevice: '+(window.lgDevice?window.lgDevice.id:'-')+'\nIP: '+(window.lgDevice?window.lgDevice.ip:'-')+'\nModel: '+(window.lgDevice?window.lgDevice.model:'-');
+lastReq=type+' REQUEST\nClaim Path: '+(window.lgClaimPath||'-')+'\nName: '+name+'\nGmail: '+(document.getElementById('pgmail')?.value||document.getElementById('lemail')?.value||'-')+'\nState: '+(document.getElementById('pstate')?.value||'-')+'\nGame: '+game+'\nAmount: $'+amt+'\nReference: '+ref()+'\nDevice: '+(window.lgDevice?window.lgDevice.id:'-')+'\nIP: '+(window.lgDevice?window.lgDevice.ip:'-')+'\nModel: '+(window.lgDevice?window.lgDevice.model:'-');
 rtext.innerText=lastReq;result.classList.remove('hidden');result.scrollIntoView({behavior:'smooth'})}
 function copyReq(){navigator.clipboard.writeText(lastReq);alert('Copied. Now send it to support.')}
 damt.oninput=()=>{const a=+damt.value||0;dcalc.innerText=a?'First deposit with 100% bonus: $'+(a*2)+' total • Regular with 20%: $'+(a*1.2).toFixed(2)+' total':''};
@@ -163,4 +163,30 @@ damt.oninput=()=>{const a=+damt.value||0;dcalc.innerText=a?'First deposit with 1
 installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else alert('Browser menu (⋮) > Install app / Add to Home screen')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 if(!dp&&/Android|iPhone/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1500);</script>
+
+<div id="tgChoice" style="display:none;position:fixed;inset:0;background:rgba(10,30,20,.72);z-index:99;align-items:center;justify-content:center;padding:16px">
+<div style="background:#fff;color:#14201a;max-width:440px;width:100%;border-radius:20px;padding:24px;border:2px solid #d9b45b">
+<h2 style="margin:0 0 8px">One quick step 🎁</h2>
+<p class="note">Join our Telegram for free play updates and support. No Telegram? No problem — choose the other option.</p>
+<a class="btn" style="display:block;text-align:center;margin:12px 0" href="https://t.me/lagerthagamingofficial" target="_blank" rel="noopener" onclick="lgPath('telegram')">✈️ Join Telegram (recommended)</a>
+<button class="btn btn2" style="display:block;width:100%" onclick="document.getElementById('tgAlt').style.display='block'">I don't have Telegram</button>
+<div id="tgAlt" style="display:none;margin-top:16px">
+<p class="note"><b>Option 1 — Quick check:</b> <span id="capQ"></span></p>
+<input id="capA" inputmode="numeric" placeholder="Your answer">
+<button class="btn" style="display:block;width:100%" onclick="lgCaptcha()">✅ Verify & Complete Claim</button>
+<p class="note" style="margin-top:14px"><b>Option 2 —</b> Follow our Facebook Page instead:</p>
+<a class="btn btn2" style="display:block;text-align:center" href="https://www.facebook.com/legerthagaming" target="_blank" rel="noopener">📘 Open Facebook Page</a>
+<button class="btn" style="display:block;width:100%;margin-top:10px" onclick="lgPath('facebook')">✅ I Followed — Complete Claim</button>
+</div>
+<button id="tgDone" class="btn" style="display:none;width:100%;margin-top:14px" onclick="lgFinish()">✅ I Joined — Complete My Claim</button>
+</div></div>
+<script>
+let capAns=0;
+function lgShowChoice(){const a=2+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*7);capAns=a+b;capQ.innerText='What is '+a+' + '+b+' ?';tgChoice.style.display='flex'}
+function lgPath(path){window.lgClaimPath=path;if(path==='telegram'){tgDone.style.display='block'}else{lgFinish()}}
+function lgCaptcha(){if(parseInt(capA.value,10)!==capAns){alert('Wrong answer, try again');lgShowChoice();return}window.lgClaimPath='no-telegram-captcha';lgFinish()}
+function lgFinish(){tgChoice.style.display='none';window.lgChoiceDone=true;makeReq('FREE PLAY')}
+const _makeFinal=makeReq;
+makeReq=function(type){if(type==='FREE PLAY'&&!window.lgChoiceDone){if(localStorage.getItem('lg_free_claimed')){alert('Free play already claimed on this device. One free play per person/device.');return}lgShowChoice();return}_makeFinal(type)};
+</script>
 </body></html>
