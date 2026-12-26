@@ -85,4 +85,29 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalon
 installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else installHelp.style.display='flex'};
 if(!standalone&&/Android|iPhone|iPad/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1200);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/agent-dashboard/sw.js',{scope:'/agent-dashboard/'});</script>
-<p style="text-align:center;color:#a7f3d0;padding:18px">LAGERTHA GAMING • lagerthagaming.cv • <a href="mailto:support@lagerthagaming.cv">support@lagerthagaming.cv</a> • USA 21+</p></body></html>
+<p style="text-align:center;color:#a7f3d0;padding:18px">LAGERTHA GAMING • lagerthagaming.cv • <a href="mailto:support@lagerthagaming.cv">support@lagerthagaming.cv</a> • USA 21+</p>
+<style id="casino-anim">
+@keyframes coinfall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+@keyframes swim{0%{transform:translateX(-15vw)}100%{transform:translateX(115vw)}}
+@keyframes swim2{0%{transform:translateX(115vw) scaleX(-1)}100%{transform:translateX(-15vw) scaleX(-1)}}
+@keyframes glowbtn{0%,100%{box-shadow:0 0 14px rgba(245,197,66,.55)}50%{box-shadow:0 0 34px rgba(16,185,129,.9)}}
+.coin{position:fixed;top:-40px;font-size:28px;z-index:1;pointer-events:none;animation:coinfall linear infinite;opacity:.85}
+.fish{position:fixed;left:0;font-size:42px;z-index:1;pointer-events:none;animation:swim 22s linear infinite;opacity:.8}
+.fish2{animation:swim2 28s linear infinite}
+button,.btn{animation:glowbtn 2.2s ease-in-out infinite;border-radius:999px!important}
+button:hover,.btn:hover{transform:scale(1.05)}
+#soundToggle{position:fixed;left:16px;bottom:16px;z-index:60;padding:12px 18px}
+</style>
+<div class="coin" style="left:6%;animation-duration:9s">🪙</div><div class="coin" style="left:22%;animation-duration:12s;animation-delay:2s">🪙</div><div class="coin" style="left:48%;animation-duration:10s;animation-delay:1s">💎</div><div class="coin" style="left:72%;animation-duration:13s;animation-delay:3s">🪙</div><div class="coin" style="left:90%;animation-duration:11s">⭐</div>
+<div class="fish" style="bottom:18%">🐠</div><div class="fish fish2" style="bottom:8%;animation-delay:5s">🐟</div><div class="fish" style="bottom:32%;animation-delay:9s;font-size:30px">🦈</div>
+<button id="soundToggle" class="btn" type="button">🔊 Sound ON</button>
+<script>
+document.getElementById('soundToggle').addEventListener('click',function(){
+ try{
+  var ctx=new (window.AudioContext||window.webkitAudioContext)();
+  [523,659,784,1046].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.22);});
+  this.textContent='🎵 Casino Sound Playing';
+ }catch(e){this.textContent='🔇 Sound unavailable';}
+});
+</script>
+</body></html>
