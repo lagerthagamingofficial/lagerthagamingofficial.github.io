@@ -64,6 +64,42 @@ fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{window.lgD
 function showDev(){devinfo.innerHTML='Device ID: <b>'+devId+'</b><br>IP Address: <b>'+window.lgDevice.ip+'</b><br>Device Model: <b>'+window.lgDevice.model+'</b>'}
 showDev();
 </script>
+
+<script>
+(async()=>{
+ const sig=[navigator.userAgent,navigator.language,screen.width+'x'+screen.height,screen.colorDepth,
+ navigator.hardwareConcurrency||'',navigator.deviceMemory||'',Intl.DateTimeFormat().resolvedOptions().timeZone,
+ navigator.platform||''].join('|');
+ try{const c=document.createElement('canvas');const x=c.getContext('2d');x.textBaseline='top';x.font='14px Arial';x.fillText('Lagertha💎',2,2);
+ window.lgDevice.canvas=c.toDataURL().slice(-60)}catch(e){}
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sig+(window.lgDevice.canvas||'')));
+ window.lgDevice.fp='FP-'+[...new Uint8Array(buf)].slice(0,6).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+ window.lgDevice.type=/Android|iPhone|iPad/i.test(navigator.userAgent)?'Mobile':'Desktop';
+ window.lgDevice.flags=[];
+ if(navigator.webdriver)window.lgDevice.flags.push('automation');
+ if(!navigator.languages||!navigator.languages.length)window.lgDevice.flags.push('no-language');
+ if((navigator.hardwareConcurrency||0)<=1)window.lgDevice.flags.push('low-cpu');
+ try{const r=await fetch('https://ipapi.co/json/');const d=await r.json();
+  window.lgDevice.country=d.country_name||'';window.lgDevice.org=d.org||'';
+  if(/vpn|proxy|hosting|datacenter|data center|cloud|server/i.test(d.org||''))window.lgDevice.flags.push('VPN/hosting IP');
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if(d.country_code==='US'&&!/America|US\//.test(tz))window.lgDevice.flags.push('timezone mismatch');
+  if(d.country_code&&d.country_code!=='US')window.lgDevice.flags.push('non-USA IP: '+d.country_code);
+ }catch(e){}
+ window.lgDevice.risk=window.lgDevice.flags.length?('⚠️ '+window.lgDevice.flags.join(', ')):'✅ Clean';
+ showDev();
+})();
+const _show=showDev;
+showDev=function(){_show();devinfo.innerHTML+='<br>Fingerprint: <b>'+(window.lgDevice.fp||'checking')+'</b><br>Device Type: <b>'+(window.lgDevice.type||'')+'</b><br>Country: <b>'+(window.lgDevice.country||'')+'</b><br>Risk: <b>'+(window.lgDevice.risk||'checking')+'</b>'};
+const _make=makeReq;
+makeReq=function(type){
+ if(type==='FREE PLAY'&&localStorage.getItem('lg_free_claimed')){
+   alert('Free play already claimed on this device. One free play per person/device — changing Gmail does not reset it.');return}
+ _make(type);
+ if(window.lgDevice){lastReq+='\nFingerprint: '+(window.lgDevice.fp||'-')+'\nType: '+(window.lgDevice.type||'-')+'\nRisk: '+(window.lgDevice.risk||'-');rtext.innerText=lastReq}
+ if(type==='FREE PLAY')localStorage.setItem('lg_free_claimed',new Date().toISOString());
+};
+</script>
 <section class="card"><h2>🎰 Games</h2><p>Juwa • Milky Way • Juwa 2.0 • Game Vault • Fire Kirin • Orion Stars • Panda Master • River Sweeps • Vegas Sweeps • Game Room • VBLink</p></section>
 </main><script>
 let lastReq='';
