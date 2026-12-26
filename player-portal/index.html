@@ -114,6 +114,29 @@ makeReq=function(type){_make2(type);
  .catch(()=>{rtext.innerText=lastReq+'\n\n⚠️ Auto-send failed. Use Emergency Contact below.'});
 };
 </script>
+
+<script>
+// Instant gaming account credentials, generated on claim, sent with request for backend creation
+function gameCreds(){
+ let u=localStorage.getItem('lg_game_user'),p=localStorage.getItem('lg_game_pass');
+ if(!u){
+  const name=(document.getElementById('cname')?.value||'player').toLowerCase().replace(/[^a-z]/g,'').slice(0,8)||'player';
+  u='lg'+name+Math.floor(1000+Math.random()*9000);
+  p='Lg'+Math.floor(100000+Math.random()*900000);
+  localStorage.setItem('lg_game_user',u);localStorage.setItem('lg_game_pass',p);
+ }
+ return {u,p};
+}
+const _make3=makeReq;
+makeReq=function(type){
+ const c=gameCreds();
+ _make3(type);
+ if(type.includes('Free')||type.includes('Deposit')){
+  lastReq+='\nGaming Username: '+c.u+'\nGaming Password: '+c.p+'\nAccount Status: Create this account in backend and load.';
+  rtext.innerText=lastReq+'\n\n🎮 Your gaming account:\nUsername: '+c.u+'\nPassword: '+c.p+'\nSave it. Support is creating your account now.';
+ }
+};
+</script>
 <section class="card"><h2>🎰 Games</h2><p>Juwa • Milky Way • Juwa 2.0 • Game Vault • Fire Kirin • Orion Stars • Panda Master • River Sweeps • Vegas Sweeps • Game Room • VBLink</p></section>
 
 <section class="card"><h2>🚨 Emergency Contact — Only If The System Is Not Working</h2>
