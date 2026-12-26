@@ -20,11 +20,11 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 .dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
 .dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
-</style><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#f5c542"><link rel="apple-touch-icon" href="/icon-192.png"></head>
+</style><link rel="manifest" href="/agent-dashboard/manifest.json"><meta name="theme-color" content="#050505"><link rel="icon" href="/agent-dashboard/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/agent-dashboard/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Agent"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
-<nav class="links"><a href="/">Home</a><a href="/player-portal/">Player Portal</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
-<nav class="bottomnav"><a href="/">🏠 Home</a><a class="" href="/player-portal/">🎮 Player</a><a class="on" href="/agent-dashboard/">🤝 Agent</a><a class="" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap">
+<nav class="links"><a href="/">Home</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
+<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/agent-dashboard/">🤝 Agent</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap">
 <h1>🤝 Agent <span class="gold">Dashboard</span></h1><p class="sub">Invite players, earn 30% referral commission after their deposit is Final Received and verified.</p>
 <section class="card" id="lock"><h2>🔐 Agent Lock</h2><p class="note" id="lockmsg"></p>
 <label>PIN (4–8 digits)</label><input id="pin" type="password" inputmode="numeric" placeholder="••••">
@@ -34,7 +34,7 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 <div class="grid"><div class="card"><b class="big">30%</b>Referral Commission</div><div class="card"><b class="big">24h</b>Hold After Verification</div><div class="card"><b class="big">$5</b>Min Player Deposit</div></div>
 <section class="card"><h2>🔗 Your Invite Link</h2><label>Your agent name / code</label><input id="acode" placeholder="e.g. lucas01" oninput="invite()">
 <input id="alink" readonly><div class="row"><button class="btn" onclick="navigator.clipboard.writeText(alink.value);alert('Invite link copied')">📋 Copy Link</button>
-<a class="btn btn2" href="/player-portal/">🎮 Open Player Portal</a></div></section>
+</div></section>
 <section class="card"><h2>🧮 Commission Calculator</h2><label>Invited player deposit ($)</label><input id="cdep" type="number" placeholder="100" oninput="calc()"><p class="note" id="cout"></p>
 <p class="note">Payout only after: deposit Final Received + your Facebook/identity URL verified + your own separate CashApp/Chime payout tag + duplicate/self-referral check + admin approval.</p></section>
 </div>
@@ -65,9 +65,15 @@ else alert('Wrong PIN / pattern')}
 function invite(){const c=(acode.value||'agent').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');alink.value=location.origin+'/player-portal/?ref='+c}
 function calc(){const a=+cdep.value||0;cout.innerText=a?'Your 30% commission: $'+(a*0.3).toFixed(2):''}
 </script>
-<button id="installBtn" class="btn" style="position:fixed;left:16px;bottom:76px;z-index:30;display:none">📱 Install App</button>
-<script>let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;installBtn.style.display='block'});
-installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else alert('Browser menu (⋮) > Install app / Add to Home screen')};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
-if(!dp&&/Android|iPhone/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1500);</script>
+<button id="installBtn" class="btn" style="position:fixed;left:16px;bottom:76px;z-index:30;display:none">📱 Install Lagertha Agent App</button>
+<div id="installHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;color:#14201a;max-width:420px;width:100%;border-radius:20px;padding:24px">
+<h2 style="margin:0 0 10px">Install Lagertha Agent</h2>
+<p><b>Android (Chrome):</b> tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b>.</p>
+<p><b>iPhone (Safari):</b> tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>.</p>
+<button class="btn" style="width:100%" onclick="document.getElementById('installHelp').style.display='none'">OK</button></div></div>
+<script>let dp;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone)installBtn.style.display='block'});
+installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else installHelp.style.display='flex'};
+if(!standalone&&/Android|iPhone|iPad/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1200);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/agent-dashboard/sw.js',{scope:'/agent-dashboard/'});</script>
 </body></html>

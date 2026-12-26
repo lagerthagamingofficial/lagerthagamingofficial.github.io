@@ -1,0 +1,35 @@
+{
+  "name": "Lagertha Agent",
+  "short_name": "LG Agent",
+  "description": "Lagertha Agent app. Invite link and commission dashboard.",
+  "id": "/agent-dashboard/",
+  "start_url": "/agent-dashboard/",
+  "scope": "/agent-dashboard/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "categories": [
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/agent-dashboard/icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/agent-dashboard/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/agent-dashboard/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
