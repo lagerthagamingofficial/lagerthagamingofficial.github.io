@@ -58,9 +58,10 @@ localStorage.setItem('lg_player',JSON.stringify({email:e,key:k}));lmsg.innerText
 <script>
 let devId=localStorage.getItem('lg_device_id');
 if(!devId){devId='DEV-'+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem('lg_device_id',devId)}
-window.lgDevice={id:devId,ip:'checking',ua:navigator.userAgent.slice(0,80)};
+window.lgDevice={id:devId,ip:'checking',model:'checking',ua:navigator.userAgent.slice(0,80)};
+(async()=>{try{if(navigator.userAgentData){const d=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']);window.lgDevice.model=(d.platform||'')+' '+(d.model||'').trim()||'unknown'}else{const m=navigator.userAgent.match(/\(([^)]+)\)/);window.lgDevice.model=m?m[1]:'unknown'}}catch(e){window.lgDevice.model='unknown'}showDev()})();
 fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{window.lgDevice.ip=d.ip;showDev()}).catch(()=>{window.lgDevice.ip='unknown';showDev()});
-function showDev(){devinfo.innerHTML='Device ID: <b>'+devId+'</b><br>IP Address: <b>'+window.lgDevice.ip+'</b>'}
+function showDev(){devinfo.innerHTML='Device ID: <b>'+devId+'</b><br>IP Address: <b>'+window.lgDevice.ip+'</b><br>Device Model: <b>'+window.lgDevice.model+'</b>'}
 showDev();
 </script>
 <section class="card"><h2>🎰 Games</h2><p>Juwa • Milky Way • Juwa 2.0 • Game Vault • Fire Kirin • Orion Stars • Panda Master • River Sweeps • Vegas Sweeps • Game Room • VBLink</p></section>
@@ -70,7 +71,7 @@ function ref(){return 'LG-'+Date.now().toString(36).toUpperCase()}
 function makeReq(type){const name=document.getElementById('pname').value||'Player';
 const game=type==='DEPOSIT'?dgame.value:type==='CASHOUT'?cgame.value:pgame.value;
 const amt=type==='DEPOSIT'?damt.value:type==='CASHOUT'?camt.value:'3';
-lastReq=type+' REQUEST\nName: '+name+'\nGame: '+game+'\nAmount: $'+amt+'\nReference: '+ref()+'\nDevice: '+(window.lgDevice?window.lgDevice.id:'-')+'\nIP: '+(window.lgDevice?window.lgDevice.ip:'-');
+lastReq=type+' REQUEST\nName: '+name+'\nGame: '+game+'\nAmount: $'+amt+'\nReference: '+ref()+'\nDevice: '+(window.lgDevice?window.lgDevice.id:'-')+'\nIP: '+(window.lgDevice?window.lgDevice.ip:'-')+'\nModel: '+(window.lgDevice?window.lgDevice.model:'-');
 rtext.innerText=lastReq;result.classList.remove('hidden');result.scrollIntoView({behavior:'smooth'})}
 function copyReq(){navigator.clipboard.writeText(lastReq);alert('Copied. Now send it to support.')}
 damt.oninput=()=>{const a=+damt.value||0;dcalc.innerText=a?'First deposit with 100% bonus: $'+(a*2)+' total • Regular with 20%: $'+(a*1.2).toFixed(2)+' total':''};
