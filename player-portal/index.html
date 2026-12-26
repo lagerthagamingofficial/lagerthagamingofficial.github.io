@@ -52,6 +52,17 @@ localStorage.setItem('lg_player',JSON.stringify({email:e,key:k}));lmsg.innerText
 </div>
 <section class="card hidden" id="result"><h2>✅ Your Request</h2><p class="note" id="rtext"></p>
 <div class="row"><button class="btn" onclick="copyReq()">📋 Copy Request</button><a class="btn btn2" href="https://t.me/lagerthagamingofficial">💬 Send to Support</a></div></section>
+
+<section class="card"><h2>🛡️ Device Check</h2><p class="note" id="devinfo">Checking device…</p>
+<p class="note">One free play per person/device. Your device ID and IP are attached to every request so duplicate accounts can be blocked.</p></section>
+<script>
+let devId=localStorage.getItem('lg_device_id');
+if(!devId){devId='DEV-'+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem('lg_device_id',devId)}
+window.lgDevice={id:devId,ip:'checking',ua:navigator.userAgent.slice(0,80)};
+fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{window.lgDevice.ip=d.ip;showDev()}).catch(()=>{window.lgDevice.ip='unknown';showDev()});
+function showDev(){devinfo.innerHTML='Device ID: <b>'+devId+'</b><br>IP Address: <b>'+window.lgDevice.ip+'</b>'}
+showDev();
+</script>
 <section class="card"><h2>🎰 Games</h2><p>Juwa • Milky Way • Juwa 2.0 • Game Vault • Fire Kirin • Orion Stars • Panda Master • River Sweeps • Vegas Sweeps • Game Room • VBLink</p></section>
 </main><script>
 let lastReq='';
@@ -59,7 +70,7 @@ function ref(){return 'LG-'+Date.now().toString(36).toUpperCase()}
 function makeReq(type){const name=document.getElementById('pname').value||'Player';
 const game=type==='DEPOSIT'?dgame.value:type==='CASHOUT'?cgame.value:pgame.value;
 const amt=type==='DEPOSIT'?damt.value:type==='CASHOUT'?camt.value:'3';
-lastReq=type+' REQUEST\nName: '+name+'\nGame: '+game+'\nAmount: $'+amt+'\nReference: '+ref();
+lastReq=type+' REQUEST\nName: '+name+'\nGame: '+game+'\nAmount: $'+amt+'\nReference: '+ref()+'\nDevice: '+(window.lgDevice?window.lgDevice.id:'-')+'\nIP: '+(window.lgDevice?window.lgDevice.ip:'-');
 rtext.innerText=lastReq;result.classList.remove('hidden');result.scrollIntoView({behavior:'smooth'})}
 function copyReq(){navigator.clipboard.writeText(lastReq);alert('Copied. Now send it to support.')}
 damt.oninput=()=>{const a=+damt.value||0;dcalc.innerText=a?'First deposit with 100% bonus: $'+(a*2)+' total • Regular with 20%: $'+(a*1.2).toFixed(2)+' total':''};
