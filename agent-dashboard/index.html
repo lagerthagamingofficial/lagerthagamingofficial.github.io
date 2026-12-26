@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Dashboard — Lagertha Gaming</title><meta name="description" content="Agent Dashboard Lagertha Gaming Diamond Black VIP. USA 21+ only."><style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.gold{color:#f5c542}.wrap{max-width:1180px;margin:auto;padding:0 18px 90px}
+.ticker{background:linear-gradient(90deg,#7a5200,#f5c542,#7a5200);color:#111;font-weight:800;text-align:center;padding:9px;font-size:14px}
+header{position:sticky;top:0;z-index:9;background:rgba(5,5,5,.94);border-bottom:1px solid #333}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 18px;max-width:1180px;margin:auto}
+.brand{font-weight:900;letter-spacing:.04em}.links{margin-left:auto;display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.btn{display:inline-block;background:linear-gradient(135deg,#ffe27a,#d99a00);color:#111;font-weight:900;padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
+.btn2{background:#151515;color:#fff;border:1px solid #f5c542}
+h1{font-size:clamp(32px,6vw,58px);margin:26px 0 8px}h2{font-size:clamp(24px,4vw,36px)}
+.sub{color:#ddd;font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.card{background:linear-gradient(160deg,#181818,#0b0b0b);border:1px solid #3a3a3a;border-radius:18px;padding:20px}
+.card b.big{font-size:28px;color:#f5c542;display:block}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;font-size:16px;margin:8px 0}
+label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#0b0b0b;border-top:1px solid #f5c542;display:flex;z-index:20}
+.bottomnav a{flex:1;text-align:center;padding:13px 4px;font-size:13px;font-weight:800}
+.bottomnav a.on{color:#f5c542}.dots{display:grid;grid-template-columns:repeat(3,64px);gap:14px;justify-content:center;margin:18px 0}
+.dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
+.dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
+</style></head>
+<body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
+<header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
+<nav class="links"><a href="/">Home</a><a href="/player-portal/">Player Portal</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
+<nav class="bottomnav"><a href="/">🏠 Home</a><a class="" href="/player-portal/">🎮 Player</a><a class="on" href="/agent-dashboard/">🤝 Agent</a><a class="" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap">
+<h1>🤝 Agent <span class="gold">Dashboard</span></h1><p class="sub">Invite players, earn 30% referral commission after their deposit is Final Received and verified.</p>
+<section class="card" id="lock"><h2>🔐 Agent Lock</h2><p class="note" id="lockmsg"></p>
+<label>PIN (4–8 digits)</label><input id="pin" type="password" inputmode="numeric" placeholder="••••">
+<p class="note">Or tap your pattern (4+ dots):</p><div class="dots" id="dots"></div>
+<div class="row"><button class="btn" onclick="unlock()">Unlock</button><button class="btn btn2" onclick="clearPat()">Clear Pattern</button></div></section>
+<div id="dash" class="hidden">
+<div class="grid"><div class="card"><b class="big">30%</b>Referral Commission</div><div class="card"><b class="big">24h</b>Hold After Verification</div><div class="card"><b class="big">$5</b>Min Player Deposit</div></div>
+<section class="card"><h2>🔗 Your Invite Link</h2><label>Your agent name / code</label><input id="acode" placeholder="e.g. lucas01" oninput="invite()">
+<input id="alink" readonly><div class="row"><button class="btn" onclick="navigator.clipboard.writeText(alink.value);alert('Invite link copied')">📋 Copy Link</button>
+<a class="btn btn2" href="/player-portal/">🎮 Open Player Portal</a></div></section>
+<section class="card"><h2>🧮 Commission Calculator</h2><label>Invited player deposit ($)</label><input id="cdep" type="number" placeholder="100" oninput="calc()"><p class="note" id="cout"></p>
+<p class="note">Payout only after: deposit Final Received + your Facebook/identity URL verified + your own separate CashApp/Chime payout tag + duplicate/self-referral check + admin approval.</p></section>
+</div>
+</main><script>
+let pat=[];const dots=document.getElementById('dots');
+for(let i=1;i<=9;i++){const b=document.createElement('button');b.className='dot';b.textContent='●';b.onclick=()=>{if(!pat.includes(i)){pat.push(i);b.classList.add('sel')}};dots.appendChild(b)}
+function clearPat(){pat=[];document.querySelectorAll('.dot').forEach(d=>d.classList.remove('sel'))}
+async function hash(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-agent-'+s));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const saved=localStorage.getItem('lg_agent_lock');
+lockmsg.innerText=saved?'Enter your PIN or pattern to unlock. One login stays open on this device.':'First time: set your PIN and/or pattern, then tap Unlock.';
+if(sessionStorage.getItem('lg_agent_open'))show();
+function show(){lock.classList.add('hidden');dash.classList.remove('hidden');invite()}
+async function unlock(){const v=pin.value.trim();if(v&&!/^\d{4,8}$/.test(v))return alert('PIN must be 4-8 digits');
+if(!v&&pat.length<4)return alert('Enter PIN or tap 4+ pattern dots');
+const key=await hash((v||'')+'|'+pat.join('-'));
+if(!saved){localStorage.setItem('lg_agent_lock',key);sessionStorage.setItem('lg_agent_open','1');show();alert('Agent lock set on this device.')}
+else if(key===saved){sessionStorage.setItem('lg_agent_open','1');show()}
+else alert('Wrong PIN / pattern')}
+function invite(){const c=(acode.value||'agent').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');alink.value=location.origin+'/player-portal/?ref='+c}
+function calc(){const a=+cdep.value||0;cout.innerText=a?'Your 30% commission: $'+(a*0.3).toFixed(2):''}
+</script></body></html>

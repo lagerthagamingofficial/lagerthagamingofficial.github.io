@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player Portal — Lagertha Gaming</title><meta name="description" content="Player Portal Lagertha Gaming Diamond Black VIP. USA 21+ only."><style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.gold{color:#f5c542}.wrap{max-width:1180px;margin:auto;padding:0 18px 90px}
+.ticker{background:linear-gradient(90deg,#7a5200,#f5c542,#7a5200);color:#111;font-weight:800;text-align:center;padding:9px;font-size:14px}
+header{position:sticky;top:0;z-index:9;background:rgba(5,5,5,.94);border-bottom:1px solid #333}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 18px;max-width:1180px;margin:auto}
+.brand{font-weight:900;letter-spacing:.04em}.links{margin-left:auto;display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.btn{display:inline-block;background:linear-gradient(135deg,#ffe27a,#d99a00);color:#111;font-weight:900;padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
+.btn2{background:#151515;color:#fff;border:1px solid #f5c542}
+h1{font-size:clamp(32px,6vw,58px);margin:26px 0 8px}h2{font-size:clamp(24px,4vw,36px)}
+.sub{color:#ddd;font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.card{background:linear-gradient(160deg,#181818,#0b0b0b);border:1px solid #3a3a3a;border-radius:18px;padding:20px}
+.card b.big{font-size:28px;color:#f5c542;display:block}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;font-size:16px;margin:8px 0}
+label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#0b0b0b;border-top:1px solid #f5c542;display:flex;z-index:20}
+.bottomnav a{flex:1;text-align:center;padding:13px 4px;font-size:13px;font-weight:800}
+.bottomnav a.on{color:#f5c542}.dots{display:grid;grid-template-columns:repeat(3,64px);gap:14px;justify-content:center;margin:18px 0}
+.dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
+.dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
+</style></head>
+<body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
+<header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
+<nav class="links"><a href="/">Home</a><a href="/player-portal/">Player Portal</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
+<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/player-portal/">🎮 Player</a><a class="" href="/agent-dashboard/">🤝 Agent</a><a class="" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap">
+<h1>🎮 Player <span class="gold">Portal</span></h1><p class="sub">Claim free play, deposit, cash out and track your request. USA 21+ only, where eligible.</p>
+<div class="grid"><div class="card"><b class="big">$3</b>Free Play</div><div class="card"><b class="big">100%</b>Signup Bonus</div><div class="card"><b class="big">20%</b>Regular Bonus</div></div>
+<div class="grid">
+<section class="card"><h2>🎁 Claim $3 Free Play</h2><label>Your name</label><input id="pname" placeholder="Full name"><label>Game</label><select id="pgame"><option>Juwa</option><option>Milky Way</option><option>Juwa 2.0</option><option>Game Vault</option><option>Fire Kirin</option><option>Orion Stars</option><option>Panda Master</option><option>River Sweeps</option><option>Vegas Sweeps</option><option>Game Room</option><option>VBLink</option></select>
+<button class="btn" onclick="makeReq('FREE PLAY')">Claim Now</button></section>
+<section class="card"><h2>💰 Deposit</h2><label>Amount (min $5)</label><input id="damt" type="number" min="5" placeholder="20"><label>Game</label><select id="dgame"><option>Juwa</option><option>Milky Way</option><option>Juwa 2.0</option><option>Game Vault</option><option>Fire Kirin</option><option>Orion Stars</option><option>Panda Master</option><option>River Sweeps</option><option>Vegas Sweeps</option><option>Game Room</option><option>VBLink</option></select>
+<p class="note" id="dcalc"></p><button class="btn" onclick="makeReq('DEPOSIT')">Deposit Request</button>
+<p class="note">Support confirms the active Chime and your reference number before you pay. Write only the reference number in the payment note.</p></section>
+<section class="card"><h2>🏧 Cash Out</h2><label>Amount</label><input id="camt" type="number" min="1" placeholder="50"><label>Game</label><select id="cgame"><option>Juwa</option><option>Milky Way</option><option>Juwa 2.0</option><option>Game Vault</option><option>Fire Kirin</option><option>Orion Stars</option><option>Panda Master</option><option>River Sweeps</option><option>Vegas Sweeps</option><option>Game Room</option><option>VBLink</option></select>
+<button class="btn" onclick="makeReq('CASHOUT')">Cashout Request</button>
+<p class="note">$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000.</p></section>
+</div>
+<section class="card hidden" id="result"><h2>✅ Your Request</h2><p class="note" id="rtext"></p>
+<div class="row"><button class="btn" onclick="copyReq()">📋 Copy Request</button><a class="btn btn2" href="https://t.me/lagerthagamingofficial">💬 Send to Support</a></div></section>
+<section class="card"><h2>🎰 Games</h2><p>Juwa • Milky Way • Juwa 2.0 • Game Vault • Fire Kirin • Orion Stars • Panda Master • River Sweeps • Vegas Sweeps • Game Room • VBLink</p></section>
+</main><script>
+let lastReq='';
+function ref(){return 'LG-'+Date.now().toString(36).toUpperCase()}
+function makeReq(type){const name=document.getElementById('pname').value||'Player';
+const game=type==='DEPOSIT'?dgame.value:type==='CASHOUT'?cgame.value:pgame.value;
+const amt=type==='DEPOSIT'?damt.value:type==='CASHOUT'?camt.value:'3';
+lastReq=type+' REQUEST\nName: '+name+'\nGame: '+game+'\nAmount: $'+amt+'\nReference: '+ref();
+rtext.innerText=lastReq;result.classList.remove('hidden');result.scrollIntoView({behavior:'smooth'})}
+function copyReq(){navigator.clipboard.writeText(lastReq);alert('Copied. Now send it to support.')}
+damt.oninput=()=>{const a=+damt.value||0;dcalc.innerText=a?'First deposit with 100% bonus: $'+(a*2)+' total • Regular with 20%: $'+(a*1.2).toFixed(2)+' total':''};
+</script></body></html>
