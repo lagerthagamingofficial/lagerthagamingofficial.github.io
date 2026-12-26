@@ -20,12 +20,25 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 .dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
 .dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
-</style></head>
+</style><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#f5c542"><link rel="apple-touch-icon" href="/icon-192.png"></head>
 <body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/player-portal/">Player Portal</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
 <nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/player-portal/">🎮 Player</a><a class="" href="/agent-dashboard/">🤝 Agent</a><a class="" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap">
 <h1>🎮 Player <span class="gold">Portal</span></h1><p class="sub">Claim free play, deposit, cash out and track your request. USA 21+ only, where eligible.</p>
+
+<section class="card"><h2>🔑 Player Login</h2><p class="note" id="lmsg">Login once on this device — claim, deposit, cashout and support from the app.</p>
+<label>Your Gmail</label><input id="lemail" type="email" placeholder="you@gmail.com">
+<label>Your PIN (4–8 digits)</label><input id="lpin" type="password" inputmode="numeric" placeholder="••••">
+<div class="row"><button class="btn" onclick="plogin()">Login / Create Account</button><button class="btn btn2" onclick="localStorage.removeItem('lg_player');location.reload()">Logout</button></div></section>
+<script>const lp=JSON.parse(localStorage.getItem('lg_player')||'null');
+if(lp){lmsg.innerText='✅ Logged in as '+lp.email;lemail.value=lp.email;pname.value=lp.email.split('@')[0]}
+async function phash(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-player-'+s));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function plogin(){const e=lemail.value.trim().toLowerCase(),p=lpin.value.trim();
+if(!e.includes('@'))return alert('Enter your Gmail');if(!/^\d{4,8}$/.test(p))return alert('PIN must be 4-8 digits');
+const k=await phash(e+'|'+p);
+if(lp&&lp.key!==k)return alert('Wrong PIN for this account');
+localStorage.setItem('lg_player',JSON.stringify({email:e,key:k}));lmsg.innerText='✅ Logged in as '+e;pname.value=e.split('@')[0];alert('Welcome to Lagertha Gaming!')}</script>
 <div class="grid"><div class="card"><b class="big">$3</b>Free Play</div><div class="card"><b class="big">100%</b>Signup Bonus</div><div class="card"><b class="big">20%</b>Regular Bonus</div></div>
 <div class="grid">
 <section class="card"><h2>🎁 Claim $3 Free Play</h2><label>Your name</label><input id="pname" placeholder="Full name"><label>Game</label><select id="pgame"><option>Juwa</option><option>Milky Way</option><option>Juwa 2.0</option><option>Game Vault</option><option>Fire Kirin</option><option>Orion Stars</option><option>Panda Master</option><option>River Sweeps</option><option>Vegas Sweeps</option><option>Game Room</option><option>VBLink</option></select>
@@ -50,4 +63,10 @@ lastReq=type+' REQUEST\nName: '+name+'\nGame: '+game+'\nAmount: $'+amt+'\nRefere
 rtext.innerText=lastReq;result.classList.remove('hidden');result.scrollIntoView({behavior:'smooth'})}
 function copyReq(){navigator.clipboard.writeText(lastReq);alert('Copied. Now send it to support.')}
 damt.oninput=()=>{const a=+damt.value||0;dcalc.innerText=a?'First deposit with 100% bonus: $'+(a*2)+' total • Regular with 20%: $'+(a*1.2).toFixed(2)+' total':''};
-</script></body></html>
+</script>
+<button id="installBtn" class="btn" style="position:fixed;left:16px;bottom:76px;z-index:30;display:none">📱 Install App</button>
+<script>let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;installBtn.style.display='block'});
+installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else alert('Browser menu (⋮) > Install app / Add to Home screen')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+if(!dp&&/Android|iPhone/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1500);</script>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "name": "Lagertha Gaming",
+  "short_name": "Lagertha",
+  "description": "Lagertha Gaming Diamond Black VIP. USA 21+ only.",
+  "start_url": "/player-portal/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#f5c542",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

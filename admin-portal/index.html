@@ -20,7 +20,7 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 .dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
 .dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
-</style></head>
+</style><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#f5c542"><link rel="apple-touch-icon" href="/icon-192.png"></head>
 <body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/player-portal/">Player Portal</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
@@ -62,4 +62,10 @@ asecret.innerHTML='⚠️ Save this 2FA secret in your authenticator app now (ma
 if(email!==cfg.email||await hash(pin)!==cfg.pin)return alert('Wrong Gmail or PIN');
 if(code!==await totp(cfg.secret))return alert('Wrong two-factor code');
 sessionStorage.setItem('lg_admin_open','1');alock.classList.add('hidden');adash.classList.remove('hidden')}
-</script></body></html>
+</script>
+<button id="installBtn" class="btn" style="position:fixed;left:16px;bottom:76px;z-index:30;display:none">📱 Install App</button>
+<script>let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;installBtn.style.display='block'});
+installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else alert('Browser menu (⋮) > Install app / Add to Home screen')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+if(!dp&&/Android|iPhone/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1500);</script>
+</body></html>
