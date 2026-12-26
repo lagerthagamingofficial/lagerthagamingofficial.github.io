@@ -20,7 +20,16 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 .dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
 .dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
-</style><link rel="manifest" href="/agent-dashboard/manifest.json"><meta name="theme-color" content="#050505"><link rel="icon" href="/agent-dashboard/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/agent-dashboard/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Agent"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+</style><link rel="manifest" href="/agent-dashboard/manifest.json"><meta name="theme-color" content="#050505"><link rel="icon" href="/agent-dashboard/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/agent-dashboard/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Agent"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="babal-theme">
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+body{background:radial-gradient(circle at 50% -10%,rgba(245,197,66,.28),transparent 55%),radial-gradient(circle at 10% 30%,rgba(16,185,129,.22),transparent 40%),#050505!important}
+h1,h2{background:linear-gradient(90deg,#fff,#ffe27a,#f5c542,#10b981,#ffe27a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.card,section,details{border-color:rgba(245,197,66,.4)!important;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+button,.btn{background:linear-gradient(135deg,#ffe27a,#f5c542 50%,#10b981 140%)!important;color:#111!important;font-weight:900}
+a{color:#f5c542}
+</style>
+</head>
 <body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
@@ -76,4 +85,4 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalon
 installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else installHelp.style.display='flex'};
 if(!standalone&&/Android|iPhone|iPad/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1200);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/agent-dashboard/sw.js',{scope:'/agent-dashboard/'});</script>
-</body></html>
+<p style="text-align:center;color:#a7f3d0;padding:18px">LAGERTHA GAMING • lagerthagaming.cv • <a href="mailto:support@lagerthagaming.cv">support@lagerthagaming.cv</a> • USA 21+</p></body></html>
