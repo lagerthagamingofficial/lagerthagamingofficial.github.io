@@ -20,18 +20,21 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 .dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
 .dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
-</style><link rel="manifest" href="/admin-portal/manifest.json"><meta name="theme-color" content="#111827"><link rel="icon" href="/admin-portal/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/admin-portal/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+</style><link rel="manifest" href="/admin-portal/manifest.json"><meta name="theme-color" content="#111827"><link rel="icon" href="/admin-portal/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/admin-portal/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"></head>
 <body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
 <nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap">
-<h1>👑 Admin <span class="gold">Portal</span></h1><p class="sub">Owner only. Registered Gmail + PIN + two-factor code.</p>
+<h1>👑 Admin <span class="gold">Portal</span></h1><p class="sub">Owner only. Strong password + authenticator code, both required.</p>
 <section class="card" id="alock"><h2>🔐 Admin Login</h2><p class="note" id="amsg"></p>
-<label>Registered Gmail</label><input id="aemail" type="email" placeholder="you@gmail.com">
-<label>Admin PIN (4–8 digits)</label><input id="apin" type="password" inputmode="numeric" placeholder="••••">
-<label>Two-factor code (authenticator app)</label><input id="acode2" inputmode="numeric" placeholder="6-digit code">
+<label>Registered Gmail</label><input id="aemail" type="email" autocomplete="username" placeholder="you@gmail.com">
+<label id="apwLabel">Admin password</label><div class="row"><input id="apass" type="password" autocomplete="current-password" placeholder="Your strong password"><button type="button" class="btn btn2" onclick="aToggle(this)">Show</button></div>
+<div id="setupBox" style="display:none">
+<label>Confirm password</label><input id="apass2" type="password" autocomplete="new-password" placeholder="Type it again">
+<p class="note">Strong password: 12+ characters, upper + lower case, number and symbol. No default password. Stored only as a salted hash (PBKDF2) — never plain text.</p></div>
+<label>Two-factor code (authenticator app)</label><input id="acode2" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
 <div class="row"><button class="btn" onclick="aUnlock()">Unlock Admin</button></div>
-<p class="note" id="asecret"></p></section>
+<p class="note" id="asecret"></p><p class="note" id="alockMsg"></p></section>
 <div id="adash" class="hidden">
 <div class="grid"><div class="card"><b class="big">Player</b></div>
 <div class="card"><b class="big">Agent</b></div>
@@ -39,29 +42,93 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 <section class="card"><h2>⚙️ Owner Checklist</h2><p class="note">1. Deposit: load points only after “Final Received” = yes.<br>
 2. Referral payout: identity verified + 24h hold + duplicate check.<br>
 3. Cashout delay: tell the player the exact reason + next update time.<br>
-4. Real player data, balances and backend control stay in the private Muse system — never on this public GitHub page.</p>
-<button class="btn btn2" onclick="sessionStorage.removeItem('lg_admin_open');location.reload()">Lock Admin</button></section>
+4. Real player data, balances and backend control stay in the private Muse system — never on this public GitHub page.<br>
+5. Auto-lock after 5 minutes idle. Sensitive actions ask for password + 2FA again.</p>
+<div class="row"><button class="btn btn2" onclick="aShowAudit()">View Security Audit Log</button>
+<button class="btn btn2" onclick="aLock('manual')">Lock Admin</button></div>
+<div id="auditBox" class="note" style="display:none;margin-top:12px"></div></section>
 </div>
 </main><script>
+function aToggle(b){apass.type=apass.type==='password'?'text':'password';b.innerText=apass.type==='password'?'Show':'Hide'}
 const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function genSecret(){let s='';const a=new Uint8Array(20);crypto.getRandomValues(a);a.forEach(x=>s+=B32[x%32]);return s}
 function b32dec(s){let bits=0,val=0,out=[];for(const c of s){val=(val<<5)|B32.indexOf(c);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}}return new Uint8Array(out)}
-async function totp(secret){const counter=Math.floor(Date.now()/30000);const buf=new ArrayBuffer(8);new DataView(buf).setUint32(4,counter);
+async function totpAt(secret,counter){const buf=new ArrayBuffer(8);new DataView(buf).setUint32(4,counter);
 const key=await crypto.subtle.importKey('raw',b32dec(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);
 const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,buf));const o=sig[19]&15;
-const code=((sig[o]&127)<<24|(sig[o+1]&255)<<16|(sig[o+2]&255)<<8|(sig[o+3]&255))%1000000;return String(code).padStart(6,'0')}
-async function hash(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-admin-'+s));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-const cfg=JSON.parse(localStorage.getItem('lg_admin_cfg')||'null');
-amsg.innerText=cfg?'Enter your registered Gmail, PIN and authenticator code.':'First setup on this device: enter your Gmail + PIN, tap Unlock, then add the shown secret key to your authenticator app (Google Authenticator) and enter its code.';
-if(sessionStorage.getItem('lg_admin_open')){alock.classList.add('hidden');adash.classList.remove('hidden')}
-async function aUnlock(){const email=aemail.value.trim().toLowerCase(),pin=apin.value.trim(),code=acode2.value.trim();
-if(!email.endsWith('@gmail.com'))return alert('Enter your registered Gmail');
-if(!/^\d{4,8}$/.test(pin))return alert('PIN must be 4-8 digits');
-if(!cfg){const secret=genSecret();localStorage.setItem('lg_admin_cfg',JSON.stringify({email,pin:await hash(pin),secret}));
-asecret.innerHTML='⚠️ Save this 2FA secret in your authenticator app now (manual key, account: Lagertha Admin):<br><b>'+secret+'</b><br>Then enter the 6-digit code above and tap Unlock again.';return}
-if(email!==cfg.email||await hash(pin)!==cfg.pin)return alert('Wrong Gmail or PIN');
-if(code!==await totp(cfg.secret))return alert('Wrong two-factor code');
-sessionStorage.setItem('lg_admin_open','1');alock.classList.add('hidden');adash.classList.remove('hidden')}
+return String(((sig[o]&127)<<24|(sig[o+1]&255)<<16|(sig[o+2]&255)<<8|(sig[o+3]&255))%1000000).padStart(6,'0')}
+async function totpOk(secret,code){const c=Math.floor(Date.now()/30000);
+ for(const d of[-1,0,1])if(code===await totpAt(secret,c+d))return true;return false}
+function b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+async function pwHash(pw,saltB64){const salt=saltB64?Uint8Array.from(atob(saltB64),c=>c.charCodeAt(0)):crypto.getRandomValues(new Uint8Array(16));
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},key,256);
+ return {salt:b64(salt.buffer),hash:b64(bits)}}
+async function sha(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return b64(h)}
+async function deviceId(){return sha(navigator.userAgent+'|'+screen.width+'x'+screen.height+'|'+Intl.DateTimeFormat().resolvedOptions().timeZone)}
+function audit(ev){const log=JSON.parse(localStorage.getItem('lg_admin_audit')||'[]');
+ log.unshift({at:new Date().toISOString(),ev});localStorage.setItem('lg_admin_audit',JSON.stringify(log.slice(0,100)))}
+function lockState(){return JSON.parse(localStorage.getItem('lg_admin_lock')||'{"fails":0,"until":0}')}
+function lockMinutes(f){return f>=12?120:f>=8?30:f>=5?5:f>=3?1:0}
+async function fail(ev){const st=lockState();st.fails++;const m=lockMinutes(st.fails);
+ if(m)st.until=Date.now()+m*60000;localStorage.setItem('lg_admin_lock',JSON.stringify(st));audit(ev+' (fail '+st.fails+')');
+ alockMsg.innerText=m?('🔒 Locked for '+m+' minute(s) after '+st.fails+' wrong tries.'):'Wrong details. '+(3-st.fails>0?(3-st.fails)+' tries before lockout.':'')}
+function strongPw(p){return p.length>=12&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9]/.test(p)}
+let cfg=JSON.parse(localStorage.getItem('lg_admin_cfg')||'null');
+let pending=JSON.parse(sessionStorage.getItem('lg_admin_pending')||'null');
+function aInit(){const st=lockState();
+ if(!cfg){setupBox.style.display='block';apwLabel.innerText='Set your strong admin password';
+  amsg.innerText=pending?'Finish setup: enter the 6-digit authenticator code to activate.':'First setup on this device: registered Gmail + strong password, then add the shown secret key to your authenticator app and enter its code.'}
+ else if(!cfg.salt){setupBox.style.display='block';apwLabel.innerText='Old PIN';
+  amsg.innerText='Security upgrade: enter Gmail + old PIN + authenticator code, and set a new strong password in Confirm field (12+ chars).'}
+ else amsg.innerText='Enter your registered Gmail, strong password and authenticator code.';
+ if(st.until>Date.now())alockMsg.innerText='🔒 Locked until '+new Date(st.until).toLocaleTimeString()+' after wrong tries.';
+ const sess=sessionStorage.getItem('lg_admin_open');
+ if(sess&&cfg&&cfg.salt){alock.classList.add('hidden');adash.classList.remove('hidden');armIdle()}}
+let idleTimer;function armIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>aLock('idle auto-lock'),5*60000)}
+['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{if(!adash.classList.contains('hidden'))armIdle()},{passive:true}));
+function aLock(why){sessionStorage.removeItem('lg_admin_open');audit('locked: '+why);location.reload()}
+async function aUnlock(){const st=lockState();
+ if(st.until>Date.now()){alockMsg.innerText='🔒 Locked. Try again at '+new Date(st.until).toLocaleTimeString();return}
+ const email=aemail.value.trim().toLowerCase(),pw=apass.value,code=acode2.value.trim();
+ if(!email.endsWith('@gmail.com'))return alert('Enter your registered Gmail');
+ if(!cfg&&!pending){const p2=apass2.value;
+  if(!strongPw(pw))return alert('Password must be 12+ characters with upper, lower, number and symbol');
+  if(pw!==p2)return alert('Passwords do not match');
+  const h=await pwHash(pw);pending={email,salt:h.salt,hash:h.hash,secret:genSecret(),device:await deviceId()};
+  sessionStorage.setItem('lg_admin_pending',JSON.stringify(pending));
+  asecret.innerHTML='⚠️ Add this 2FA secret to your authenticator app now (manual key, account: Lagertha Admin), then enter its 6-digit code and tap Unlock again:<br><b>'+pending.secret+'</b>';
+  audit('setup started');return}
+ if(!cfg&&pending){if(email!==pending.email)return fail('setup wrong gmail');
+  if(!await totpOk(pending.secret,code))return fail('setup wrong 2fa');
+  cfg=pending;localStorage.setItem('lg_admin_cfg',JSON.stringify(cfg));
+  sessionStorage.removeItem('lg_admin_pending');pending=null;audit('setup completed');return openDash()}
+ if(cfg&&!cfg.salt){ // migrate old PIN cfg
+  const oldHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-admin-'+pw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(email!==cfg.email||oldHash!==cfg.pin)return fail('migration wrong gmail/pin');
+  if(!await totpOk(cfg.secret,code))return fail('migration wrong 2fa');
+  const np=apass2.value;if(!strongPw(np))return alert('Set a new strong password (12+ upper/lower/number/symbol) in Confirm field');
+  const h=await pwHash(np);cfg={email,salt:h.salt,hash:h.hash,secret:cfg.secret,device:await deviceId()};
+  localStorage.setItem('lg_admin_cfg',JSON.stringify(cfg));audit('migrated to strong password');return openDash()}
+ if(email!==cfg.email)return fail('wrong gmail');
+ const h=await pwHash(pw,cfg.salt);if(h.hash!==cfg.hash)return fail('wrong password');
+ if(!await totpOk(cfg.secret,code))return fail('wrong 2fa');
+ const dev=await deviceId();
+ if(cfg.device&&cfg.device!==dev){audit('⚠️ new device/IP verification passed with password+2FA');
+  alert('⚠️ New device detected. Password + 2FA verified. This login was written to the audit log.')}
+ localStorage.removeItem('lg_admin_lock');audit('login success');openDash()}
+async function openDash(){const tok=b64(crypto.getRandomValues(new Uint8Array(24)).buffer);
+ sessionStorage.setItem('lg_admin_open',await sha(tok+(await deviceId())));
+ alock.classList.add('hidden');adash.classList.remove('hidden');armIdle()}
+async function aShowAudit(){const pw=prompt('Sensitive action: re-enter admin password');if(pw===null)return;
+ const code=prompt('Enter authenticator code');if(code===null)return;
+ const h=await pwHash(pw,cfg.salt);
+ if(h.hash!==cfg.hash||!await totpOk(cfg.secret,code.trim())){audit('audit view re-verify failed');return alert('Re-verification failed')}
+ audit('audit log viewed');
+ const log=JSON.parse(localStorage.getItem('lg_admin_audit')||'[]');
+ auditBox.style.display='block';
+ auditBox.innerHTML=log.length?log.map(x=>'• '+x.at.replace('T',' ').slice(0,19)+' — '+x.ev).join('<br>'):'No audit entries yet.'}
+aInit();
 </script>
 <button id="installBtn" class="btn" style="position:fixed;left:16px;bottom:76px;z-index:30;display:none">📱 Install Lagertha Admin App</button>
 <div id="installHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;color:#14201a;max-width:420px;width:100%;border-radius:20px;padding:24px">
