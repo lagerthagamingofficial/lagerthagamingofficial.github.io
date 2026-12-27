@@ -77,7 +77,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e8c15a;outline-offset
 .lg-side nav a{transition:all .18s ease}.lg-side nav a:hover{transform:translateX(3px)}
 table.lg-tbl tr{transition:background .15s ease}table.lg-tbl tr:hover{background:rgba(232,193,90,.06)}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#6b5518;border-radius:99px}::-webkit-scrollbar-track{background:#0b0b0b}
-</style><link rel="manifest" href="/agent-dashboard/manifest.json"><meta name="theme-color" content="#050505"><link rel="icon" href="/agent-dashboard/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/agent-dashboard/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Agent"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</style><link rel="manifest" href="/agent-dashboard/manifest.json"><meta name="theme-color" content="#070b1d"><link rel="icon" href="/agent-dashboard/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/agent-dashboard/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Agent"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style id="babal-theme">
 @keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 body{background:radial-gradient(circle at 50% -10%,rgba(245,197,66,.28),transparent 55%),radial-gradient(circle at 10% 30%,rgba(16,185,129,.22),transparent 40%),#050505!important}
@@ -86,7 +86,74 @@ h1,h2{background:linear-gradient(90deg,#fff,#ffe27a,#f5c542,#10b981,#ffe27a);bac
 button,.btn{background:linear-gradient(135deg,#ffe27a,#f5c542 50%,#10b981 140%)!important;color:#111!important;font-weight:900}
 a{color:#f5c542}
 </style>
-</head>
+<style>
+
+</style><style>
+/*LG-FIGMA-V3*/
+:root{--nv:#070b1d;--nv2:#0c1230;--panel:#111736;--panel2:#161e42;--line:#26306b;--blue:#4f7cff;--pur:#8b5cff;--org:#ff7a1a;--org2:#ffb01a;--tx:#eef1ff;--mut:#9aa7d8;--grn:#2ee6a8}
+html{background:var(--nv)}
+body,body.lg-light{background:radial-gradient(900px 480px at 85% -10%,rgba(139,92,255,.28),transparent 60%),radial-gradient(800px 460px at -10% 20%,rgba(79,124,255,.24),transparent 58%),linear-gradient(180deg,#0a0f2a,#070b1d 55%,#05081a)!important;color:var(--tx)!important;font-family:Inter,system-ui,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(560px 300px at 70% 8%,rgba(255,122,26,.10),transparent 65%)}
+.gold{color:var(--org2)!important}
+h1{background:none!important;color:#fff!important;animation:none!important}.hero img{animation:none!important}.fish,.coin{display:none!important}
+h2,h3{color:var(--tx)}
+.sub,.note,.lg-note,p{color:var(--mut)}
+.ticker{background:linear-gradient(90deg,var(--blue),var(--pur),var(--org))!important;color:#fff!important}
+.brandbar{color:#a9c2ff!important}
+/* sidebar / topbar / mobile nav */
+.lg-side,body.lg-light .lg-side{background:linear-gradient(180deg,#0d1334,#080d26)!important;border-right:1px solid var(--line)!important;color:var(--tx)!important;box-shadow:18px 0 44px rgba(0,0,0,.35)}
+.lg-side .lg-logo{color:#fff}.lg-side .lg-logo b{color:var(--org2)!important;}
+.lg-side .lg-tag{color:var(--mut)!important}
+.lg-side nav a,body.lg-light .lg-side nav a{color:#c3cdf5!important;border:1px solid transparent;border-radius:12px}
+.lg-side nav a:hover,body.lg-light .lg-side nav a:hover{background:rgba(79,124,255,.14)!important;color:#fff!important}
+.lg-side nav a.on,body.lg-light .lg-side nav a.on{background:linear-gradient(90deg,rgba(79,124,255,.32),rgba(139,92,255,.30))!important;color:#fff!important;border:1px solid rgba(139,92,255,.65)!important;}
+.lg-side .lg-age{border:1px solid var(--org)!important;color:var(--org2)!important;background:rgba(255,122,26,.08);}
+.lg-top,body.lg-light .lg-top{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line)!important;color:var(--tx)!important;backdrop-filter:blur(12px)}
+.lg-top .lg-clock{color:var(--mut)!important}
+.lg-burger{background:var(--panel)!important;color:var(--org2)!important;border:1px solid var(--line)!important}
+.lg-mnav,body.lg-light .lg-mnav{background:rgba(8,12,34,.97)!important;border-top:1px solid var(--line)!important}
+.lg-mnav a,body.lg-light .lg-mnav a{color:#c3cdf5!important}.lg-mnav a.on,body.lg-light .lg-mnav a.on{color:var(--org2)!important}
+/* cards / stat / game tiles */
+.card,body.lg-light .card{background:linear-gradient(160deg,var(--panel2),var(--panel))!important;border:1px solid var(--line)!important;color:var(--tx)!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;transition:.22s}
+.card:hover{border-color:rgba(139,92,255,.8)!important;box-shadow:0 10px 28px rgba(0,0,0,.4)!important}
+.lg-stat,body.lg-light .lg-stat{background:linear-gradient(150deg,#1a2360,#10173d 60%,#1c1445)!important;border:1px solid rgba(99,115,255,.55)!important;color:var(--tx)!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.lg-stat .k{color:#a9c2ff!important}.lg-stat .v,body.lg-light .lg-stat .v{color:#fff!important;}.lg-stat .s{color:var(--mut)!important}
+.stats b,.promo b{color:var(--org2)!important;}
+.game{background:linear-gradient(165deg,#1b2563,#0e153c 65%,#241254)!important}
+.game .icon{filter:none}
+.game p{color:var(--mut)!important}
+.hero{background:radial-gradient(circle at 50% -10%,rgba(139,92,255,.45),transparent 55%),radial-gradient(circle at 12% 35%,rgba(79,124,255,.34),transparent 38%),radial-gradient(circle at 88% 30%,rgba(255,122,26,.20),transparent 36%),linear-gradient(180deg,#0b1132,#070b1d)!important}
+.hero img{filter:none!important}
+.num{background:linear-gradient(135deg,var(--org),var(--org2))!important;color:#1a0e00!important;}
+/* buttons: orange CTA */
+.btn{background:linear-gradient(135deg,var(--org),var(--org2))!important;color:#1c0f00!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(255,122,26,.28)!important;font-weight:900}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn2{background:rgba(79,124,255,.12)!important;color:#dbe5ff!important;border:1px solid rgba(99,115,255,.7)!important;}
+.pill{background:var(--panel)!important;border:1px solid var(--line)!important;color:#c3cdf5!important;border-radius:12px!important}
+.pill.on{background:linear-gradient(90deg,var(--blue),var(--pur))!important;color:#fff!important;border:0!important;}
+/* forms */
+input,select,textarea,body.lg-light input,body.lg-light select,body.lg-light textarea{background:#0a1030!important;color:var(--tx)!important;border:1px solid var(--line)!important;border-radius:12px!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pur)!important;box-shadow:0 0 0 3px rgba(139,92,255,.28)}
+label{color:#c3cdf5!important}
+.search{background:#0a1030!important;border:1px solid var(--line)!important;color:var(--tx)!important}
+/* tables */
+.lg-tblwrap,body.lg-light .lg-tblwrap{border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(0,0,0,.32)}
+table.lg-tbl,body.lg-light table.lg-tbl{background:#0d1338!important;color:var(--tx)!important}
+table.lg-tbl th,body.lg-light table.lg-tbl th{background:#151d4d!important;color:#a9c2ff!important}
+table.lg-tbl td{border-bottom:1px solid #1d2760!important}
+table td,table th{border-bottom:1px solid #1d2760!important}th{color:#a9c2ff!important}
+.lg-ok{background:rgba(46,230,168,.14)!important;color:var(--grn)!important}
+.lg-pend{background:rgba(255,176,26,.14)!important;color:var(--org2)!important}
+.lg-off{background:rgba(255,90,90,.14)!important;color:#ff8f8f!important}
+details{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px!important;color:var(--tx)}
+footer{border-top:1px solid var(--line)!important;color:var(--mut)!important}
+.gatebox{background:linear-gradient(165deg,#161e42,#0c1230)!important;border:1px solid rgba(139,92,255,.7)!important;color:var(--tx);box-shadow:0 18px 48px rgba(0,0,0,.55)}
+header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line)!important}
+.big{color:#fff!important;}
+::selection{background:rgba(139,92,255,.5)}
+@media(max-width:860px){.lg-stat .v{font-size:24px}.card{border-radius:16px!important}}
+/*LG-FIGMA-V3-END*/
+</style></head>
 <body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
@@ -186,8 +253,8 @@ button,.btn{animation:glowbtn 2.2s ease-in-out infinite;border-radius:999px!impo
 button:hover,.btn:hover{transform:scale(1.05)}
 #soundToggle{position:fixed;left:16px;bottom:16px;z-index:60;padding:12px 18px}
 </style>
-<div class="coin" style="left:6%;animation-duration:9s">🪙</div><div class="coin" style="left:22%;animation-duration:12s;animation-delay:2s">🪙</div><div class="coin" style="left:48%;animation-duration:10s;animation-delay:1s">💎</div><div class="coin" style="left:72%;animation-duration:13s;animation-delay:3s">🪙</div><div class="coin" style="left:90%;animation-duration:11s">⭐</div>
-<div class="fish" style="bottom:18%">🐠</div><div class="fish fish2" style="bottom:8%;animation-delay:5s">🐟</div><div class="fish" style="bottom:32%;animation-delay:9s;font-size:30px">🦈</div>
+
+
 <button id="soundToggle" class="btn" type="button">🔊 Sound ON</button>
 <script>
 document.getElementById('soundToggle').addEventListener('click',function(){
