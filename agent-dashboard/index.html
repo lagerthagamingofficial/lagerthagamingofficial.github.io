@@ -20,6 +20,63 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 .dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
 .dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
+
+/*LG-DASH-V2*/
+body{padding-left:252px}header,.bottomnav{display:none!important}
+.lg-side{position:fixed;left:0;top:0;bottom:0;width:252px;z-index:60;padding:22px 16px;overflow:auto;background:linear-gradient(180deg,#101010,#0a0f0c);border-right:1px solid #332a14;color:#f3ead2;font-family:Inter,system-ui,Arial,sans-serif}
+.lg-side .lg-logo{font-size:23px;font-weight:900;letter-spacing:.5px}.lg-side .lg-logo b{color:#e8c15a}
+.lg-side .lg-tag{font-size:11px;color:#9b937c;letter-spacing:2px;margin:4px 0 20px;text-transform:uppercase}
+.lg-side nav a{display:block;padding:12px 14px;border-radius:10px;color:#cfc6a8;font-size:15px;font-weight:600;margin-bottom:4px;text-decoration:none}
+.lg-side nav a:hover{background:#1a1a14;color:#fff}.lg-side nav a.on{background:linear-gradient(90deg,#3a2d08,#123528);color:#ffd970;border:1px solid #6b5518}
+.lg-side .lg-age{margin-top:24px;border:1px solid #6b5518;color:#ffd970;border-radius:10px;padding:10px;text-align:center;font-weight:800}
+.lg-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:13px 22px;background:rgba(7,8,7,.94);border-bottom:1px solid #332a14;color:#f3ead2;font-family:Inter,system-ui,Arial,sans-serif}
+.lg-top b{font-size:17px}.lg-top .lg-clock{margin-left:auto;color:#a99f83;font-size:13px}
+.lg-burger{display:none;background:#17150d;color:#ffd970;border:1px solid #6b5518;border-radius:9px;padding:9px 13px;font-size:17px;cursor:pointer}
+.lg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.lg-stat{background:linear-gradient(160deg,#161612,#0d1410);border:1px solid #332a14;border-radius:16px;padding:18px;color:#f3ead2}
+.lg-stat .k{font-size:12px;letter-spacing:1.5px;color:#9b937c;text-transform:uppercase}
+.lg-stat .v{font-size:29px;font-weight:900;margin-top:6px;color:#ffd970}.lg-stat .s{font-size:13px;color:#a99f83;margin-top:4px}
+.lg-tblwrap{overflow-x:auto;border:1px solid #332a14;border-radius:14px;margin:12px 0 20px}
+table.lg-tbl{width:100%;border-collapse:collapse;background:#101010;color:#f3ead2;min-width:560px}
+table.lg-tbl th,table.lg-tbl td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid #221d10}
+table.lg-tbl th{color:#ffd970;background:#17150d;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.lg-pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.lg-ok{background:#123528;color:#2ee6a8}.lg-pend{background:#3a2d08;color:#ffd970}.lg-off{background:#331414;color:#ff7b7b}
+.lg-sec{scroll-margin-top:76px}.lg-note{color:#a99f83;font-size:13px;margin:8px 0}
+.lg-mnav{display:none}
+@media(max-width:860px){body{padding-left:0;padding-bottom:66px}.lg-side{transform:translateX(-105%);transition:.25s;width:262px}
+.lg-side.open{transform:none;box-shadow:20px 0 50px #000c}.lg-burger{display:block}.lg-stats{grid-template-columns:repeat(2,1fr)}
+.lg-mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#0b0b0b;border-top:1px solid #6b5518}
+.lg-mnav a{flex:1;text-align:center;padding:11px 2px;font-size:12px;font-weight:800;color:#cfc6a8;text-decoration:none}
+.lg-mnav a.on{color:#ffd970}}
+/* Player Theme 7 light override */
+body.lg-light{background:#f7f5ee;color:#17352a}
+body.lg-light .lg-side{background:linear-gradient(180deg,#fff,#fdfaf0);border-right:1px solid #e7e2d2;color:#17352a}
+body.lg-light .lg-side nav a{color:#39534a}body.lg-light .lg-side nav a:hover{background:#eef6f1;color:#17352a}
+body.lg-light .lg-side nav a.on{background:linear-gradient(90deg,#0b6e4f,#12a150);color:#fff;border:0}
+body.lg-light .lg-top{background:rgba(255,255,255,.95);border-bottom:1px solid #e7e2d2;color:#17352a}
+body.lg-light .lg-stat{background:#fff;border:1px solid #e7e2d2;color:#17352a}body.lg-light .lg-stat .v{color:#0b6e4f}
+body.lg-light table.lg-tbl{background:#fff;color:#17352a}body.lg-light table.lg-tbl th{background:#fdf6dd;color:#8a6d12}
+body.lg-light .lg-tblwrap{border-color:#e7e2d2}body.lg-light .lg-mnav{background:#fff;border-top:1px solid #e7e2d2}
+body.lg-light .lg-mnav a{color:#39534a}body.lg-light .lg-mnav a.on{color:#0b6e4f}
+body.lg-light .card{background:#fff!important;border-color:#e7e2d2!important;color:#17352a}
+body.lg-light input,body.lg-light select,body.lg-light textarea{background:#fff!important;color:#17352a!important;border-color:#d8d2ba!important}
+body.lg-light .note,body.lg-light .sub,label{color:inherit}
+
+/*LG-POLISH-10X*/
+html{scroll-behavior:smooth}::selection{background:#e8c15a;color:#111}
+.lg-stat,.card{transition:transform .25s ease,box-shadow .25s ease}
+.lg-stat:hover,.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(232,193,90,.18)}
+.lg-stat{position:relative;overflow:hidden}
+.lg-stat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#c99a2e,#2ee6a8,#e8c15a);background-size:200% 100%;animation:lgshine 3s linear infinite}
+@keyframes lgshine{to{background-position:200% 0}}
+@keyframes lgfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lg-sec,section.card{animation:lgfade .55s ease both}
+.btn{transition:transform .15s ease,filter .15s ease}.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c15a;outline-offset:1px}
+.lg-side nav a{transition:all .18s ease}.lg-side nav a:hover{transform:translateX(3px)}
+table.lg-tbl tr{transition:background .15s ease}table.lg-tbl tr:hover{background:rgba(232,193,90,.06)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#6b5518;border-radius:99px}::-webkit-scrollbar-track{background:#0b0b0b}
 </style><link rel="manifest" href="/agent-dashboard/manifest.json"><meta name="theme-color" content="#050505"><link rel="icon" href="/agent-dashboard/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/agent-dashboard/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Agent"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style id="babal-theme">
 @keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
@@ -33,13 +90,47 @@ a{color:#f5c542}
 <body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/agent-dashboard/">Agent Dashboard</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
-<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/agent-dashboard/">🤝 Agent</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap">
+<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/agent-dashboard/">🤝 Agent</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap"><aside class="lg-side" id="lgSide"><div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Agent Portal • Diamond Black VIP</div><nav><a class="on" href="#adash2">🏠 Dashboard</a><a class="" href="#asignup">✉️ Gmail Signup</a><a class="" href="#ateam">👥 Team Management</a><a class="" href="#aplayers">🧑 Players</a><a class="" href="#adaily">📅 Daily Transactions</a><a class="" href="#areport">📈 Signup Report</a><a class="" href="#aads">📣 Ads Request</a><a class="" href="#apassw">🔑 Change Password</a><a class="" href="#adist">🏦 Distributor Login</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><div class="lg-age">USA 21+ ONLY</div></aside><div class="lg-top"><button class="lg-burger" onclick="document.getElementById('lgSide').classList.toggle('open')">☰</button><b>Agent Dashboard</b><span class="lg-clock" id="lgClock"></span></div><nav class="lg-mnav"><a class="on" href="#adash2">🏠 Home</a><a class="" href="#asignup">✉️ Signup</a><a class="" href="#ateam">👥 Team</a><a class="" href="#aplayers">🧑 Players</a><a class="" href="#aads">📣 Ads</a></nav><script>setInterval(()=>{var e=document.getElementById("lgClock");if(e)e.textContent=new Date().toLocaleString([],{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"})},1000);document.querySelectorAll(".lg-side nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".lg-side nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");document.getElementById("lgSide").classList.remove("open")})</script><section class="card lg-sec" id="asignup"><h2>✉️ Agent Signup — Gmail</h2>
+<p class="note">Naya agent? Gmail bata account banau. Signup pachhi <b>Lucas/Admin approval pending</b> huncha — approval nabhai commission payout hudaina.</p>
+<button class="btn" style="width:100%;font-size:16px" onclick="agentGoogle()">🔵 Sign up with Google / Gmail</button>
+<p class="note" style="text-align:center">— or create account with email + password —</p>
+<label>Full name</label><input id="agName" placeholder="Your full name" autocomplete="name">
+<label>Gmail</label><input id="agMail" type="email" placeholder="you@gmail.com" autocomplete="email">
+<label>Password (8+ characters)</label><input id="agPass" type="password" placeholder="Set your password" autocomplete="new-password">
+<label>Referral / Agent code (if any)</label><input id="agCode" placeholder="Optional">
+<button class="btn" style="width:100%;font-size:16px" onclick="agentSignup()">✅ Create Agent Account</button>
+<p class="note" id="agMsg"></p>
+<hr style="border-color:#332a14;margin:18px 0">
+<h3>Already an agent? Login with Gmail</h3>
+<label>Gmail</label><input id="alMail" type="email" placeholder="you@gmail.com" autocomplete="username">
+<label>Password</label><input id="alPass" type="password" placeholder="Your password" autocomplete="current-password">
+<div class="row"><button class="btn" onclick="agentLogin()">🔐 Login</button>
+<button class="btn btn2" onclick="agentForgot()">Forgot password?</button></div>
+<p class="note" id="alMsg"></p></section>
+<script>
+function agRef(){return 'LG-AG-'+Date.now().toString(36).toUpperCase()}
+function agSend(type,extra){var fd=new FormData();
+fd.append('entry.177036121',type);fd.append('entry.2059074653',extra);fd.append('entry.1470218985',location.href);
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse',{method:'POST',mode:'no-cors',body:fd}).catch(function(){})}
+function agentGoogle(){var r=agRef();agSend('AGENT SIGNUP (GOOGLE)','Ref: '+r+' | Agent wants Google/Gmail signup. Approval pending.');
+document.getElementById('agMsg').innerHTML='⏳ <b>Request pathaisakyo.</b> Reference: <b>'+r+'</b><br>Google one-tap login ahile connect bhairako chha — tala ko form ma Gmail + password halera account banau, Lucas/Admin le approve garepachhi agent dashboard full khulcha.'}
+function agentSignup(){var n=agName.value.trim(),m=agMail.value.trim(),p=agPass.value,c=agCode.value.trim();
+if(!n||!/^[^@\s]+@gmail\.com$/i.test(m)){agMsg.textContent='⚠️ Full name ra sahi Gmail halnu hos.';return}
+if(p.length<8){agMsg.textContent='⚠️ Password 8+ characters hunu parcha.';return}
+var r=agRef();localStorage.setItem('lg_agent',JSON.stringify({name:n,mail:m,ref:r,status:'PENDING APPROVAL'}));
+agSend('AGENT SIGNUP','Ref: '+r+' | Name: '+n+' | Gmail: '+m+' | Code: '+(c||'-')+' | Status: PENDING APPROVAL (password not sent)');
+agMsg.innerHTML='⏳ <b>Signup received — Approval Pending.</b><br>Reference: <b>'+r+'</b> • '+m+'<br>Lucas/Admin le approve garepachhi timro invite link ra commission active huncha. Password kasailai nadeu.'}
+function agentLogin(){var m=alMail.value.trim();var saved=null;try{saved=JSON.parse(localStorage.getItem('lg_agent')||'null')}catch(e){}
+if(saved&&saved.mail.toLowerCase()===m.toLowerCase()){alMsg.innerHTML='⏳ <b>'+saved.name+'</b> — status: <b>'+saved.status+'</b> (Ref: '+saved.ref+'). Approval bhayepachhi full dashboard khulcha. Ahile tala PIN lock bata dashboard herna sakchau.'}
+else{alMsg.innerHTML='⚠️ Yo Gmail ma account bhettiyena. Pahila mathi signup gara, ani approval parkha.'}}
+function agentForgot(){var m=alMail.value.trim();if(!/^[^@\s]+@gmail\.com$/i.test(m)){alMsg.textContent='⚠️ Pahila mathi afno Gmail halnu hos.';return}
+agSend('AGENT FORGOT PASSWORD','Gmail: '+m+' | Password reset request.');alMsg.innerHTML='📩 Reset request pathaisakyo: <b>'+m+'</b>. Admin le verify garera reset link pathaucha.'}
+</script>
 <h1>🤝 Agent <span class="gold">Dashboard</span></h1><p class="sub">Invite players, earn 30% referral commission after their deposit is Final Received and verified.</p>
-<section class="card" id="lock"><h2>🔐 Agent Lock</h2><p class="note" id="lockmsg"></p>
+<section class="card" id="lock"><h2>🔐 Agent PIN Login</h2><p class="note" id="lockmsg"></p>
 <label>PIN (4–8 digits)</label><input id="pin" type="password" inputmode="numeric" placeholder="••••">
-<p class="note">Or tap your pattern (4+ dots):</p><div class="dots" id="dots"></div>
-<div class="row"><button class="btn" onclick="unlock()">Unlock</button><button class="btn btn2" onclick="clearPat()">Clear Pattern</button></div></section>
-<div id="dash" class="hidden">
+<div class="row"><button class="btn" onclick="unlock()">Unlock</button><a class="btn btn2" href="#asignup">✉️ Sign up with Gmail</a></div></section>
+<div id="dash" class="hidden"><section class="lg-sec" id="adash2"><h2>📊 Agent Dashboard</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Balance</div><div class="v">—</div><div class="s">After approval</div></div><div class="lg-stat"><div class="k">Total Players</div><div class="v">0</div><div class="s">Direct referrals</div></div><div class="lg-stat"><div class="k">Verified Players</div><div class="v">0</div><div class="s">Deposit Final Received</div></div><div class="lg-stat"><div class="k">Commission</div><div class="v">30%</div><div class="s">Referral rate</div></div></div><div class="lg-stats"><div class="lg-stat"><div class="k">Deposit Total</div><div class="v">$0</div><div class="s">Your players</div></div><div class="lg-stat"><div class="k">Cashout Total</div><div class="v">$0</div><div class="s">Your players</div></div><div class="lg-stat"><div class="k">Net Profit Share</div><div class="v">—</div><div class="s">30% of referral</div></div><div class="lg-stat"><div class="k">Pending Withdraw</div><div class="v">$0</div><div class="s">Admin approval pachhi</div></div></div></section><section class="lg-sec" id="ateam"><h2>👥 Team Management</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Name</th><th>Email</th><th>Code</th><th>Role</th><th>Status</th><th>Commission</th></tr><tr><td>Sample Agent</td><td>agent@gmail.com</td><td>LG001</td><td>Agent</td><td><span class="lg-pill lg-pend">Pending Approval</span></td><td>30%</td></tr></table></div><p class="lg-note">Sample row matra ho — real team approval pachhi dekhcha.</p></section><section class="lg-sec" id="aplayers"><h2>🧑 My Players</h2><div class="row"><input placeholder="🔍 Search player..." oninput="lgFilter(this,'lgPlayers')"><button class="btn btn2" onclick="lgCsv('lgPlayers','lagertha-players.csv')">⬇ Export CSV</button></div><div class="lg-tblwrap"><table class="lg-tbl" id="lgPlayers"><tr><th>ID</th><th>Name</th><th>Status</th><th>Joined</th><th>Deposit</th></tr><tr><td>—</td><td>No player yet</td><td><span class="lg-pill lg-pend">Waiting</span></td><td>—</td><td>$0</td></tr></table></div></section><section class="lg-sec" id="adaily"><h2>📅 Daily Transactions</h2><label>Date</label><input type="date"><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Date</th><th>Player</th><th>Type</th><th>Amount</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>Deposit / Cashout</td><td>$0</td><td><span class="lg-pill lg-pend">No transaction</span></td></tr></table></div></section><section class="lg-sec" id="areport"><h2>📈 Signup Report</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Signups</div><div class="v">0</div><div class="s">Total</div></div><div class="lg-stat"><div class="k">Verified</div><div class="v">0</div><div class="s">Identity verified</div></div><div class="lg-stat"><div class="k">Deposited</div><div class="v">0</div><div class="s">Final Received</div></div><div class="lg-stat"><div class="k">Campaign</div><div class="v">—</div><div class="s">Source tracking</div></div></div></section><section class="card lg-sec" id="aads"><h2>📣 Ads Request</h2><label>Campaign name</label><input id="adsName" placeholder="e.g. Facebook Free Play Campaign"><label>Budget ($)</label><input id="adsBudget" type="number" min="1" placeholder="50"><label>Details</label><textarea id="adsDetail" placeholder="Kun platform, kun area, kati din?"></textarea><button class="btn" onclick="adsReq()">📩 Send Ads Request</button><p class="note" id="adsMsg"></p></section><section class="card lg-sec" id="apassw"><h2>🔑 Change Password</h2><p class="note">Agent password/PIN change garna admin approval chahinchha. Mathi Gmail signup section bata reset request pathau, wa support ma reference number sahit message gara.</p></section><section class="card lg-sec" id="adist"><h2>🏦 Distributor Login</h2><p class="note">Distributor/Sub-Distributor login private ho — Lucas le diye ko access bata matra. Agent haru mathi Gmail login use gara.</p></section><script>function lgFilter(inp,id){{var q=inp.value.toLowerCase();document.querySelectorAll("#"+id+" tr").forEach(function(r,i){{if(i)r.style.display=r.textContent.toLowerCase().includes(q)?"":"none"}})}}function lgCsv(id,name){{var rows=[...document.querySelectorAll("#"+id+" tr")].map(r=>[...r.cells].map(c=>JSON.stringify(c.textContent.trim())).join(","));var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{{type:"text/csv"}}));a.download=name;a.click()}}function adsReq(){{if(typeof agSend==="function")agSend("AGENT ADS REQUEST","Campaign: "+adsName.value+" | Budget: $"+adsBudget.value+" | "+adsDetail.value);adsMsg.innerHTML="⏳ Ads request pathaisakyo — admin approval pending."}}</script>
 <div class="grid"><div class="card"><b class="big">30%</b>Referral Commission</div><div class="card"><b class="big">24h</b>Hold After Verification</div><div class="card"><b class="big">$5</b>Min Player Deposit</div></div>
 <section class="card"><h2>🔗 Your Invite Link</h2><label>Your agent name / code</label><input id="acode" placeholder="e.g. lucas01" oninput="invite()">
 <input id="alink" readonly><div class="row"><button class="btn" onclick="navigator.clipboard.writeText(alink.value);alert('Invite link copied')">📋 Copy Link</button>
@@ -57,20 +148,17 @@ a{color:#f5c542}
 <a class="btn btn2" href="https://t.me/lagerthagamingofficial">✈️ Telegram (optional)</a>
 </div></section>
 </main><script>
-let pat=[];const dots=document.getElementById('dots');
-for(let i=1;i<=9;i++){const b=document.createElement('button');b.className='dot';b.textContent='●';b.onclick=()=>{if(!pat.includes(i)){pat.push(i);b.classList.add('sel')}};dots.appendChild(b)}
-function clearPat(){pat=[];document.querySelectorAll('.dot').forEach(d=>d.classList.remove('sel'))}
 async function hash(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-agent-'+s));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const saved=localStorage.getItem('lg_agent_lock');
-lockmsg.innerText=saved?'Enter your PIN or pattern to unlock. One login stays open on this device.':'First time: set your PIN and/or pattern, then tap Unlock.';
+lockmsg.innerText=saved?'Enter your PIN to unlock. One login stays open on this device.':'First time: set your PIN (4-8 digits), then tap Unlock. New agent? Sign up with Gmail below.';
 if(sessionStorage.getItem('lg_agent_open'))show();
 function show(){lock.classList.add('hidden');dash.classList.remove('hidden');invite()}
 async function unlock(){const v=pin.value.trim();if(v&&!/^\d{4,8}$/.test(v))return alert('PIN must be 4-8 digits');
-if(!v&&pat.length<4)return alert('Enter PIN or tap 4+ pattern dots');
-const key=await hash((v||'')+'|'+pat.join('-'));
+if(!v)return alert('Enter your PIN (4-8 digits)');
+const key=await hash(v+'|');
 if(!saved){localStorage.setItem('lg_agent_lock',key);sessionStorage.setItem('lg_agent_open','1');show();alert('Agent lock set on this device.')}
 else if(key===saved){sessionStorage.setItem('lg_agent_open','1');show()}
-else alert('Wrong PIN / pattern')}
+else alert('Wrong PIN')}
 function invite(){const c=(acode.value||'agent').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');alink.value=location.origin+'/player-portal/?ref='+c}
 function calc(){const a=+cdep.value||0;cout.innerText=a?'Your 30% commission: $'+(a*0.3).toFixed(2):''}
 </script>

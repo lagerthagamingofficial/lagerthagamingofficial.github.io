@@ -20,6 +20,63 @@ label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidde
 .dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
 .dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
+
+/*LG-DASH-V2*/
+body{padding-left:252px}header,.bottomnav{display:none!important}
+.lg-side{position:fixed;left:0;top:0;bottom:0;width:252px;z-index:60;padding:22px 16px;overflow:auto;background:linear-gradient(180deg,#101010,#0a0f0c);border-right:1px solid #332a14;color:#f3ead2;font-family:Inter,system-ui,Arial,sans-serif}
+.lg-side .lg-logo{font-size:23px;font-weight:900;letter-spacing:.5px}.lg-side .lg-logo b{color:#e8c15a}
+.lg-side .lg-tag{font-size:11px;color:#9b937c;letter-spacing:2px;margin:4px 0 20px;text-transform:uppercase}
+.lg-side nav a{display:block;padding:12px 14px;border-radius:10px;color:#cfc6a8;font-size:15px;font-weight:600;margin-bottom:4px;text-decoration:none}
+.lg-side nav a:hover{background:#1a1a14;color:#fff}.lg-side nav a.on{background:linear-gradient(90deg,#3a2d08,#123528);color:#ffd970;border:1px solid #6b5518}
+.lg-side .lg-age{margin-top:24px;border:1px solid #6b5518;color:#ffd970;border-radius:10px;padding:10px;text-align:center;font-weight:800}
+.lg-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:13px 22px;background:rgba(7,8,7,.94);border-bottom:1px solid #332a14;color:#f3ead2;font-family:Inter,system-ui,Arial,sans-serif}
+.lg-top b{font-size:17px}.lg-top .lg-clock{margin-left:auto;color:#a99f83;font-size:13px}
+.lg-burger{display:none;background:#17150d;color:#ffd970;border:1px solid #6b5518;border-radius:9px;padding:9px 13px;font-size:17px;cursor:pointer}
+.lg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.lg-stat{background:linear-gradient(160deg,#161612,#0d1410);border:1px solid #332a14;border-radius:16px;padding:18px;color:#f3ead2}
+.lg-stat .k{font-size:12px;letter-spacing:1.5px;color:#9b937c;text-transform:uppercase}
+.lg-stat .v{font-size:29px;font-weight:900;margin-top:6px;color:#ffd970}.lg-stat .s{font-size:13px;color:#a99f83;margin-top:4px}
+.lg-tblwrap{overflow-x:auto;border:1px solid #332a14;border-radius:14px;margin:12px 0 20px}
+table.lg-tbl{width:100%;border-collapse:collapse;background:#101010;color:#f3ead2;min-width:560px}
+table.lg-tbl th,table.lg-tbl td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid #221d10}
+table.lg-tbl th{color:#ffd970;background:#17150d;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.lg-pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.lg-ok{background:#123528;color:#2ee6a8}.lg-pend{background:#3a2d08;color:#ffd970}.lg-off{background:#331414;color:#ff7b7b}
+.lg-sec{scroll-margin-top:76px}.lg-note{color:#a99f83;font-size:13px;margin:8px 0}
+.lg-mnav{display:none}
+@media(max-width:860px){body{padding-left:0;padding-bottom:66px}.lg-side{transform:translateX(-105%);transition:.25s;width:262px}
+.lg-side.open{transform:none;box-shadow:20px 0 50px #000c}.lg-burger{display:block}.lg-stats{grid-template-columns:repeat(2,1fr)}
+.lg-mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#0b0b0b;border-top:1px solid #6b5518}
+.lg-mnav a{flex:1;text-align:center;padding:11px 2px;font-size:12px;font-weight:800;color:#cfc6a8;text-decoration:none}
+.lg-mnav a.on{color:#ffd970}}
+/* Player Theme 7 light override */
+body.lg-light{background:#f7f5ee;color:#17352a}
+body.lg-light .lg-side{background:linear-gradient(180deg,#fff,#fdfaf0);border-right:1px solid #e7e2d2;color:#17352a}
+body.lg-light .lg-side nav a{color:#39534a}body.lg-light .lg-side nav a:hover{background:#eef6f1;color:#17352a}
+body.lg-light .lg-side nav a.on{background:linear-gradient(90deg,#0b6e4f,#12a150);color:#fff;border:0}
+body.lg-light .lg-top{background:rgba(255,255,255,.95);border-bottom:1px solid #e7e2d2;color:#17352a}
+body.lg-light .lg-stat{background:#fff;border:1px solid #e7e2d2;color:#17352a}body.lg-light .lg-stat .v{color:#0b6e4f}
+body.lg-light table.lg-tbl{background:#fff;color:#17352a}body.lg-light table.lg-tbl th{background:#fdf6dd;color:#8a6d12}
+body.lg-light .lg-tblwrap{border-color:#e7e2d2}body.lg-light .lg-mnav{background:#fff;border-top:1px solid #e7e2d2}
+body.lg-light .lg-mnav a{color:#39534a}body.lg-light .lg-mnav a.on{color:#0b6e4f}
+body.lg-light .card{background:#fff!important;border-color:#e7e2d2!important;color:#17352a}
+body.lg-light input,body.lg-light select,body.lg-light textarea{background:#fff!important;color:#17352a!important;border-color:#d8d2ba!important}
+body.lg-light .note,body.lg-light .sub,label{color:inherit}
+
+/*LG-POLISH-10X*/
+html{scroll-behavior:smooth}::selection{background:#e8c15a;color:#111}
+.lg-stat,.card{transition:transform .25s ease,box-shadow .25s ease}
+.lg-stat:hover,.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(232,193,90,.18)}
+.lg-stat{position:relative;overflow:hidden}
+.lg-stat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#c99a2e,#2ee6a8,#e8c15a);background-size:200% 100%;animation:lgshine 3s linear infinite}
+@keyframes lgshine{to{background-position:200% 0}}
+@keyframes lgfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lg-sec,section.card{animation:lgfade .55s ease both}
+.btn{transition:transform .15s ease,filter .15s ease}.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c15a;outline-offset:1px}
+.lg-side nav a{transition:all .18s ease}.lg-side nav a:hover{transform:translateX(3px)}
+table.lg-tbl tr{transition:background .15s ease}table.lg-tbl tr:hover{background:rgba(232,193,90,.06)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#6b5518;border-radius:99px}::-webkit-scrollbar-track{background:#0b0b0b}
 </style><link rel="manifest" href="/admin-portal/manifest.json"><meta name="theme-color" content="#111827"><link rel="icon" href="/admin-portal/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/admin-portal/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <style id="babal-theme">
 @keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
@@ -33,7 +90,7 @@ a{color:#f5c542}
 <body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
-<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap">
+<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap"><aside class="lg-side" id="lgSide"><div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Private Console • Owner Only</div><nav><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Request Queue</a><a class="" href="#aplr">🧑 Players</a><a class="" href="#cash">💰 Cashin / Cashout</a><a class="" href="#profit">📈 Profit</a><a class="" href="#agents">🤝 Agents</a><a class="" href="#settings">⚙️ Settings</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><div class="lg-age">USA 21+ ONLY</div></aside><div class="lg-top"><button class="lg-burger" onclick="document.getElementById('lgSide').classList.toggle('open')">☰</button><b>Admin Dashboard</b><span class="lg-clock" id="lgClock"></span></div><nav class="lg-mnav"><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Queue</a><a class="" href="#cash">💰 Cash</a><a class="" href="#profit">📈 Profit</a><a class="" href="#settings">⚙️ Settings</a></nav><script>setInterval(()=>{var e=document.getElementById("lgClock");if(e)e.textContent=new Date().toLocaleString([],{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"})},1000);document.querySelectorAll(".lg-side nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".lg-side nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");document.getElementById("lgSide").classList.remove("open")})</script>
 <h1>👑 Admin <span class="gold">Portal</span></h1><p class="sub">Owner only. Strong password + authenticator code, both required.</p>
 <section class="card" id="alock"><h2>🔐 Admin Login</h2><p class="note" id="amsg"></p>
 <label>Registered Gmail</label><input id="aemail" type="email" autocomplete="username" placeholder="you@gmail.com">
@@ -44,7 +101,7 @@ a{color:#f5c542}
 <label>Two-factor code (authenticator app)</label><input id="acode2" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
 <div class="row"><button class="btn" onclick="aUnlock()">Unlock Admin</button></div>
 <p class="note" id="asecret"></p><p class="note" id="alockMsg"></p></section>
-<div id="adash" class="hidden">
+<div id="adash" class="hidden"><section class="lg-sec" id="ovw"><h2>📊 Overview</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Cashin Today</div><div class="v">$0</div><div class="s">Final Received matra</div></div><div class="lg-stat"><div class="k">Cashout Today</div><div class="v">$0</div><div class="s">Approved matra</div></div><div class="lg-stat"><div class="k">Players</div><div class="v">0</div><div class="s">Real data private system ma</div></div><div class="lg-stat"><div class="k">Net Profit</div><div class="v">$0</div><div class="s">Points cost pachhi</div></div></div></section><section class="lg-sec" id="queue"><h2>📥 Request Queue</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Reference</th><th>Type</th><th>Player</th><th>Game</th><th>Amount</th><th>Status</th></tr><tr><td>—</td><td>Claim / Deposit / Cashout</td><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">Queue private system ma</span></td></tr></table></div><p class="lg-note">Real queue, load ra payout private Muse system/Signal bata — yo public page ma real player data chhaina.</p></section><section class="lg-sec" id="aplr"><h2>🧑 Players</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Player</th><th>Game</th><th>Deposit</th><th>Cashout</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>$0</td><td>$0</td><td><span class="lg-pill lg-off">Private</span></td></tr></table></div></section><section class="lg-sec" id="cash"><h2>💰 Cashin / Cashout</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Date</th><th>Type</th><th>Amount</th><th>Final Received</th><th>Handled By</th></tr><tr><td>—</td><td>—</td><td>$0</td><td>—</td><td>—</td></tr></table></div></section><section class="lg-sec" id="profit"><h2>📈 Profit Split</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Lucas Side</div><div class="v">40%</div><div class="s">Net profit bata</div></div><div class="lg-stat"><div class="k">Brothers</div><div class="v">30%</div><div class="s">Total</div></div><div class="lg-stat"><div class="k">Agent</div><div class="v">30%</div><div class="s">Referral</div></div><div class="lg-stat"><div class="k">Target</div><div class="v">$5,000</div><div class="s">Total system net</div></div></div></section><section class="lg-sec" id="agents"><h2>🤝 Agent Approvals</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Agent</th><th>Gmail</th><th>Reference</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">Signup request form/Sheet ma aaucha</span></td></tr></table></div></section><section class="lg-sec" id="settings"><h2>⚙️ Settings</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Setting</th><th>Value</th><th>Note</th></tr><tr><td>Min Deposit</td><td>$5</td><td>Locked</td></tr><tr><td>Signup / Regular Bonus</td><td>100% / 20%</td><td>Terms apply</td></tr><tr><td>Free Play</td><td>$3 → 50 pts → $10</td><td>Once per 24h</td></tr><tr><td>Referral</td><td>30%</td><td>Final Received + verified pachhi</td></tr><tr><td>Cashout Rule</td><td>5x/$500 • 3x/$1,000</td><td>Deposit size anusar</td></tr></table></div></section>
 <div class="grid"><div class="card"><b class="big">Player</b></div>
 <div class="card"><b class="big">Agent</b></div>
 <div class="card"><b class="big">Support</b><a href="https://t.me/lagerthagamingofficial">Telegram Channel →</a></div></div>
