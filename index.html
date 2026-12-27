@@ -338,4 +338,38 @@ catch(e){var role=lgRole.value;
 lgMsg.innerHTML='⏳ Login system connect hudai chha — ahile afno portal bata continue gara:<br><a class="btn" href="/player-portal/">👤 Player Dashboard</a> <a class="btn btn2" href="/agent-dashboard/">🤝 Agent Dashboard</a>'}}
 </script>
 
+
+<style>/*LG-WEBFLOW-V4*/
+@keyframes lgSlideUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes lgSlideL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes lgSlideR{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes lgHeroIn{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
+.hero>*{animation:lgHeroIn .8s cubic-bezier(.22,.8,.3,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}
+.lg-side{animation:lgSlideL .55s cubic-bezier(.22,.8,.3,1) both}
+.lg-top{animation:lgSlideR .55s cubic-bezier(.22,.8,.3,1) both}
+.lg-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.8,.3,1),transform .7s cubic-bezier(.22,.8,.3,1)}
+.lg-reveal.lg-in{opacity:1;transform:none}
+.card,.lg-stat,.game{transition:transform .28s cubic-bezier(.22,.8,.3,1),border-color .28s,box-shadow .28s!important}
+.card:hover,.lg-stat:hover,.game:hover{transform:translateY(-5px)!important}
+.game{overflow:hidden;position:relative}
+.game::after{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;background:radial-gradient(closest-side,rgba(79,124,255,.28),transparent);opacity:0;transition:.35s;pointer-events:none}
+.game:hover::after{opacity:1}
+.btn{transition:transform .22s,filter .22s,box-shadow .22s!important}
+.btn:active{transform:scale(.97)!important}
+.lg-side nav a{transition:background .22s,color .22s,transform .22s}
+.lg-side nav a:hover{transform:translateX(4px)}
+.pill{transition:all .22s}.pill:hover{border-color:#8b5cff!important;color:#fff!important}
+table.lg-tbl tr{transition:background .18s}table.lg-tbl tr:hover{background:rgba(79,124,255,.07)}
+.lg-mnav a{transition:color .2s,transform .2s}.lg-mnav a:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lg-reveal{opacity:1;transform:none}}
+/*LG-WEBFLOW-V4-END*/</style>
+<script>/*LG-WEBFLOW-V4-JS*/
+(function(){var els=document.querySelectorAll('section,.card,.lg-stat,.game,details');
+els.forEach(function(e,i){e.classList.add('lg-reveal');e.style.transitionDelay=(Math.min(i%6,5)*60)+'ms'});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('lg-in');io.unobserve(x.target)}})},{threshold:.08});
+els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('lg-in')})}
+setTimeout(function(){els.forEach(function(e){e.classList.add('lg-in')})},2500);})();
+</script>
 </body></html>
