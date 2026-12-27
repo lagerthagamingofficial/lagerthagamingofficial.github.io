@@ -7,8 +7,8 @@
   "scope": "/player-portal/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f5ee",
-  "theme_color": "#0a5c3a",
+  "background_color": "#070b1d",
+  "theme_color": "#070b1d",
   "categories": [
     "entertainment"
   ],
