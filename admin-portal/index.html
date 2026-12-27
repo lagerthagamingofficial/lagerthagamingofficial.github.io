@@ -232,4 +232,53 @@ document.getElementById('soundToggle').addEventListener('click',function(){
  }catch(e){this.textContent='🔇 Sound unavailable';}
 });
 </script>
+<!-- LG-PLATFORM-V3 -->
+<section class="lg-sec" id="lg-tracking"><h2>🕵️ Platform Tracking & Controls (Lucas)</h2>
+<p class="note">Sabai player/agent data: kun Gmail, kun game, device/IP, agent kati collect/cashout, performance ramro/naramro. Agent <b>block / unblock / restrict / remove</b>, player suspend/block, IP restrict. Hacking/bypass: <b>1st time suspend, 2nd time block + IP restrict</b> (website nakhulne). One IP/device = one Gmail.</p>
+<label>Admin API key (VPS connect pachhi)</label><input id="lgAdminKey" type="password" placeholder="••••••••">
+<button class="btn" onclick="lgAdminLoad()">🔄 Load Live Tracking</button>
+<p class="note" id="lgMsg"></p>
+<div class="lg-tblwrap"><table class="lg-tbl" id="lgTrackTbl">
+<tr><th>Role</th><th>Name / Gmail</th><th>Code / Games</th><th>Collect</th><th>Cashout</th><th>Performance</th><th>Status</th><th>Controls</th></tr>
+<tr><td>Agent</td><td>Sample Agent<br>agent@gmail.com</td><td>LG-SAMPLE</td><td>$0</td><td>$0</td><td><span class="lg-pill lg-pend">New</span></td><td>Pending</td>
+<td><button class="btn btn2" onclick="lgCtl('sample','active')">✅ Approve/Unblock</button> <button class="btn btn2" onclick="lgCtl('sample','restricted')">⛔ Restrict</button> <button class="btn btn2" onclick="lgCtl('sample','blocked')">🚫 Block</button> <button class="btn btn2" onclick="lgCtl('sample','removed')">🗑 Remove</button></td></tr>
+<tr><td>Player</td><td>Sample Player<br>player@gmail.com</td><td>Juwa, Game Vault</td><td>—</td><td>—</td><td>—</td><td>Active</td>
+<td><button class="btn btn2" onclick="lgCtl('sample','suspended')">⏸ Suspend</button> <button class="btn btn2" onclick="lgCtl('sample','blocked')">🚫 Block + IP</button></td></tr>
+</table></div>
+<p class="lg-note">Sample rows matra — real data VPS platform API connect bhayepachhi yaha live aaucha. Real player data public page ma hudaina.</p></section>
+
+<script>
+var LG_API='https://lagerthagaming.cv/api'; /* platform API (VPS) — connect pending: falls back to form flow */
+async function lgFp(){try{var s=navigator.userAgent+'|'+screen.width+'x'+screen.height+'|'+Intl.DateTimeFormat().resolvedOptions().timeZone+'|'+(navigator.hardwareConcurrency||'');
+var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}catch(e){return ''}}
+function lgDeviceGuard(gmail){var prev=localStorage.getItem('lg_registered_gmail');
+if(prev&&prev!==gmail.toLowerCase())return '⚠️ One device = one account. Yo device bata already account banisakeko chha ('+prev+'). Tyahi Gmail bata login gara.';
+return ''}
+async function lgApi(path,body,headers){var r=await fetch(LG_API+path,{method:'POST',
+headers:Object.assign({'Content-Type':'application/json'},headers||{}),body:JSON.stringify(body)});
+if(!r.ok)throw new Error('api '+r.status);return r.json()}
+</script>
+
+<script>
+async function lgCtl(id,status){var key=lgAdminKey.value.trim();
+if(!key||id==='sample'){lgMsg.textContent='⏳ Sample row ho — live control VPS API connect + admin key pachhi chalcha. Action: '+status;return}
+try{var r=await lgApi('/admin/status',{account_id:id,status:status},{'X-Admin-Key':key});
+lgMsg.textContent=r.ok?'✅ Status updated: '+status:'⚠️ '+r.error;if(r.ok)lgAdminLoad()}
+catch(e){lgMsg.textContent='⚠️ API connect bhayena.'}}
+async function lgAdminLoad(){var key=lgAdminKey.value.trim();
+if(!key){lgMsg.textContent='⚠️ Admin key halnu hos.';return}
+try{var d=await (await fetch(LG_API+'/admin/overview',{headers:{'X-Admin-Key':key}})).json();
+if(!d.ok){lgMsg.textContent='⚠️ '+d.error;return}
+var rows=d.accounts.map(a=>'<tr><td>'+a.role+'</td><td>'+a.name+'<br>'+a.gmail+'<br>'+(a.ip||'')+'</td><td>'
++(a.agent_code||(a.games_played||[]).join(', '))+'</td><td>'+(a.totals?'$'+a.totals.collect:'—')+'</td><td>'
++(a.totals?'$'+a.totals.cashout:'—')+'</td><td>'+(a.totals?a.totals.performance:'—')+'</td><td>'+a.status
++(a.strikes?' (strikes '+a.strikes+')':'')+'</td><td>'
++['active','restricted','suspended','blocked','removed'].map(s=>'<button class="btn btn2" onclick="lgCtl('+a.id+',\''+s+'\')">'+s+'</button>').join(' ')
++'</td></tr>').join('');
+lgTrackTbl.innerHTML='<tr><th>Role</th><th>Name / Gmail / IP</th><th>Code / Games</th><th>Collect</th><th>Cashout</th><th>Performance</th><th>Status</th><th>Controls</th></tr>'+rows;
+lgMsg.textContent='✅ Live tracking loaded: '+d.accounts.length+' accounts, '+d.restrictions.length+' IP/device restrictions.'}
+catch(e){lgMsg.textContent='⏳ VPS platform API connect hudai chha — sample rows dekhirako chha.'}}
+</script>
+
 </body></html>

@@ -198,4 +198,38 @@ document.getElementById('soundToggle').addEventListener('click',function(){
  }catch(e){this.textContent='🔇 Sound unavailable';}
 });
 </script>
+<!-- LG-PLATFORM-V3 -->
+<section class="card lg-sec" id="lg-agentcode"><h2>🏷️ My Agent Code — Collect / Cashout Count</h2>
+<p class="note">Timro agent code bata player le deposit/cashout garyo bhane tyo amount <b>timro panel ma count</b> huncha: total collect, cashout, net, player count, performance.</p>
+<div class="lg-stats">
+<div class="lg-stat"><div class="k">Agent Code</div><div class="v" id="lgMyCode">—</div><div class="s">Approval pachhi</div></div>
+<div class="lg-stat"><div class="k">Total Collect</div><div class="v" id="lgCollect">$0</div><div class="s">Final Received deposit</div></div>
+<div class="lg-stat"><div class="k">Cashout</div><div class="v" id="lgCashout">$0</div><div class="s">Paid cashout</div></div>
+<div class="lg-stat"><div class="k">Net / Performance</div><div class="v" id="lgNet">$0</div><div class="s" id="lgPerf">New agent</div></div></div>
+<button class="btn" onclick="lgAgentTotals()">🔄 Refresh My Totals</button>
+<p class="note" id="lgMsg"></p></section>
+
+<script>
+var LG_API='https://lagerthagaming.cv/api'; /* platform API (VPS) — connect pending: falls back to form flow */
+async function lgFp(){try{var s=navigator.userAgent+'|'+screen.width+'x'+screen.height+'|'+Intl.DateTimeFormat().resolvedOptions().timeZone+'|'+(navigator.hardwareConcurrency||'');
+var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}catch(e){return ''}}
+function lgDeviceGuard(gmail){var prev=localStorage.getItem('lg_registered_gmail');
+if(prev&&prev!==gmail.toLowerCase())return '⚠️ One device = one account. Yo device bata already account banisakeko chha ('+prev+'). Tyahi Gmail bata login gara.';
+return ''}
+async function lgApi(path,body,headers){var r=await fetch(LG_API+path,{method:'POST',
+headers:Object.assign({'Content-Type':'application/json'},headers||{}),body:JSON.stringify(body)});
+if(!r.ok)throw new Error('api '+r.status);return r.json()}
+</script>
+
+<script>
+async function lgAgentTotals(){var tok=localStorage.getItem('lg_token');
+if(!tok){lgMsg.innerHTML='⏳ Pahila Gmail login gara (main website wa mathi signup section). Login system connect hudai chha — totals approval + connect pachhi live dekhcha.';return}
+try{var d=await (await fetch(LG_API+'/me/dashboard',{headers:{Authorization:'Bearer '+tok}})).json();
+lgMyCode.textContent=d.totals.agent_code;lgCollect.textContent='$'+d.totals.collect;
+lgCashout.textContent='$'+d.totals.cashout;lgNet.textContent='$'+d.totals.net;
+lgPerf.textContent=d.totals.performance+' • '+d.totals.players+' players'}
+catch(e){lgMsg.textContent='⏳ Totals system connect hudai chha.'}}
+</script>
+
 </body></html>

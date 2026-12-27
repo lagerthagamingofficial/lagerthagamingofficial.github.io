@@ -357,4 +357,41 @@ document.getElementById('soundToggle').addEventListener('click',function(){
  }catch(e){this.textContent='🔇 Sound unavailable';}
 });
 </script>
+<!-- LG-PLATFORM-V3 -->
+<section class="card lg-sec" id="lg-myaccount"><h2>🔑 My Account — Single Login</h2>
+<p class="note">Afno Gmail + password bata login gara. Timro matra data dekhcha: balance, deposit/cashout status + reference, kun game khelyo, history. <b>One device/IP = one Gmail.</b></p>
+<label>Gmail</label><input id="lgMail" type="email" placeholder="you@gmail.com" autocomplete="username">
+<label>Password</label><input id="lgPass" type="password" placeholder="••••••••" autocomplete="current-password">
+<label>Agent code (deposit ma, chha bhane)</label><input id="lgCode" placeholder="LG-XXXXXX">
+<div class="row"><button class="btn" onclick="lgPlayerLogin()">🔑 Login</button>
+<a class="btn btn2" href="/#lg-accounts">✅ Create Player Account</a></div>
+<p class="note" id="lgMsg"></p>
+<div id="lgDash"></div></section>
+
+<script>
+var LG_API='https://lagerthagaming.cv/api'; /* platform API (VPS) — connect pending: falls back to form flow */
+async function lgFp(){try{var s=navigator.userAgent+'|'+screen.width+'x'+screen.height+'|'+Intl.DateTimeFormat().resolvedOptions().timeZone+'|'+(navigator.hardwareConcurrency||'');
+var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}catch(e){return ''}}
+function lgDeviceGuard(gmail){var prev=localStorage.getItem('lg_registered_gmail');
+if(prev&&prev!==gmail.toLowerCase())return '⚠️ One device = one account. Yo device bata already account banisakeko chha ('+prev+'). Tyahi Gmail bata login gara.';
+return ''}
+async function lgApi(path,body,headers){var r=await fetch(LG_API+path,{method:'POST',
+headers:Object.assign({'Content-Type':'application/json'},headers||{}),body:JSON.stringify(body)});
+if(!r.ok)throw new Error('api '+r.status);return r.json()}
+</script>
+
+<script>
+async function lgPlayerLogin(){var mail=lgMail.value.trim().toLowerCase(),pass=lgPass.value;
+if(!/^[^@\s]+@gmail\.com$/.test(mail)||!pass){lgMsg.textContent='⚠️ Gmail ra password halnu hos.';return}
+try{var r=await lgApi('/login',{gmail:mail,password:pass,device_fp:await lgFp()});
+if(!r.ok){lgMsg.textContent='⚠️ Login bhayena: '+r.error;return}
+localStorage.setItem('lg_token',r.token);
+var d=await (await fetch(LG_API+'/me/dashboard',{headers:{Authorization:'Bearer '+r.token}})).json();
+lgMsg.innerHTML='✅ Welcome, <b>'+d.player.name+'</b> ('+d.player.gmail+') • Status: '+d.player.status;
+lgDash.innerHTML='<h3>🎮 Games Played</h3><p class="note">'+(d.games_played.length?d.games_played.map(g=>g.game+' ('+g.plays+')').join(' • '):'Ahile samma game record chhaina.')+'</p>'
++'<h3>💰 Deposit / Cashout History</h3>'+(d.transactions.length?d.transactions.map(t=>'<p class="note">'+t.type+' $'+t.amount+' • '+t.game+' • '+t.status+' • Ref '+t.reference+'</p>').join(''):'<p class="note">Transaction chhaina.</p>')}
+catch(e){lgMsg.innerHTML='⏳ Account login system connect hudai chha. Ahile tala claim/deposit/cashout form bata continue gara — reference number bata status track huncha.'}}
+</script>
+
 </body></html>
