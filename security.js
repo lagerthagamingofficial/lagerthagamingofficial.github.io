@@ -406,3 +406,54 @@ window.lgSecurity=window.lgSecurity||{};
 window.lgSecurity.verification=verification;
 window.lgSecurity.checklistHtml=checklistHtml;
 })();
+
+/* ---- Referral balance card (30% after Final Received verification) ---- */
+(function(){
+"use strict";
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function referralCard(){
+  var path=location.pathname;
+  if(path.indexOf("/player-portal/dashboard/")!==0&&path.indexOf("/player-portal/referral/")!==0)return;
+  if(document.getElementById("lgReferralBalance"))return;
+  var p=store("lg_player")||{};
+  var code=p.player_code||localStorage.getItem("lg_referral_code")||"";
+  if(!code&&window.lgSecurity){code="LG-P-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    localStorage.setItem("lg_referral_code",code)}
+  var link="https://lagerthagaming.cv/player-portal/signup/?ref="+encodeURIComponent(code);
+  var bal=store("lg_referral_balance")||{invited:0,pending:0,verified_deposits:0,
+    earned:0,pending_bonus:0,paid:0,history:[]};
+  var main=document.querySelector("main")||document.body;
+  var s=document.createElement("section");s.id="lgReferralBalance";
+  s.style.cssText="border:1px solid #F0B90B;border-radius:16px;padding:20px;margin:18px 0;background:#1E2329;color:#EAECEF";
+  var hist=(bal.history||[]).map(function(h){
+    return "<tr><td>"+esc(h.date||"-")+"</td><td>"+esc(h.invited||"-")+"</td><td>$"+
+      Number(h.deposit||0).toFixed(2)+"</td><td>$"+Number(h.bonus||0).toFixed(2)+
+      "</td><td>"+esc(h.status||"Pending")+"</td></tr>"}).join("");
+  s.innerHTML="<h2 style='margin:0 0 8px'>🤝 Referral Balance — 30%</h2>"
+    +"<p style='color:#B7BDC6'>Invite friends. You earn <b>30%</b> only after their deposit is <b>Final Received</b>, identity verified, with your own Chime tag. Duplicate/self-referral blocked.</p>"
+    +"<label style='font-weight:800'>Your referral link</label>"
+    +"<div style='display:flex;gap:10px;flex-wrap:wrap;margin:8px 0'>"
+    +"<input id='lgRefLink' readonly value='"+esc(link)+"' style='flex:1 1 260px;height:60px;padding:0 14px;font-size:16px;border-radius:10px;border:2px solid #474D57;background:#2B3139;color:#fff'>"
+    +"<button id='lgRefCopy' style='height:60px;padding:0 22px;border:0;border-radius:10px;background:#F0B90B;color:#111;font-weight:900;font-size:17px;cursor:pointer'>📋 Copy Link</button></div>"
+    +"<p>Your code: <b>"+esc(code)+"</b></p>"
+    +"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0'>"
+    +[["Invited",bal.invited],["Pending",bal.pending],
+       ["Verified Deposits",bal.verified_deposits],
+       ["30% Earned","$"+Number(bal.earned||0).toFixed(2)],
+       ["Bonus Pending","$"+Number(bal.pending_bonus||0).toFixed(2)],
+       ["Bonus Paid","$"+Number(bal.paid||0).toFixed(2)]].map(function(x){
+        return "<div style='background:#2B3139;border-radius:12px;padding:16px;text-align:center'><div style='font-size:26px;font-weight:900;color:#F0B90B'>"+esc(x[1])+"</div><div style='color:#B7BDC6'>"+esc(x[0])+"</div></div>"}).join("")
+    +"</div>"
+    +(hist?"<table style='width:100%;border-collapse:collapse;font-size:15px'><tr><th style='text-align:left;padding:8px'>Date</th><th style='text-align:left;padding:8px'>Invited</th><th style='text-align:left;padding:8px'>Deposit</th><th style='text-align:left;padding:8px'>30% Bonus</th><th style='text-align:left;padding:8px'>Status</th></tr>"+hist+"</table>"
+          :"<p style='color:#B7BDC6'>No referral yet. Share your link — balance appears here after your friend's deposit is Final Received and verified.</p>");
+  main.appendChild(s);
+  document.getElementById("lgRefCopy").onclick=function(){
+    var el=document.getElementById("lgRefLink");el.select();
+    if(navigator.clipboard)navigator.clipboard.writeText(el.value);
+    this.textContent="✅ Copied";
+  };
+}
+function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
+ready(function(){setTimeout(referralCard,450)});
+})();
