@@ -418,6 +418,125 @@ function adminAdsPanel(){
   render();
 }
 adminAdsPanel();
+/* ---- agent Binance withdraw: profit -> Lagertha Binance -> agent Binance.
+   Lucas order 2026-12-28: agent afno amount Binance ma withdraw garna milne,
+   hamro profit bata. Agent hamilai hamro Binance ma haldinxa, hamro bata agent lai.
+   GATE: no auto withdraw — Lucas approve garepachhi matra Paid. ---- */
+function wdStatusPill(s){
+  var c=s==="Paid"?"#37e08b":(s==="Hold"?"#ff5a5a":"#f5c542");
+  return '<span style="color:'+c+';font-weight:900">'+esc(s)+"</span>";
+}
+function maskDest(v){v=(v||"").trim();return v.length>8?v.slice(0,4)+"•••"+v.slice(-4):"•••"}
+function agentWithdrawPanel(){
+  if(!isAgent||path.indexOf("/withdraw")<0||$("lgWdReq"))return;
+  var host=$("awithdraw");
+  if(!host){var m=document.querySelector("main");if(!m)return;
+    host=document.createElement("section");host.className="card lg-sec";host.id="awithdraw";m.appendChild(host);}
+  host.innerHTML="<h2>🟡 Binance Withdraw — Agent Profit</h2>"+
+   "<p class='lg-note2'>Withdraw <b>your profit share</b> to your own Binance. Flow: your profit is held in the <b>Lagertha Binance</b> account → you send this request → <b>Lucas approves</b> → payment is sent from Lagertha Binance to <b>your Binance UID / address</b> below. <b>No auto withdraw — nothing is sent without Lucas approval</b> and profit-balance verification.</p>"+
+   '<div class="lg-adv" id="lgWdReq" style="margin:0">'+
+   '<label>Your agent code *</label><input id="lgWdCode" placeholder="LG-A-XXXXXX" value="'+esc(agentFromUrl())+'">'+
+   '<label>Agent name / Gmail *</label><input id="lgWdWho" placeholder="Your name or Gmail">'+
+   '<label>Your profit balance ($) *</label><input id="lgWdProfit" type="number" min="0" step="0.01" placeholder="e.g. 150">'+
+   '<p class="lg-note2">Admin verifies this against accounting before approval. Wrong balance = hold.</p>'+
+   '<label>Withdraw amount (USDT / $) *</label><input id="lgWdAmount" type="number" min="1" step="0.01" placeholder="e.g. 100">'+
+   '<p class="lg-note2" id="lgWdRemain"></p>'+
+   '<label>Send to *</label><select id="lgWdMethod"><option>Binance Pay UID</option><option>Binance USDT Address</option></select>'+
+   '<label>Your Binance UID / USDT address *</label><input id="lgWdDest" placeholder="Binance UID (numbers) or USDT address">'+
+   '<div id="lgWdNetWrap" style="display:none"><label>Network *</label><select id="lgWdNet"><option>TRC20 (Tron)</option><option>BEP20 (BNB Smart Chain)</option><option>ERC20 (Ethereum)</option></select>'+
+   '<p class="lg-note2">⚠️ Wrong network/address = money lost. Double-check before sending.</p></div>'+
+   '<label>Notes</label><input id="lgWdNotes" placeholder="Anything Lucas should know">'+
+   '<label class="lg-check"><input id="lgWdAgree" type="checkbox"><span>I agree: this withdraw is paid from my verified profit balance only after Lucas approves. The Binance UID/address above is mine and correct.</span></label>'+
+   '<p class="lg-err" id="lgWdErr"></p>'+
+   '<div class="row"><button type="button" class="btn" id="lgWdBtn">🟡 Send Withdraw Request</button></div>'+
+   '<p class="lg-note2" id="lgWdMsg"></p><div id="lgWdMine" class="lg-note2"></div></div>';
+  function remain(){var p=+$("lgWdProfit").value,a=+$("lgWdAmount").value;
+    $("lgWdRemain").innerHTML=(p>0&&a>0)?(a<=p?
+      "After this withdraw your remaining profit balance: <b>$"+(p-a).toFixed(2)+"</b>":
+      "<b style='color:#ff5a5a'>Amount is more than your profit balance.</b>"):"";}
+  $("lgWdProfit").addEventListener("input",remain);$("lgWdAmount").addEventListener("input",remain);
+  $("lgWdMethod").addEventListener("change",function(){
+    $("lgWdNetWrap").style.display=this.value.indexOf("Address")>-1?"block":"none";});
+  function renderMine(){var q=store("lg_wd_requests")||[];
+    $("lgWdMine").innerHTML=q.length?"<br><b>My withdraw requests:</b><br>"+q.map(function(x){
+      return esc(x.ref)+" • $"+esc(x.amount)+" • "+esc(x.method)+" "+esc(maskDest(x.dest))+" • "+wdStatusPill(x.status);}).join("<br>"):"";}
+  renderMine();
+  $("lgWdBtn").onclick=function(){
+    var code=$("lgWdCode"),who=$("lgWdWho"),profit=$("lgWdProfit"),amount=$("lgWdAmount"),
+        dest=$("lgWdDest"),agree=$("lgWdAgree"),err=$("lgWdErr"),bad=[];
+    var method=$("lgWdMethod").value,isUid=method.indexOf("UID")>-1;
+    var destOk=isUid?/^\d{6,15}$/.test(dest.value.trim()):/^[A-Za-z0-9]{20,64}$/.test(dest.value.trim());
+    function req(el,ok,label){mark(el,!ok);if(!ok)bad.push(label)}
+    req(code,!!code.value.trim(),"agent code");req(who,!!who.value.trim(),"agent name / Gmail");
+    req(profit,+profit.value>0,"profit balance");
+    req(amount,+amount.value>0&&+amount.value<=+profit.value,"withdraw amount (must be within profit balance)");
+    req(dest,destOk,isUid?"valid Binance UID (6-15 numbers)":"valid USDT address");
+    req(agree,agree.checked,"agreement checkbox");
+    err.style.display=bad.length?"block":"none";
+    err.textContent=bad.length?("Please fix the red field: "+bad.join(", ")+"."):"";
+    if(bad.length){var f=document.querySelector(".lg-invalid");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});f.focus()}return}
+    var ref="LG-WD-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    var item={ref:ref,agent_code:code.value.trim().toUpperCase(),who:who.value.trim(),
+      profit:+profit.value,amount:+amount.value,remaining:+(+profit.value-+amount.value).toFixed(2),
+      method:method,dest:dest.value.trim(),network:isUid?"Binance Pay (internal)":$("lgWdNet").value,
+      notes:$("lgWdNotes").value.trim(),status:"Pending Lucas Approve",ts:new Date().toISOString()};
+    var q=store("lg_wd_requests")||[];q.unshift(item);store("lg_wd_requests",q.slice(0,50));
+    localStorage.setItem("lg_agent_code",item.agent_code);
+    queue("AGENT BINANCE WITHDRAW",ref,["AGENT BINANCE WITHDRAW REQUEST","Reference: "+ref,
+      "Agent Code: "+item.agent_code,"Agent: "+item.who,
+      "Profit Balance: $"+item.profit,"Withdraw Amount: $"+item.amount+" USDT",
+      "Remaining Profit After: $"+item.remaining,
+      "Method: "+item.method,"Binance UID/Address: "+item.dest,"Network: "+item.network,
+      "Status: Pending Lucas Approve",
+      "Flow: agent profit -> Lagertha Binance -> agent Binance (after Lucas approve)",
+      "Gate: NO auto withdraw without Lucas exact approval + profit balance verified in accounting",
+      "Accounting: on Paid, deduct $"+item.amount+" from agent "+item.agent_code+" profit balance, record Binance TX ID",
+      "Notes: "+(item.notes||"-"),"Device: "+deviceId()].join("\n"));
+    renderMine();
+    $("lgWdMsg").innerHTML="✅ <b>Withdraw request sent — "+esc(ref)+"</b><br>Status: "+wdStatusPill(item.status)+
+      "<br>$"+esc(item.amount)+" USDT to your "+esc(item.method)+" "+esc(maskDest(item.dest))+
+      ". Lucas verifies your profit balance and approves, then payment is sent from Lagertha Binance to your Binance. Keep this reference.";
+  };
+}
+agentWithdrawPanel();
+/* ---- admin: Binance withdraw approval (Lucas only) ---- */
+function adminWithdrawPanel(){
+  if(!isAdmin||path.indexOf("/queue")<0||$("lgAdminWd"))return;
+  var host=document.querySelector("main");if(!host)return;
+  var d=document.createElement("section");d.className="lg-adv";d.id="lgAdminWd";
+  d.innerHTML="<h3>🟡 Agent Binance Withdraw — Lucas Approval</h3>"+
+   "<p class='lg-note2'>Agent withdraw requests arrive in the form/Sheet queue as <b>AGENT BINANCE WITHDRAW</b> (reference LG-WD-XXXXXX) with a Signal alert (UID/address masked in Signal, full destination in the queue). Flow: <b>Pending Lucas Approve → Paid</b> (or Hold). Pay <b>only</b> from Lagertha Binance to the agent Binance UID/address after verifying the agent profit balance in accounting. <b>No auto withdraw.</b> On Paid: deduct the amount from the agent profit balance and record the Binance TX ID.</p>"+
+   '<div id="lgAdminWdList" class="lg-note2"></div>';
+  var ads=$("lgAdminAds");
+  if(ads&&ads.parentNode)ads.parentNode.insertBefore(d,ads.nextSibling);else host.insertBefore(d,host.firstChild);
+  function render(){var q=store("lg_wd_requests")||[];
+    $("lgAdminWdList").innerHTML=q.length?q.map(function(x,i){
+      return "<div style='border:1px solid #444;border-radius:12px;padding:12px;margin:10px 0'>"+
+       "<b>"+esc(x.ref)+"</b> • Agent "+esc(x.agent_code)+" • "+esc(x.who)+"<br>"+
+       "Profit balance $"+esc(x.profit)+" • <b>Withdraw $"+esc(x.amount)+" USDT</b> • Remaining $"+esc(x.remaining)+"<br>"+
+       esc(x.method)+": <span style='word-break:break-all'>"+esc(x.dest)+"</span> • "+esc(x.network)+"<br>"+
+       "Status: "+wdStatusPill(x.status)+
+       (x.status==="Pending Lucas Approve"?'<div class="row"><button type="button" class="btn" data-wdok="'+i+'">✅ Lucas Approve → Paid</button>'+
+        '<button type="button" class="btn btn2" data-wdno="'+i+'">⛔ Hold / Reject</button></div>':"")+"</div>";}).join(""):
+      "No withdraw request saved on this device yet — check the form/Sheet queue + Signal alert for LG-WD references.";
+    d.querySelectorAll("[data-wdok]").forEach(function(b){b.onclick=function(){
+      var q2=store("lg_wd_requests")||[],x=q2[+b.getAttribute("data-wdok")];if(!x)return;
+      x.status="Paid";store("lg_wd_requests",q2);
+      queue("AGENT BINANCE WITHDRAW PAID",x.ref,["AGENT BINANCE WITHDRAW PAID","Reference: "+x.ref,
+        "Agent Code: "+x.agent_code,"Withdraw Amount: $"+x.amount+" USDT",
+        "Method: "+x.method,"Binance UID/Address: "+x.dest,"Network: "+x.network,
+        "Status: Paid","Gate passed: Lucas exact approval + profit balance verified",
+        "Accounting: deduct $"+x.amount+" from agent "+x.agent_code+" profit balance (was $"+x.profit+", remaining $"+x.remaining+"); record Binance TX ID from Binance history"].join("\n"));
+      render();};});
+    d.querySelectorAll("[data-wdno]").forEach(function(b){b.onclick=function(){
+      var q2=store("lg_wd_requests")||[],x=q2[+b.getAttribute("data-wdno")];if(!x)return;
+      x.status="Hold";store("lg_wd_requests",q2);
+      queue("AGENT BINANCE WITHDRAW HOLD",x.ref,"AGENT BINANCE WITHDRAW HOLD\nReference: "+x.ref+"\nAgent Code: "+x.agent_code+"\nStatus: Hold\nReason: Lucas hold/reject — no payment sent, profit balance unchanged.");
+      render();};});
+  }
+  render();
+}
+adminWithdrawPanel();
 /* ---- support chat widget (website + player): FAQ + Telegram/Messenger, no fake live agent ---- */
 function supportWidget(){
   if(isAdmin||isAgent||$("lgSupportBtn"))return;
