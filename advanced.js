@@ -617,3 +617,157 @@ function render(){
 }
 render();setInterval(render,3000);
 })();
+
+/* Lagertha CRM retention (Lucas 2026-12-28): 24h next-free-play timer +
+   auto-unlock, follow-up preference / opt-out control.
+   Fixes: lg_fp_last was never set (timer always "Ready") and lg_free_claimed
+   blocked re-claim forever. Now claim unlocks exactly 24h after last claim. */
+(function(){
+"use strict";
+if(location.pathname.indexOf("/player-portal/")!==0)return;
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse";
+var DAY=86400000;
+function lastClaim(){
+  var a=+localStorage.getItem("lg_fp_last")||0;
+  var b=Date.parse(localStorage.getItem("lg_free_claimed")||"")||0;
+  return Math.max(a,b);
+}
+function remaining(){var l=lastClaim();return l?DAY-(Date.now()-l):0}
+function fmt(ms){var s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return (h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function claimBtns(){
+  return Array.prototype.slice.call(document.querySelectorAll("button")).filter(function(b){
+    return /makeReq\(['"]FREE PLAY['"]\)/.test(b.getAttribute("onclick")||"")});
+}
+function tick(){
+  var left=remaining(),e=document.getElementById("fpTimer");
+  if(e)e.textContent=left<=0?"Ready 🎁":fmt(left)+" left";
+  var n=document.getElementById("lgFpNext");
+  if(n)n.innerHTML=left<=0
+    ?"🎁 <b>Your $3 free play is unlocked.</b> Claim it below — next one unlocks 24 hours after this claim."
+    :"⏳ Next $3 free play unlocks in <b>"+fmt(left)+"</b> ("+
+      new Date(lastClaim()+DAY).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})+
+      " your time). It unlocks automatically — no need to message support.";
+  claimBtns().forEach(function(b){
+    if(!b.dataset.lgLabel)b.dataset.lgLabel=b.textContent;
+    b.disabled=left>0;
+    b.textContent=left>0?"🔒 Next free play in "+fmt(left):b.dataset.lgLabel;
+    b.style.opacity=left>0?"0.55":"";
+  });
+}
+/* Auto-unlock: clear the old permanent block once 24h passed; block early
+   re-claim with exact remaining time; stamp lg_fp_last on a fresh claim. */
+if(typeof window.makeReq==="function"&&!window.__lgCrmWrapped){
+  window.__lgCrmWrapped=true;
+  var _makeReq=window.makeReq;
+  window.makeReq=function(type){
+    if(type==="FREE PLAY"){
+      var left=remaining();
+      if(left>0){alert("Your next $3 free play unlocks in "+fmt(left)+". One free play per person/device every 24 hours.");tick();return}
+      localStorage.removeItem("lg_free_claimed");
+    }
+    var r=_makeReq.apply(this,arguments);
+    if(type==="FREE PLAY"){
+      var c=Date.parse(localStorage.getItem("lg_free_claimed")||"")||0;
+      if(c)localStorage.setItem("lg_fp_last",String(c));
+      tick();
+    }
+    return r;
+  };
+}
+function queue(type,details){
+  var b=new URLSearchParams();b.append("entry.177036121",type);
+  b.append("entry.2059074653","");b.append("entry.1470218985",details);
+  try{var p=fetch(FORM,{method:"POST",mode:"no-cors",body:b});if(p&&p.catch)p.catch(function(){})}catch(e){}
+}
+function card(){
+  if(document.getElementById("lgCrmCard"))return;
+  var anchor=document.getElementById("pdash");if(!anchor)return;
+  var pref="Daily follow-up",usa="Evening (USA time)";
+  try{var s=JSON.parse(localStorage.getItem("lg_crm_pref")||"null");
+    if(s){pref=s.preference||pref;usa=s.usa_time||usa}}catch(e){}
+  var opts=["Daily follow-up","Only bonuses and free play","Weekly follow-up","No follow-up (opt out)"];
+  var times=["Morning (USA time)","Afternoon (USA time)","Evening (USA time)"];
+  function sel(id,list,cur){return '<select id="'+id+'" style="width:100%;padding:12px;border-radius:12px;border:1px solid #555;background:#111;color:#fff;font-size:16px;margin:6px 0 12px">'+
+    list.map(function(o){return '<option'+(o===cur?" selected":"")+'>'+o+'</option>'}).join("")+'</select>'}
+  var d=document.createElement("section");d.className="lg-sec card";d.id="lgCrmCard";
+  d.innerHTML="<h2>🎁 Next Free Play &amp; Follow-ups</h2>"+
+   '<p class="note" id="lgFpNext"></p>'+
+   '<label>Follow-up preference</label>'+sel("lgCrmPref",opts,pref)+
+   '<label>Best USA time to message me</label>'+sel("lgCrmUsa",times,usa)+
+   '<button class="btn" id="lgCrmSave" type="button">Save preference</button>'+
+   '<p class="note" id="lgCrmMsg">We send at most one follow-up a day at your USA time — free play unlock, hot games, bonuses and account news. Choose “No follow-up (opt out)” and we stop.</p>';
+  anchor.parentNode.insertBefore(d,anchor.nextSibling);
+  document.getElementById("lgCrmSave").onclick=function(){
+    var p=document.getElementById("lgCrmPref").value,u=document.getElementById("lgCrmUsa").value;
+    var opt=p.indexOf("opt out")>-1;
+    localStorage.setItem("lg_crm_pref",JSON.stringify({preference:p,usa_time:u,opted_out:opt,ts:new Date().toISOString()}));
+    var email="";try{email=(JSON.parse(localStorage.getItem("lg_player")||"null")||{}).email||""}catch(e){}
+    queue(opt?"CRM OPT-OUT":"CRM PREFERENCE",
+      [(opt?"CRM OPT-OUT":"CRM PREFERENCE"),"Email/Gmail: "+(email||"-"),
+       "CRM consent: "+(opt?"NO / opt-out":"YES"),"Follow-up preference: "+p,
+       "USA time: "+u,"Daily follow-up queue: "+(opt?"DO NOT ADD - REMOVE":"ADD - once a day at USA time")].join("\n"));
+    document.getElementById("lgCrmMsg").textContent=opt
+      ?"✅ Opted out. You will not receive follow-up messages. Your account, free play timer and cashout still work here."
+      :"✅ Saved. Follow-ups: "+p.toLowerCase()+", "+u.toLowerCase()+", max one a day. Opt out anytime here.";
+  };
+}
+card();tick();setInterval(tick,1000);
+})();
+
+/* LG-GAME-LINKS-20261228: verified official player download/play links.
+   Data + sources: /games-links.json. River Sweeps intentionally unlinked
+   (conflicting sources) - keep Get account / Claim. Main + Player only. */
+(function(){
+"use strict";
+if(/^\/admin/.test(location.pathname)||location.pathname.indexOf("/agent-dashboard/")===0)return;
+var LINKS={
+"Juwa":"https://dl.juwa777.com/",
+"Milky Way":"https://milkywayapp.xyz/",
+"Juwa 2.0":"https://m.juwa2.com/",
+"Game Vault":"https://download.gamevault999.com/",
+"Fire Kirin":"http://start.firekirin.xyz:8580/index.html",
+"Orion Stars":"http://start.orionstars.vip:8580/",
+"Panda Master":"http://pandamaster.vip:8888/index.html",
+"Vegas Sweeps":"https://m.lasvegassweeps.com/",
+"Game Room":"https://gameroom777.com/m",
+"VBLink":"https://vblink777.club/"
+};
+window.LG_GAME_LINKS=LINKS;
+function dl(name){
+  var a=document.createElement("a");
+  a.href=LINKS[name];a.target="_blank";a.rel="noopener noreferrer";
+  a.textContent="⬇ Download / Play ↗";a.setAttribute("data-lg-dl",name);
+  a.style.cssText="display:inline-block;margin-top:6px;font-weight:800";
+  return a;
+}
+function enhance(){
+  /* Player portal game-accounts table */
+  var sec=document.getElementById("pgames");
+  if(sec&&!sec.querySelector("[data-lg-dl]")){
+    sec.querySelectorAll("tr").forEach(function(tr){
+      var td=tr.querySelectorAll("td");if(td.length<4)return;
+      var name=td[0].textContent.trim();
+      if(LINKS[name]){td[3].appendChild(document.createElement("br"));td[3].appendChild(dl(name));}
+      else if(name==="River Sweeps"){var s=document.createElement("span");s.textContent="Link comes with your account";s.style.cssText="display:block;margin-top:6px;opacity:.75;font-size:13px";td[3].appendChild(s);}
+    });
+    var note=document.createElement("p");note.className="lg-note";
+    note.textContent="First get your account here, then download/play from the official link. Check the address letter by letter and never pay on a download page. River Sweeps link is sent with your account.";
+    sec.appendChild(note);
+  }
+  /* Main / Games cards (re-rendered on search/filter, so observe) */
+  var grid=document.getElementById("gamesGrid");
+  if(grid){
+    grid.querySelectorAll(".card.game").forEach(function(card){
+      var h=card.querySelector("h3");if(!h||card.querySelector("[data-lg-dl]"))return;
+      var name=h.textContent.trim();
+      var play=card.querySelector("a.btn");
+      if(play){play.href="/player-portal/#claim";play.textContent="Get Account";}
+      if(LINKS[name]){var a=dl(name);a.className="btn btn2";card.appendChild(a);}
+    });
+  }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enhance);else enhance();
+var grid=document.getElementById("gamesGrid");
+if(grid&&window.MutationObserver){var busy=false;new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){busy=false;enhance();},50);}).observe(grid,{childList:true});}
+})();
