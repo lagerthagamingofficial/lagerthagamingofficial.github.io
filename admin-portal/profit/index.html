@@ -1,0 +1,473 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit Split | Lagertha Gaming</title><meta name="description" content="Admin Portal Lagertha Gaming Premium Gaming Platform. USA 21+ only."><meta property="og:type" content="website"><meta property="og:site_name" content="Lagertha Gaming"><meta property="og:title" content="Admin Portal — Lagertha Gaming"><meta property="og:description" content="Lagertha Gaming Premium Gaming Platform — $3 free play, 100% signup, 20% regular, 11 games. USA 21+ only, where eligible."><meta property="og:url" content="https://lagerthagaming.cv/admin-portal/"><meta property="og:image" content="https://graph.facebook.com/legerthagaming/picture?width=1200&height=630"><meta property="og:image:secure_url" content="https://graph.facebook.com/legerthagaming/picture?width=1200&height=630"><meta property="og:image:alt" content="Lagertha Gaming logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Admin Portal — Lagertha Gaming"><meta name="twitter:description" content="Lagertha Gaming Premium Gaming Platform — $3 free play, 100% signup, 20% regular, 11 games. USA 21+ only, where eligible."><meta name="twitter:image" content="https://graph.facebook.com/legerthagaming/picture?width=1200&height=630"><link rel="icon" href="https://lagerthagaming.cv/icon.svg"><style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.gold{color:#f5c542}.wrap{max-width:1180px;margin:auto;padding:0 18px 90px}
+.ticker{background:linear-gradient(90deg,#7a5200,#f5c542,#7a5200);color:#111;font-weight:800;text-align:center;padding:9px;font-size:14px}
+header{position:sticky;top:0;z-index:9;background:rgba(5,5,5,.94);border-bottom:1px solid #333}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 18px;max-width:1180px;margin:auto}
+.brand{font-weight:900;letter-spacing:.04em}.links{margin-left:auto;display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.btn{display:inline-block;background:linear-gradient(135deg,#ffe27a,#d99a00);color:#111;font-weight:900;padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
+.btn2{background:#151515;color:#fff;border:1px solid #f5c542}
+h1{font-size:clamp(32px,6vw,58px);margin:26px 0 8px}h2{font-size:clamp(24px,4vw,36px)}
+.sub{color:#ddd;font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.card{background:linear-gradient(160deg,#181818,#0b0b0b);border:1px solid #3a3a3a;border-radius:18px;padding:20px}
+.card b.big{font-size:28px;color:#f5c542;display:block}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;font-size:16px;margin:8px 0}
+label{font-size:14px;color:#ccc}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#0b0b0b;border-top:1px solid #f5c542;display:flex;z-index:20}
+.bottomnav a{flex:1;text-align:center;padding:13px 4px;font-size:13px;font-weight:800}
+.bottomnav a.on{color:#f5c542}.dots{display:grid;grid-template-columns:repeat(3,64px);gap:14px;justify-content:center;margin:18px 0}
+.dot{width:64px;height:64px;border-radius:50%;border:2px solid #f5c542;background:#111;color:#f5c542;font-size:20px;cursor:pointer}
+.dot.sel{background:#f5c542;color:#111}.note{color:#bbb;font-size:14px;line-height:1.5}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.nav{justify-content:center}}
+
+/*LG-DASH-V2*/
+body{padding-left:252px}header,.bottomnav{display:none!important}
+.lg-side{position:fixed;left:0;top:0;bottom:0;width:252px;z-index:60;padding:22px 16px;overflow:auto;background:linear-gradient(180deg,#101010,#0a0f0c);border-right:1px solid #332a14;color:#f3ead2;font-family:Inter,system-ui,Arial,sans-serif}
+.lg-side .lg-logo{font-size:23px;font-weight:900;letter-spacing:.5px}.lg-side .lg-logo b{color:#e8c15a}
+.lg-side .lg-tag{font-size:11px;color:#9b937c;letter-spacing:2px;margin:4px 0 20px;text-transform:uppercase}
+.lg-side nav a{display:block;padding:12px 14px;border-radius:10px;color:#cfc6a8;font-size:15px;font-weight:600;margin-bottom:4px;text-decoration:none}
+.lg-side nav a:hover{background:#1a1a14;color:#fff}.lg-side nav a.on{background:linear-gradient(90deg,#3a2d08,#123528);color:#ffd970;border:1px solid #6b5518}
+.lg-side .lg-age{margin-top:24px;border:1px solid #6b5518;color:#ffd970;border-radius:10px;padding:10px;text-align:center;font-weight:800}
+.lg-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:13px 22px;background:rgba(7,8,7,.94);border-bottom:1px solid #332a14;color:#f3ead2;font-family:Inter,system-ui,Arial,sans-serif}
+.lg-top b{font-size:17px}.lg-top .lg-clock{margin-left:auto;color:#a99f83;font-size:13px}
+.lg-burger{display:none;background:#17150d;color:#ffd970;border:1px solid #6b5518;border-radius:9px;padding:9px 13px;font-size:17px;cursor:pointer}
+.lg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.lg-stat{background:linear-gradient(160deg,#161612,#0d1410);border:1px solid #332a14;border-radius:16px;padding:18px;color:#f3ead2}
+.lg-stat .k{font-size:12px;letter-spacing:1.5px;color:#9b937c;text-transform:uppercase}
+.lg-stat .v{font-size:29px;font-weight:900;margin-top:6px;color:#ffd970}.lg-stat .s{font-size:13px;color:#a99f83;margin-top:4px}
+.lg-tblwrap{overflow-x:auto;border:1px solid #332a14;border-radius:14px;margin:12px 0 20px}
+table.lg-tbl{width:100%;border-collapse:collapse;background:#101010;color:#f3ead2;min-width:560px}
+table.lg-tbl th,table.lg-tbl td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid #221d10}
+table.lg-tbl th{color:#ffd970;background:#17150d;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.lg-pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.lg-ok{background:#123528;color:#2ee6a8}.lg-pend{background:#3a2d08;color:#ffd970}.lg-off{background:#331414;color:#ff7b7b}
+.lg-sec{scroll-margin-top:76px}.lg-note{color:#a99f83;font-size:13px;margin:8px 0}
+.lg-mnav{display:none}
+@media(max-width:860px){body{padding-left:0;padding-bottom:66px}.lg-side{transform:translateX(-105%);transition:.25s;width:262px}
+.lg-side.open{transform:none;box-shadow:20px 0 50px #000c}.lg-burger{display:block}.lg-stats{grid-template-columns:repeat(2,1fr)}
+.lg-mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#0b0b0b;border-top:1px solid #6b5518}
+.lg-mnav a{flex:1;text-align:center;padding:11px 2px;font-size:12px;font-weight:800;color:#cfc6a8;text-decoration:none}
+.lg-mnav a.on{color:#ffd970}}
+/* Player Theme 7 light override */
+body.lg-light{background:#f7f5ee;color:#17352a}
+body.lg-light .lg-side{background:linear-gradient(180deg,#fff,#fdfaf0);border-right:1px solid #e7e2d2;color:#17352a}
+body.lg-light .lg-side nav a{color:#39534a}body.lg-light .lg-side nav a:hover{background:#eef6f1;color:#17352a}
+body.lg-light .lg-side nav a.on{background:linear-gradient(90deg,#0b6e4f,#12a150);color:#fff;border:0}
+body.lg-light .lg-top{background:rgba(255,255,255,.95);border-bottom:1px solid #e7e2d2;color:#17352a}
+body.lg-light .lg-stat{background:#fff;border:1px solid #e7e2d2;color:#17352a}body.lg-light .lg-stat .v{color:#0b6e4f}
+body.lg-light table.lg-tbl{background:#fff;color:#17352a}body.lg-light table.lg-tbl th{background:#fdf6dd;color:#8a6d12}
+body.lg-light .lg-tblwrap{border-color:#e7e2d2}body.lg-light .lg-mnav{background:#fff;border-top:1px solid #e7e2d2}
+body.lg-light .lg-mnav a{color:#39534a}body.lg-light .lg-mnav a.on{color:#0b6e4f}
+body.lg-light .card{background:#fff!important;border-color:#e7e2d2!important;color:#17352a}
+body.lg-light input,body.lg-light select,body.lg-light textarea{background:#fff!important;color:#17352a!important;border-color:#d8d2ba!important}
+body.lg-light .note,body.lg-light .sub,label{color:inherit}
+
+/*LG-POLISH-10X*/
+html{scroll-behavior:smooth}::selection{background:#e8c15a;color:#111}
+.lg-stat,.card{transition:transform .25s ease,box-shadow .25s ease}
+.lg-stat:hover,.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(232,193,90,.18)}
+.lg-stat{position:relative;overflow:hidden}
+.lg-stat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#c99a2e,#2ee6a8,#e8c15a);background-size:200% 100%;animation:lgshine 3s linear infinite}
+@keyframes lgshine{to{background-position:200% 0}}
+@keyframes lgfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lg-sec,section.card{animation:lgfade .55s ease both}
+.btn{transition:transform .15s ease,filter .15s ease}.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c15a;outline-offset:1px}
+.lg-side nav a{transition:all .18s ease}.lg-side nav a:hover{transform:translateX(3px)}
+table.lg-tbl tr{transition:background .15s ease}table.lg-tbl tr:hover{background:rgba(232,193,90,.06)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#6b5518;border-radius:99px}::-webkit-scrollbar-track{background:#0b0b0b}
+</style><link rel="manifest" href="/admin-portal/manifest.json"><meta name="theme-color" content="#070b1d"><link rel="icon" href="/admin-portal/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/admin-portal/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<style id="babal-theme">
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+body{background:radial-gradient(circle at 50% -10%,rgba(245,197,66,.28),transparent 55%),radial-gradient(circle at 10% 30%,rgba(16,185,129,.22),transparent 40%),#050505!important}
+h1,h2{background:linear-gradient(90deg,#fff,#ffe27a,#f5c542,#10b981,#ffe27a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.card,section,details{border-color:rgba(245,197,66,.4)!important;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+button,.btn{background:linear-gradient(135deg,#ffe27a,#f5c542 50%,#10b981 140%)!important;color:#111!important;font-weight:900}
+a{color:#f5c542}
+</style>
+<style>
+
+</style><style>
+/*LG-FIGMA-V3*/
+:root{--nv:#070b1d;--nv2:#0c1230;--panel:#111736;--panel2:#161e42;--line:#26306b;--blue:#4f7cff;--pur:#8b5cff;--org:#ff7a1a;--org2:#ffb01a;--tx:#eef1ff;--mut:#9aa7d8;--grn:#2ee6a8}
+html{background:var(--nv)}
+body,body.lg-light{background:radial-gradient(900px 480px at 85% -10%,rgba(139,92,255,.28),transparent 60%),radial-gradient(800px 460px at -10% 20%,rgba(79,124,255,.24),transparent 58%),linear-gradient(180deg,#0a0f2a,#070b1d 55%,#05081a)!important;color:var(--tx)!important;font-family:Inter,system-ui,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(560px 300px at 70% 8%,rgba(255,122,26,.10),transparent 65%)}
+.gold{color:var(--org2)!important}
+h1{background:none!important;color:#fff!important;animation:none!important}.hero img{animation:none!important}.fish,.coin{display:none!important}
+h2,h3{color:var(--tx)}
+.sub,.note,.lg-note,p{color:var(--mut)}
+.ticker{background:linear-gradient(90deg,var(--blue),var(--pur),var(--org))!important;color:#fff!important}
+.brandbar{color:#a9c2ff!important}
+/* sidebar / topbar / mobile nav */
+.lg-side,body.lg-light .lg-side{background:linear-gradient(180deg,#0d1334,#080d26)!important;border-right:1px solid var(--line)!important;color:var(--tx)!important;box-shadow:18px 0 44px rgba(0,0,0,.35)}
+.lg-side .lg-logo{color:#fff}.lg-side .lg-logo b{color:var(--org2)!important;}
+.lg-side .lg-tag{color:var(--mut)!important}
+.lg-side nav a,body.lg-light .lg-side nav a{color:#c3cdf5!important;border:1px solid transparent;border-radius:12px}
+.lg-side nav a:hover,body.lg-light .lg-side nav a:hover{background:rgba(79,124,255,.14)!important;color:#fff!important}
+.lg-side nav a.on,body.lg-light .lg-side nav a.on{background:linear-gradient(90deg,rgba(79,124,255,.32),rgba(139,92,255,.30))!important;color:#fff!important;border:1px solid rgba(139,92,255,.65)!important;}
+.lg-side .lg-age{border:1px solid var(--org)!important;color:var(--org2)!important;background:rgba(255,122,26,.08);}
+.lg-top,body.lg-light .lg-top{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line)!important;color:var(--tx)!important;backdrop-filter:blur(12px)}
+.lg-top .lg-clock{color:var(--mut)!important}
+.lg-burger{background:var(--panel)!important;color:var(--org2)!important;border:1px solid var(--line)!important}
+.lg-mnav,body.lg-light .lg-mnav{background:rgba(8,12,34,.97)!important;border-top:1px solid var(--line)!important}
+.lg-mnav a,body.lg-light .lg-mnav a{color:#c3cdf5!important}.lg-mnav a.on,body.lg-light .lg-mnav a.on{color:var(--org2)!important}
+/* cards / stat / game tiles */
+.card,body.lg-light .card{background:linear-gradient(160deg,var(--panel2),var(--panel))!important;border:1px solid var(--line)!important;color:var(--tx)!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;transition:.22s}
+.card:hover{border-color:rgba(139,92,255,.8)!important;box-shadow:0 10px 28px rgba(0,0,0,.4)!important}
+.lg-stat,body.lg-light .lg-stat{background:linear-gradient(150deg,#1a2360,#10173d 60%,#1c1445)!important;border:1px solid rgba(99,115,255,.55)!important;color:var(--tx)!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.lg-stat .k{color:#a9c2ff!important}.lg-stat .v,body.lg-light .lg-stat .v{color:#fff!important;}.lg-stat .s{color:var(--mut)!important}
+.stats b,.promo b{color:var(--org2)!important;}
+.game{background:linear-gradient(165deg,#1b2563,#0e153c 65%,#241254)!important}
+.game .icon{filter:none}
+.game p{color:var(--mut)!important}
+.hero{background:radial-gradient(circle at 50% -10%,rgba(139,92,255,.45),transparent 55%),radial-gradient(circle at 12% 35%,rgba(79,124,255,.34),transparent 38%),radial-gradient(circle at 88% 30%,rgba(255,122,26,.20),transparent 36%),linear-gradient(180deg,#0b1132,#070b1d)!important}
+.hero img{filter:none!important}
+.num{background:linear-gradient(135deg,var(--org),var(--org2))!important;color:#1a0e00!important;}
+/* buttons: orange CTA */
+.btn{background:linear-gradient(135deg,var(--org),var(--org2))!important;color:#1c0f00!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(255,122,26,.28)!important;font-weight:900}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn2{background:rgba(79,124,255,.12)!important;color:#dbe5ff!important;border:1px solid rgba(99,115,255,.7)!important;}
+.pill{background:var(--panel)!important;border:1px solid var(--line)!important;color:#c3cdf5!important;border-radius:12px!important}
+.pill.on{background:linear-gradient(90deg,var(--blue),var(--pur))!important;color:#fff!important;border:0!important;}
+/* forms */
+input,select,textarea,body.lg-light input,body.lg-light select,body.lg-light textarea{background:#0a1030!important;color:var(--tx)!important;border:1px solid var(--line)!important;border-radius:12px!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pur)!important;box-shadow:0 0 0 3px rgba(139,92,255,.28)}
+label{color:#c3cdf5!important}
+.search{background:#0a1030!important;border:1px solid var(--line)!important;color:var(--tx)!important}
+/* tables */
+.lg-tblwrap,body.lg-light .lg-tblwrap{border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(0,0,0,.32)}
+table.lg-tbl,body.lg-light table.lg-tbl{background:#0d1338!important;color:var(--tx)!important}
+table.lg-tbl th,body.lg-light table.lg-tbl th{background:#151d4d!important;color:#a9c2ff!important}
+table.lg-tbl td{border-bottom:1px solid #1d2760!important}
+table td,table th{border-bottom:1px solid #1d2760!important}th{color:#a9c2ff!important}
+.lg-ok{background:rgba(46,230,168,.14)!important;color:var(--grn)!important}
+.lg-pend{background:rgba(255,176,26,.14)!important;color:var(--org2)!important}
+.lg-off{background:rgba(255,90,90,.14)!important;color:#ff8f8f!important}
+details{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px!important;color:var(--tx)}
+footer{border-top:1px solid var(--line)!important;color:var(--mut)!important}
+.gatebox{background:linear-gradient(165deg,#161e42,#0c1230)!important;border:1px solid rgba(139,92,255,.7)!important;color:var(--tx);box-shadow:0 18px 48px rgba(0,0,0,.55)}
+header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line)!important}
+.big{color:#fff!important;}
+::selection{background:rgba(139,92,255,.5)}
+@media(max-width:860px){.lg-stat .v{font-size:24px}.card{border-radius:16px!important}}
+/*LG-FIGMA-V3-END*/
+</style></head>
+<body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
+<header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
+<nav class="links"><a href="/">Home</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
+<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap"><aside class="lg-side" id="lgSide"><div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Private Console • Owner Only</div><nav><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Request Queue</a><a class="" href="#aplr">🧑 Players</a><a class="" href="#cash">💰 Cashin / Cashout</a><a class="" href="#profit">📈 Profit</a><a class="" href="#agents">🤝 Agents</a><a class="" href="#settings">⚙️ Settings</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><div class="lg-age">USA 21+ ONLY</div></aside><div class="lg-top"><button class="lg-burger" onclick="document.getElementById('lgSide').classList.toggle('open')">☰</button><b>Admin Dashboard</b><span class="lg-clock" id="lgClock"></span></div><nav class="lg-mnav"><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Queue</a><a class="" href="#cash">💰 Cash</a><a class="" href="#profit">📈 Profit</a><a class="" href="#settings">⚙️ Settings</a></nav><script>setInterval(()=>{var e=document.getElementById("lgClock");if(e)e.textContent=new Date().toLocaleString([],{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"})},1000);document.querySelectorAll(".lg-side nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".lg-side nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");document.getElementById("lgSide").classList.remove("open")})</script>
+<h1>👑 Admin <span class="gold">Portal</span></h1><p class="sub">Owner only. Strong password + authenticator code, both required.</p>
+<section class="card" id="alock"><h2>🔐 Admin Login</h2><p class="note" id="amsg"></p>
+<label>Registered Gmail</label><input id="aemail" type="email" autocomplete="username" placeholder="you@gmail.com">
+<label id="apwLabel">Admin password</label><div class="row"><input id="apass" type="password" autocomplete="current-password" placeholder="Your strong password"><button type="button" class="btn btn2" onclick="aToggle(this)">Show</button></div>
+<div id="setupBox" style="display:none">
+<label>Confirm password</label><input id="apass2" type="password" autocomplete="new-password" placeholder="Type it again">
+<p class="note">Strong password: 12+ characters, upper + lower case, number and symbol. No default password. Stored only as a salted hash (PBKDF2) — never plain text.</p></div>
+<label>Two-factor code (authenticator app)</label><input id="acode2" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
+<div class="row"><button class="btn" onclick="aUnlock()">Unlock Admin</button></div>
+<p class="note" id="asecret"></p><p class="note" id="alockMsg"></p></section>
+<div id="adash" class="hidden"><section class="lg-sec" id="ovw"><h2>📊 Overview</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Cashin Today</div><div class="v">$0</div><div class="s">Final Received only</div></div><div class="lg-stat"><div class="k">Cashout Today</div><div class="v">$0</div><div class="s">Approved only</div></div><div class="lg-stat"><div class="k">Players</div><div class="v">0</div><div class="s">Real data in private system</div></div><div class="lg-stat"><div class="k">Net Profit</div><div class="v">$0</div><div class="s">After points cost</div></div></div></section><section class="lg-sec" id="queue"><h2>📥 Request Queue</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Reference</th><th>Type</th><th>Player</th><th>Game</th><th>Amount</th><th>Status</th></tr><tr><td>—</td><td>Claim / Deposit / Cashout</td><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">Queue in private system</span></td></tr></table></div><p class="lg-note">Real queue, loads, and payouts run through the private Muse system/Signal — no real player data is on this public page.</p></section><section class="lg-sec" id="aplr"><h2>🧑 Players</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Player</th><th>Game</th><th>Deposit</th><th>Cashout</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>$0</td><td>$0</td><td><span class="lg-pill lg-off">Private</span></td></tr></table></div></section><section class="lg-sec" id="cash"><h2>💰 Cashin / Cashout</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Date</th><th>Type</th><th>Amount</th><th>Final Received</th><th>Handled By</th></tr><tr><td>—</td><td>—</td><td>$0</td><td>—</td><td>—</td></tr></table></div></section><section class="lg-sec" id="profit"><h2>📈 Profit Split</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Lucas Side</div><div class="v">40%</div><div class="s">From net profit</div></div><div class="lg-stat"><div class="k">Brothers</div><div class="v">30%</div><div class="s">Total</div></div><div class="lg-stat"><div class="k">Agent</div><div class="v">30%</div><div class="s">Referral</div></div><div class="lg-stat"><div class="k">Target</div><div class="v">$5,000</div><div class="s">Total system net</div></div></div></section><section class="lg-sec" id="agents"><h2>🤝 Agent Approvals</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Agent</th><th>Gmail</th><th>Reference</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">Signup requests arrive in the form/Sheet</span></td></tr></table></div></section><section class="lg-sec" id="settings"><h2>⚙️ Settings</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Setting</th><th>Value</th><th>Note</th></tr><tr><td>Min Deposit</td><td>$5</td><td>Locked</td></tr><tr><td>Signup / Regular Bonus</td><td>100% / 20%</td><td>Terms apply</td></tr><tr><td>Free Play</td><td>$3 → 50 pts → $10</td><td>Once per 24h</td></tr><tr><td>Referral</td><td>30%</td><td>After Final Received + verification</td></tr><tr><td>Cashout Rule</td><td>5x/$500 • 3x/$1,000</td><td>Based on deposit size</td></tr></table></div></section>
+<div class="grid"><div class="card"><b class="big">Player</b></div>
+<div class="card"><b class="big">Agent</b></div>
+<div class="card"><b class="big">Support</b><a href="https://t.me/lagerthagamingofficial">Telegram Channel →</a></div></div>
+<section class="card"><h2>⚙️ Owner Checklist</h2><p class="note">1. Deposit: load points only after “Final Received” = yes.<br>
+2. Referral payout: identity verified + 24h hold + duplicate check.<br>
+3. Cashout delay: tell the player the exact reason + next update time.<br>
+4. Real player data, balances and backend control stay in the private Muse system — never on this public GitHub page.<br>
+5. Auto-lock after 5 minutes idle. Sensitive actions ask for password + 2FA again.</p>
+<div class="row"><button class="btn btn2" onclick="aShowAudit()">View Security Audit Log</button>
+<button class="btn btn2" onclick="aLock('manual')">Lock Admin</button></div>
+<div id="auditBox" class="note" style="display:none;margin-top:12px"></div></section>
+</div>
+</main><script>
+function aToggle(b){apass.type=apass.type==='password'?'text':'password';b.innerText=apass.type==='password'?'Show':'Hide'}
+const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function genSecret(){let s='';const a=new Uint8Array(20);crypto.getRandomValues(a);a.forEach(x=>s+=B32[x%32]);return s}
+function b32dec(s){let bits=0,val=0,out=[];for(const c of s){val=(val<<5)|B32.indexOf(c);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}}return new Uint8Array(out)}
+async function totpAt(secret,counter){const buf=new ArrayBuffer(8);new DataView(buf).setUint32(4,counter);
+const key=await crypto.subtle.importKey('raw',b32dec(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,buf));const o=sig[19]&15;
+return String(((sig[o]&127)<<24|(sig[o+1]&255)<<16|(sig[o+2]&255)<<8|(sig[o+3]&255))%1000000).padStart(6,'0')}
+async function totpOk(secret,code){const c=Math.floor(Date.now()/30000);
+ for(const d of[-1,0,1])if(code===await totpAt(secret,c+d))return true;return false}
+function b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+async function pwHash(pw,saltB64){const salt=saltB64?Uint8Array.from(atob(saltB64),c=>c.charCodeAt(0)):crypto.getRandomValues(new Uint8Array(16));
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},key,256);
+ return {salt:b64(salt.buffer),hash:b64(bits)}}
+async function sha(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return b64(h)}
+async function deviceId(){return sha(navigator.userAgent+'|'+screen.width+'x'+screen.height+'|'+Intl.DateTimeFormat().resolvedOptions().timeZone)}
+function audit(ev){const log=JSON.parse(localStorage.getItem('lg_admin_audit')||'[]');
+ log.unshift({at:new Date().toISOString(),ev});localStorage.setItem('lg_admin_audit',JSON.stringify(log.slice(0,100)))}
+function lockState(){return JSON.parse(localStorage.getItem('lg_admin_lock')||'{"fails":0,"until":0}')}
+function lockMinutes(f){return f>=12?120:f>=8?30:f>=5?5:f>=3?1:0}
+async function fail(ev){const st=lockState();st.fails++;const m=lockMinutes(st.fails);
+ if(m)st.until=Date.now()+m*60000;localStorage.setItem('lg_admin_lock',JSON.stringify(st));audit(ev+' (fail '+st.fails+')');
+ alockMsg.innerText=m?('🔒 Locked for '+m+' minute(s) after '+st.fails+' wrong tries.'):'Wrong details. '+(3-st.fails>0?(3-st.fails)+' tries before lockout.':'')}
+function strongPw(p){return p.length>=12&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9]/.test(p)}
+let cfg=JSON.parse(localStorage.getItem('lg_admin_cfg')||'null');
+let pending=JSON.parse(sessionStorage.getItem('lg_admin_pending')||'null');
+function aInit(){const st=lockState();
+ if(!cfg){setupBox.style.display='block';apwLabel.innerText='Set your strong admin password';
+  amsg.innerText=pending?'Finish setup: enter the 6-digit authenticator code to activate.':'First setup on this device: registered Gmail + strong password, then add the shown secret key to your authenticator app and enter its code.'}
+ else if(!cfg.salt){setupBox.style.display='block';apwLabel.innerText='Old PIN';
+  amsg.innerText='Security upgrade: enter Gmail + old PIN + authenticator code, and set a new strong password in Confirm field (12+ chars).'}
+ else amsg.innerText='Enter your registered Gmail, strong password and authenticator code.';
+ if(st.until>Date.now())alockMsg.innerText='🔒 Locked until '+new Date(st.until).toLocaleTimeString()+' after wrong tries.';
+ const sess=sessionStorage.getItem('lg_admin_open');
+ if(sess&&cfg&&cfg.salt){alock.classList.add('hidden');adash.classList.remove('hidden');armIdle()}}
+let idleTimer;function armIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>aLock('idle auto-lock'),5*60000)}
+['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{if(!adash.classList.contains('hidden'))armIdle()},{passive:true}));
+function aLock(why){sessionStorage.removeItem('lg_admin_open');audit('locked: '+why);location.reload()}
+async function aUnlock(){const st=lockState();
+ if(st.until>Date.now()){alockMsg.innerText='🔒 Locked. Try again at '+new Date(st.until).toLocaleTimeString();return}
+ const email=aemail.value.trim().toLowerCase(),pw=apass.value,code=acode2.value.trim();
+ if(!email.endsWith('@gmail.com'))return alert('Enter your registered Gmail');
+ if(!cfg&&!pending){const p2=apass2.value;
+  if(!strongPw(pw))return alert('Password must be 12+ characters with upper, lower, number and symbol');
+  if(pw!==p2)return alert('Passwords do not match');
+  const h=await pwHash(pw);pending={email,salt:h.salt,hash:h.hash,secret:genSecret(),device:await deviceId()};
+  sessionStorage.setItem('lg_admin_pending',JSON.stringify(pending));
+  asecret.innerHTML='⚠️ Add this 2FA secret to your authenticator app now (manual key, account: Lagertha Admin), then enter its 6-digit code and tap Unlock again:<br><b>'+pending.secret+'</b>';
+  audit('setup started');return}
+ if(!cfg&&pending){if(email!==pending.email)return fail('setup wrong gmail');
+  if(!await totpOk(pending.secret,code))return fail('setup wrong 2fa');
+  cfg=pending;localStorage.setItem('lg_admin_cfg',JSON.stringify(cfg));
+  sessionStorage.removeItem('lg_admin_pending');pending=null;audit('setup completed');return openDash()}
+ if(cfg&&!cfg.salt){ // migrate old PIN cfg
+  const oldHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-admin-'+pw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(email!==cfg.email||oldHash!==cfg.pin)return fail('migration wrong gmail/pin');
+  if(!await totpOk(cfg.secret,code))return fail('migration wrong 2fa');
+  const np=apass2.value;if(!strongPw(np))return alert('Set a new strong password (12+ upper/lower/number/symbol) in Confirm field');
+  const h=await pwHash(np);cfg={email,salt:h.salt,hash:h.hash,secret:cfg.secret,device:await deviceId()};
+  localStorage.setItem('lg_admin_cfg',JSON.stringify(cfg));audit('migrated to strong password');return openDash()}
+ if(email!==cfg.email)return fail('wrong gmail');
+ const h=await pwHash(pw,cfg.salt);if(h.hash!==cfg.hash)return fail('wrong password');
+ if(!await totpOk(cfg.secret,code))return fail('wrong 2fa');
+ const dev=await deviceId();
+ if(cfg.device&&cfg.device!==dev){audit('⚠️ new device/IP verification passed with password+2FA');
+  alert('⚠️ New device detected. Password + 2FA verified. This login was written to the audit log.')}
+ localStorage.removeItem('lg_admin_lock');audit('login success');openDash()}
+async function openDash(){const tok=b64(crypto.getRandomValues(new Uint8Array(24)).buffer);
+ sessionStorage.setItem('lg_admin_open',await sha(tok+(await deviceId())));
+ alock.classList.add('hidden');adash.classList.remove('hidden');armIdle()}
+async function aShowAudit(){const pw=prompt('Sensitive action: re-enter admin password');if(pw===null)return;
+ const code=prompt('Enter authenticator code');if(code===null)return;
+ const h=await pwHash(pw,cfg.salt);
+ if(h.hash!==cfg.hash||!await totpOk(cfg.secret,code.trim())){audit('audit view re-verify failed');return alert('Re-verification failed')}
+ audit('audit log viewed');
+ const log=JSON.parse(localStorage.getItem('lg_admin_audit')||'[]');
+ auditBox.style.display='block';
+ auditBox.innerHTML=log.length?log.map(x=>'• '+x.at.replace('T',' ').slice(0,19)+' — '+x.ev).join('<br>'):'No audit entries yet.'}
+aInit();
+</script>
+<button id="installBtn" class="btn" style="position:fixed;left:16px;bottom:76px;z-index:30;display:none">📱 Install Lagertha Admin App</button>
+<div id="installHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;color:#14201a;max-width:420px;width:100%;border-radius:20px;padding:24px">
+<h2 style="margin:0 0 10px">Install Lagertha Admin</h2>
+<p><b>Android (Chrome):</b> tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b>.</p>
+<p><b>iPhone (Safari):</b> tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>.</p>
+<button class="btn" style="width:100%" onclick="document.getElementById('installHelp').style.display='none'">OK</button></div></div>
+<script>let dp;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone)installBtn.style.display='block'});
+installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else installHelp.style.display='flex'};
+if(!standalone&&/Android|iPhone|iPad/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1200);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/admin-portal/sw.js',{scope:'/admin-portal/'});</script>
+<p style="text-align:center;color:#a7f3d0;padding:18px">LAGERTHA GAMING • lagerthagaming.cv • <a href="mailto:support@lagerthagaming.cv">support@lagerthagaming.cv</a> • USA 21+</p>
+<style id="casino-anim">
+@keyframes coinfall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+@keyframes swim{0%{transform:translateX(-15vw)}100%{transform:translateX(115vw)}}
+@keyframes swim2{0%{transform:translateX(115vw) scaleX(-1)}100%{transform:translateX(-15vw) scaleX(-1)}}
+@keyframes glowbtn{0%,100%{box-shadow:0 0 14px rgba(245,197,66,.55)}50%{box-shadow:0 0 34px rgba(16,185,129,.9)}}
+.coin{position:fixed;top:-40px;font-size:28px;z-index:1;pointer-events:none;animation:coinfall linear infinite;opacity:.85}
+.fish{position:fixed;left:0;font-size:42px;z-index:1;pointer-events:none;animation:swim 22s linear infinite;opacity:.8}
+.fish2{animation:swim2 28s linear infinite}
+button,.btn{animation:glowbtn 2.2s ease-in-out infinite;border-radius:999px!important}
+button:hover,.btn:hover{transform:scale(1.05)}
+#soundToggle{position:fixed;left:16px;bottom:16px;z-index:60;padding:12px 18px}
+</style>
+
+
+<button id="soundToggle" class="btn" type="button">🔊 Sound ON</button>
+<script>
+document.getElementById('soundToggle').addEventListener('click',function(){
+ try{
+  var ctx=new (window.AudioContext||window.webkitAudioContext)();
+  [523,659,784,1046].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.22);});
+  this.textContent='🎵 Casino Sound Playing';
+ }catch(e){this.textContent='🔇 Sound unavailable';}
+});
+</script>
+<!-- LG-PLATFORM-V3 -->
+<section class="lg-sec" id="lg-tracking"><h2>🕵️ Platform Tracking & Controls (Lucas)</h2>
+<p class="note">All player/agent data: Gmail, game, device/IP, agent collect/cashout totals, and good/bad performance. Agent <b>block / unblock / restrict / remove</b>, player suspend/block, and IP restriction. Hacking/bypass: <b>1st time suspend, 2nd time block + IP restrict</b> (website access blocked). One IP/device = one Gmail.</p>
+<label>Admin API key (after VPS connection)</label><input id="lgAdminKey" type="password" placeholder="••••••••">
+<button class="btn" onclick="lgAdminLoad()">🔄 Load Live Tracking</button>
+<p class="note" id="lgMsg"></p>
+<div class="lg-tblwrap"><table class="lg-tbl" id="lgTrackTbl">
+<tr><th>Role</th><th>Name / Gmail</th><th>Code / Games</th><th>Collect</th><th>Cashout</th><th>Performance</th><th>Status</th><th>Controls</th></tr>
+<tr><td>Agent</td><td>Sample Agent<br>agent@gmail.com</td><td>LG-SAMPLE</td><td>$0</td><td>$0</td><td><span class="lg-pill lg-pend">New</span></td><td>Pending</td>
+<td><button class="btn btn2" onclick="lgCtl('sample','active')">✅ Approve/Unblock</button> <button class="btn btn2" onclick="lgCtl('sample','restricted')">⛔ Restrict</button> <button class="btn btn2" onclick="lgCtl('sample','blocked')">🚫 Block</button> <button class="btn btn2" onclick="lgCtl('sample','removed')">🗑 Remove</button></td></tr>
+<tr><td>Player</td><td>Sample Player<br>player@gmail.com</td><td>Juwa, Game Vault</td><td>—</td><td>—</td><td>—</td><td>Active</td>
+<td><button class="btn btn2" onclick="lgCtl('sample','suspended')">⏸ Suspend</button> <button class="btn btn2" onclick="lgCtl('sample','blocked')">🚫 Block + IP</button></td></tr>
+</table></div>
+<p class="lg-note">Sample rows only — real data will appear live here after the VPS platform API is connected. Real player data is never on the public page.</p></section>
+
+<script>
+var LG_API='https://lagerthagaming.cv/api'; /* platform API (VPS) — connect pending: falls back to form flow */
+async function lgFp(){try{var s=navigator.userAgent+'|'+screen.width+'x'+screen.height+'|'+Intl.DateTimeFormat().resolvedOptions().timeZone+'|'+(navigator.hardwareConcurrency||'');
+var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}catch(e){return ''}}
+function lgDeviceGuard(gmail){var prev=localStorage.getItem('lg_registered_gmail');
+if(prev&&prev!==gmail.toLowerCase())return '⚠️ One device = one account. An account has already been created on this device ('+prev+'). Please log in with that Gmail.';
+return ''}
+async function lgApi(path,body,headers){var r=await fetch(LG_API+path,{method:'POST',
+headers:Object.assign({'Content-Type':'application/json'},headers||{}),body:JSON.stringify(body)});
+if(!r.ok)throw new Error('api '+r.status);return r.json()}
+</script>
+
+<script>
+async function lgCtl(id,status){var key=lgAdminKey.value.trim();
+if(!key||id==='sample'){lgMsg.textContent='⏳ This is a sample row — live control will work after the VPS API connection and admin key. Action: '+status;return}
+try{var r=await lgApi('/admin/status',{account_id:id,status:status},{'X-Admin-Key':key});
+lgMsg.textContent=r.ok?'✅ Status updated: '+status:'⚠️ '+r.error;if(r.ok)lgAdminLoad()}
+catch(e){lgMsg.textContent='⚠️ API connect bhayena.'}}
+async function lgAdminLoad(){var key=lgAdminKey.value.trim();
+if(!key){lgMsg.textContent='⚠️ Please enter the admin key.';return}
+try{var d=await (await fetch(LG_API+'/admin/overview',{headers:{'X-Admin-Key':key}})).json();
+if(!d.ok){lgMsg.textContent='⚠️ '+d.error;return}
+var rows=d.accounts.map(a=>'<tr><td>'+a.role+'</td><td>'+a.name+'<br>'+a.gmail+'<br>'+(a.ip||'')+'</td><td>'
++(a.agent_code||(a.games_played||[]).join(', '))+'</td><td>'+(a.totals?'$'+a.totals.collect:'—')+'</td><td>'
++(a.totals?'$'+a.totals.cashout:'—')+'</td><td>'+(a.totals?a.totals.performance:'—')+'</td><td>'+a.status
++(a.strikes?' (strikes '+a.strikes+')':'')+'</td><td>'
++['active','restricted','suspended','blocked','removed'].map(s=>'<button class="btn btn2" onclick="lgCtl('+a.id+',\''+s+'\')">'+s+'</button>').join(' ')
++'</td></tr>').join('');
+lgTrackTbl.innerHTML='<tr><th>Role</th><th>Name / Gmail / IP</th><th>Code / Games</th><th>Collect</th><th>Cashout</th><th>Performance</th><th>Status</th><th>Controls</th></tr>'+rows;
+lgMsg.textContent='✅ Live tracking loaded: '+d.accounts.length+' accounts, '+d.restrictions.length+' IP/device restrictions.'}
+catch(e){lgMsg.textContent='⏳ The VPS platform API is being connected — sample rows are shown.'}}
+</script>
+
+
+<style>/*LG-WEBFLOW-V4*/
+@keyframes lgSlideUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes lgSlideL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes lgSlideR{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes lgHeroIn{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
+.hero>*{animation:lgHeroIn .8s cubic-bezier(.22,.8,.3,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}
+.lg-side{animation:lgSlideL .55s cubic-bezier(.22,.8,.3,1) both}
+.lg-top{animation:lgSlideR .55s cubic-bezier(.22,.8,.3,1) both}
+.lg-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.8,.3,1),transform .7s cubic-bezier(.22,.8,.3,1)}
+.lg-reveal.lg-in{opacity:1;transform:none}
+.card,.lg-stat,.game{transition:transform .28s cubic-bezier(.22,.8,.3,1),border-color .28s,box-shadow .28s!important}
+.card:hover,.lg-stat:hover,.game:hover{transform:translateY(-5px)!important}
+.game{overflow:hidden;position:relative}
+.game::after{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;background:radial-gradient(closest-side,rgba(79,124,255,.28),transparent);opacity:0;transition:.35s;pointer-events:none}
+.game:hover::after{opacity:1}
+.btn{transition:transform .22s,filter .22s,box-shadow .22s!important}
+.btn:active{transform:scale(.97)!important}
+.lg-side nav a{transition:background .22s,color .22s,transform .22s}
+.lg-side nav a:hover{transform:translateX(4px)}
+.pill{transition:all .22s}.pill:hover{border-color:#8b5cff!important;color:#fff!important}
+table.lg-tbl tr{transition:background .18s}table.lg-tbl tr:hover{background:rgba(79,124,255,.07)}
+.lg-mnav a{transition:color .2s,transform .2s}.lg-mnav a:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lg-reveal{opacity:1;transform:none}}
+/*LG-WEBFLOW-V4-END*/</style>
+<script>/*LG-WEBFLOW-V4-JS*/
+(function(){var els=document.querySelectorAll('section,.card,.lg-stat,.game,details');
+els.forEach(function(e,i){e.classList.add('lg-reveal');e.style.transitionDelay=(Math.min(i%6,5)*60)+'ms'});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('lg-in');io.unobserve(x.target)}})},{threshold:.08});
+els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('lg-in')})}
+setTimeout(function(){els.forEach(function(e){e.classList.add('lg-in')})},2500);})();
+</script>
+
+
+
+
+
+
+
+
+
+<style id="lg-unlock-premium">
+#tgChoice{background:rgba(4,6,20,.86)!important;backdrop-filter:blur(10px)}
+#tgChoice>div{background:linear-gradient(160deg,#0d1230,#070b1d 55%,#160b2e)!important;color:#f4f6ff!important;border:1px solid rgba(139,92,246,.65)!important;border-radius:26px!important;padding:30px 26px!important;box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 45px rgba(79,70,229,.45),inset 0 1px 0 rgba(255,255,255,.12)!important;max-width:520px!important}
+#tgChoice h2{font-size:30px;line-height:1.15;color:#fff;text-shadow:0 0 24px rgba(139,92,246,.8);margin-bottom:12px!important}
+#tgChoice .note{color:#c9d2ff!important;font-size:15.5px;line-height:1.65}
+#tgChoice .note b{color:#ffb347}
+#tgChoice label{color:#e8ecff!important;font-weight:800}
+#tgChoice input{background:#0a0f2a!important;color:#fff!important;border:1.5px solid rgba(139,92,246,.7)!important;border-radius:14px;padding:14px;font-size:16px}
+#tgChoice input::placeholder{color:#93a0d8}
+#tgChoice .btn{background:linear-gradient(90deg,#ff7a18,#ff9a3d)!important;color:#160a00!important;font-weight:900!important;font-size:16px;padding:15px 18px;border:0!important;box-shadow:0 10px 30px rgba(255,122,24,.45)!important;text-shadow:none!important;opacity:1!important}
+#tgChoice .btn2{background:linear-gradient(90deg,#1e2a6e,#3b2a7a)!important;color:#ffffff!important;border:1px solid rgba(147,160,255,.8)!important;box-shadow:0 8px 24px rgba(59,42,122,.55)!important}
+#tgChoice .btn:hover{filter:brightness(1.08)}
+.lg-choose{max-width:860px;margin:26px auto;padding:34px 26px;border-radius:26px;background:linear-gradient(160deg,#0d1230,#070b1d 60%,#160b2e);border:1px solid rgba(139,92,246,.55);box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 40px rgba(79,70,229,.35);color:#f4f6ff;text-align:center}
+.lg-choose h1{font-size:36px;margin:0 0 10px;color:#fff}
+.lg-choose p{color:#c9d2ff;font-size:16.5px;line-height:1.6}
+.lg-choose .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.lg-choose a.big{display:block;padding:20px;border-radius:18px;font-weight:900;font-size:19px;text-decoration:none;background:linear-gradient(90deg,#ff7a18,#ff9a3d);color:#160a00;box-shadow:0 12px 32px rgba(255,122,24,.4)}
+.lg-choose a.big.alt{background:linear-gradient(90deg,#1e2a6e,#3b2a7a);color:#fff;border:1px solid rgba(147,160,255,.8);box-shadow:0 10px 28px rgba(59,42,122,.5)}
+.lg-choose .links a{color:#aebaff;margin:0 8px;font-weight:700}
+@media(max-width:640px){.lg-choose .row2{grid-template-columns:1fr}.lg-choose h1{font-size:29px}#tgChoice h2{font-size:25px}}
+</style>
+
+<script id="lg-separate-page">
+(function(){
+var CFG={"title": "Profit Split", "show": ["profit"], "map": {"#ovw": "/admin-portal/dashboard/", "#queue": "/admin-portal/queue/", "#aplr": "/admin-portal/players/", "#cash": "/admin-portal/cash/", "#profit": "/admin-portal/profit/", "#agents": "/admin-portal/agents/", "#settings": "/admin-portal/settings/"}};
+document.title=CFG.title+' | Lagertha Gaming';
+var map=CFG.map||{};
+document.querySelectorAll('a[href]').forEach(function(a){
+ var h=a.getAttribute('href');
+ if(map[h])a.setAttribute('href',map[h]);
+});
+// show only target sections
+if(CFG.show){
+ document.querySelectorAll('main section, main>section, section.card, section.lg-sec').forEach(function(s){
+   if(s.id && CFG.show.indexOf(s.id)<0) s.style.display='none';
+ });
+ // non-section cards without id inside main: hide unless landing
+ if(!CFG.landing)document.querySelectorAll('main section:not([id])').forEach(function(s){s.style.display='none'});
+}
+if(CFG.show)CFG.show.forEach(function(id){var e=document.getElementById(id);while(e){e.classList&&e.classList.remove('hidden');if(e.style&&e.style.display==='none'&&e.id!==id)e.style.display='';e=e.parentElement}});
+if(CFG.landing){
+ var main=document.querySelector('main')||document.body;
+ var d=document.createElement('div');d.className='lg-choose';d.innerHTML=CFG.landing;
+ main.insertBefore(d,main.firstChild);
+}
+if(CFG.mode==='player-signup'||CFG.mode==='player-login'){
+ var auth=document.getElementById('authForms');
+ if(auth){
+  var kids=[].slice.call(auth.children);var loginStart=kids.findIndex(function(e){return /Already have an account/.test(e.textContent)});
+  kids.forEach(function(e,i){
+   if(CFG.mode==='player-signup'&&loginStart>=0&&i>=loginStart)e.style.display='none';
+   if(CFG.mode==='player-login'&&loginStart>=0&&i<loginStart)e.style.display='none';
+  });
+  var h=document.querySelector('#account h2');if(h)h.textContent=CFG.mode==='player-signup'?'Player Signup':'Player Login';
+  var alt=document.createElement('p');alt.className='note';alt.style.marginTop='16px';
+  alt.innerHTML=CFG.mode==='player-signup'?'Already have an account? <a href="/player-portal/login/" style="color:#ffb347;font-weight:800">Login here</a>':'New player? <a href="/player-portal/signup/" style="color:#ffb347;font-weight:800">Create account here</a>';
+  auth.appendChild(alt);
+ }
+}
+if(CFG.mode==='agent-signup'||CFG.mode==='agent-login'){
+ var sec=document.getElementById('asignup');
+ if(sec&&CFG.mode==='agent-signup'){
+  var kids=[].slice.call(sec.children);var li=kids.findIndex(function(e){return /Already an agent/.test(e.textContent)});
+  if(li>=0)kids.forEach(function(e,i){if(i>=li-1)e.style.display='none'});
+ }
+}
+// after login/signup success -> separate dashboard page
+if(CFG.redirect){
+ setInterval(function(){
+  try{
+   if(CFG.redirect==='player'&&localStorage.getItem('lg_player')&&document.getElementById('accountBox')&&document.getElementById('accountBox').style.display!=='none')location.href='/player-portal/dashboard/';
+   if(CFG.redirect==='agent'){var d=document.getElementById('dash');if(d&&!d.classList.contains('hidden')&&d.offsetParent!==null)location.href='/agent-dashboard/dashboard/';}
+   
+  }catch(e){}
+ },700);
+}
+window.scrollTo(0,0);
+})();
+</script>
+</body></html>
