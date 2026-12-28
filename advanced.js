@@ -20,6 +20,35 @@ function queue(type,ref,details){
   var b=new URLSearchParams();b.append("entry.177036121",type);b.append("entry.2059074653",ref||"");b.append("entry.1470218985",details);
   try{var pr=fetch(FORM,{method:"POST",mode:"no-cors",body:b});if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
 }
+/* Popup-free intake: every Google Form POST (claim/deposit/cashout/signup/
+   agent ad/withdraw/lookup, inline page scripts + queue() above) is rerouted
+   to backend API POST /requests first. Form is fallback ONLY if API fails,
+   so once API v4 is live no Form traffic and no approval popup in automation. */
+(function(){
+  var origFetch=window.fetch.bind(window);
+  function apiSend(type,ref,details){
+    return origFetch(window.LG_API+"/requests",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({type:type,ref:ref,details:details})})
+      .then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+        if(r.ok&&j.ok)return new Response(JSON.stringify(j),{status:200,headers:{"Content-Type":"application/json"}});
+        throw new Error("api_intake_failed")})});
+  }
+  window.lgApiSend=apiSend;
+  window.fetch=function(url,opts){
+    var u=String(url&&url.url||url||"");
+    if(u.indexOf("docs.google.com/forms")>-1&&opts&&opts.body){
+      var type="",ref="",details="";
+      try{var b=opts.body;
+        if(b instanceof URLSearchParams){type=b.get("entry.177036121")||"";ref=b.get("entry.2059074653")||"";details=b.get("entry.1470218985")||""}
+        else if(window.FormData&&b instanceof FormData){type=b.get("entry.177036121")||"";ref=b.get("entry.2059074653")||"";details=b.get("entry.1470218985")||""}
+      }catch(e){}
+      if(details)return apiSend(type,ref,details).catch(function(){
+        return origFetch(url,opts)}); /* API down -> old Form fallback, claim never lost */
+    }
+    return origFetch(url,opts);
+  };
+})();
 function playerCode(email){
   var map=store("lg_player_codes")||{};var key=(email||"").toLowerCase().trim();
   if(key&&map[key])return map[key];
