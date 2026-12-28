@@ -1257,15 +1257,19 @@ ready(function(){var dash=document.getElementById("pdash");if(!dash||document.ge
 (function(){if(location.pathname.indexOf("/admin-portal/")!==0)return;
 function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
 ready(function(){if(document.getElementById("lgWheelAdmin"))return;
- var adm={dailyCapUsd:10,monthlyCapUsd:300,paused:false};
+ var adm={dailyCapUsd:2,monthlyCapUsd:40,paused:false};
  try{Object.assign(adm,JSON.parse(localStorage.getItem("lg_wheel_admin")||"{}"))}catch(e){}
  var s=document.createElement("section");s.className="lg-sec card";s.id="lgWheelAdmin";
- s.innerHTML='<h2>🎡 Bonus Wheel Budget</h2><p class="lg-note">No loss rule: reinvest 6–10% of profit back to players. At $5,000 profit = $300–$500/month. Expected cost ≈ $0.33 free play per spin (+ points/bonus). Watcher/admin queue enforces the global cap; this sets the cap + pause.</p>'
+ s.innerHTML='<h2>🎡 Bonus Wheel Budget</h2><p class="lg-note">No-loss reinvestment ladder by NET profit: $1K→$30-40/mo · $2K→$50-100 · $3K→$100-200 · $4K→$250-300 · $5K→$300-400. Expected cost ≈ $0.33 free play per spin (+ points/bonus). Watcher/admin queue enforces the global cap; this sets the cap + pause.</p>'
+ +'<label>Profit tier <select id="lgWTier"><option value="">Custom</option><option value="40">$1K net → $40/mo</option><option value="100">$2K net → $100/mo</option><option value="200">$3K net → $200/mo</option><option value="300">$4K net → $300/mo</option><option value="400">$5K net → $400/mo</option></select></label>'
  +'<label>Daily cap ($) <input id="lgWDay" type="number" min="0" step="1" value="'+adm.dailyCapUsd+'"></label>'
  +'<label>Monthly cap ($) <input id="lgWMon" type="number" min="0" step="10" value="'+adm.monthlyCapUsd+'"></label>'
  +'<label><input id="lgWPause" type="checkbox" '+(adm.paused?"checked":"")+'> Pause wheel</label>'
  +'<p><button class="btn" id="lgWSave" type="button">Save Wheel Budget</button></p><p class="lg-note" id="lgWMsg"></p>';
  (document.querySelector("main")||document.body).appendChild(s);
+ document.getElementById("lgWTier").onchange=function(){if(!this.value)return;
+  document.getElementById("lgWMon").value=this.value;
+  document.getElementById("lgWDay").value=Math.max(1,Math.round(+this.value/20));};
  document.getElementById("lgWSave").onclick=function(){
   var v={dailyCapUsd:Math.max(0,+document.getElementById("lgWDay").value||0),
    monthlyCapUsd:Math.max(0,+document.getElementById("lgWMon").value||0),

@@ -79,11 +79,11 @@ var PRIZES=[
  {label:"20% Bonus",short:"20%\nBONUS",type:"bonus",value:20,weight:2,color:"#3D2A56"},
  {label:"$3 Free Play",short:"$3\nFREE",type:"freeplay",value:3,weight:1,color:"#8A6D00"}
 ];
-/* Budget rule (Lucas): no loss, players grow. Reinvest 6-10% of profit:
-   at $5,000 profit = $300-$500/month back to players. Defaults stay low
-   until profit is proven; admin can raise/pause (admin settings, same origin
-   localStorage now; global enforcement in watcher/admin queue + VPS v5). */
-var WHEEL_BUDGET={dailyCapUsd:10,monthlyCapUsd:300,profitReinvestPct:"6-10%",expectedCostPerSpinUsd:0.33};
+/* Player reinvestment ladder (Lucas 2026-12-28, from NET profit, no loss):
+   $1K net -> $30-40/mo, $2K -> $50-100, $3K -> $100-200,
+   $4K -> $250-300, $5K -> $300-400. Default = lowest tier until profit
+   proven; admin sets tier/pause (global enforcement watcher/queue + VPS v5). */
+var WHEEL_BUDGET={dailyCapUsd:2,monthlyCapUsd:40,ladder:"1K:30-40 2K:50-100 3K:100-200 4K:250-300 5K:300-400",expectedCostPerSpinUsd:0.33};
 try{var adm=JSON.parse(localStorage.getItem("lg_wheel_admin")||"null");
  if(adm){if(+adm.dailyCapUsd>=0)WHEEL_BUDGET.dailyCapUsd=+adm.dailyCapUsd;
   if(+adm.monthlyCapUsd>=0)WHEEL_BUDGET.monthlyCapUsd=+adm.monthlyCapUsd;
@@ -175,7 +175,7 @@ $("spinBtn").onclick=async function(){
   "Email/Gmail: "+(p.email||"-"),"Phone: "+(p.phone||"-"),"Prize: "+prize.label,
   "Prize Type: "+prize.type,"Prize Value: "+prize.value,"Time: "+ts,
   "Device Hash: "+devHash,"IP: captured by server/watcher",
-  "Budget: daily cap $"+WHEEL_BUDGET.dailyCapUsd+" monthly cap $"+WHEEL_BUDGET.monthlyCapUsd+" (6-10% profit reinvest; watcher rejects when cap reached)",
+  "Budget: daily cap $"+WHEEL_BUDGET.dailyCapUsd+" monthly cap $"+WHEEL_BUDGET.monthlyCapUsd+" (reinvestment ladder by net profit; watcher rejects when cap reached)",
   "Rule: 1 spin/24h per player+device+Gmail+phone; duplicate/replay within 24h = REJECT/VOID",
   "Fulfilment: "+(prize.type==="freeplay"?"LOAD request follows with game+username":
    prize.type==="bonus"?"Save bonus % to player, apply on next deposit per terms":
