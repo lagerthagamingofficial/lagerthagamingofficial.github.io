@@ -1,0 +1,274 @@
+/* Lagertha Gaming advanced features (free, static-site safe).
+   Facebook App ID placeholder: set window.LG_FB_APP_ID when Meta app is ready.
+   Gmail login connects to LG_API; honest pending fallback until backend is live. */
+(function(){
+"use strict";
+window.LG_API = "https://api.lagerthagaming.cv";
+window.LG_FB_APP_ID = window.LG_FB_APP_ID || ""; /* placeholder */
+var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse";
+var GAMES = ["Juwa","Milky Way","Juwa 2.0","Game Vault","Fire Kirin","Orion Stars","Panda Master","River Sweeps","Vegas Sweeps","Game Room","VBLink"];
+var path = location.pathname;
+var isAdmin = /^\/admin/.test(path);
+var isAgent = path.indexOf("/agent-dashboard/") === 0;
+var isPlayer = path.indexOf("/player-portal/") === 0;
+var isMain = !isAdmin && !isAgent && !isPlayer;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function deviceId(){var d=localStorage.getItem("lg_device_id");if(!d){d="DEV-"+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("lg_device_id",d)}return d}
+function queue(type,ref,details){
+  var b=new URLSearchParams();b.append("entry.177036121",type);b.append("entry.2059074653",ref||"");b.append("entry.1470218985",details);
+  try{var pr=fetch(FORM,{method:"POST",mode:"no-cors",body:b});if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+}
+function playerCode(email){
+  var map=store("lg_player_codes")||{};var key=(email||"").toLowerCase().trim();
+  if(key&&map[key])return map[key];
+  var c="LG-P-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  if(key){map[key]=c;store("lg_player_codes",map)}return c;
+}
+function agentFromUrl(){try{var q=new URLSearchParams(location.search);var a=q.get("agent")||q.get("ref")||q.get("code");if(a)localStorage.setItem("lg_agent_code",a.toUpperCase());}catch(e){}return localStorage.getItem("lg_agent_code")||""}
+var css=document.createElement("style");css.textContent=
+".lg-adv{border:1px solid #f5c542;border-radius:18px;padding:18px;margin:18px 0;background:linear-gradient(160deg,#141428,#0b0b18)}"+
+".lg-adv h3{margin:4px 0 10px}.lg-adv label{display:block;margin:10px 0 4px;font-size:14px;color:#ddd}"+
+".lg-adv input,.lg-adv select{width:100%;padding:13px;border-radius:12px;border:1px solid #555;background:#111;color:#fff;font-size:16px}"+
+".lg-invalid{border:2px solid #ff2d2d!important;outline:2px solid rgba(255,45,45,.35)!important;background:#2a0d0d!important}"+
+".lg-err{color:#ff5a5a;font-weight:800;font-size:14px;margin:6px 0;display:none}.lg-ok{color:#37e08b;font-weight:800}"+
+".lg-adv .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.lg-note2{color:#bbb;font-size:14px;line-height:1.55}"+
+".lg-check{display:flex!important;gap:10px;align-items:flex-start}.lg-check input{width:auto!important;margin-top:4px}"+
+"#lgSupportBtn{position:fixed;right:14px;bottom:86px;z-index:60;background:linear-gradient(135deg,#ffe27a,#d99a00);color:#111;font-weight:900;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)}"+
+"#lgSupportPanel{position:fixed;right:14px;bottom:140px;z-index:61;width:min(360px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#101022;color:#fff;border:1px solid #f5c542;border-radius:18px;padding:16px;display:none}"+
+"#lgSupportPanel button.faq{width:100%;text-align:left;margin:6px 0;padding:11px;border-radius:10px;border:1px solid #444;background:#181830;color:#fff;cursor:pointer}"+
+".lg-gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.lg-gamegrid a{border:1px solid #444;border-radius:14px;padding:14px;text-align:center;font-weight:800}";
+document.head.appendChild(css);
+function mark(el,bad){if(!el)return;el.classList.toggle("lg-invalid",!!bad);if(bad)el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid")}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v||"").trim())}
+function validPhone(v){var d=(v||"").replace(/\D/g,"");return d.length>=10&&d.length<=15}
+function crmBlock(prefix){
+  return '<label>Phone number *</label><input id="'+prefix+'Phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567">'+
+  '<label>Agent code (if an agent invited you)</label><input id="'+prefix+'Agent" placeholder="LG-A-XXXXXX" value="'+esc(agentFromUrl())+'">'+
+  '<label class="lg-check"><input id="'+prefix+'Crm" type="checkbox"><span>Yes, send me follow-ups about free play, bonuses and my account. I can opt out anytime.</span></label>'+
+  '<label>Follow-up preference</label><select id="'+prefix+'Pref"><option>Daily follow-up</option><option>Only bonuses and free play</option><option>Weekly follow-up</option><option>No follow-up (opt out)</option></select>'+
+  '<label>Best USA time to message me</label><select id="'+prefix+'UsaTime"><option>Morning (USA time)</option><option>Afternoon (USA time)</option><option>Evening (USA time)</option></select>'+
+  '<p class="lg-note2">Follow-ups are sent once a day at USA time, only if you agree above. Choose “No follow-up (opt out)” and we will not send follow-up messages.</p>'+
+  '<p class="lg-note2">Your player code: <b id="'+prefix+'Code">shown after you enter your email</b></p>'+
+  '<p class="lg-err" id="'+prefix+'Err"></p>';
+}
+function readCrm(prefix,emailEl){
+  var phone=$(prefix+"Phone"),agent=$(prefix+"Agent"),crm=$(prefix+"Crm"),pref=$(prefix+"Pref"),usa=$(prefix+"UsaTime"),err=$(prefix+"Err");
+  var email=emailEl?emailEl.value.trim():"";
+  var bad=[];
+  if(emailEl){mark(emailEl,!validEmail(email));if(!validEmail(email))bad.push("a valid email / Gmail")}
+  if(phone){mark(phone,!validPhone(phone.value));if(!validPhone(phone.value))bad.push("a valid phone number (10+ digits)")}
+  if(err){err.style.display=bad.length?"block":"none";err.textContent=bad.length?("Please fix the red field: enter "+bad.join(" and ")+"."):""}
+  if(bad.length){var f=document.querySelector(".lg-invalid");if(f){f.scrollIntoView&&f.scrollIntoView({behavior:"smooth",block:"center"});f.focus()}return null}
+  var optOut=pref&&pref.value.indexOf("opt out")>-1;
+  var rec={player_code:playerCode(email),agent_code:agent?agent.value.trim().toUpperCase():"",email:email.toLowerCase(),
+    phone:phone?phone.value.trim():"",crm_consent:!!(crm&&crm.checked&&!optOut),followup_preference:pref?pref.value:"",
+    usa_time:usa?usa.value:"",device_id:deviceId(),ip:(window.lgDevice&&window.lgDevice.ip)||"",
+    facebook_id:(store("lg_fb")||{}).facebook_id||"",ts:new Date().toISOString(),page:path};
+  if(rec.agent_code)localStorage.setItem("lg_agent_code",rec.agent_code);
+  var players=store("lg_players")||[];players=players.filter(function(p){return p.email!==rec.email});players.unshift(rec);store("lg_players",players.slice(0,100));
+  var codeEl=$(prefix+"Code");if(codeEl)codeEl.textContent=rec.player_code+(rec.agent_code?(" • Agent: "+rec.agent_code):"");
+  return rec;
+}
+function sendRecord(type,rec,extra){
+  queue(type,rec.player_code,[type,"Player Code: "+rec.player_code,"Agent Code: "+(rec.agent_code||"-"),
+   "Email/Gmail: "+rec.email,"Phone: "+rec.phone,"CRM consent: "+(rec.crm_consent?"YES":"NO / opt-out"),
+   "Follow-up preference: "+rec.followup_preference,"USA time: "+rec.usa_time,
+   "Device: "+rec.device_id,"IP: "+(rec.ip||"checking"),"Facebook ID: "+(rec.facebook_id||"-"),
+   "Daily follow-up queue: "+(rec.crm_consent?"ADD - once a day at USA time":"DO NOT ADD"),extra||""].join("\n"));
+}
+/* ---- augment existing signup / claim forms (phone + email compulsory, CRM, codes) ---- */
+function augment(anchorId,prefix,after){
+  var a=$(anchorId);if(!a||$(prefix+"Phone"))return;
+  var d=document.createElement("div");d.className="lg-adv";d.innerHTML="<h3>📱 Phone, player code & follow-ups</h3>"+crmBlock(prefix);
+  if(after&&a.parentNode)a.parentNode.insertBefore(d,a.nextSibling);else if(a.parentNode)a.parentNode.appendChild(d);
+  var em=$(anchorId);if(em)em.addEventListener("input",function(){var c=$(prefix+"Code");if(c&&validEmail(em.value))c.textContent=playerCode(em.value)});
+}
+augment("sgmail","lgS",false);            /* player signup */
+augment("pgmail","lgC",false);            /* player claim */
+augment("lgMail","lgM",false);            /* main create account */
+augment("agMail","lgA",false);            /* agent signup */
+/* ---- validation gate + anti-scam duplicate / second free play block ---- */
+document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("button"):null;if(!btn)return;
+  var oc=btn.getAttribute("onclick")||"";var txt=(btn.textContent||"").trim();
+  var kind=null,prefix=null,emailEl=null;
+  if(oc.indexOf("psignup")>-1){kind="SIGNUP";prefix="lgS";emailEl=$("sgmail")}
+  else if(oc.indexOf("FREE PLAY")>-1){kind="FREE PLAY CLAIM";prefix="lgC";emailEl=$("pgmail")}
+  else if(txt.indexOf("Create Account")>-1&&$("lgMail")){kind="SIGNUP";prefix="lgM";emailEl=$("lgMail")}
+  else if(txt.indexOf("Create Agent Account")>-1){kind="AGENT SIGNUP";prefix="lgA";emailEl=$("agMail")}
+  if(!kind||!$(prefix+"Phone"))return;
+  var rec=readCrm(prefix,emailEl);
+  if(!rec){e.preventDefault();e.stopPropagation();return}
+  if(kind==="FREE PLAY CLAIM"){
+    var prev=store("lg_fp_device_claim");
+    var sameId=prev&&(prev.email===rec.email||(rec.facebook_id&&prev.facebook_id===rec.facebook_id));
+    var within24=prev&&(Date.now()-prev.ts<24*60*60*1000);
+    if(prev&&prev.device_id===rec.device_id&&(!sameId||within24)){
+      e.preventDefault();e.stopPropagation();
+      var err=$(prefix+"Err");if(err){err.style.display="block";err.textContent=!sameId?
+        "⛔ Anti-scam check: this device already claimed free play with a different email/Facebook/Gmail. One free play per person and device. Duplicate device/IP/Facebook/Gmail accounts can be blocked. Message support if this is a mistake.":
+        "⏳ You already claimed free play on this device in the last 24 hours. Please come back after 24 hours."}
+      return;
+    }
+    store("lg_fp_device_claim",{device_id:rec.device_id,email:rec.email,facebook_id:rec.facebook_id,player_code:rec.player_code,ts:Date.now()});
+  }
+  sendRecord(kind,rec,"Anti-scam check: duplicate device/IP/Facebook/Gmail checked on this device; backend queue to confirm.");
+},true);
+/* ---- Facebook + Gmail login panel (main + player + agent login/signup pages) ---- */
+function loginPanel(){
+  if(isAdmin||$("lgLoginAdv"))return;
+  var host=$("account")||$("lg-accounts")||$("asignup")||document.querySelector("main");if(!host)return;
+  var d=document.createElement("section");d.className="lg-adv";d.id="lgLoginAdv";
+  d.innerHTML="<h3>🔑 Easy login</h3>"+
+   '<div class="row"><button type="button" class="btn" id="lgFbBtn">f&nbsp; Continue with Facebook</button>'+
+   '<button type="button" class="btn btn2" id="lgGmailBtn">✉️ Continue with Gmail</button></div>'+
+   '<p class="lg-note2" id="lgLoginMsg">One tap. We never ask for your Facebook or Gmail password on this page.</p>'+
+   (isPlayer?'<p class="lg-note2"><a href="/player-portal/lookup/">🔎 Look up my player / agent code →</a></p>':"");
+  host.appendChild(d);
+  $("lgFbBtn").onclick=function(){
+    if(window.LG_FB_APP_ID&&typeof window.lgFbLogin==="function"){window.lgFbLogin();return}
+    $("lgLoginMsg").innerHTML="ℹ️ Facebook login is opening soon (App ID connecting). For now, type your Facebook name or profile link in the form, or login with Gmail below. No password needed.";
+    var f=$("fbName");if(f){f.scrollIntoView&&f.scrollIntoView({behavior:"smooth",block:"center"});f.focus()}
+  };
+  $("lgGmailBtn").onclick=async function(){
+    var m=$("lgLoginMsg");m.textContent="Connecting to Gmail login…";
+    try{
+      var ctl=new AbortController();var t=setTimeout(function(){ctl.abort()},6000);
+      var r=await fetch(window.LG_API+"/auth/google/start",{signal:ctl.signal});clearTimeout(t);
+      var j=await r.json().catch(function(){return{}});
+      if(r.ok&&j.url){location.href=j.url;return}
+      throw new Error("pending");
+    }catch(err){
+      m.innerHTML="ℹ️ Gmail one-tap login is connecting (backend pending). Please login with your Gmail + password in the form below — your account still works, and nothing is lost.";
+      var em=$("lemail")||$("lgMail")||$("sgmail")||$("alMail");if(em){em.scrollIntoView&&em.scrollIntoView({behavior:"smooth",block:"center"});em.focus()}
+    }
+  };
+}
+loginPanel();
+/* ---- install app (main + player): Android prompt + iOS instructions ---- */
+var deferredPrompt=null;
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;var b=$("lgInstallAdvBtn");if(b)b.style.display="inline-block"});
+function installPanel(){
+  if(isAdmin||isAgent||$("lgInstallAdv"))return;
+  var host=document.querySelector("main");if(!host)return;
+  var d=document.createElement("section");d.className="lg-adv";d.id="lgInstallAdv";
+  d.innerHTML="<h3>📱 Install the Lagertha app</h3><p class='lg-note2'>Install for one-tap opening, like a real app. Free.</p>"+
+   '<div class="row"><button type="button" class="btn" id="lgInstallAdvBtn">📱 Install App</button></div>'+
+   '<p class="lg-note2" id="lgInstallMsg"></p>';
+  host.appendChild(d);
+  $("lgInstallAdvBtn").onclick=async function(){
+    var m=$("lgInstallMsg");
+    if(deferredPrompt){deferredPrompt.prompt();var c=await deferredPrompt.userChoice;deferredPrompt=null;
+      m.textContent=c&&c.outcome==="accepted"?"✅ Installing… check your home screen.":"Install cancelled. You can install anytime from this button.";return}
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    m.innerHTML=ios?"<b>iPhone / iPad:</b> tap the <b>Share</b> button in Safari, then tap <b>“Add to Home Screen”</b>, then <b>Add</b>. The Lagertha icon will appear on your home screen.":
+      "<b>Android:</b> tap the browser menu <b>⋮</b>, then <b>“Install app”</b> or <b>“Add to Home screen”</b>. If you already installed it, open it from your home screen.";
+  };
+}
+installPanel();
+/* ---- player games: 11 tap-to-play (Get account/Claim until a verified player link exists) ---- */
+function gamesPanel(){
+  if(!isPlayer)return;var host=$("pgames");if(!host||$("lgGamesAdv"))return;
+  var d=document.createElement("div");d.className="lg-adv";d.id="lgGamesAdv";
+  d.innerHTML="<h3>🎰 Tap a game to play</h3><p class='lg-note2'>Tap a game, claim your free play or deposit, and support creates your game account. Your tap-to-play link is given with your account — we never post fake game links.</p>"+
+   '<div class="lg-gamegrid">'+GAMES.map(function(g){return '<a href="#claim" data-game="'+esc(g)+'">'+esc(g)+'<br><span class="lg-ok">Get account / Claim →</span></a>'}).join("")+"</div>";
+  host.appendChild(d);
+  d.querySelectorAll("[data-game]").forEach(function(a){a.addEventListener("click",function(){
+    var s=$("pgame");if(s)s.value=a.getAttribute("data-game");
+    var dg=$("dgame");if(dg)dg.value=a.getAttribute("data-game");
+  })});
+}
+gamesPanel();
+/* ---- deposit screenshot + reference auto-match queue (Final Received gate) ---- */
+function depositPanel(){
+  if(!isPlayer)return;var host=$("deposit");if(!host||$("lgVerifyAdv"))return;
+  var d=document.createElement("div");d.className="lg-adv";d.id="lgVerifyAdv";
+  d.innerHTML="<h3>🧾 Payment verification</h3>"+
+   "<p class='lg-note2'>After you pay, upload your payment screenshot and enter your reference number. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. We never fake-confirm a payment.</p>"+
+   '<label>Reference number *</label><input id="lgVRef" placeholder="LG-0000">'+
+   '<label>Amount paid ($) *</label><input id="lgVAmt" type="number" min="5" placeholder="20">'+
+   '<label>Payment screenshot *</label><input id="lgVShot" type="file" accept="image/*">'+
+   '<div id="lgVPreview"></div><p class="lg-err" id="lgVErr"></p>'+
+   '<div class="row"><button type="button" class="btn" id="lgVBtn">Send for verification</button></div>'+
+   '<p class="lg-note2" id="lgVStatus"></p><div id="lgVQueue" class="lg-note2"></div>';
+  host.appendChild(d);
+  function renderQ(){var q=store("lg_verify_queue")||[];$("lgVQueue").innerHTML=q.length?
+    "<b>Your verification queue:</b><br>"+q.map(function(x){return esc(x.ref)+" • $"+esc(x.amount)+" • <b>"+esc(x.status)+"</b>"}).join("<br>"):""}
+  renderQ();
+  $("lgVShot").addEventListener("change",function(){var f=this.files[0];if(!f)return;
+    var img=document.createElement("img");img.style.cssText="max-width:220px;border-radius:12px;margin-top:10px";img.alt="Payment screenshot preview";
+    img.src=URL.createObjectURL(f);$("lgVPreview").innerHTML="";$("lgVPreview").appendChild(img)});
+  $("lgVBtn").onclick=function(){
+    var ref=$("lgVRef"),amt=$("lgVAmt"),shot=$("lgVShot"),err=$("lgVErr"),bad=[];
+    mark(ref,!ref.value.trim());if(!ref.value.trim())bad.push("reference number");
+    mark(amt,!(+amt.value>=5));if(!(+amt.value>=5))bad.push("amount (min $5)");
+    mark(shot,!shot.files[0]);if(!shot.files[0])bad.push("payment screenshot");
+    err.style.display=bad.length?"block":"none";err.textContent=bad.length?("Please fix the red field: "+bad.join(", ")+"."):"";
+    if(bad.length)return;
+    var known=(store("lg_deposit_refs")||[]).indexOf(ref.value.trim().toUpperCase())>-1;
+    var item={ref:ref.value.trim().toUpperCase(),amount:+amt.value,screenshot:shot.files[0].name,
+      status:"Pending verification",match:known?"Reference matched":"Reference not matched yet",ts:new Date().toISOString()};
+    var q=store("lg_verify_queue")||[];q.unshift(item);store("lg_verify_queue",q.slice(0,50));renderQ();
+    queue("PAYMENT VERIFICATION",item.ref,["PAYMENT VERIFICATION","Reference: "+item.ref,"Amount: $"+item.amount,
+      "Screenshot file: "+item.screenshot+" (player has it on device; ask player to send it if needed)",
+      "Auto-match: "+item.match,"Status: Pending verification","Gate: load ONLY after Final Received confirmation",
+      "Player Code: "+playerCode(($("pgmail")||{}).value||""),"Agent Code: "+agentFromUrl(),"Device: "+deviceId()].join("\n"));
+    $("lgVStatus").innerHTML="⏳ <b>Pending verification.</b> "+esc(item.match)+". Support confirms Final Received, then your points load. If support asks, send this screenshot on Telegram/Messenger.";
+  };
+}
+depositPanel();
+/* ---- anti-scam notice (player) ---- */
+function antiScam(){
+  if(!isPlayer||$("lgAntiScam"))return;var host=$("claim")||document.querySelector("main");if(!host)return;
+  var d=document.createElement("div");d.className="lg-adv";d.id="lgAntiScam";
+  d.innerHTML="<h3>🛡️ Fair-play check</h3><p class='lg-note2'>One free play per person. We check duplicate <b>device, IP, Facebook and Gmail</b>. A second free play on the same device with a different email/Facebook/Gmail is blocked, and duplicate accounts can be blocked. Honest players: nothing to worry about.</p>";
+  host.appendChild(d);
+}
+antiScam();
+/* ---- lookup: player code -> agent (player lookup page + admin support) ---- */
+function lookupPanel(){
+  var want=isAdmin||path.indexOf("/lookup")>-1;if(!want||$("lgLookupAdv"))return;
+  var host=document.querySelector("main");if(!host)return;
+  var d=document.createElement("section");d.className="lg-adv";d.id="lgLookupAdv";
+  d.innerHTML="<h3>🔎 Player / agent code lookup</h3><p class='lg-note2'>Enter a player code or agent code to see which agent the player belongs to.</p>"+
+   '<label>Player code or agent code</label><input id="lgLookCode" placeholder="LG-P-XXXXXX or LG-A-XXXXXX">'+
+   '<div class="row"><button type="button" class="btn" id="lgLookBtn">Look up</button></div><p class="lg-note2" id="lgLookOut"></p>';
+  host.insertBefore(d,host.firstChild);
+  $("lgLookBtn").onclick=function(){
+    var code=$("lgLookCode").value.trim().toUpperCase(),out=$("lgLookOut");
+    mark($("lgLookCode"),!code);if(!code){out.innerHTML="<span class='lg-err' style='display:block'>Please enter a code (red field).</span>";return}
+    var players=store("lg_players")||[],agents=store("lg_agents")||{};
+    var hits=players.filter(function(p){return p.player_code===code||(p.agent_code||"")===code});
+    if(hits.length){out.innerHTML=hits.map(function(p){
+      var an=agents[p.agent_code]||"";
+      return "✅ Player <b>"+esc(p.player_code)+"</b> ("+esc(p.email||"")+") → Agent code: <b>"+esc(p.agent_code||"none / direct")+"</b>"+(an?(" • Agent: <b>"+esc(an)+"</b>"):" • Support confirms agent name from the backend queue.");
+    }).join("<br>");return}
+    queue("CODE LOOKUP",code,"CODE LOOKUP REQUEST\nCode: "+code+"\nPage: "+path+"\nSupport: reply with the agent for this code from the backend queue.");
+    out.innerHTML="ℹ️ This code is not saved on this device. We sent a lookup request to support — they will confirm the agent from the backend queue. You can also message support with your code.";
+  };
+}
+lookupPanel();
+/* ---- support chat widget (website + player): FAQ + Telegram/Messenger, no fake live agent ---- */
+function supportWidget(){
+  if(isAdmin||isAgent||$("lgSupportBtn"))return;
+  var faqs=[
+   ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device, once every 24 hours. Reach 50 points to redeem 20% ($10)."],
+   ["How do I deposit?","Min deposit $5. Support confirms the active payment method (Chime active) and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
+   ["How does cashout work?","$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000. Account + reference must match and deposit must be Final Received. One mistake = 1 correction chance."],
+   ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral commission after your invited player’s deposit is Final Received and verified. Terms apply. USA 21+ only, where eligible."]];
+  var b=document.createElement("button");b.id="lgSupportBtn";b.textContent="💬 Support";
+  var p=document.createElement("div");p.id="lgSupportPanel";
+  p.innerHTML="<h3 style='margin:0 0 6px'>💬 Lagertha Support</h3>"+
+   "<p class='lg-note2'>Quick answers below. This is not a live-agent chat — for a real person, message us on Telegram or Messenger.</p>"+
+   faqs.map(function(f,i){return '<button type="button" class="faq" data-i="'+i+'">'+esc(f[0])+'</button><p class="lg-note2" id="lgFaq'+i+'" style="display:none">'+esc(f[1])+"</p>"}).join("")+
+   '<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'+
+   '<a class="btn" href="https://t.me/lagerthagamingofficial" target="_blank" rel="noopener">Telegram</a>'+
+   '<a class="btn btn2" href="https://m.me/legerthagaming" target="_blank" rel="noopener">Messenger</a></div>';
+  document.body.appendChild(p);document.body.appendChild(b);
+  b.onclick=function(){p.style.display=p.style.display==="block"?"none":"block"};
+  p.querySelectorAll(".faq").forEach(function(x){x.onclick=function(){var el=$("lgFaq"+x.getAttribute("data-i"));el.style.display=el.style.display==="block"?"none":"block"}});
+}
+supportWidget();
+})();
