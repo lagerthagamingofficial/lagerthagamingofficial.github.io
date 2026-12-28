@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Settings | Lagertha Gaming</title>
+<meta name="description" content="Lagertha Gaming security: OTP verification, login history, known devices. USA 21+ only.">
+<meta name="theme-color" content="#0B0E11">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/player-portal/manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B0E11;color:#EAECEF;font-family:Inter,Arial,sans-serif}
+a{color:#F0B90B;font-weight:700}.top{display:flex;align-items:center;gap:12px;padding:16px 20px;max-width:720px;margin:auto}
+.top img{width:44px;height:44px;border-radius:10px}.brand{font-weight:900;font-size:19px}.brand b{color:#F0B90B}
+main{max-width:720px;margin:auto;padding:8px 20px 56px}
+.card{background:#1E2329;border:1px solid #2B3139;border-radius:16px;padding:24px 22px;margin-bottom:18px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:22px;margin:0 0 8px}
+.sub,.note{color:#B7BDC6;font-size:16px;line-height:1.55}
+label{display:block;font-size:17px;font-weight:700;margin:16px 0 8px}
+input,select{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;background:#2B3139;border:2px solid #474D57;border-radius:10px}
+.btn{width:100%;height:68px;border:0;border-radius:12px;background:#F0B90B;color:#0B0E11;font-size:20px;font-weight:900;cursor:pointer;margin-top:16px}
+.btn.alt{background:#2B3139;color:#EAECEF;border:1px solid #474D57}
+.btn:disabled{opacity:.5}.msg{font-size:17px;font-weight:800;margin-top:14px;min-height:24px}
+.ok{color:#0ECB81}.warn{color:#F0B90B}.bad{color:#F6465D}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 8px;border-bottom:1px solid #2B3139;text-align:left;vertical-align:top}
+th{color:#B7BDC6}.badge{background:#F0B90B;color:#111;border-radius:999px;padding:2px 10px;font-weight:900;font-size:13px}
+.check{display:flex;gap:14px;align-items:center;background:#2B3139;border-radius:10px;padding:16px;margin-top:12px;font-size:17px;font-weight:700;min-height:64px;cursor:pointer}
+.check input{width:30px;height:30px;flex:0 0 30px;accent-color:#F0B90B}
+.code{font-size:30px;letter-spacing:10px;text-align:center}
+@media(max-width:560px){table{font-size:13px}td,th{padding:8px 5px}}
+</style></head><body>
+<header class="top"><img src="/icon.svg" alt="Lagertha Gaming"><span class="brand">LAGERTHA <b>GAMING</b></span></header>
+<main>
+<h1>🛡️ Security Settings</h1>
+<p class="sub">Protect your account. USA 21+ only.</p>
+
+<section class="card">
+<h2>📧 Verify with Code (OTP)</h2>
+<p class="note">We send a 6-digit code to your Gmail or phone. Code expires in 10 minutes.</p>
+<label for="channel">Send code to</label>
+<select id="channel"><option value="gmail">My Gmail</option><option value="phone">My Phone</option></select>
+<label for="target">Gmail or phone number</label>
+<input id="target" autocomplete="email" placeholder="you@gmail.com">
+<button class="btn" id="sendBtn" type="button">Next → Send My Code</button>
+<label for="code">6-digit code</label>
+<input id="code" class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------">
+<button class="btn alt" id="verifyBtn" type="button">Verify Code ✅</button>
+<p class="msg" id="otpMsg" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>🕘 Login History</h2>
+<p class="note">Your recent logins on this account (device, IP, time). New device = alert sent to our team.</p>
+<div id="history"><p class="note">No login history yet on this device.</p></div>
+</section>
+
+<section class="card">
+<h2>📱 Known Devices</h2>
+<div id="devices"><p class="note">No known devices yet.</p></div>
+<button class="btn alt" id="trustBtn" type="button">Trust This Device</button>
+</section>
+
+<section class="card">
+<h2>⚙️ Security Options</h2>
+<label class="check"><input type="checkbox" id="alertToggle" checked><span>New-device login alerts</span></label>
+<label class="check"><input type="checkbox" id="challengeToggle"><span>Always ask quick verify before claims</span></label>
+<p class="msg ok" id="optMsg"></p>
+<button class="btn alt" id="logoutBtn" type="button">Log Out This Device</button>
+<p class="note" style="margin-top:14px">Duplicate accounts, bots and fake claims are blocked by our anti-abuse system: device, IP, Gmail, phone and Facebook checks on every claim. One account per person.</p>
+<p><a href="/player-portal/dashboard/">← Back to My Dashboard</a></p>
+</section>
+</main>
+<script src="../../security.js?v=1" defer></script>
+<script>
+(function(){
+"use strict";
+var API="https://api.lagerthagaming.cv";
+function $(id){return document.getElementById(id)}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var p=store("lg_player")||{};
+$("target").value=p.email||p.gmail||p.phone||"";
+function msg(t,cls){var m=$("otpMsg");m.textContent=t;m.className="msg "+(cls||"")}
+function payload(){var ch=$("channel").value,t=$("target").value.trim();
+  return ch==="gmail"?{channel:ch,gmail:t}:{channel:ch,phone:t}}
+$("sendBtn").onclick=async function(){
+  var t=$("target").value.trim();
+  if(!t){msg("Please enter your Gmail or phone first.","bad");$("target").focus();return}
+  $("sendBtn").disabled=true;msg("Sending code…","warn");
+  try{
+    var r=await fetch(API+"/otp/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())});
+    var j=await r.json().catch(function(){return{}});
+    if(r.ok&&j.ok)msg("✅ Code sent! Check your "+($("channel").value==="gmail"?"Gmail inbox (and Spam)":"phone messages")+".","ok");
+    else msg("Code sending is not ready yet. Your account is safe — tap Verify later, or message support. You are not blocked.","warn");
+  }catch(e){
+    msg("Code sending is not ready yet. Your account is safe — tap Verify later, or message support. You are not blocked.","warn");
+  }
+  $("sendBtn").disabled=false;
+};
+$("verifyBtn").onclick=async function(){
+  var code=$("code").value.trim();
+  if(!/^\d{6}$/.test(code)){msg("Please enter the 6-digit code.","bad");$("code").focus();return}
+  $("verifyBtn").disabled=true;msg("Checking code…","warn");
+  try{
+    var body=payload();body.code=code;
+    var r=await fetch(API+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    var j=await r.json().catch(function(){return{}});
+    if(r.ok&&j.ok){msg("✅ Verified! Your account is confirmed.","ok");
+      var pl=store("lg_player")||{};pl.otp_verified=true;pl.otp_verified_at=new Date().toISOString();store("lg_player",pl);}
+    else if(j.error==="otp_unavailable")msg("Code checking is not ready yet. Your account is safe and not blocked.","warn");
+    else msg("❌ Wrong or expired code. Tap Send My Code again.","bad");
+  }catch(e){msg("Code checking is not ready yet. Your account is safe and not blocked.","warn")}
+  $("verifyBtn").disabled=false;
+};
+/* history + devices */
+function render(){
+  var hist=store("lg_login_history")||[];
+  if(hist.length){
+    $("history").innerHTML="<table><tr><th>Time</th><th>Device</th><th>IP</th><th></th></tr>"+
+      hist.map(function(h){return "<tr><td>"+esc(new Date(h.ts).toLocaleString())+"</td><td>"+esc(h.device)+"<br><span style='color:#B7BDC6'>"+esc((h.fingerprint||"").slice(0,18))+"</span></td><td>"+esc(h.ip)+"</td><td>"+(h.new_device?"<span class='badge'>NEW</span>":"")+"</td></tr>"}).join("")+"</table>";
+  }
+  var known=store("lg_known_devices")||[],cur=localStorage.getItem("lg_device_id")||"";
+  if(known.length){
+    $("devices").innerHTML="<table><tr><th>Device</th><th></th></tr>"+
+      known.map(function(d){return "<tr><td>"+esc(d)+"</td><td>"+(d===cur?"<span class='badge'>THIS DEVICE</span>":"")+"</td></tr>"}).join("")+"</table>";
+  }
+}
+$("trustBtn").onclick=function(){
+  var cur=localStorage.getItem("lg_device_id");if(!cur)return;
+  var known=store("lg_known_devices")||[];
+  if(known.indexOf(cur)===-1){known.push(cur);store("lg_known_devices",known)}
+  render();$("optMsg").textContent="This device is trusted ✅";
+};
+var settings=store("lg_security")||{};
+$("alertToggle").checked=settings.new_device_alerts!==false;
+$("challengeToggle").checked=!!settings.challenge_always;
+function saveSettings(){
+  store("lg_security",{new_device_alerts:$("alertToggle").checked,
+    challenge_always:$("challengeToggle").checked});
+  $("optMsg").textContent="Saved ✅";
+}
+$("alertToggle").onchange=saveSettings;
+$("challengeToggle").onchange=saveSettings;
+$("logoutBtn").onclick=function(){
+  ["lg_player","lg_agent"].forEach(function(k){localStorage.removeItem(k)});
+  sessionStorage.clear();
+  location.href="/player-portal/login/";
+};
+setTimeout(render,300);render();
+})();
+</script>
+</body></html>
