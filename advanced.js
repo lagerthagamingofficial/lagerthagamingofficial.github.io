@@ -79,13 +79,11 @@ function mark(el,bad){if(!el)return;el.classList.toggle("lg-invalid",!!bad);if(b
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v||"").trim())}
 function validPhone(v){var d=(v||"").replace(/\D/g,"");return d.length>=10&&d.length<=15}
 function crmBlock(prefix){
+  /* Simple (Lucas 2026-12-28): phone + agent code + one checkbox matra.
+     Follow-up preference / USA-time selects hataiyo - duniya thok. */
   return '<label>Phone number *</label><input id="'+prefix+'Phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567">'+
-  '<label>Agent code (if an agent invited you)</label><input id="'+prefix+'Agent" placeholder="LG-A-XXXXXX" value="'+esc(agentFromUrl())+'">'+
-  '<label class="lg-check"><input id="'+prefix+'Crm" type="checkbox"><span>Yes, send me follow-ups about free play, bonuses and my account. I can opt out anytime.</span></label>'+
-  '<label>Follow-up preference</label><select id="'+prefix+'Pref"><option>Daily follow-up</option><option>Only bonuses and free play</option><option>Weekly follow-up</option><option>No follow-up (opt out)</option></select>'+
-  '<label>Best USA time to message me</label><select id="'+prefix+'UsaTime"><option>Morning (USA time)</option><option>Afternoon (USA time)</option><option>Evening (USA time)</option></select>'+
-  '<p class="lg-note2">Follow-ups are sent once a day at USA time, only if you agree above. Choose “No follow-up (opt out)” and we will not send follow-up messages.</p>'+
-  '<p class="lg-note2">Your player code: <b id="'+prefix+'Code">shown after you enter your email</b></p>'+
+  '<label>Agent code (only if an agent invited you)</label><input id="'+prefix+'Agent" placeholder="LG-A-XXXXXX" value="'+esc(agentFromUrl())+'">'+
+  '<label class="lg-check"><input id="'+prefix+'Crm" type="checkbox" checked><span>Send me free play &amp; bonus updates. I can opt out anytime.</span></label>'+
   '<p class="lg-err" id="'+prefix+'Err"></p>';
 }
 function readCrm(prefix,emailEl){
@@ -117,7 +115,7 @@ function sendRecord(type,rec,extra){
 /* ---- augment existing signup / claim forms (phone + email compulsory, CRM, codes) ---- */
 function augment(anchorId,prefix,after){
   var a=$(anchorId);if(!a||$(prefix+"Phone"))return;
-  var d=document.createElement("div");d.className="lg-adv";d.innerHTML="<h3>📱 Phone, player code & follow-ups</h3>"+crmBlock(prefix);
+  var d=document.createElement("div");d.className="lg-adv";d.innerHTML=""+crmBlock(prefix);
   if(after&&a.parentNode)a.parentNode.insertBefore(d,a.nextSibling);else if(a.parentNode)a.parentNode.appendChild(d);
   var em=$(anchorId);if(em)em.addEventListener("input",function(){var c=$(prefix+"Code");if(c&&validEmail(em.value))c.textContent=playerCode(em.value)});
 }
@@ -154,7 +152,7 @@ document.addEventListener("click",function(e){
 },true);
 /* ---- Facebook + Gmail login panel (main + player + agent login/signup pages) ---- */
 function loginPanel(){
-  if(isAdmin||$("lgLoginAdv"))return;
+  if(isAdmin||/\/signup\/?$/.test(path)||$("lgLoginAdv"))return;
   var host=$("account")||$("lg-accounts")||$("asignup")||document.querySelector("main");if(!host)return;
   var d=document.createElement("section");d.className="lg-adv";d.id="lgLoginAdv";
   d.innerHTML="<h3>🔑 Easy login</h3>"+
@@ -187,7 +185,7 @@ loginPanel();
 var deferredPrompt=null;
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;var b=$("lgInstallAdvBtn");if(b)b.style.display="inline-block"});
 function installPanel(){
-  if(isAdmin||isAgent||$("lgInstallAdv"))return;
+  if(isAdmin||isAgent||/\/signup\/?$/.test(path)||$("lgInstallAdv"))return;
   var host=document.querySelector("main");if(!host)return;
   var d=document.createElement("section");d.className="lg-adv";d.id="lgInstallAdv";
   d.innerHTML="<h3>📱 Install the Lagertha app</h3><p class='lg-note2'>Install for one-tap opening, like a real app. Free.</p>"+
