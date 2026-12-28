@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bonus Wheel | Lagertha Gaming</title>
+<meta name="description" content="Lagertha Gaming Bonus Wheel. One spin per player per 24 hours. USA 21+ only, where eligible.">
+<meta name="theme-color" content="#0B0E11">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/player-portal/manifest.json">
+<link rel="stylesheet" href="/lagertha-ds.css?v=3">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B0E11;color:#EAECEF;font-family:Inter,Arial,sans-serif;min-height:100vh}
+a{color:#F0B90B;text-decoration:none;font-weight:700}
+.top{display:flex;align-items:center;gap:12px;padding:16px 20px;max-width:640px;margin:auto}
+.top img{width:44px;height:44px;border-radius:10px}.brand{font-weight:900;letter-spacing:.04em;font-size:19px}.brand b{color:#F0B90B}
+main{max-width:640px;margin:auto;padding:8px 20px 48px}
+.card{background:#1E2329;border:1px solid #2B3139;border-radius:16px;padding:26px 22px;text-align:center}
+h1{font-size:30px;margin:0 0 6px}.sub{color:#B7BDC6;font-size:17px;line-height:1.5;margin:0 0 10px}
+.wheelwrap{position:relative;width:min(86vw,380px);aspect-ratio:1;margin:18px auto}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;font-size:34px;color:#F0B90B;text-shadow:0 2px 6px #000}
+#wheel{width:100%;height:100%;border-radius:50%;border:10px solid #F0B90B;box-shadow:0 0 0 6px #2B3139,0 18px 50px rgba(0,0,0,.55);transition:transform 5.2s cubic-bezier(.12,.8,.08,1);background:#2B3139}
+.hub{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:#0B0E11;border:4px solid #F0B90B;display:flex;align-items:center;justify-content:center;font-weight:900;color:#F0B90B;z-index:2;text-align:center;font-size:14px}
+.spin{width:100%;height:72px;border:0;border-radius:12px;background:#F0B90B;color:#0B0E11;font-size:24px;font-weight:900;cursor:pointer}
+.spin:disabled{opacity:.5;cursor:not-allowed}
+.alt{display:block;width:100%;height:62px;line-height:62px;margin-top:14px;border:1px solid #474D57;border-radius:10px;color:#EAECEF;font-size:18px;background:none;cursor:pointer;font-weight:700}
+.result{font-size:21px;font-weight:900;margin:18px 0 4px;min-height:28px}
+.ref{color:#B7BDC6;font-size:16px;word-break:break-all}
+.timer{color:#F0B90B;font-weight:800;font-size:18px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+td,th{padding:10px;border-bottom:1px solid #2B3139;text-align:left}th{color:#B7BDC6}
+label{display:block;text-align:left;font-size:17px;font-weight:700;margin:16px 0 8px}
+input,select{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;background:#2B3139;border:2px solid #2B3139;border-radius:10px}
+.hide{display:none}.note{color:#B7BDC6;font-size:15px;line-height:1.55}
+.sound{margin-top:12px;background:none;border:1px solid #474D57;color:#EAECEF;border-radius:10px;height:48px;padding:0 18px;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#wheel{transition-duration:.6s}}
+</style></head><body>
+<header class="top"><a href="/"><img src="/logo.png" alt="Lagertha Gaming"></a>
+<a class="brand" href="/">LAGERTHA <b>GAMING</b></a>
+<a href="/player-portal/dashboard/" style="margin-left:auto">Dashboard</a></header>
+<main><section class="card">
+<h1>🎡 Bonus Wheel</h1>
+<p class="sub">One spin per player every 24 hours.<br>Bonus prizes only — not cash. USA 21+.</p>
+<div class="wheelwrap"><div class="pointer">▼</div><canvas id="wheel" width="760" height="760" aria-label="Bonus wheel"></canvas><div class="hub">LAGERTHA</div></div>
+<div class="result" id="result" aria-live="polite"></div>
+<div class="ref" id="ref"></div>
+<div class="timer" id="timer"></div>
+<button class="spin" id="spinBtn" type="button">🎡 SPIN</button>
+<button class="sound" id="soundBtn" type="button" aria-pressed="false">🔇 Sound: OFF</button>
+
+<form id="loadForm" class="hide">
+<p class="sub">You won free play! Tell us where to load it:</p>
+<label for="wgame">Choose your game</label>
+<select id="wgame" required><option value="">Select a game</option></select>
+<label for="wuser">Your game username</label>
+<input id="wuser" type="text" autocomplete="username" placeholder="Your username in that game" required>
+<button class="spin" type="submit" style="margin-top:18px">Load My Prize →</button>
+</form>
+<a class="alt" href="/player-portal/dashboard/">Open My Dashboard</a>
+
+<table aria-label="Wheel prizes"><tr><th>Prize</th><th>Chance</th></tr>
+<tr><td>Try Again</td><td>35%</td></tr>
+<tr><td>5 Points</td><td>25%</td></tr>
+<tr><td>$1 Free Play</td><td>20%</td></tr>
+<tr><td>10% Bonus</td><td>12%</td></tr>
+<tr><td>$2 Free Play</td><td>5%</td></tr>
+<tr><td>20% Bonus</td><td>2%</td></tr>
+<tr><td>$3 Free Play</td><td>1%</td></tr></table>
+<p class="note">Prizes are bonus/free play/points, never direct cash. Wagering and cashout rules apply. One spin per player, device and account per 24 hours. Duplicate or abused spins are void. See <a href="/terms/">Terms</a> and <a href="/rules/">Rules</a>.</p>
+</section></main>
+<script>
+(function(){
+"use strict";
+var API="https://api.lagerthagaming.cv";
+var PRIZES=[
+ {label:"Try Again",short:"TRY\nAGAIN",type:"none",value:0,weight:35,color:"#2B3139"},
+ {label:"5 Points",short:"5\nPOINTS",type:"points",value:5,weight:25,color:"#1E4D3A"},
+ {label:"$1 Free Play",short:"$1\nFREE",type:"freeplay",value:1,weight:20,color:"#6B5518"},
+ {label:"10% Bonus",short:"10%\nBONUS",type:"bonus",value:10,weight:12,color:"#243447"},
+ {label:"$2 Free Play",short:"$2\nFREE",type:"freeplay",value:2,weight:5,color:"#7A3B12"},
+ {label:"20% Bonus",short:"20%\nBONUS",type:"bonus",value:20,weight:2,color:"#3D2A56"},
+ {label:"$3 Free Play",short:"$3\nFREE",type:"freeplay",value:3,weight:1,color:"#8A6D00"}
+];
+var GAMES=["Juwa","Milky Way","Juwa 2.0","Game Vault","Fire Kirin","Orion Stars","Panda Master","River Sweeps","Vegas Sweeps","Game Room","VBLink"];
+var $=function(id){return document.getElementById(id)};
+GAMES.forEach(function(g){var o=document.createElement("option");o.value=g;o.textContent=g;$("wgame").appendChild(o)});
+/* draw wheel: segment i centred at angle i*seg (0 = top, clockwise) */
+var cv=$("wheel"),ctx=cv.getContext("2d"),C=380,R=372,seg=360/PRIZES.length;
+PRIZES.forEach(function(p,i){
+ var a0=(i*seg-seg/2-90)*Math.PI/180,a1=((i+1)*seg-seg/2-90)*Math.PI/180;
+ ctx.beginPath();ctx.moveTo(C,C);ctx.arc(C,C,R,a0,a1);ctx.closePath();
+ ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle="#F0B90B";ctx.lineWidth=3;ctx.stroke();
+ ctx.save();ctx.translate(C,C);ctx.rotate((i*seg-90)*Math.PI/180);
+ ctx.fillStyle="#FFFFFF";ctx.font="900 34px Arial";ctx.textAlign="center";
+ p.short.split("\n").forEach(function(line,j){ctx.fillText(line,R-92,j*38-8)});
+ ctx.restore();
+});
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function player(){var p=store("lg_player");if(p&&(p.player_code||p.email))return p;return null}
+function playerCode(p){if(p.player_code)return p.player_code;var m=store("lg_player_codes")||{};return m[(p.email||"").toLowerCase()]||""}
+function deviceId(){var d=localStorage.getItem("lg_device_id");if(!d){d="DEV-"+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("lg_device_id",d)}return d}
+async function sha(s){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+ return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("").slice(0,32)}catch(e){return "hash-unavailable"}}
+function lastSpin(){return store("lg_wheel_last")||null}
+function lockLeft(){var l=lastSpin();if(!l||!l.ts)return 0;return 86400000-(Date.now()-l.ts)}
+var soundOn=false,audio=null;
+$("soundBtn").onclick=function(){soundOn=!soundOn;this.textContent=soundOn?"🔊 Sound: ON":"🔇 Sound: OFF";this.setAttribute("aria-pressed",soundOn)};
+function beep(f,t){if(!soundOn)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+ var o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.value=.08;
+ o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+t)}catch(e){}}
+function refresh(){
+ var p=player(),left=lockLeft(),btn=$("spinBtn");
+ if(!p||!playerCode(p)){btn.disabled=false;btn.textContent="Create Account to Spin →";
+  $("timer").textContent="Login or create your free account first — 1 spin every 24 hours.";return}
+ if(left>0){btn.disabled=true;btn.textContent="Come Back Tomorrow 🎡";
+  var l=lastSpin();
+  $("timer").textContent="Next spin in "+Math.floor(left/3600000)+"h "+Math.floor(left%3600000/60000)+"m";
+  if(l&&l.prize)$("result").textContent="Your last prize: "+l.prize;
+  if(l&&l.ref)$("ref").textContent="Reference: "+l.ref;
+ }else{btn.disabled=false;btn.textContent="🎡 SPIN";$("timer").textContent="Your free spin is ready!"}
+}
+async function submitRecord(type,ref,details){
+ try{var r=await fetch(API+"/requests",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({type:type,ref:ref,details:details})});if(r.ok)return true;throw 0}
+ catch(e){try{var b=new URLSearchParams();b.append("entry.177036121",type);
+  b.append("entry.2059074653",ref);b.append("entry.1470218985",details);
+  await fetch("https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse",
+   {method:"POST",mode:"no-cors",body:b});return true}catch(_){return false}}
+}
+var spinning=false,pendingLoad=null;
+$("spinBtn").onclick=async function(){
+ var p=player();
+ if(!p||!playerCode(p)){location.href="/player-portal/signup/";return}
+ if(spinning||lockLeft()>0)return;
+ spinning=true;this.disabled=true;this.textContent="Spinning…";
+ /* Result decided BEFORE animation (weighted crypto RNG). Record is source of truth;
+    server-side RNG + 24h duplicate rejection move to VPS v5 watcher/admin queue. */
+ var total=PRIZES.reduce(function(s,x){return s+x.weight},0);
+ var rnd=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*total,idx=0,acc=0;
+ for(var i=0;i<PRIZES.length;i++){acc+=PRIZES[i].weight;if(rnd<acc){idx=i;break}}
+ var prize=PRIZES[idx];
+ var ref="LG-WHEEL-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ var code=playerCode(p),dev=deviceId(),devHash=await sha(dev+"|"+code);
+ var ts=new Date().toISOString();
+ var rec={ref:ref,ts:Date.now(),iso:ts,player_code:code,prize:prize.label,type:prize.type,value:prize.value,device_hash:devHash};
+ store("lg_wheel_last",rec);
+ var hist=store("lg_wheel_history")||[];hist.unshift(rec);store("lg_wheel_history",hist.slice(0,30));
+ if(prize.type==="bonus"||prize.type==="points"){
+  var bal=store("lg_wheel_balance")||{points:0,bonus:null};
+  if(prize.type==="points")bal.points=(bal.points||0)+prize.value;
+  if(prize.type==="bonus")bal.bonus={pct:prize.value,ref:ref,ts:ts};
+  store("lg_wheel_balance",bal);
+ }
+ var details=["WHEEL SPIN","Reference: "+ref,"Player Code: "+code,"Name: "+(p.name||"-"),
+  "Email/Gmail: "+(p.email||"-"),"Phone: "+(p.phone||"-"),"Prize: "+prize.label,
+  "Prize Type: "+prize.type,"Prize Value: "+prize.value,"Time: "+ts,
+  "Device Hash: "+devHash,"IP: captured by server/watcher",
+  "Rule: 1 spin/24h per player+device+Gmail+phone; duplicate/replay within 24h = REJECT/VOID",
+  "Fulfilment: "+(prize.type==="freeplay"?"LOAD request follows with game+username":
+   prize.type==="bonus"?"Save bonus % to player, apply on next deposit per terms":
+   prize.type==="points"?"Add points to player record":"No prize")].join("\n");
+ var sent=submitRecord("WHEEL",ref,details);
+ /* animate: land segment idx centre under top pointer */
+ var jitter=(Math.random()-0.5)*(seg-14);
+ var target=360*6-(idx*seg)-jitter;
+ cv.style.transform="rotate("+target+"deg)";
+ var ticks=0,tick=setInterval(function(){beep(600+ticks*20,.05);if(++ticks>18)clearInterval(tick)},260);
+ setTimeout(async function(){
+  spinning=false;beep(prize.type==="none"?220:880,.35);
+  $("result").textContent=prize.type==="none"?"Try Again tomorrow! 🍀":"🎉 You won: "+prize.label+"!";
+  $("ref").textContent="Reference: "+ref+" — saved to your dashboard.";
+  if(prize.type==="freeplay"){pendingLoad=rec;$("loadForm").classList.remove("hide");
+   var saved=store("lg_game_accounts")||{};var first=Object.keys(saved)[0];
+   if(first){$("wgame").value=first;$("wuser").value=saved[first]||""}}
+  await sent;refresh();
+  if(prize.type==="freeplay"){$("spinBtn").disabled=true}
+ },5400);
+};
+$("loadForm").addEventListener("submit",async function(ev){
+ ev.preventDefault();if(!pendingLoad)return;
+ var game=$("wgame").value,user=$("wuser").value.trim();
+ if(!game||!user)return;
+ var p=player()||{},code=pendingLoad.player_code;
+ var details=["WHEEL LOAD","Reference: "+pendingLoad.ref,"Player Code: "+code,
+  "Name: "+(p.name||"-"),"Email/Gmail: "+(p.email||"-"),"Phone: "+(p.phone||"-"),
+  "Prize: "+pendingLoad.prize,"Load Amount: $"+pendingLoad.value,
+  "Game: "+game,"Game Username: "+user,"Device Hash: "+pendingLoad.device_hash,
+  "Action: LOAD wheel free play after duplicate check (same ref/player 24h = reject)"].join("\n");
+ var ok=await submitRecord("WHEEL_LOAD",pendingLoad.ref,details);
+ var accts=store("lg_game_accounts")||{};accts[game]=user;store("lg_game_accounts",accts);
+ $("loadForm").classList.add("hide");
+ $("result").textContent=ok?"✅ Load request sent! Watch your dashboard.":"⚠️ Saved — support will load from your reference.";
+ pendingLoad=null;refresh();
+});
+refresh();setInterval(refresh,60000);
+})();
+</script>
+<script>/* 21+ gate, same storage key as all pages */
+(function(){try{if(+localStorage.getItem('lagertha_age_verified_until')>Date.now())sessionStorage.setItem('lagertha_age_verified','true');
+if(sessionStorage.getItem('lagertha_age_verified')!=='true'){
+var d=document.createElement('div');d.className='lg-agegate';d.id='lgAgeGate';
+d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+d.innerHTML='<div class="box"><h2>Are you 21+?</h2><p>Lagertha Gaming is for USA adults 21+ only, where eligible. Terms apply.</p><button type="button" class="btn" id="lgAgeYes">Yes, I am 21+</button><button type="button" class="btn btn2" id="lgAgeNo">No, I am under 21</button></div>';
+document.body.appendChild(d);
+document.getElementById('lgAgeYes').onclick=function(){try{sessionStorage.setItem('lagertha_age_verified','true');localStorage.setItem('lagertha_age_verified_until',String(Date.now()+2592000000))}catch(e){}d.remove()};
+document.getElementById('lgAgeNo').onclick=function(){d.querySelector('.box').innerHTML='<h2>Access restricted</h2><p>You must be 21+ to use Lagertha Gaming.</p><a class="btn" href="/">Back to home</a>'};
+}}catch(e){}})();</script>
+</body></html>

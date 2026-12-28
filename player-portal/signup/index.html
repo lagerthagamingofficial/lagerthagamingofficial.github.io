@@ -43,7 +43,7 @@ input.bad{border-color:#F6465D;background:#2a1416}
 .success p{color:#B7BDC6;font-size:18px;line-height:1.55}
 .pcode{display:inline-block;background:#2B3139;border:1px dashed #F0B90B;color:#F0B90B;font-weight:900;font-size:21px;padding:12px 20px;border-radius:10px;margin:8px 0}
 .hide{display:none}
-</style><link rel="stylesheet" href="/lagertha-ds.css?v=2"></head><body>
+</style><link rel="stylesheet" href="/lagertha-ds.css?v=3"></head><body>
 <header class="top"><a href="/"><img src="/logo.png" alt="Lagertha Gaming"></a>
 <a class="brand" href="/">LAGERTHA <b>GAMING</b></a>
 <a class="support" href="https://t.me/lagerthagamingofficial">💬 Support</a></header>
@@ -227,12 +227,12 @@ $("next2").onclick=async function(){
 })();
 </script>
 <script>/* 21+ gate + pw strength (WCAG merge) */
-(function(){try{if(sessionStorage.getItem('lagertha_age_verified')!=='true'){
+(function(){try{if(+localStorage.getItem('lagertha_age_verified_until')>Date.now())sessionStorage.setItem('lagertha_age_verified','true');if(sessionStorage.getItem('lagertha_age_verified')!=='true'&&!(+localStorage.getItem('lagertha_age_verified_until')>Date.now())){
 var d=document.createElement('div');d.className='lg-agegate';d.id='lgAgeGate';
 d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','lgAgeTitle');
 d.innerHTML='<div class="box"><h2 id="lgAgeTitle">Are you 21+?</h2><p>Lagertha Gaming is for USA adults 21+ only, where eligible. Terms apply.</p><button type="button" class="btn" id="lgAgeYes">Yes, I am 21+</button><button type="button" class="btn btn2" id="lgAgeNo">No, I am under 21</button><p class="lg-hint"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Rules</a></p></div>';
 document.body.appendChild(d);document.getElementById('lgAgeYes').focus();
-document.getElementById('lgAgeYes').onclick=function(){try{sessionStorage.setItem('lagertha_age_verified','true')}catch(e){}d.remove();var f=document.querySelector('input');if(f)f.focus()};
+document.getElementById('lgAgeYes').onclick=function(){try{sessionStorage.setItem('lagertha_age_verified','true');localStorage.setItem('lagertha_age_verified_until',String(Date.now()+2592000000))}catch(e){}d.remove();var f=document.querySelector('input');if(f)f.focus()};
 document.getElementById('lgAgeNo').onclick=function(){d.querySelector('.box').innerHTML='<h2>Access restricted</h2><p>You must be 21+ to use Lagertha Gaming. Thank you for understanding.</p><a class="btn" href="/">Back to home</a>'};
 }}catch(e){}
 var sp=document.getElementById('spass');

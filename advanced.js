@@ -1120,10 +1120,15 @@ ready(function(){
     a.textContent="Skip to main content";document.body.insertBefore(a,document.body.firstChild);
   }
 });
+/* Hardcoded #gate (home/login/etc): same storage key, once per session + 30d */
+ready(function(){var g=document.getElementById("gate");if(!g)return;
+ var ok=false;try{ok=sessionStorage.getItem("lagertha_age_verified")==="true"||(+localStorage.getItem("lagertha_age_verified_until")>Date.now())}catch(e){}
+ if(ok){try{sessionStorage.setItem("lagertha_age_verified","true")}catch(e){}g.remove();return}
+ var b=g.querySelector("button");if(b)b.addEventListener("click",function(){try{sessionStorage.setItem("lagertha_age_verified","true");localStorage.setItem("lagertha_age_verified_until",String(Date.now()+2592000000))}catch(e){}});});
 /* 21+ age gate: direct /login/ /signup/ (+ player equivalents), once per session */
 var gated=["/login/","/signup/","/player-portal/login/","/player-portal/signup/"];
 if(gated.indexOf(path)>-1){
-  var ok=false;try{ok=sessionStorage.getItem("lagertha_age_verified")==="true"}catch(e){}
+  var ok=false;try{ok=sessionStorage.getItem("lagertha_age_verified")==="true"||(+localStorage.getItem("lagertha_age_verified_until")>Date.now());if(ok)sessionStorage.setItem("lagertha_age_verified","true");localStorage.setItem("lagertha_age_verified_until",String(Date.now()+2592000000))}catch(e){}
   if(!ok)ready(function(){
     if(document.getElementById("lgAgeGate"))return;
     var d=document.createElement("div");d.className="lg-agegate";d.id="lgAgeGate";
@@ -1137,7 +1142,7 @@ if(gated.indexOf(path)>-1){
     document.body.appendChild(d);
     document.getElementById("lgAgeYes").focus();
     document.getElementById("lgAgeYes").onclick=function(){
-      try{sessionStorage.setItem("lagertha_age_verified","true")}catch(e){}
+      try{sessionStorage.setItem("lagertha_age_verified","true");localStorage.setItem("lagertha_age_verified_until",String(Date.now()+2592000000))}catch(e){}
       d.remove();
       var f=document.querySelector("input:not([type=hidden])");if(f)f.focus();
     };
@@ -1234,3 +1239,15 @@ ready(function(){
  function run(){fillStates();gameStatus();}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 })();
+
+/* Bonus Wheel dashboard card: prize + next-spin timer */
+(function(){function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
+ready(function(){var dash=document.getElementById("pdash");if(!dash||document.getElementById("lgWheelCard"))return;
+ var last=null,bal=null;try{last=JSON.parse(localStorage.getItem("lg_wheel_last")||"null");bal=JSON.parse(localStorage.getItem("lg_wheel_balance")||"null")}catch(e){}
+ var left=last&&last.ts?86400000-(Date.now()-last.ts):0;
+ var status=left>0?("Next spin in "+Math.floor(left/3600000)+"h "+Math.floor(left%3600000/60000)+"m"):"Free spin ready 🎡";
+ var prize=last&&last.prize?("Last prize: <b>"+last.prize+"</b> · "+(last.ref||"")):"No spin yet";
+ var extra=bal?((bal.points?" · "+bal.points+" wheel points":"")+(bal.bonus?" · "+bal.bonus.pct+"% wheel bonus saved":"")):"";
+ var s=document.createElement("section");s.className="lg-sec";s.id="lgWheelCard";
+ s.innerHTML='<h2>🎡 Bonus Wheel</h2><p class="lg-note">'+prize+extra+'<br>'+status+' · 1 spin every 24 hours · bonus prizes, not cash.</p><p><a class="btn" href="/player-portal/wheel/">🎡 Open Bonus Wheel</a></p>';
+ dash.parentNode.insertBefore(s,dash.nextSibling);});})();

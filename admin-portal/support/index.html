@@ -153,7 +153,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 ::selection{background:rgba(139,92,255,.5)}
 @media(max-width:860px){.lg-stat .v{font-size:24px}.card{border-radius:16px!important}}
 /*LG-FIGMA-V3-END*/
-</style><link rel="stylesheet" href="/lagertha-ds.css?v=2"></head>
+</style><link rel="stylesheet" href="/lagertha-ds.css?v=3"></head>
 <body class="lg-app-admin"><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
@@ -273,7 +273,7 @@ aInit();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone)installBtn.style.display='block'});
 installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}else installHelp.style.display='flex'};
 if(!standalone&&/Android|iPhone|iPad/i.test(navigator.userAgent))setTimeout(()=>installBtn.style.display='block',1200);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/admin-portal/sw.js',{scope:'/admin-portal/'});</script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/admin-portal/sw.js',{scope:'/admin-portal/'}).then(function(r){r.update()}).catch(function(){});</script>
 <p style="text-align:center;color:#a7f3d0;padding:18px">LAGERTHA GAMING • lagerthagaming.cv • <a href="mailto:support@lagerthagaming.cv">support@lagerthagaming.cv</a> • USA 21+</p>
 <style id="casino-anim">
 @keyframes coinfall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
@@ -536,4 +536,4 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 <!-- /LG-SUPPORT-QUEUE -->
-<script src="../../advanced.js" defer></script></body></html>
+<script src="../../advanced.js?v=3" defer></script></body></html>
