@@ -153,7 +153,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 ::selection{background:rgba(139,92,255,.5)}
 @media(max-width:860px){.lg-stat .v{font-size:24px}.card{border-radius:16px!important}}
 /*LG-FIGMA-V3-END*/
-</style><link rel="stylesheet" href="/lagertha-ds.css?v=4"><link rel="stylesheet" href="/mobile-fix.css?v=4"></head>
+</style><link rel="stylesheet" href="/lagertha-ds.css?v=4"><link rel="stylesheet" href="/mobile-fix.css?v=4"><style id="lg-admin-guard">body:not(.lg-admin-open) .lg-side,body:not(.lg-admin-open) .lg-mnav,body:not(.lg-admin-open) .lg-top{display:none!important}</style></head>
 <body class="lg-app-admin"><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
@@ -166,7 +166,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 <label>Confirm password</label><input id="apass2" type="password" autocomplete="new-password" placeholder="Type it again">
 <p class="note">Strong password: 12+ characters, upper + lower case, number and symbol. No default password. Stored only as a salted hash (PBKDF2) — never plain text.</p></div>
 <label>Two-factor code (authenticator app)</label><input id="acode2" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
-<div class="row"><button class="btn" onclick="aUnlock()">Unlock Admin</button></div>
+<div class="row"><button class="btn" id="aUnlockBtn" onclick="aUnlock()">Unlock Admin</button></div>
 <p class="note" id="asecret"></p><p class="note" id="alockMsg"></p></section>
 <div id="adash" class="hidden"><section class="lg-sec" id="ovw"><h2>📊 Overview</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Cashin Today</div><div class="v">$0</div><div class="s">Final Received only</div></div><div class="lg-stat"><div class="k">Cashout Today</div><div class="v">$0</div><div class="s">Approved only</div></div><div class="lg-stat"><div class="k">Players</div><div class="v">0</div><div class="s">Real data in private system</div></div><div class="lg-stat"><div class="k">Net Profit</div><div class="v">$0</div><div class="s">After points cost</div></div></div></section><section class="lg-sec" id="queue"><h2>📥 Request Queue</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Reference</th><th>Type</th><th>Player</th><th>Game</th><th>Amount</th><th>Status</th></tr><tr><td>—</td><td>Claim / Deposit / Cashout</td><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">Queue in private system</span></td></tr></table></div><p class="lg-note">Real queue, loads, and payouts run through the private Muse system/Signal — no real player data is on this public page.</p></section><section class="lg-sec" id="aplr"><h2>🧑 Players</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Player</th><th>Game</th><th>Deposit</th><th>Cashout</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>$0</td><td>$0</td><td><span class="lg-pill lg-off">Private</span></td></tr></table></div></section><section class="lg-sec" id="cash"><h2>💰 Cashin / Cashout</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Date</th><th>Type</th><th>Amount</th><th>Final Received</th><th>Handled By</th></tr><tr><td>—</td><td>—</td><td>$0</td><td>—</td><td>—</td></tr></table></div></section><section class="lg-sec" id="profit"><h2>📈 Profit Split</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Lucas Side</div><div class="v">40%</div><div class="s">From net profit</div></div><div class="lg-stat"><div class="k">Brothers</div><div class="v">30%</div><div class="s">Total</div></div><div class="lg-stat"><div class="k">Agent</div><div class="v">30%</div><div class="s">Referral</div></div><div class="lg-stat"><div class="k">Target</div><div class="v">$5,000</div><div class="s">Total system net</div></div></div></section><section class="lg-sec" id="agents"><h2>🤝 Agent Approvals</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Agent</th><th>Gmail</th><th>Reference</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">Signup requests arrive in the form/Sheet</span></td></tr></table></div></section><section class="lg-sec" id="settings"><h2>⚙️ Settings</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Setting</th><th>Value</th><th>Note</th></tr><tr><td>Min Deposit</td><td>$5</td><td>Locked</td></tr><tr><td>Signup / Regular Bonus</td><td>100% / 20%</td><td>Terms apply</td></tr><tr><td>Free Play</td><td>$3 → 50 pts → $10</td><td>Once per 24h</td></tr><tr><td>Referral</td><td>30%</td><td>After Final Received + verification</td></tr><tr><td>Cashout Rule</td><td>5x deposit amount / max $500 • 3x deposit amount / max $1,000</td><td>Based on deposit size</td></tr></table></div></section>
 <div class="grid"><div class="card"><b class="big">Player</b></div>
@@ -210,14 +210,16 @@ function strongPw(p){return p.length>=12&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/
 let cfg=JSON.parse(localStorage.getItem('lg_admin_cfg')||'null');
 let pending=JSON.parse(sessionStorage.getItem('lg_admin_pending')||'null');
 function aInit(){const st=lockState();
- if(!cfg){setupBox.style.display='block';apwLabel.innerText='Set your strong admin password';
-  amsg.innerText=pending?'Finish setup: enter the 6-digit authenticator code to activate.':'First setup on this device: registered Gmail + strong password, then add the shown secret key to your authenticator app and enter its code.'}
- else if(!cfg.salt){setupBox.style.display='block';apwLabel.innerText='Old PIN';
+ sessionStorage.removeItem('lg_admin_pending');pending=null;setupBox.style.display='none';
+ if(!cfg){amsg.innerHTML='🔒 <b>Lucas approval required — contact Lucas.</b><br>This device is not registered. New admin setup is disabled.';
+  [aemail,apass,acode2].forEach(e=>e.disabled=true);var b=document.getElementById('aUnlockBtn');if(b)b.disabled=true;
+  sessionStorage.removeItem('lg_admin_open');return}
+ if(!cfg.salt){setupBox.style.display='block';apwLabel.innerText='Old PIN';
   amsg.innerText='Security upgrade: enter Gmail + old PIN + authenticator code, and set a new strong password in Confirm field (12+ chars).'}
  else amsg.innerText='Enter your registered Gmail, strong password and authenticator code.';
  if(st.until>Date.now())alockMsg.innerText='🔒 Locked until '+new Date(st.until).toLocaleTimeString()+' after wrong tries.';
  const sess=sessionStorage.getItem('lg_admin_open');
- if(sess&&cfg&&cfg.salt){alock.classList.add('hidden');adash.classList.remove('hidden');armIdle()}}
+ if(sess&&cfg&&cfg.salt){document.body.classList.add('lg-admin-open');alock.classList.add('hidden');adash.classList.remove('hidden');var t=document.getElementById('lg-tracking');if(t)t.style.display='';armIdle()}}
 let idleTimer;function armIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>aLock('idle auto-lock'),5*60000)}
 ['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{if(!adash.classList.contains('hidden'))armIdle()},{passive:true}));
 function aLock(why){sessionStorage.removeItem('lg_admin_open');audit('locked: '+why);location.reload()}
@@ -225,17 +227,7 @@ async function aUnlock(){const st=lockState();
  if(st.until>Date.now()){alockMsg.innerText='🔒 Locked. Try again at '+new Date(st.until).toLocaleTimeString();return}
  const email=aemail.value.trim().toLowerCase(),pw=apass.value,code=acode2.value.trim();
  if(!email.endsWith('@gmail.com'))return lgToast('Enter your registered Gmail');
- if(!cfg&&!pending){const p2=apass2.value;
-  if(!strongPw(pw))return lgToast('Password must be 12+ characters with upper, lower, number and symbol');
-  if(pw!==p2)return lgToast('Passwords do not match');
-  const h=await pwHash(pw);pending={email,salt:h.salt,hash:h.hash,secret:genSecret(),device:await deviceId()};
-  sessionStorage.setItem('lg_admin_pending',JSON.stringify(pending));
-  asecret.innerHTML='⚠️ Add this 2FA secret to your authenticator app now (manual key, account: Lagertha Admin), then enter its 6-digit code and tap Unlock again:<br><b>'+pending.secret+'</b>';
-  audit('setup started');return}
- if(!cfg&&pending){if(email!==pending.email)return fail('setup wrong gmail');
-  if(!await totpOk(pending.secret,code))return fail('setup wrong 2fa');
-  cfg=pending;localStorage.setItem('lg_admin_cfg',JSON.stringify(cfg));
-  sessionStorage.removeItem('lg_admin_pending');pending=null;audit('setup completed');return openDash()}
+ if(!cfg){amsg.innerHTML='🔒 <b>Lucas approval required — contact Lucas.</b>';return}
  if(cfg&&!cfg.salt){ // migrate old PIN cfg
   const oldHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-admin-'+pw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
   if(email!==cfg.email||oldHash!==cfg.pin)return fail('migration wrong gmail/pin');
@@ -252,7 +244,7 @@ async function aUnlock(){const st=lockState();
  localStorage.removeItem('lg_admin_lock');audit('login success');openDash()}
 async function openDash(){const tok=b64(crypto.getRandomValues(new Uint8Array(24)).buffer);
  sessionStorage.setItem('lg_admin_open',await sha(tok+(await deviceId())));
- alock.classList.add('hidden');adash.classList.remove('hidden');armIdle()}
+ document.body.classList.add('lg-admin-open');alock.classList.add('hidden');adash.classList.remove('hidden');var t=document.getElementById('lg-tracking');if(t)t.style.display='';armIdle()}
 async function aShowAudit(){const pw=prompt('Sensitive action: re-enter admin password');if(pw===null)return;
  const code=prompt('Enter authenticator code');if(code===null)return;
  const h=await pwHash(pw,cfg.salt);
@@ -300,7 +292,7 @@ document.getElementById('soundToggle').addEventListener('click',function(){
 });
 </script>
 <!-- LG-PLATFORM-V3 -->
-<section class="lg-sec" id="lg-tracking"><h2>🕵️ Platform Tracking & Controls (Lucas)</h2>
+<section class="lg-sec" id="lg-tracking" style="display:none"><h2>🕵️ Platform Tracking & Controls (Lucas)</h2>
 <p class="note">All player/agent data: Gmail, game, device/IP, agent collect/cashout totals, and good/bad performance. Agent <b>block / unblock / restrict / remove</b>, player suspend/block, and IP restriction. Hacking/bypass: <b>1st time suspend, 2nd time block + IP restrict</b> (website access blocked). One IP/device = one Gmail.</p>
 <label>Admin API key (after VPS connection)</label><input id="lgAdminKey" type="password" placeholder="••••••••">
 <button class="btn" onclick="lgAdminLoad()">🔄 Load Live Tracking</button>
