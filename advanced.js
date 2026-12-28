@@ -1251,3 +1251,24 @@ ready(function(){var dash=document.getElementById("pdash");if(!dash||document.ge
  var s=document.createElement("section");s.className="lg-sec";s.id="lgWheelCard";
  s.innerHTML='<h2>🎡 Bonus Wheel</h2><p class="lg-note">'+prize+extra+'<br>'+status+' · 1 spin every 24 hours · bonus prizes, not cash.</p><p><a class="btn" href="/player-portal/wheel/">🎡 Open Bonus Wheel</a></p>';
  dash.parentNode.insertBefore(s,dash.nextSibling);});})();
+
+/* Admin: Bonus Wheel budget cap + pause (Lucas: 6-10% profit reinvest,
+   $5k profit = $300-$500/month; defaults low until profit proven) */
+(function(){if(location.pathname.indexOf("/admin-portal/")!==0)return;
+function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
+ready(function(){if(document.getElementById("lgWheelAdmin"))return;
+ var adm={dailyCapUsd:10,monthlyCapUsd:300,paused:false};
+ try{Object.assign(adm,JSON.parse(localStorage.getItem("lg_wheel_admin")||"{}"))}catch(e){}
+ var s=document.createElement("section");s.className="lg-sec card";s.id="lgWheelAdmin";
+ s.innerHTML='<h2>🎡 Bonus Wheel Budget</h2><p class="lg-note">No loss rule: reinvest 6–10% of profit back to players. At $5,000 profit = $300–$500/month. Expected cost ≈ $0.33 free play per spin (+ points/bonus). Watcher/admin queue enforces the global cap; this sets the cap + pause.</p>'
+ +'<label>Daily cap ($) <input id="lgWDay" type="number" min="0" step="1" value="'+adm.dailyCapUsd+'"></label>'
+ +'<label>Monthly cap ($) <input id="lgWMon" type="number" min="0" step="10" value="'+adm.monthlyCapUsd+'"></label>'
+ +'<label><input id="lgWPause" type="checkbox" '+(adm.paused?"checked":"")+'> Pause wheel</label>'
+ +'<p><button class="btn" id="lgWSave" type="button">Save Wheel Budget</button></p><p class="lg-note" id="lgWMsg"></p>';
+ (document.querySelector("main")||document.body).appendChild(s);
+ document.getElementById("lgWSave").onclick=function(){
+  var v={dailyCapUsd:Math.max(0,+document.getElementById("lgWDay").value||0),
+   monthlyCapUsd:Math.max(0,+document.getElementById("lgWMon").value||0),
+   paused:document.getElementById("lgWPause").checked};
+  try{localStorage.setItem("lg_wheel_admin",JSON.stringify(v))}catch(e){}
+  document.getElementById("lgWMsg").textContent="Saved ✅ Daily $"+v.dailyCapUsd+" · Monthly $"+v.monthlyCapUsd+(v.paused?" · PAUSED":" · Running");};});})();

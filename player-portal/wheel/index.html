@@ -79,6 +79,26 @@ var PRIZES=[
  {label:"20% Bonus",short:"20%\nBONUS",type:"bonus",value:20,weight:2,color:"#3D2A56"},
  {label:"$3 Free Play",short:"$3\nFREE",type:"freeplay",value:3,weight:1,color:"#8A6D00"}
 ];
+/* Budget rule (Lucas): no loss, players grow. Reinvest 6-10% of profit:
+   at $5,000 profit = $300-$500/month back to players. Defaults stay low
+   until profit is proven; admin can raise/pause (admin settings, same origin
+   localStorage now; global enforcement in watcher/admin queue + VPS v5). */
+var WHEEL_BUDGET={dailyCapUsd:10,monthlyCapUsd:300,profitReinvestPct:"6-10%",expectedCostPerSpinUsd:0.33};
+try{var adm=JSON.parse(localStorage.getItem("lg_wheel_admin")||"null");
+ if(adm){if(+adm.dailyCapUsd>=0)WHEEL_BUDGET.dailyCapUsd=+adm.dailyCapUsd;
+  if(+adm.monthlyCapUsd>=0)WHEEL_BUDGET.monthlyCapUsd=+adm.monthlyCapUsd;
+  WHEEL_BUDGET.paused=!!adm.paused;}}catch(e){}
+function budgetSpent(){var h=[];try{h=JSON.parse(localStorage.getItem("lg_wheel_history")||"[]")}catch(e){}
+ var now=new Date(),day=0,mon=0;
+ h.forEach(function(r){var d=new Date(r.ts);var c=r.type==="freeplay"?+r.value||0:0;
+  if(d.toDateString()===now.toDateString())day+=c;
+  if(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear())mon+=c;});
+ return{day:day,month:mon}}
+function budgetBlocked(){if(WHEEL_BUDGET.paused)return"Wheel is paused by admin. Come back soon 🎡";
+ var s=budgetSpent();
+ if(s.day>=WHEEL_BUDGET.dailyCapUsd||s.month>=WHEEL_BUDGET.monthlyCapUsd)
+  return"Today's wheel budget is full. Come back tomorrow 🎡";
+ return""}
 var GAMES=["Juwa","Milky Way","Juwa 2.0","Game Vault","Fire Kirin","Orion Stars","Panda Master","River Sweeps","Vegas Sweeps","Game Room","VBLink"];
 var $=function(id){return document.getElementById(id)};
 GAMES.forEach(function(g){var o=document.createElement("option");o.value=g;o.textContent=g;$("wgame").appendChild(o)});
@@ -110,6 +130,8 @@ function refresh(){
  var p=player(),left=lockLeft(),btn=$("spinBtn");
  if(!p||!playerCode(p)){btn.disabled=false;btn.textContent="Create Account to Spin →";
   $("timer").textContent="Login or create your free account first — 1 spin every 24 hours.";return}
+ var bb=budgetBlocked();
+ if(bb){btn.disabled=true;btn.textContent="🎡 Wheel Paused";$("timer").textContent=bb;return}
  if(left>0){btn.disabled=true;btn.textContent="Come Back Tomorrow 🎡";
   var l=lastSpin();
   $("timer").textContent="Next spin in "+Math.floor(left/3600000)+"h "+Math.floor(left%3600000/60000)+"m";
@@ -129,7 +151,7 @@ var spinning=false,pendingLoad=null;
 $("spinBtn").onclick=async function(){
  var p=player();
  if(!p||!playerCode(p)){location.href="/player-portal/signup/";return}
- if(spinning||lockLeft()>0)return;
+ if(spinning||lockLeft()>0||budgetBlocked()){refresh();return}
  spinning=true;this.disabled=true;this.textContent="Spinning…";
  /* Result decided BEFORE animation (weighted crypto RNG). Record is source of truth;
     server-side RNG + 24h duplicate rejection move to VPS v5 watcher/admin queue. */
@@ -153,6 +175,7 @@ $("spinBtn").onclick=async function(){
   "Email/Gmail: "+(p.email||"-"),"Phone: "+(p.phone||"-"),"Prize: "+prize.label,
   "Prize Type: "+prize.type,"Prize Value: "+prize.value,"Time: "+ts,
   "Device Hash: "+devHash,"IP: captured by server/watcher",
+  "Budget: daily cap $"+WHEEL_BUDGET.dailyCapUsd+" monthly cap $"+WHEEL_BUDGET.monthlyCapUsd+" (6-10% profit reinvest; watcher rejects when cap reached)",
   "Rule: 1 spin/24h per player+device+Gmail+phone; duplicate/replay within 24h = REJECT/VOID",
   "Fulfilment: "+(prize.type==="freeplay"?"LOAD request follows with game+username":
    prize.type==="bonus"?"Save bonus % to player, apply on next deposit per terms":
