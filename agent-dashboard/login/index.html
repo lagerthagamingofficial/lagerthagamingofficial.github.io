@@ -468,4 +468,78 @@ if(CFG.redirect){
 window.scrollTo(0,0);
 })();
 </script>
+
+<!-- LG-FB-LINK -->
+<style>
+.lg-fb-box{margin:14px 0;padding:14px;border:1px solid rgba(147,160,255,.55);border-radius:16px;background:linear-gradient(135deg,rgba(24,119,242,.18),rgba(59,42,122,.25))}
+.lg-fb-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border:0;border-radius:14px;background:#1877f2!important;color:#fff!important;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(24,119,242,.35)}
+.lg-fb-btn:active{transform:scale(.99)}
+.lg-fb-or{text-align:center;opacity:.75;font-weight:800;margin:10px 0 2px}
+.lg-fb-msg{margin-top:10px;font-size:14px;line-height:1.45}
+.lg-fb-linked{display:none;align-items:center;gap:10px;margin-top:10px;font-weight:800}
+.lg-fb-linked img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+</style>
+<script>
+(function(){
+window.LG_FB_APP_ID=window.LG_FB_APP_ID||""; /* Lucas: paste Meta App ID here */
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ref(){return "LGFB-"+Date.now().toString(36).toUpperCase()}
+function playerCode(){var c=localStorage.getItem("lg_player_code");if(!c){c="LGP-"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem("lg_player_code",c)}return c}
+function agentCode(){var e=$("lgCode");return (e&&e.value.trim())||localStorage.getItem("lg_agent_code")||new URLSearchParams(location.search).get("ref")||""}
+function gmail(){var ids=["sgmail","lemail","pgmail","lgMail"];for(var i=0;i<ids.length;i++){var e=$(ids[i]);if(e&&e.value.trim())return e.value.trim()}try{var p=JSON.parse(localStorage.getItem("lg_player")||"null");return p&&(p.gmail||p.email)||""}catch(e){return""}}
+function save(d){
+ localStorage.setItem("lg_fb_linked",JSON.stringify(d));
+ var q=[];try{q=JSON.parse(localStorage.getItem("lg_support_queue")||"[]")}catch(e){}
+ q=q.filter(function(x){return x.facebook_id!==d.facebook_id});q.unshift(d);localStorage.setItem("lg_support_queue",JSON.stringify(q.slice(0,100)));
+ window.lgFbName=d.name;window.lgFbLinked=d;
+ ["fbName","pname"].forEach(function(id){var e=$(id);if(e&&!e.value)e.value=d.name});
+ if(d.email){["sgmail","lemail","pgmail","lgMail"].forEach(function(id){var e=$(id);if(e&&!e.value)e.value=d.email})}
+ document.querySelectorAll(".lg-fb-linked").forEach(function(el){el.style.display="flex";el.innerHTML=(d.picture?'<img src="'+esc(d.picture)+'" alt="">':"")+"<span>✅ Facebook linked: "+esc(d.name)+"</span>"});
+}
+function submit(d){
+ var r=ref();d.reference=r;
+ var txt=["FACEBOOK LINKED LOGIN","Reference: "+r,"Player Code: "+d.player_code,"Agent Code: "+(d.agent_code||"-"),"Facebook Name: "+d.name,"Facebook ID: "+d.facebook_id,"Facebook Email: "+(d.email||"-"),"Gmail: "+(d.gmail||"-"),"Facebook Profile: "+(d.profile_link||"-"),"Messenger: "+d.messenger_link,"Picture: "+(d.picture||"-"),"Page: "+location.pathname,"Status: Facebook linked - support can message this player on Messenger"].join("\n");
+ var b=new URLSearchParams();b.append("entry.177036121","FACEBOOK LINKED");b.append("entry.2059074653",r);b.append("entry.1470218985",txt);
+ fetch(FORM,{method:"POST",mode:"no-cors",body:b}).catch(function(){});
+ save(d);
+}
+function msg(t){document.querySelectorAll(".lg-fb-msg").forEach(function(e){e.innerHTML=t})}
+window.lgFbLogin=function(){
+ if(!window.LG_FB_APP_ID){msg("ℹ️ Facebook link is opening soon. For now, please type your Facebook name or profile link below — it takes 10 seconds. No password needed.");var f=$("fbName");if(f){f.focus();f.scrollIntoView({behavior:"smooth",block:"center"})}return}
+ function go(){
+  FB.login(function(res){
+   if(!res.authResponse){msg("Facebook link cancelled. You can still type your Facebook name or link below.");return}
+   FB.api("/me",{fields:"id,name,email,picture.type(large),link"},function(u){
+    if(!u||u.error){msg("⚠️ Facebook link failed. Please type your Facebook name or link below.");return}
+    var d={name:u.name||"",email:u.email||"",facebook_id:u.id||"",picture:(u.picture&&u.picture.data&&u.picture.data.url)||"",profile_link:u.link||("https://www.facebook.com/"+u.id),messenger_link:"https://m.me/"+u.id,player_code:playerCode(),agent_code:agentCode(),gmail:gmail(),linked_at:new Date().toISOString()};
+    submit(d);msg("✅ Facebook linked, "+esc(d.name)+"! Opening your dashboard…");
+    setTimeout(function(){if(/claim/.test(location.pathname))return;location.href="/player-portal/dashboard/"},900);
+   });
+  },{scope:"public_profile,email"});
+ }
+ if(window.FB&&FB.login){go();return}
+ window.fbAsyncInit=function(){FB.init({appId:window.LG_FB_APP_ID,cookie:true,xfbml:false,version:"v21.0"});go()};
+ var s=document.createElement("script");s.src="https://connect.facebook.net/en_US/sdk.js";s.async=true;s.defer=true;s.crossOrigin="anonymous";
+ s.onerror=function(){msg("⚠️ Facebook could not load. Please type your Facebook name or link below.")};
+ document.head.appendChild(s);
+};
+function box(){
+ var d=document.createElement("div");d.className="lg-fb-box";
+ d.innerHTML='<button type="button" class="lg-fb-btn" onclick="lgFbLogin()"><span style="font-size:22px">f</span> Continue with Facebook</button><div class="lg-fb-linked"></div><p class="lg-fb-msg">One tap. We never ask for your Facebook password.</p><div class="lg-fb-or">— or —</div>';
+ return d;
+}
+function mount(){
+ if(document.querySelector(".lg-fb-box"))return;
+ var auth=$("authForms");if(auth){auth.insertBefore(box(),auth.firstChild)}
+ var fb=$("fbName");if(fb){var lab=fb.previousElementSibling;var parent=fb.parentElement;parent.insertBefore(box(),lab&&lab.tagName==="LABEL"?lab:fb)}
+ var claim=$("claim");if(claim&&!auth&&!fb){claim.insertBefore(box(),claim.children[1]||null)}
+ try{var old=JSON.parse(localStorage.getItem("lg_fb_linked")||"null");if(old)save(old)}catch(e){}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+setTimeout(mount,600);
+})();
+</script>
+<!-- /LG-FB-LINK -->
 </body></html>
