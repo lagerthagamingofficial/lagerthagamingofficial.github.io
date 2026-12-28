@@ -64,15 +64,15 @@ var css=document.createElement("style");css.textContent=
 ".lg-err{color:#ff5a5a;font-weight:800;font-size:14px;margin:6px 0;display:none}.lg-ok{color:#37e08b;font-weight:800}"+
 ".lg-adv .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.lg-note2{color:#bbb;font-size:14px;line-height:1.55}"+
 ".lg-check{display:flex!important;gap:10px;align-items:flex-start}.lg-check input{width:auto!important;margin-top:4px}"+
-"#lgSupportBtn{position:fixed;right:14px;bottom:86px;z-index:60;background:linear-gradient(135deg,#ffe27a,#d99a00);color:#111;font-weight:900;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)}"+
+"#lgSupportBtn{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(135deg,#ffe27a,#d99a00);color:#111;font-weight:900;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)}"+
 "#lgSupportPanel{position:fixed;right:14px;bottom:140px;z-index:61;width:min(360px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#101022;color:#fff;border:1px solid #f5c542;border-radius:18px;padding:16px;display:none}"+
 "#lgSupportPanel button.faq{width:100%;text-align:left;margin:6px 0;padding:11px;border-radius:10px;border:1px solid #444;background:#181830;color:#fff;cursor:pointer}"+
 ".lg-side{box-sizing:border-box!important;width:min(262px,86vw)!important;overflow-x:hidden!important}"+
 ".lg-side *{box-sizing:border-box!important;max-width:100%!important}"+
 ".lg-side .btn,.lg-side button{width:100%!important;white-space:normal!important}"+
 "#lgInstallAdv{text-align:center!important}#lgInstallAdv h3,#lgInstallAdv p{text-align:center!important}.lg-app-tabs{display:flex;gap:10px;max-width:520px;margin:14px auto}.lg-app-tab{flex:1;min-height:58px;padding:14px 10px;border-radius:14px;border:2px solid #f5c542;background:#111;color:#fff;font-size:19px;font-weight:900;cursor:pointer}.lg-app-tab[aria-selected=true]{background:#f5c542;color:#111}.lg-app-tab:focus-visible,.lg-app-dl:focus-visible{outline:3px solid #fff;outline-offset:3px}.lg-app-panel{max-width:520px;margin:0 auto}.lg-app-dl{display:block;width:100%;min-height:66px;margin:8px auto;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#ffe27a,#d99a00);color:#111;font-size:21px;font-weight:900;cursor:pointer;text-align:center}.lg-app-steps{text-align:left!important;color:#eee;font-size:17px;line-height:1.65;margin:14px auto;padding-left:26px;max-width:480px}"+
-"#installBtn{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:76px!important;z-index:90!important;max-width:min(220px,calc(100vw - 32px))!important;white-space:normal!important;line-height:1.25!important;text-align:center!important;box-sizing:border-box!important}"+
-"#soundToggle{z-index:90!important;max-width:calc(100vw - 32px)!important;box-sizing:border-box!important}"+
+"#installBtn{display:none!important}"+
+"#soundToggle{position:static!important;width:100%!important;z-index:auto!important;max-width:calc(100vw - 32px)!important;box-sizing:border-box!important}"+
 "html,body{overflow-x:hidden!important}"+
 ".lg-gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.lg-gamegrid a{border:1px solid #444;border-radius:14px;padding:14px;text-align:center;font-weight:800}";
 document.head.appendChild(css);

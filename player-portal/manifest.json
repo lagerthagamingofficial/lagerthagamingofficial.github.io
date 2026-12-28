@@ -53,15 +53,19 @@
   "shortcuts": [
     {
       "name": "Claim $3 Free Play",
-      "url": "/player-portal/#claim"
+      "url": "/player-portal/claim/"
     },
     {
       "name": "Deposit",
-      "url": "/player-portal/#deposit"
+      "url": "/player-portal/deposit/"
     },
     {
       "name": "Cash Out",
-      "url": "/player-portal/#cashout"
+      "url": "/player-portal/cashout/"
+    },
+    {
+      "name": "Bonus Wheel",
+      "url": "/player-portal/wheel/"
     }
   ]
 }

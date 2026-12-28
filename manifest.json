@@ -49,5 +49,19 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Claim $3 Free Play",
+      "url": "/player-portal/claim/"
+    },
+    {
+      "name": "Deposit",
+      "url": "/player-portal/deposit/"
+    },
+    {
+      "name": "Games",
+      "url": "/games/"
+    }
   ]
 }

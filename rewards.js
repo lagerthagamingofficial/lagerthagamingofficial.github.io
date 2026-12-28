@@ -120,7 +120,7 @@ function dashboardCards(){
   btn.outerHTML="<p style='font-weight:900;color:#0ECB81'>✅ +"+got+" points! Streak "+daily.streak+" day(s). Come back tomorrow.</p>";
  };
 }
-function supportWidget(){
+function supportWidget(){return; /* mobile fix: duplicate floating Fast Support removed, single Support pill only */
  if(document.getElementById("lgFastSupport"))return;
  var a=document.createElement("a");a.id="lgFastSupport";a.href="https://m.me/legerthagaming";
  a.target="_blank";a.rel="noopener";a.textContent="💬 Fast Support";

@@ -271,7 +271,7 @@ function cashoutGate(){
       +'<p id="lgWagerMsg" style="font-weight:800;color:#F0B90B"></p>'
       +'<p id="lgCashMsg" aria-live="polite" style="font-weight:900"></p>';
     var btn=sec.querySelector("button");
-    if(btn)sec.insertBefore(d,btn);else sec.appendChild(d);
+    if(btn&&btn.parentNode)btn.parentNode.insertBefore(d,btn);else sec.appendChild(d);
   }
   function wagerMsg(){
     var typeEl=document.getElementById("ccashType");

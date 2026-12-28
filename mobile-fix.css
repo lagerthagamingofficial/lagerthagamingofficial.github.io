@@ -1,0 +1,169 @@
+/* Lagertha mobile-perfect pack 2026-12-28: drawer, top bar, bottom nav,
+   floating-button de-overlap, safe-area, tap targets. Desktop preserved. */
+html,body{overflow-x:clip!important;max-width:100%!important}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,canvas,svg{max-width:100%!important;height:auto}
+img{object-fit:contain}
+a,button,.btn,input,select,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px!important}
+input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
+.btn,button{min-height:48px}
+.lg-side nav a,.lg-mnav a,footer a{min-height:48px}
+/* Floating de-overlap: install only inside Get App section, no Fast Support dup */
+#installBtn{display:none!important}
+#lgFastSupport{display:none!important}
+#soundToggle{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;
+ width:100%!important;max-width:100%!important;margin:14px 0 4px!important;padding:12px 14px!important;
+ animation:none!important;white-space:normal!important}
+#lgSupportBtn{position:fixed!important;right:calc(12px + env(safe-area-inset-right))!important;
+ bottom:calc(76px + env(safe-area-inset-bottom))!important;z-index:90!important;
+ min-height:48px!important;padding:11px 16px!important;font-size:15px!important;line-height:1!important;
+ max-width:calc(100vw - 24px)!important;white-space:nowrap!important}
+#lgSupportPanel{right:calc(12px + env(safe-area-inset-right))!important;left:auto!important;
+ bottom:calc(134px + env(safe-area-inset-bottom))!important;width:min(360px,calc(100vw - 24px))!important;
+ max-height:min(65dvh,560px)!important;z-index:95!important}
+#lgBackTop{position:fixed;left:calc(12px + env(safe-area-inset-left));
+ bottom:calc(76px + env(safe-area-inset-bottom));z-index:89;width:48px;height:48px;min-height:48px;
+ border-radius:999px;border:1px solid #F0B90B;background:#1E2329;color:#F0B90B;font-size:20px;font-weight:900;
+ cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#lgBackTop.on{opacity:1;pointer-events:auto;transform:none}
+#lgDrawerBackdrop{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.62);
+ opacity:0;pointer-events:none;transition:opacity .25s}
+#lgDrawerBackdrop.on{opacity:1;pointer-events:auto}
+.lg-drawer-close{display:none}
+.lg-mobile-logo,.lg-top-actions{display:none}
+body.lg-drawer-open{overflow:hidden!important;overscroll-behavior:none}
+.lg-table-scroll{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lg-table-scroll>table{min-width:520px}
+@media(min-width:861px){
+ #lgDrawerBackdrop{display:none!important}
+ #lgSupportBtn{bottom:24px!important}
+ #lgSupportPanel{bottom:82px!important}
+ #lgBackTop{bottom:24px}
+ .lg-side{transform:none!important;visibility:visible!important}
+}
+@media(max-width:860px){
+ body{padding-left:0!important;padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ main,.wrap,.lg-wrap{width:100%!important;max-width:100%!important}
+ .wrap{padding-left:max(14px,env(safe-area-inset-left))!important;padding-right:max(14px,env(safe-area-inset-right))!important}
+ /* Sticky top bar: hamburger + logo + Join/Login */
+ .lg-top{position:sticky!important;top:0!important;z-index:100!important;display:flex!important;
+  align-items:center!important;gap:10px!important;width:100%!important;max-width:100%!important;
+  min-height:calc(60px + env(safe-area-inset-top))!important;
+  padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))!important;
+  background:rgba(11,14,17,.98)!important;border-bottom:1px solid #2B3139!important}
+ .lg-top>b,.lg-top .lg-clock{display:none!important}
+ .lg-burger{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;
+  width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;
+  font-size:22px!important;border-radius:10px!important;animation:none!important}
+ .lg-mobile-logo{display:block!important;flex:1 1 auto;min-width:0;color:#fff!important;font-weight:900;
+  font-size:17px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+ .lg-mobile-logo b{color:#F0B90B}
+ .lg-top-actions{display:flex!important;gap:8px;flex:0 0 auto}
+ .lg-top-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:10px 13px;border-radius:8px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+ .lg-top-actions .lg-join{background:#F0B90B;color:#111!important}
+ .lg-top-actions .lg-login{background:#2B3139;color:#fff!important;border:1px solid #3a434f}
+ /* Drawer: closed by default, off-canvas */
+ .lg-side{position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+  width:min(300px,86vw)!important;max-width:86vw!important;z-index:120!important;
+  transform:translateX(-105%)!important;visibility:hidden!important;
+  transition:transform .25s ease,visibility 0s linear .25s!important;
+  overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;
+  padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;
+  box-shadow:none!important}
+ .lg-side.open{transform:translateX(0)!important;visibility:visible!important;
+  transition:transform .25s ease!important;box-shadow:20px 0 50px rgba(0,0,0,.55)!important}
+ .lg-side nav a{display:flex!important;align-items:center;width:100%!important}
+ .lg-drawer-close{display:inline-flex!important;align-items:center;justify-content:center;
+  position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:48px;height:48px;min-height:48px;
+  padding:0!important;border-radius:999px!important;border:1px solid #3a434f!important;
+  background:#1E2329!important;color:#fff!important;font-size:22px!important;animation:none!important;z-index:2}
+ .lg-side .lg-logo{padding-right:54px}
+ /* Bottom nav clear + active */
+ .lg-mnav{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:100!important;width:100%!important;max-width:100%!important;
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;
+  background:rgba(11,14,17,.99)!important;border-top:1px solid #2B3139!important}
+ .lg-mnav a{flex:1 1 0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+  min-height:60px!important;padding:7px 2px!important;font-size:12px!important;line-height:1.2;text-align:center;
+  color:#A7B1BC!important;text-decoration:none;border-top:3px solid transparent}
+ .lg-mnav a.on{color:#F0B90B!important;border-top-color:#F0B90B;background:rgba(240,185,11,.10)}
+ /* Content / cards / grids / hero */
+ .grid,.steps,.portalgrid,.lg-stats,.stats{grid-template-columns:1fr!important}
+ .lg-stats,.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .games,.lg-games-grid,.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .card,.lg-adv{max-width:100%!important}
+ .hero{padding-top:34px!important;padding-bottom:36px!important}
+ .hero h1,h1{font-size:clamp(30px,9vw,44px)!important;line-height:1.08!important;overflow-wrap:break-word}
+ .cta{grid-template-columns:1fr!important;max-width:100%!important}
+ .cta .btn{width:100%!important;min-height:60px!important}
+ .row{flex-wrap:wrap!important}
+ .row .btn{flex:1 1 auto}
+ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .lg-table-scroll>table{display:table}
+ #gate,.lg-agegate{z-index:200!important}
+}
+@media(max-width:480px){
+ .lg-mobile-logo{font-size:15px}
+ .lg-top-actions a{padding:10px 10px;font-size:14px}
+ .lg-stats,.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .games,.lg-games-grid,.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .card{padding:16px!important}
+}
+@media(max-width:340px){
+ .games,.lg-games-grid,.gamegrid{grid-template-columns:1fr!important}
+ .lg-top-actions .lg-login{display:none!important}
+}
+@media(min-width:641px) and (max-width:860px){
+ .games,.lg-games-grid,.gamegrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .grid,.portalgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cta{grid-template-columns:1fr 1fr!important}
+}
+@media(max-height:500px) and (max-width:960px){
+ .lg-top{min-height:52px!important;padding-top:4px!important;padding-bottom:4px!important}
+ .lg-burger{width:44px!important;height:44px!important;min-height:44px!important}
+ .lg-top-actions a{min-height:44px;padding:8px 11px}
+ .lg-mnav a{min-height:50px!important;padding:4px 2px!important}
+ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))!important}
+ #lgSupportBtn,#lgBackTop{bottom:calc(60px + env(safe-area-inset-bottom))!important}
+ .hero{padding-top:20px!important;padding-bottom:22px!important}
+ .lg-side{width:min(320px,70vw)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+  transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* Checklist pack: quick actions, big font, standalone PWA */
+.btn.float{display:none!important}
+.lg-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px auto;max-width:1180px;padding:0 18px}
+.lg-quick a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:14px 10px;
+ border-radius:12px;background:#1E2329;border:1px solid #F0B90B;color:#fff!important;font-weight:900;font-size:17px;text-decoration:none}
+.lg-quick a:first-child{background:#F0B90B;color:#111!important}
+#lgFontToggle{width:100%!important;margin:12px 0 4px!important;padding:12px 14px!important;animation:none!important;white-space:normal!important}
+html.lg-big-font{font-size:19px}
+html.lg-big-font body{font-size:18px!important;line-height:1.65!important}
+html.lg-big-font p,html.lg-big-font .note,html.lg-big-font .sub,html.lg-big-font label,html.lg-big-font li{font-size:18px!important}
+html.lg-big-font .btn,html.lg-big-font button,html.lg-big-font .lg-side nav a{font-size:18px!important}
+@media(max-width:860px){.lg-quick{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px;gap:10px}
+ .lg-quick a{min-height:62px;font-size:16px}}
+@media(display-mode:standalone){
+ body{padding-top:env(safe-area-inset-top)}
+ #lgInstallAdv{display:none!important}
+}
+
+#lgSupportBtn,#lgBackTop{animation:none!important}
+@media(min-width:861px){.lg-side .lg-logo{font-size:21px!important;white-space:nowrap}}
+.lg-side .lg-drawer-close{width:48px!important;max-width:48px!important;flex:none!important}
+@media(max-width:860px){
+ .lg-side .lg-logo{font-size:20px!important;margin-top:52px!important;padding-right:0!important;white-space:normal}
+ main.wrap>.lg-top{margin-left:-14px!important;margin-right:-14px!important;width:calc(100% + 28px)!important;max-width:calc(100% + 28px)!important}
+ .lg-top-actions a{padding:10px 9px!important}
+ .lg-mobile-logo{letter-spacing:0!important}
+ #lgSupportBtn{box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+}
+@media(max-width:860px){
+ .lg-top{position:fixed!important;top:0!important;left:0!important;right:0!important;margin:0!important;width:100%!important;max-width:100%!important}
+ body{padding-top:calc(65px + env(safe-area-inset-top))!important}
+ main.wrap>.lg-top{margin:0!important;width:100%!important;max-width:100%!important}
+}
