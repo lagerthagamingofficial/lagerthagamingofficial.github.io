@@ -169,6 +169,29 @@ function playerCode(p){if(p.player_code)return p.player_code;var m=store("lg_pla
 function deviceId(){var d=localStorage.getItem("lg_device_id");if(!d){d="DEV-"+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("lg_device_id",d)}return d}
 async function sha(s){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("").slice(0,32)}catch(e){return "hash-unavailable"}}
+/* Device fingerprint (browser cannot read MAC address - this is the substitute):
+   canvas + WebGL + screen + timezone + language + hardware, SHA-256 hashed.
+   Raw signals never leave the device; only the hash is recorded. */
+async function fingerprint(){
+ var parts=[];
+ try{var c=document.createElement("canvas");c.width=240;c.height=60;var x=c.getContext("2d");
+  x.textBaseline="top";x.font="16px Arial";x.fillStyle="#F0B90B";x.fillRect(0,0,240,60);
+  x.fillStyle="#0B0E11";x.fillText("Lagertha 🎡 21+",8,8);
+  x.fillStyle="rgba(20,60,120,.7)";x.beginPath();x.arc(190,30,22,0,7);x.fill();
+  parts.push(c.toDataURL());}catch(e){parts.push("canvas-na")}
+ try{var gl=document.createElement("canvas").getContext("webgl");
+  var dbg=gl&&gl.getExtension("WEBGL_debug_renderer_info");
+  parts.push(dbg?gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL)+"|"+gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):"webgl-na");
+ }catch(e){parts.push("webgl-na")}
+ parts.push(screen.width+"x"+screen.height+"x"+screen.colorDepth+"@"+(window.devicePixelRatio||1));
+ try{parts.push(Intl.DateTimeFormat().resolvedOptions().timeZone||"")}catch(e){}
+ parts.push(navigator.language||"",navigator.platform||"",
+  String(navigator.hardwareConcurrency||""),String(navigator.maxTouchPoints||0),
+  navigator.userAgent||"");
+ var fp=await sha(parts.join("||"));
+ try{localStorage.setItem("lg_device_fp",fp)}catch(e){}
+ return fp;
+}
 function lastSpin(){return store("lg_wheel_last")||null}
 function lockLeft(){var l=lastSpin();if(!l||!l.ts)return 0;return 86400000-(Date.now()-l.ts)}
 var soundOn=false,audio=null;
@@ -210,9 +233,9 @@ $("spinBtn").onclick=async function(){
  for(var i=0;i<PRIZES.length;i++){acc+=PRIZES[i].weight;if(rnd<acc){idx=i;break}}
  var prize=PRIZES[idx];
  var ref="LG-WHEEL-"+Math.random().toString(36).slice(2,8).toUpperCase();
- var code=playerCode(p),dev=deviceId(),devHash=await sha(dev+"|"+code);
+ var code=playerCode(p),dev=deviceId(),fp=await fingerprint(),devHash=await sha(dev+"|"+fp+"|"+code);
  var ts=new Date().toISOString();
- var rec={ref:ref,ts:Date.now(),iso:ts,player_code:code,prize:prize.label,type:prize.type,value:prize.value,device_hash:devHash};
+ var rec={ref:ref,ts:Date.now(),iso:ts,player_code:code,prize:prize.label,type:prize.type,value:prize.value,device_hash:devHash,device_id:dev,fingerprint:fp};
  store("lg_wheel_last",rec);
  var hist=store("lg_wheel_history")||[];hist.unshift(rec);store("lg_wheel_history",hist.slice(0,30));
  if(prize.type==="bonus"||prize.type==="points"){
@@ -224,9 +247,9 @@ $("spinBtn").onclick=async function(){
  var details=["WHEEL SPIN","Reference: "+ref,"Player Code: "+code,"Name: "+(p.name||"-"),
   "Email/Gmail: "+(p.email||"-"),"Phone: "+(p.phone||"-"),"Prize: "+prize.label,
   "Prize Type: "+prize.type,"Prize Value: "+prize.value,"Time: "+ts,
-  "Device Hash: "+devHash,"IP: captured by server/watcher",
+  "Device ID: "+dev,"Device Fingerprint: "+fp,"Device Hash: "+devHash,"IP: captured by server/watcher (request record),",
   "Budget: daily cap $"+WHEEL_BUDGET.dailyCapUsd+" monthly cap $"+WHEEL_BUDGET.monthlyCapUsd+" (reinvestment ladder by net profit; watcher rejects when cap reached)",
-  "Rule: 1 spin/24h per player+device+Gmail+phone; duplicate/replay within 24h = REJECT/VOID",
+  "Rule: 1 spin/24h per player+device+fingerprint+Gmail+phone; duplicate fingerprint/replay within 24h = REJECT/VOID",
   "Fulfilment: "+(prize.type==="freeplay"?"LOAD request follows with game+username":
    prize.type==="bonus"?"Save bonus % to player, apply on next deposit per terms":
    prize.type==="points"?"Add points to player record":"No prize")].join("\n");
@@ -280,12 +303,12 @@ $("loadForm").addEventListener("submit",async function(ev){
   "Name: "+name,"Email/Gmail: "+email,"Phone: "+phone,
   "US State: "+state,
   "Prize: "+pendingLoad.prize,"Load Amount: $"+pendingLoad.value,
-  "Game: "+game,"Game Username: "+user,"Device Hash: "+pendingLoad.device_hash,
+  "Game: "+game,"Game Username: "+user,"Device ID: "+(pendingLoad.device_id||"-"),"Device Fingerprint: "+(pendingLoad.fingerprint||"-"),"Device Hash: "+pendingLoad.device_hash,"IP: captured by server/watcher (request record)",
   "Facebook Profile: "+fburl,
   "Agent Code: "+(agent||"-"),
   "Facebook Follow+Comment: player self-confirmed (verify profile before load)",
   "Age 21+ USA: player confirmed",
-  "Action: LOAD wheel free play after verification + duplicate check (same ref/player/Gmail/phone/device 24h = reject)"].join("\n");
+  "Action: LOAD wheel free play after verification + duplicate check (same ref/player/Gmail/phone/device/fingerprint 24h = reject)"].join("\n");
  var ok=await submitRecord("WHEEL_LOAD",pendingLoad.ref,details);
  var accts=store("lg_game_accounts")||{};accts[game]=user;store("lg_game_accounts",accts);
  p.name=name;p.email=email;p.phone=phone;p.state=state;p.facebook_url=fburl;if(agent)p.agent_code=agent;store("lg_player",p);
