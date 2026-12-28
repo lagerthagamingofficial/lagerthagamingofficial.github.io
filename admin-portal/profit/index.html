@@ -49,7 +49,7 @@ table.lg-tbl th{color:#ffd970;background:#17150d;font-size:12px;letter-spacing:1
 .lg-mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#0b0b0b;border-top:1px solid #6b5518}
 .lg-mnav a{flex:1;text-align:center;padding:11px 2px;font-size:12px;font-weight:800;color:#cfc6a8;text-decoration:none}
 .lg-mnav a.on{color:#ffd970}}
-/* Player Theme 7 light override */
+/* Player portal */
 body.lg-light{background:#f7f5ee;color:#17352a}
 body.lg-light .lg-side{background:linear-gradient(180deg,#fff,#fdfaf0);border-right:1px solid #e7e2d2;color:#17352a}
 body.lg-light .lg-side nav a{color:#39534a}body.lg-light .lg-side nav a:hover{background:#eef6f1;color:#17352a}
@@ -157,7 +157,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 <body class="lg-app-admin"><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
-<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap"><aside class="lg-side" id="lgSide"><div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Private Console • Owner Only</div><nav><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Request Queue</a><a class="" href="#aplr">🧑 Players</a><a class="" href="#cash">💰 Cashin / Cashout</a><a class="" href="#profit">📈 Profit</a><a class="" href="#agents">🤝 Agents</a><a class="" href="#settings">⚙️ Settings</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><div class="lg-age">USA 21+ ONLY</div></aside><div class="lg-top"><button class="lg-burger" onclick="document.getElementById('lgSide').classList.toggle('open')">☰</button><b>Admin Dashboard</b><span class="lg-clock" id="lgClock"></span></div><nav class="lg-mnav"><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Queue</a><a class="" href="#cash">💰 Cash</a><a class="" href="#profit">📈 Profit</a><a class="" href="#settings">⚙️ Settings</a></nav><script>setInterval(()=>{var e=document.getElementById("lgClock");if(e)e.textContent=new Date().toLocaleString([],{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"})},1000);document.querySelectorAll(".lg-side nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".lg-side nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");document.getElementById("lgSide").classList.remove("open")})</script>
+<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap"><aside class="lg-side" id="lgSide"><div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Private Console • Owner Only</div><nav><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Request Queue</a><a class="" href="#aplr">🧑 Players</a><a class="" href="#cash">💰 Cashin / Cashout</a><a class="" href="#profit">📈 Profit</a><a class="" href="#agents">🤝 Agents</a><a class="" href="#settings">⚙️ Settings</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><div class="lg-age">USA 21+ ONLY</div></aside><div class="lg-top"><button class="lg-burger" onclick="document.getElementById('lgSide').classList.toggle('open')">☰</button><b>Admin Dashboard</b><span class="lg-clock" id="lgClock"></span></div><nav class="lg-mnav"><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Queue</a><a class="" href="#cash">💰 Cash</a><a class="" href="#profit">📈 Profit</a><a class="" href="#settings">⚙️ Settings</a></nav><script>setInterval(()=>{var e=document.getElementById("lgClock");if(e)e.textContent=new Date().toLocaleString([],{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"})},30000);document.querySelectorAll(".lg-side nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".lg-side nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");document.getElementById("lgSide").classList.remove("open")})</script>
 <h1>👑 Admin <span class="gold">Portal</span></h1><p class="sub">Owner only. Strong password + authenticator code, both required.</p>
 <section class="card" id="alock"><h2>🔐 Admin Login</h2><p class="note" id="amsg"></p>
 <label>Registered Gmail</label><input id="aemail" type="email" autocomplete="username" placeholder="you@gmail.com">
@@ -224,10 +224,10 @@ function aLock(why){sessionStorage.removeItem('lg_admin_open');audit('locked: '+
 async function aUnlock(){const st=lockState();
  if(st.until>Date.now()){alockMsg.innerText='🔒 Locked. Try again at '+new Date(st.until).toLocaleTimeString();return}
  const email=aemail.value.trim().toLowerCase(),pw=apass.value,code=acode2.value.trim();
- if(!email.endsWith('@gmail.com'))return alert('Enter your registered Gmail');
+ if(!email.endsWith('@gmail.com'))return lgToast('Enter your registered Gmail');
  if(!cfg&&!pending){const p2=apass2.value;
-  if(!strongPw(pw))return alert('Password must be 12+ characters with upper, lower, number and symbol');
-  if(pw!==p2)return alert('Passwords do not match');
+  if(!strongPw(pw))return lgToast('Password must be 12+ characters with upper, lower, number and symbol');
+  if(pw!==p2)return lgToast('Passwords do not match');
   const h=await pwHash(pw);pending={email,salt:h.salt,hash:h.hash,secret:genSecret(),device:await deviceId()};
   sessionStorage.setItem('lg_admin_pending',JSON.stringify(pending));
   asecret.innerHTML='⚠️ Add this 2FA secret to your authenticator app now (manual key, account: Lagertha Admin), then enter its 6-digit code and tap Unlock again:<br><b>'+pending.secret+'</b>';
@@ -240,7 +240,7 @@ async function aUnlock(){const st=lockState();
   const oldHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-admin-'+pw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
   if(email!==cfg.email||oldHash!==cfg.pin)return fail('migration wrong gmail/pin');
   if(!await totpOk(cfg.secret,code))return fail('migration wrong 2fa');
-  const np=apass2.value;if(!strongPw(np))return alert('Set a new strong password (12+ upper/lower/number/symbol) in Confirm field');
+  const np=apass2.value;if(!strongPw(np))return lgToast('Set a new strong password (12+ upper/lower/number/symbol) in Confirm field');
   const h=await pwHash(np);cfg={email,salt:h.salt,hash:h.hash,secret:cfg.secret,device:await deviceId()};
   localStorage.setItem('lg_admin_cfg',JSON.stringify(cfg));audit('migrated to strong password');return openDash()}
  if(email!==cfg.email)return fail('wrong gmail');
@@ -248,7 +248,7 @@ async function aUnlock(){const st=lockState();
  if(!await totpOk(cfg.secret,code))return fail('wrong 2fa');
  const dev=await deviceId();
  if(cfg.device&&cfg.device!==dev){audit('⚠️ new device/IP verification passed with password+2FA');
-  alert('⚠️ New device detected. Password + 2FA verified. This login was written to the audit log.')}
+  lgToast('⚠️ New device detected. Password + 2FA verified. This login was written to the audit log.')}
  localStorage.removeItem('lg_admin_lock');audit('login success');openDash()}
 async function openDash(){const tok=b64(crypto.getRandomValues(new Uint8Array(24)).buffer);
  sessionStorage.setItem('lg_admin_open',await sha(tok+(await deviceId())));
@@ -256,7 +256,7 @@ async function openDash(){const tok=b64(crypto.getRandomValues(new Uint8Array(24
 async function aShowAudit(){const pw=prompt('Sensitive action: re-enter admin password');if(pw===null)return;
  const code=prompt('Enter authenticator code');if(code===null)return;
  const h=await pwHash(pw,cfg.salt);
- if(h.hash!==cfg.hash||!await totpOk(cfg.secret,code.trim())){audit('audit view re-verify failed');return alert('Re-verification failed')}
+ if(h.hash!==cfg.hash||!await totpOk(cfg.secret,code.trim())){audit('audit view re-verify failed');return lgToast('Re-verification failed')}
  audit('audit log viewed');
  const log=JSON.parse(localStorage.getItem('lg_admin_audit')||'[]');
  auditBox.style.display='block';

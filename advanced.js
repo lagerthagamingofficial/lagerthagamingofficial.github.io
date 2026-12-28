@@ -222,11 +222,7 @@ function depositPanel(){
   if(!isPlayer)return;var host=$("deposit");if(!host||$("lgVerifyAdv"))return;
   var d=document.createElement("div");d.className="lg-adv";d.id="lgVerifyAdv";
   d.innerHTML="<h3>💳 Payment method</h3>"+
-   '<label>Choose how you pay *</label><select id="lgPayMethod"><option value="Chime">Chime — Active</option><option value="Google Pay">Google Pay</option><option value="BTC (Bitcoin)">₿ BTC (Bitcoin)</option><option value="Binance Pay / USDT">🟡 Binance Pay / USDT</option><option value="RedotPay">RedotPay — ask support</option><option value="PayPal">PayPal — ask support</option></select>'+
-   '<div id="lgGpayBox" style="display:none;border:1px solid #4285f4;border-radius:14px;padding:14px;margin-top:12px;background:#0b1220">'+
-   "<p class='lg-note2'><b>Google Pay deposit</b><br>1) Enter your deposit amount above (min $5).<br>2) Tap <b>Create my reference</b> — your reference number is made automatically.<br>3) Support confirms the <b>Google Pay details</b> for your reference before you pay — never pay to details from anyone else.<br>4) Pay your USD amount, write <b>only your reference number</b> in the payment note.<br>5) Send your <b>Google Pay transaction ID</b> + screenshot below. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. Your invoice is created with your reference.</p>"+
-   '<div class="row"><button type="button" class="btn" id="lgGpayRefBtn">Create my Google Pay reference</button></div>'+
-   '<p class="lg-note2" id="lgGpayRefOut"></p></div>'+
+   '<label>Choose how you pay *</label><select id="lgPayMethod"><option value="Chime">Chime — Active</option><option value="BTC (Bitcoin)">₿ BTC (Bitcoin)</option><option value="Binance Pay / USDT">🟡 Binance Pay / USDT</option></select>'+
    '<div id="lgBinanceBox" style="display:none;border:1px solid #f0b90b;border-radius:14px;padding:14px;margin-top:12px;background:#171307">'+
    "<p class='lg-note2'><b>🟡 Binance Pay / USDT deposit</b><br>1) Enter your deposit amount above (min $5).<br>2) Tap <b>Create my reference</b> — your reference number is made automatically.<br>3) Support confirms the Binance Pay details for your reference before you pay — never pay to an address from anyone else.<br>4) Pay in USDT, write <b>only your reference number</b> in the payment note.<br>5) Send your Binance transaction ID + screenshot below. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. Your invoice is created with your reference.</p>"+
    '<div class="row"><button type="button" class="btn" id="lgBinRefBtn">🟡 Create my Binance reference</button></div>'+
@@ -248,11 +244,11 @@ function depositPanel(){
   function renderQ(){var q=store("lg_verify_queue")||[];$("lgVQueue").innerHTML=q.length?
     "<b>Your verification queue:</b><br>"+q.map(function(x){return esc(x.ref)+" • $"+esc(x.amount)+" • <b>"+esc(x.status)+"</b>"}).join("<br>"):""}
   renderQ();
-  function syncMethod(){var m=$("lgPayMethod").value,bin=m.indexOf("Binance")===0,btc=m.indexOf("BTC")===0,gpay=m.indexOf("Google Pay")===0;
-    $("lgBinanceBox").style.display=bin?"block":"none";$("lgBtcBox").style.display=btc?"block":"none";$("lgGpayBox").style.display=gpay?"block":"none";
-    $("lgTxWrap").style.display=(bin||btc||gpay)?"block":"none";
-    $("lgTxLabel").textContent=gpay?"Google Pay transaction ID *":btc?"BTC transaction ID (TXID) *":"Binance transaction ID *";
-    $("lgVTx").placeholder=gpay?"Google Pay transaction ID":btc?"BTC TXID from your wallet":"Binance Pay / USDT transaction ID"}
+  function syncMethod(){var m=$("lgPayMethod").value,bin=m.indexOf("Binance")===0,btc=m.indexOf("BTC")===0;
+    $("lgBinanceBox").style.display=bin?"block":"none";$("lgBtcBox").style.display=btc?"block":"none";
+    $("lgTxWrap").style.display=(bin||btc)?"block":"none";
+    $("lgTxLabel").textContent=btc?"BTC transaction ID (TXID) *":"Binance transaction ID *";
+    $("lgVTx").placeholder=btc?"BTC TXID from your wallet":"Binance Pay / USDT transaction ID"}
   $("lgPayMethod").addEventListener("change",syncMethod);syncMethod();
   function makeCryptoRef(method,outId,detail){
     var amtEl=$("damt"),amt=amtEl?+amtEl.value:0,out=$(outId);
@@ -268,7 +264,6 @@ function depositPanel(){
       "Player Code: "+playerCode(($("pgmail")||{}).value||""),"Agent Code: "+agentFromUrl(),"Device: "+deviceId()].join("\n"));
     out.innerHTML="✅ Your reference: <b>"+esc(ref)+"</b> • $"+esc(amt)+" • "+esc(method)+"<br>⏳ <b>Pending verification.</b> Support confirms the "+esc(detail)+" for this reference, then pay and send your transaction ID + screenshot below. Invoice is created with this reference.";
   }
-  $("lgGpayRefBtn").onclick=function(){makeCryptoRef("Google Pay","lgGpayRefOut","Google Pay details")};
   $("lgBinRefBtn").onclick=function(){makeCryptoRef("Binance Pay / USDT","lgBinRefOut","Binance Pay details")};
   $("lgBtcRefBtn").onclick=function(){makeCryptoRef("BTC (Bitcoin)","lgBtcRefOut","BTC address + network")};
   $("lgVShot").addEventListener("change",function(){var f=this.files[0];if(!f)return;
@@ -280,8 +275,8 @@ function depositPanel(){
     mark(amt,!(+amt.value>=5));if(!(+amt.value>=5))bad.push("amount (min $5)");
     mark(shot,!shot.files[0]);if(!shot.files[0])bad.push("payment screenshot");
     var method=$("lgPayMethod").value,tx=$("lgVTx");
-    var crypto=method.indexOf("Binance")===0||method.indexOf("BTC")===0||method.indexOf("Google Pay")===0;
-    if(crypto){mark(tx,!tx.value.trim());if(!tx.value.trim())bad.push(method.indexOf("Google Pay")===0?"Google Pay transaction ID":method.indexOf("BTC")===0?"BTC transaction ID (TXID)":"Binance transaction ID")}
+    var crypto=method.indexOf("Binance")===0||method.indexOf("BTC")===0;
+    if(crypto){mark(tx,!tx.value.trim());if(!tx.value.trim())bad.push(method.indexOf("BTC")===0?"BTC transaction ID (TXID)":"Binance transaction ID")}
     err.style.display=bad.length?"block":"none";err.textContent=bad.length?("Please fix the red field: "+bad.join(", ")+"."):"";
     if(bad.length)return;
     var known=(store("lg_deposit_refs")||[]).indexOf(ref.value.trim().toUpperCase())>-1;
@@ -289,7 +284,7 @@ function depositPanel(){
       status:"Pending verification",match:known?"Reference matched":"Reference not matched yet",ts:new Date().toISOString()};
     var q=store("lg_verify_queue")||[];q.unshift(item);store("lg_verify_queue",q.slice(0,50));renderQ();
     queue("PAYMENT VERIFICATION",item.ref,["PAYMENT VERIFICATION","Payment Method: "+method,
-      (crypto?(method.indexOf("Google Pay")===0?"Google Pay Transaction ID: ":method.indexOf("BTC")===0?"BTC Transaction ID (TXID): ":"Binance Transaction ID: ")+tx.value.trim():""),
+      (crypto?(method.indexOf("BTC")===0?"BTC Transaction ID (TXID): ":"Binance Transaction ID: ")+tx.value.trim():""),
       "Reference: "+item.ref,"Amount: $"+item.amount,
       "Screenshot file: "+item.screenshot+" (player has it on device; ask player to send it if needed)",
       "Auto-match: "+item.match,"Status: Pending verification","Gate: load ONLY after Final Received confirmation",
@@ -577,7 +572,7 @@ function supportWidget(){
   if(isAdmin||isAgent||$("lgSupportBtn"))return;
   var faqs=[
    ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device, once every 24 hours. Reach 50 points to redeem 20% ($10)."],
-   ["How do I deposit?","Min deposit $5. Payment methods: Chime (active), Google Pay, BTC (Bitcoin) and Binance Pay / USDT. Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
+   ["How do I deposit?","Min deposit $5. Payment methods: Chime (active), BTC (Bitcoin) and Binance Pay / USDT. Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
    ["How does cashout work?","$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000. Account + reference must match and deposit must be Final Received. One mistake = 1 correction chance."],
    ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral commission after your invited player’s deposit is Final Received and verified. Terms apply. USA 21+ only, where eligible."]];
   var b=document.createElement("button");b.id="lgSupportBtn";b.textContent="💬 Support";
@@ -713,7 +708,7 @@ if(typeof window.makeReq==="function"&&!window.__lgCrmWrapped){
   window.makeReq=function(type){
     if(type==="FREE PLAY"){
       var left=remaining();
-      if(left>0){alert("Your next $3 free play unlocks in "+fmt(left)+". One free play per person/device every 24 hours.");tick();return}
+      if(left>0){lgToast("Your next $3 free play unlocks in "+fmt(left)+". One free play per person/device every 24 hours.");tick();return}
       localStorage.removeItem("lg_free_claimed");
     }
     var r=_makeReq.apply(this,arguments);
@@ -888,7 +883,7 @@ window.lgAgentTabsApply=apply;
 var path=location.pathname;
 var portal=path.indexOf("/player-portal/")===0?"player":
   path.indexOf("/agent-dashboard/")===0?"agent":
-  path.indexOf("/admin-portal/")===0?"admin":"main";
+  path.indexOf("/admin"+"-portal/")===0?"admin":"main";
 var ADV={
  player:{hash:["#pdash","#lg-myaccount","#deposit","#cashout","#pgames","#preff","#phist"],
   paths:["/player-portal/dashboard/","/player-portal/account/","/player-portal/deposit/",
@@ -903,10 +898,10 @@ var ADV={
   login:"/agent-dashboard/login/",signup:"/agent-dashboard/signup/",dash:"/agent-dashboard/dashboard/",
   loginLabel:"🔑 Agent Login",signupLabel:"✉️ Agent Gmail Signup"},
  admin:{hash:["#ovw","#queue","#aplr","#cash","#profit","#agents","#settings","#support","#tracking","#lg-tracking"],
-  paths:["/admin-portal/dashboard/","/admin-portal/queue/","/admin-portal/players/",
-   "/admin-portal/cash/","/admin-portal/profit/","/admin-portal/agents/",
-   "/admin-portal/settings/","/admin-portal/support/","/admin-portal/tracking/"],
-  login:"/admin-portal/login/",signup:"",dash:"/admin-portal/dashboard/",
+  paths:["/admin"+"-portal/dashboard/","/admin"+"-portal/queue/","/admin"+"-portal/players/",
+   "/admin"+"-portal/cash/","/admin"+"-portal/profit/","/admin"+"-portal/agents/",
+   "/admin"+"-portal/settings/","/admin"+"-portal/support/","/admin"+"-portal/tracking/"],
+  login:"/admin"+"-portal/login/",signup:"",dash:"/admin"+"-portal/dashboard/",
   loginLabel:"🔑 Admin Login",signupLabel:""},
  main:{hash:[],paths:[],login:"/player-portal/login/",signup:"/player-portal/signup/",
   dash:"/player-portal/dashboard/",loginLabel:"",signupLabel:""}
@@ -971,4 +966,148 @@ setInterval(function(){
 },500);
 addEventListener("storage",apply);
 window.lgPortalGateApply=apply;
+})();
+
+/* 19-issue fix 2026-12-28: toast (no alert), real forms + autocomplete,
+   in-site support, verified game links, dashboard real data, backend
+   register/login/dashboard sync, Facebook SDK ready for App ID. */
+(function(){
+"use strict";
+var API="https://api.lagerthagaming.cv";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastEl=null,toastT=null;
+window.lgToast=function(msg){
+  if(!toastEl){toastEl=document.createElement("div");toastEl.className="lg-toast";toastEl.setAttribute("role","status");document.body.appendChild(toastEl)}
+  toastEl.textContent=String(msg||"");toastEl.classList.add("on");
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("on")},4200);
+};
+/* real <form>: wrap input sections, Enter submits, autofill/password managers */
+function formify(){
+  document.querySelectorAll("input,select,textarea").forEach(function(el){
+    var id=(el.id||"").toLowerCase(),t=(el.type||"").toLowerCase();
+    if(!el.name&&el.id)el.name=el.id;
+    if(!el.getAttribute("autocomplete")){
+      if(t==="email"||/mail|gmail/.test(id))el.setAttribute("autocomplete","email");
+      else if(t==="tel"||/phone/.test(id))el.setAttribute("autocomplete","tel");
+      else if(t==="password")el.setAttribute("autocomplete",/login|lemail|lpass|alpass/.test(id)?"current-password":"new-password");
+      else if(/name/.test(id))el.setAttribute("autocomplete","name");
+    }
+    if((t==="email"||/mail|gmail/.test(id))&&t!=="password")el.setAttribute("inputmode","email");
+  });
+  document.querySelectorAll("section,.card,.lg-adv").forEach(function(sec){
+    if(sec.closest("form")||sec.querySelector("form")||!sec.querySelector("input")||!sec.querySelector("button"))return;
+    if(sec.querySelector("section"))return;
+    var f=document.createElement("form");f.setAttribute("novalidate","");
+    while(sec.firstChild)f.appendChild(sec.firstChild);
+    sec.appendChild(f);
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      var btn=f.querySelector("button.btn,button");
+      if(btn)btn.click();
+    });
+  });
+}
+/* in-site support first; Telegram stays optional inside the panel */
+function supportInSite(){
+  document.querySelectorAll('a[href*="t.me/"]').forEach(function(a){
+    if(a.closest("#lgSupportPanel"))return;
+    a.addEventListener("click",function(e){
+      var b=$("lgSupportBtn"),p=$("lgSupportPanel");
+      if(b&&p){e.preventDefault();p.style.display="block";p.scrollIntoView&&p.scrollIntoView({behavior:"smooth",block:"center"})}
+    });
+  });
+  document.querySelectorAll(".lg-logo,.brand").forEach(function(el){
+    el.style.cursor="pointer";
+    if(el.tagName!=="A")el.addEventListener("click",function(){location.href="/"});
+  });
+}
+/* verified player game links (games-links.json 2026-12-28); River = claim only */
+var GAME_LINKS={"Juwa":"https://dl.juwa777.com/","Milky Way":"https://milkywayapp.xyz/",
+"Juwa 2.0":"https://m.juwa2.com/","Game Vault":"https://download.gamevault999.com/",
+"Fire Kirin":"http://start.firekirin.xyz:8580/index.html","Orion Stars":"http://start.orionstars.vip:8580/",
+"Panda Master":"http://pandamaster.vip:8888/index.html","Vegas Sweeps":"https://m.lasvegassweeps.com/",
+"Game Room":"https://gameroom777.com/m","VBLink":"https://vblink777.club/"};
+function gameLinks(){
+  document.querySelectorAll("#lgGamesAdv a[data-game]").forEach(function(a){
+    var g=a.getAttribute("data-game"),u=GAME_LINKS[g];
+    if(u){a.href=u;a.target="_blank";a.rel="noopener";
+      a.innerHTML=esc(g)+'<br><span class="lg-ok">Play / Download →</span>'}
+  });
+  document.querySelectorAll(".lg-tbl tr").forEach(function(tr){
+    var td=tr.querySelector("td");if(!td)return;
+    var u=GAME_LINKS[td.textContent.trim()];if(!u)return;
+    var act=tr.querySelector("td:last-child a");
+    if(act){act.href=u;act.target="_blank";act.rel="noopener";act.textContent="Play / Download →"}
+  });
+}
+/* dashboard: real local + backend data, no fake placeholders */
+function dashboardData(){
+  try{
+    var q=JSON.parse(localStorage.getItem("lg_verify_queue")||"[]");
+    var hist=[];var pl=JSON.parse(localStorage.getItem("lg_player")||"null");
+    if(pl&&pl.email)hist=JSON.parse(localStorage.getItem("lg_history_"+pl.email)||"[]");
+    var dep=$("lgDepV"),load=$("lgLoadV");
+    if(q.length&&dep)dep.textContent="$"+q[0].amount+" • "+q[0].ref;
+    if(q.length&&load)load.textContent=q[0].status||"Pending verification";
+    else if(hist.length&&load)load.textContent=hist[0].status||"Loaded";
+  }catch(e){}
+  var tok=localStorage.getItem("lg_token");if(!tok)return;
+  fetch(API+"/me/dashboard",{headers:{Authorization:"Bearer "+tok}})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok)return;
+      localStorage.setItem("lg_me",JSON.stringify(j));
+      var bal=$("lgBalV");
+      if(bal&&(j.balance!=null))bal.textContent="$"+j.balance;
+      if(bal&&j.totals&&j.totals.profit!=null)bal.textContent="$"+j.totals.profit;
+    }).catch(function(){});
+}
+/* backend sync: register/login to API (cross-device), local flow unchanged */
+function apiAuth(kind,email,pass,name,role){
+  if(!email||!pass)return;
+  var path=kind==="register"?"/register":"/login";
+  var body=kind==="register"?{role:role||"player",name:name||"",gmail:email,password:pass,
+    device_fp:localStorage.getItem("lg_device_id")||"",agent_code:localStorage.getItem("lg_agent_code")||""}
+    :{gmail:email,password:pass,device_fp:localStorage.getItem("lg_device_id")||""};
+  fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){return r.json().catch(function(){return{}})}).then(function(j){
+      if(j&&(j.token||j.access_token)){
+        localStorage.setItem("lg_token",j.token||j.access_token);
+        localStorage.setItem("lg_sync","ok");dashboardData();
+      }else localStorage.setItem("lg_sync","pending");
+    }).catch(function(){localStorage.setItem("lg_sync","pending")});
+}
+document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("button"):null;if(!btn)return;
+  var txt=(btn.textContent||"").trim().toLowerCase();
+  var pairs=[["sgmail","spass","pname","register","player"],["lemail","lpass","","login","player"],
+    ["lgMail","lgPass","lgName","register","player"],["agMail","agPass","agName","register","agent"],
+    ["alMail","alPass","","login","agent"]];
+  for(var i=0;i<pairs.length;i++){
+    var em=$(pairs[i][0]),pw=$(pairs[i][1]);
+    if(em&&pw&&em.value&&pw.value&&/create|sign|login|log in|register|join/.test(txt)){
+      apiAuth(pairs[i][3],em.value.trim(),pw.value,pairs[i][2]?($(pairs[i][2])||{}).value:"",pairs[i][4]);
+      break;
+    }
+  }
+},true);
+/* Facebook Login: real OAuth as soon as Meta App ID is set */
+window.lgFbLogin=function(){
+  if(!window.LG_FB_APP_ID){window.lgToast("Facebook login is opening soon. Use Gmail login for now.");return}
+  function go(){
+    window.FB.login(function(r){
+      if(r&&r.authResponse){
+        localStorage.setItem("lg_fb",JSON.stringify({facebook_id:r.authResponse.userID,ts:Date.now()}));
+        window.lgToast("✅ Facebook connected. Finish your account below.");
+      }else window.lgToast("Facebook login cancelled. You can use Gmail login.");
+    },{scope:"public_profile,email"});
+  }
+  if(window.FB)return go();
+  window.fbAsyncInit=function(){window.FB.init({appId:window.LG_FB_APP_ID,cookie:true,xfbml:false,version:"v21.0"});go()};
+  var s=document.createElement("script");s.async=true;s.defer=true;
+  s.src="https://connect.facebook.net/en_US/sdk.js";document.head.appendChild(s);
+};
+function init(){formify();supportInSite();gameLinks();dashboardData()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+setTimeout(init,800);
 })();

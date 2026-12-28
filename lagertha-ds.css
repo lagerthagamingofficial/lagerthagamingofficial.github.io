@@ -58,14 +58,14 @@ label{color:var(--lg-muted)!important}
 
 /* Tables / lists — dense Binance rows */
 .lg-tbl{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-.lg-tbl th{color:var(--lg-muted)!important;font-size:12px;font-weight:500;text-align:left;
+.lg-tbl th{color:var(--lg-muted)!important;font-size:13.5px;font-weight:500;text-align:left;
  border-bottom:1px solid var(--lg-line);padding:10px 12px;background:transparent!important}
 .lg-tbl td{color:var(--lg-text)!important;border-bottom:1px solid var(--lg-bg2);padding:12px;font-size:14px}
 .lg-tbl tr:hover td{background:var(--lg-bg2)}
 .row{border-bottom:1px solid var(--lg-bg2)}
 
 /* Status pills */
-.lg-pill{border-radius:var(--lg-r-sm)!important;font-size:12px;font-weight:600;padding:3px 8px}
+.lg-pill{border-radius:var(--lg-r-sm)!important;font-size:13.5px;font-weight:600;padding:3px 8px}
 .lg-pend{background:rgba(240,185,11,.15)!important;color:var(--lg-yellow)!important}
 .lg-tag{background:rgba(240,185,11,.15)!important;color:var(--lg-accent)!important;border-radius:var(--lg-r-sm)!important}
 
@@ -77,10 +77,19 @@ label{color:var(--lg-muted)!important}
 /* Sidebar + mobile bottom nav — Binance app feel */
 .lg-side{background:var(--lg-bg2)!important;border-right:1px solid var(--lg-line)!important}
 .lg-mnav{background:rgba(11,14,17,.98)!important;border-top:1px solid var(--lg-line)!important}
-.lg-mnav a{color:var(--lg-muted)!important;font-size:11px}
+.lg-mnav a{color:var(--lg-muted)!important;font-size:13px}
 .lg-mnav a.on{color:var(--lg-accent)!important}
 
 /* Footer / misc */
 footer{border-top:1px solid var(--lg-line)!important;color:var(--lg-muted)!important;background:var(--lg-bg)!important}
 ::selection{background:var(--lg-accent);color:var(--lg-on-accent)}
 @media(max-width:640px){body{font-size:15px}.card{border-radius:var(--lg-r)!important}}
+
+/* 19-issue fix 2026-12-28: toast, forms, readable text, table scroll hint */
+.lg-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:200;max-width:min(440px,calc(100vw - 28px));background:#1E2329;color:#EAECEF;border:1px solid #F0B90B;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+.lg-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+form{margin:0}
+input,select,textarea{font-size:16px}
+.lg-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lg-tbl{min-width:520px}
+body{font-size:15px;line-height:1.55}
