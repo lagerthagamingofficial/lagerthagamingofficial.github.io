@@ -167,6 +167,10 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 <label>Confirm password</label><input id="apass2" type="password" autocomplete="new-password" placeholder="Type it again">
 <p class="note">Strong password: 12+ characters, upper + lower case, number and symbol. No default password. Stored only as a salted hash (PBKDF2) — never plain text.</p></div>
 <label>Two-factor code (authenticator app)</label><input id="acode2" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
+<div id="setupCodeBox" style="display:none">
+<label>Lucas one-time setup code</label><input id="asetup" autocomplete="off" autocapitalize="characters" placeholder="LG-XXXX-XXXX-XXXX-XXXX">
+<div class="row"><button class="btn btn2" type="button" onclick="aSetupCode()">Verify Setup Code</button></div>
+<p class="note">Only Lucas has this code. It registers this device once and expires Dec 31, 09:28 AM EST.</p></div>
 <div class="row"><button class="btn" id="aUnlockBtn" onclick="aUnlock()">Unlock Admin</button></div>
 <p class="note" id="asecret"></p><p class="note" id="alockMsg"></p></section>
 <div id="adash" class="hidden"><section class="lg-sec" id="ovw"><h2>📊 Overview</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Cashin Today</div><div class="v">$0</div><div class="s">Final Received only</div></div><div class="lg-stat"><div class="k">Cashout Today</div><div class="v">$0</div><div class="s">Approved only</div></div><div class="lg-stat"><div class="k">Players</div><div class="v">0</div><div class="s">Real data in private system</div></div><div class="lg-stat"><div class="k">Net Profit</div><div class="v">$0</div><div class="s">After points cost</div></div></div></section><section class="lg-sec" id="queue"><h2>📥 Request Queue</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Reference</th><th>Type</th><th>Player</th><th>Game</th><th>Amount</th><th>Status</th></tr><tr><td>—</td><td>Claim / Deposit / Cashout</td><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">Queue in private system</span></td></tr></table></div><p class="lg-note">Real queue, loads, and payouts run through the private Muse system/Signal — no real player data is on this public page.</p></section><section class="lg-sec" id="aplr"><h2>🧑 Players</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Player</th><th>Game</th><th>Deposit</th><th>Cashout</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>$0</td><td>$0</td><td><span class="lg-pill lg-off">Private</span></td></tr></table></div></section><section class="lg-sec" id="cash"><h2>💰 Cashin / Cashout</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Date</th><th>Type</th><th>Amount</th><th>Final Received</th><th>Handled By</th></tr><tr><td>—</td><td>—</td><td>$0</td><td>—</td><td>—</td></tr></table></div></section><section class="lg-sec" id="profit"><h2>📈 Profit Split</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Lucas Side</div><div class="v">40%</div><div class="s">From net profit</div></div><div class="lg-stat"><div class="k">Brothers</div><div class="v">30%</div><div class="s">Total</div></div><div class="lg-stat"><div class="k">Agent</div><div class="v">30%</div><div class="s">Referral</div></div><div class="lg-stat"><div class="k">Target</div><div class="v">$5,000</div><div class="s">Total system net</div></div></div></section><section class="lg-sec" id="agents"><h2>🤝 Agent Approvals</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Agent</th><th>Gmail</th><th>Reference</th><th>Status</th></tr><tr><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">Signup requests arrive in the form/Sheet</span></td></tr></table></div></section><section class="lg-sec" id="settings"><h2>⚙️ Settings</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Setting</th><th>Value</th><th>Note</th></tr><tr><td>Min Deposit</td><td>$5</td><td>Locked</td></tr><tr><td>Signup / Regular Bonus</td><td>100% / 20%</td><td>Terms apply</td></tr><tr><td>Free Play</td><td>$3 → 50 pts → $10</td><td>Once per 24h</td></tr><tr><td>Referral</td><td>30%</td><td>After Final Received + verification</td></tr><tr><td>Cashout Rule</td><td>5x deposit amount / max $500 • 3x deposit amount / max $1,000</td><td>Based on deposit size</td></tr></table></div></section>
@@ -208,12 +212,29 @@ async function fail(ev){const st=lockState();st.fails++;const m=lockMinutes(st.f
  if(m)st.until=Date.now()+m*60000;localStorage.setItem('lg_admin_lock',JSON.stringify(st));audit(ev+' (fail '+st.fails+')');
  alockMsg.innerText=m?('🔒 Locked for '+m+' minute(s) after '+st.fails+' wrong tries.'):'Wrong details. '+(3-st.fails>0?(3-st.fails)+' tries before lockout.':'')}
 function strongPw(p){return p.length>=12&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9]/.test(p)}
+const LG_SETUP_HASH='kY9gz9yT0CB5Ppw4Bom+6gDIib0YVrNCVVv2GyLj1r4=';const LG_SETUP_EXP=1798727287993;
+let setupOk=false,setupSecret=null;
+async function aSetupCode(){const st=lockState();
+ if(st.until>Date.now()){alockMsg.innerText='🔒 Locked. Try again at '+new Date(st.until).toLocaleTimeString();return}
+ if(Date.now()>LG_SETUP_EXP){amsg.innerHTML='🔒 <b>Setup code expired.</b> Ask Muse for a new one.';return}
+ if(localStorage.getItem('lg_admin_setup_used')===LG_SETUP_HASH){amsg.innerHTML='🔒 <b>This setup code was already used on this device.</b>';return}
+ const v=document.getElementById('asetup').value.trim().toUpperCase();
+ if(await sha('lg-admin-setup-'+v)!==LG_SETUP_HASH)return fail('wrong setup code');
+ setupOk=true;setupSecret=genSecret();
+ [aemail,aphone,apass,apass2,acode2].forEach(e=>e.disabled=false);
+ var b=document.getElementById('aUnlockBtn');if(b){b.disabled=false;b.innerText='Register This Device'}
+ document.getElementById('asetup').disabled=true;setupBox.style.display='block';
+ apwLabel.innerText='Create strong admin password';
+ amsg.innerHTML='✅ <b>Code verified.</b> Now fill Gmail, phone, create a strong password twice, add the authenticator secret below in your authenticator app, enter its 6-digit code, then tap Register This Device.';
+ asecret.innerHTML='🔑 Authenticator secret (add in Google Authenticator / Authy):<br><b style="word-break:break-all">'+setupSecret+'</b><br><a href="otpauth://totp/Lagertha%20Admin?secret='+setupSecret+'&issuer=Lagertha%20Gaming">Tap to add in authenticator app</a>';
+ audit('setup code verified')}
 let cfg=JSON.parse(localStorage.getItem('lg_admin_cfg')||'null');
 let pending=JSON.parse(sessionStorage.getItem('lg_admin_pending')||'null');
 function aInit(){const st=lockState();
  sessionStorage.removeItem('lg_admin_pending');pending=null;setupBox.style.display='none';
- if(!cfg){amsg.innerHTML='🔒 <b>Lucas approval required — contact Lucas.</b><br>This device is not registered. New admin setup is disabled.';
+ if(!cfg){amsg.innerHTML='🔒 <b>Lucas approval required.</b><br>This device is not registered. Lucas: enter your one-time setup code below to register this device. No code = no setup.';
   [aemail,aphone,apass,acode2].forEach(e=>e.disabled=true);var b=document.getElementById('aUnlockBtn');if(b)b.disabled=true;
+  var sc=document.getElementById('setupCodeBox');if(sc)sc.style.display='block';
   sessionStorage.removeItem('lg_admin_open');return}
  if(!cfg.salt){setupBox.style.display='block';apwLabel.innerText='Old PIN';
   amsg.innerText='Security upgrade: enter Gmail + old PIN + authenticator code, and set a new strong password in Confirm field (12+ chars).'}
@@ -230,7 +251,16 @@ async function aUnlock(){const st=lockState();
  if(!email.endsWith('@gmail.com'))return lgToast('Enter your registered Gmail');
  const phone=aphone.value.replace(/[^0-9+]/g,'');
  if(!/^\+?[0-9]{10,15}$/.test(phone))return lgToast('Enter your registered phone number');
- if(!cfg){amsg.innerHTML='🔒 <b>Lucas approval required — contact Lucas.</b>';return}
+ if(!cfg){if(!setupOk||!setupSecret){amsg.innerHTML='🔒 <b>Lucas approval required.</b> Enter the one-time setup code first.';return}
+  if(!strongPw(pw))return lgToast('Create a strong password: 12+ chars, upper + lower + number + symbol');
+  if(pw!==apass2.value)return lgToast('Passwords do not match. Type the same password twice.');
+  if(!await totpOk(setupSecret,code))return fail('setup wrong 2fa');
+  const nh=await pwHash(pw);
+  cfg={email,salt:nh.salt,hash:nh.hash,secret:setupSecret,device:await deviceId(),phoneHash:await sha('lg-admin-phone-'+phone)};
+  localStorage.setItem('lg_admin_cfg',JSON.stringify(cfg));
+  localStorage.setItem('lg_admin_setup_used',LG_SETUP_HASH);
+  localStorage.removeItem('lg_admin_lock');asecret.innerHTML='';setupSecret=null;
+  audit('device registered with one-time setup code');return openDash()}
  if(cfg&&!cfg.salt){ // migrate old PIN cfg
   const oldHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lagertha-admin-'+pw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
   if(email!==cfg.email||oldHash!==cfg.pin)return fail('migration wrong gmail/pin');
