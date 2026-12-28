@@ -127,3 +127,8 @@ label{display:block;font-weight:600;color:var(--lg-text)!important;margin:10px 0
  .lg-tbl{min-width:0} table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;
  animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Hero CTA: clean equal grid (Lucas 2026-12-28) */
+.cta{display:grid!important;grid-template-columns:1fr 1fr;gap:14px;justify-content:center;max-width:640px;margin:0 auto 14px}
+.cta .btn{display:flex!important;align-items:center;justify-content:center;text-align:center;width:100%;min-height:64px;padding:16px 12px!important;font-size:18px;box-sizing:border-box}
+@media(max-width:480px){.cta{grid-template-columns:1fr 1fr;gap:10px}.cta .btn{font-size:16px;min-height:60px;padding:14px 8px!important}}
