@@ -294,6 +294,18 @@ document.getElementById('soundToggle').addEventListener('click',function(){
 });
 </script>
 <!-- LG-PLATFORM-V3 -->
+<style id="lg-bigform">/* big easy form - Lucas 2026-12-28 */
+#lg-accounts{padding:28px!important}
+#lg-accounts h2{font-size:clamp(26px,4vw,38px)!important}
+#lg-accounts .note{font-size:17px!important;line-height:1.55}
+#lg-accounts label{display:block!important;font-size:18px!important;font-weight:900!important;margin:20px 0 8px!important}
+#lg-accounts input,#lg-accounts select{display:block!important;width:100%!important;box-sizing:border-box!important;min-height:64px!important;padding:18px 20px!important;font-size:19px!important;border-radius:16px!important}
+#lg-accounts input::placeholder{font-size:19px}
+#lg-accounts .row{display:flex!important;gap:16px!important;flex-wrap:wrap;margin-top:26px}
+#lg-accounts .row .btn{flex:1 1 260px!important;min-height:68px!important;padding:20px 24px!important;font-size:20px!important;font-weight:900!important;border-radius:16px!important}
+@media(max-width:640px){#lg-accounts{padding:20px!important}#lg-accounts .row .btn{flex:1 1 100%!important}}
+</style>
+
 <section class="card lg-sec" id="lg-accounts"><h2>👤 Create Account / 🔑 Single Login</h2>
 <p class="note">Create your account from the main website — Player or Agent. <b>One device/IP = one Gmail account only.</b> Your dashboard opens automatically after login.</p>
 <label>Account type</label><select id="lgRole"><option value="player">👤 Player Account</option><option value="agent">🤝 Agent Account</option></select>
