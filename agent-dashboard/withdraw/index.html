@@ -229,7 +229,7 @@ else alert('Wrong PIN')}
 function invite(){const c=(acode.value||'agent').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');alink.value=location.origin+'/player-portal/?ref='+c}
 function calc(){const a=+cdep.value||0;cout.innerText=a?'Your 30% commission: $'+(a*0.3).toFixed(2):''}
 </script>
-<button id="installBtn" class="btn" style="position:fixed;left:16px;bottom:76px;z-index:30;display:none">📱 Install Lagertha Agent App</button>
+<button id="installBtn" class="btn" style="position:fixed;left:16px;bottom:76px;z-index:90;display:none;max-width:min(220px,calc(100vw - 32px));white-space:normal;line-height:1.25;text-align:center;box-sizing:border-box">📱 Install Lagertha Agent App</button>
 <div id="installHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;color:#14201a;max-width:420px;width:100%;border-radius:20px;padding:24px">
 <h2 style="margin:0 0 10px">Install Lagertha Agent</h2>
 <p><b>Android (Chrome):</b> tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b>.</p>
@@ -251,7 +251,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('/agent-dashboa
 .fish2{animation:swim2 28s linear infinite}
 button,.btn{animation:glowbtn 2.2s ease-in-out infinite;border-radius:999px!important}
 button:hover,.btn:hover{transform:scale(1.05)}
-#soundToggle{position:fixed;left:16px;bottom:16px;z-index:60;padding:12px 18px}
+#soundToggle{position:fixed;left:16px;bottom:16px;z-index:90;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 18px}
 </style>
 
 
