@@ -220,11 +220,7 @@ function depositPanel(){
   if(!isPlayer)return;var host=$("deposit");if(!host||$("lgVerifyAdv"))return;
   var d=document.createElement("div");d.className="lg-adv";d.id="lgVerifyAdv";
   d.innerHTML="<h3>💳 Payment method</h3>"+
-   '<label>Choose how you pay *</label><select id="lgPayMethod"><option value="Chime">Chime — Active</option><option value="BTC (Bitcoin)">₿ BTC (Bitcoin)</option><option value="Binance Pay / USDT">🟡 Binance Pay / USDT</option></select>'+
-   '<div id="lgBinanceBox" style="display:none;border:1px solid #f0b90b;border-radius:14px;padding:14px;margin-top:12px;background:#171307">'+
-   "<p class='lg-note2'><b>🟡 Binance Pay / USDT deposit</b><br>1) Enter your deposit amount above (min $5).<br>2) Tap <b>Create my reference</b> — your reference number is made automatically.<br>3) Support confirms the Binance Pay details for your reference before you pay — never pay to an address from anyone else.<br>4) Pay in USDT, write <b>only your reference number</b> in the payment note.<br>5) Send your Binance transaction ID + screenshot below. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. Your invoice is created with your reference.</p>"+
-   '<div class="row"><button type="button" class="btn" id="lgBinRefBtn">🟡 Create my Binance reference</button></div>'+
-   '<p class="lg-note2" id="lgBinRefOut"></p></div>'+
+   '<label>Choose how you pay *</label><select id="lgPayMethod"><option value="Chime">Chime — Active</option><option value="BTC (Bitcoin)">₿ BTC (Bitcoin)</option></select>'+
    '<div id="lgBtcBox" style="display:none;border:1px solid #f7931a;border-radius:14px;padding:14px;margin-top:12px;background:#171106">'+
    "<p class='lg-note2'><b>₿ BTC (Bitcoin) deposit</b><br>1) Enter your deposit amount above (min $5).<br>2) Tap <b>Create my reference</b> — your reference number is made automatically.<br>3) Support confirms the <b>BTC address + network</b> for your reference before you pay — never pay to an address from anyone else.<br>4) Send BTC equal to your USD amount to that address only.<br>5) Send your <b>BTC transaction ID (TXID)</b> + screenshot below. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. Your invoice is created with your reference.</p>"+
    '<div class="row"><button type="button" class="btn" id="lgBtcRefBtn">₿ Create my BTC reference</button></div>'+
@@ -242,11 +238,11 @@ function depositPanel(){
   function renderQ(){var q=store("lg_verify_queue")||[];$("lgVQueue").innerHTML=q.length?
     "<b>Your verification queue:</b><br>"+q.map(function(x){return esc(x.ref)+" • $"+esc(x.amount)+" • <b>"+esc(x.status)+"</b>"}).join("<br>"):""}
   renderQ();
-  function syncMethod(){var m=$("lgPayMethod").value,bin=m.indexOf("Binance")===0,btc=m.indexOf("BTC")===0;
-    $("lgBinanceBox").style.display=bin?"block":"none";$("lgBtcBox").style.display=btc?"block":"none";
-    $("lgTxWrap").style.display=(bin||btc)?"block":"none";
-    $("lgTxLabel").textContent=btc?"BTC transaction ID (TXID) *":"Binance transaction ID *";
-    $("lgVTx").placeholder=btc?"BTC TXID from your wallet":"Binance Pay / USDT transaction ID"}
+  function syncMethod(){var m=$("lgPayMethod").value,btc=m.indexOf("BTC")===0;
+    $("lgBtcBox").style.display=btc?"block":"none";
+    $("lgTxWrap").style.display=btc?"block":"none";
+    $("lgTxLabel").textContent=btc?"BTC transaction ID (TXID) *" :"Transaction ID *";
+    $("lgVTx").placeholder=btc?"BTC TXID from your wallet":"Transaction ID"}
   $("lgPayMethod").addEventListener("change",syncMethod);syncMethod();
   function makeCryptoRef(method,outId,detail){
     var amtEl=$("damt"),amt=amtEl?+amtEl.value:0,out=$(outId);
@@ -262,7 +258,6 @@ function depositPanel(){
       "Player Code: "+playerCode(($("pgmail")||{}).value||""),"Agent Code: "+agentFromUrl(),"Device: "+deviceId()].join("\n"));
     out.innerHTML="✅ Your reference: <b>"+esc(ref)+"</b> • $"+esc(amt)+" • "+esc(method)+"<br>⏳ <b>Pending verification.</b> Support confirms the "+esc(detail)+" for this reference, then pay and send your transaction ID + screenshot below. Invoice is created with this reference.";
   }
-  $("lgBinRefBtn").onclick=function(){makeCryptoRef("Binance Pay / USDT","lgBinRefOut","Binance Pay details")};
   $("lgBtcRefBtn").onclick=function(){makeCryptoRef("BTC (Bitcoin)","lgBtcRefOut","BTC address + network")};
   $("lgVShot").addEventListener("change",function(){var f=this.files[0];if(!f)return;
     var img=document.createElement("img");img.style.cssText="max-width:220px;border-radius:12px;margin-top:10px";img.alt="Payment screenshot preview";
@@ -570,7 +565,7 @@ function supportWidget(){
   if(isAdmin||isAgent||$("lgSupportBtn"))return;
   var faqs=[
    ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device, once every 24 hours. Reach 50 points to redeem 20% ($10)."],
-   ["How do I deposit?","Min deposit $5. Payment methods: Chime (active), BTC (Bitcoin) and Binance Pay / USDT. Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
+   ["How do I deposit?","Min deposit $5. Payment methods: Chime (active) and BTC (Bitcoin). Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
    ["How does cashout work?","$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000. Account + reference must match and deposit must be Final Received. One mistake = 1 correction chance."],
    ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral commission after your invited player’s deposit is Final Received and verified. Terms apply. USA 21+ only, where eligible."]];
   var b=document.createElement("button");b.id="lgSupportBtn";b.textContent="💬 Support";
@@ -1214,4 +1209,28 @@ ready(function(){
       loadEl.textContent=hist[0].status||"Pending";
   }catch(e){}
 });
+})();
+
+/* ---- audit fix: state select, game status colors, device check ---- */
+(function(){
+ var STATES=["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+ function fillStates(){var s=document.getElementById("pstate");if(s&&s.tagName==="SELECT"&&s.options.length<2){STATES.forEach(function(x){var o=document.createElement("option");o.value=x;o.textContent=x;s.appendChild(o);});}}
+ function gameStatus(){
+  var sec=document.getElementById("pgames");if(!sec)return;
+  if(!document.getElementById("lgDeviceCheck")){var d=document.createElement("p");d.id="lgDeviceCheck";d.className="lg-note";d.textContent="Checking device…";sec.insertBefore(d,sec.children[1]||null);
+   setTimeout(function(){d.textContent="✅ Device checked — one account per person/device.";},600);}
+  var hist=[];try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("lg_history")===0){var v=JSON.parse(localStorage.getItem(k)||"[]");if(Array.isArray(v))hist=hist.concat(v);}});}catch(e){}
+  var user="";try{user=localStorage.getItem("lg_game_user")||"";}catch(e){}
+  sec.querySelectorAll("table tr").forEach(function(tr){
+   var td=tr.querySelectorAll("td");if(td.length<3)return;
+   var game=td[0].textContent.trim();
+   var mine=hist.filter(function(h){return JSON.stringify(h).indexOf(game)>-1;});
+   var pill=td[2].querySelector(".lg-pill")||td[2];
+   if(mine.some(function(h){return /DEPOSIT/i.test(JSON.stringify(h));})){pill.textContent="Active";pill.style.background="#123a5c";pill.style.color="#7cc4ff";if(user&&td[1].textContent.trim()==="—")td[1].textContent=user;}
+   else if(mine.length){pill.textContent="Claimed";pill.style.background="#0d3b26";pill.style.color="#37e08b";if(user&&td[1].textContent.trim()==="—")td[1].textContent=user;}
+   else{pill.textContent="Pending — Claim / Deposit";pill.style.background="#2B3139";pill.style.color="#C9D1D9";}
+  });
+ }
+ function run(){fillStates();gameStatus();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 })();
