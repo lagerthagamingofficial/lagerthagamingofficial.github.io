@@ -272,3 +272,76 @@ function supportWidget(){
 }
 supportWidget();
 })();
+
+/* Lagertha invoice dashboard (Lucas 2026-12-28): harek free play/deposit
+   invoice player dashboard/history ma dekhinxa, design 8 logo PNG download. */
+(function(){
+"use strict";
+if(location.pathname.indexOf("/player-portal/")!==0)return;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function terms(h){
+  var amt=parseFloat(h.amount)||0, free=/free/i.test(h.type||"");
+  if(free)return{kind:"FREE PLAY LOADED",amt:3,bonusLabel:"Free Play Bonus",bonus:3,total:3,cmin:"50 points",cmax:10,
+    rules:["Reach 50 points to redeem $10 (20%)","Maximum counted points: 50","Next free play unlocks after 24 hours"]};
+  var signup=/signup|100/.test((h.bonus_type||"").toLowerCase());
+  var bonus=signup?amt:amt*0.20;
+  return{kind:"DEPOSIT INVOICE",amt:amt,bonusLabel:signup?"Signup Bonus 100%":"Regular Bonus 20%",bonus:bonus,
+    total:amt+bonus,cmin:amt>=51?"$"+(amt*3)+" (3x deposit)":"$"+(amt*5)+" (5x deposit)",cmax:amt>=51?1000:500,
+    rules:["Points load only after Final Received confirmation"]};
+}
+function history(){
+  try{var s=JSON.parse(localStorage.getItem("lg_player")||"null");
+    if(s&&s.email)return JSON.parse(localStorage.getItem("lg_history_"+s.email)||"[]");}catch(e){}
+  return[];
+}
+window.lgDownloadInvoice=function(i){
+  var h=history()[i]; if(!h)return; var t=terms(h);
+  var c=document.createElement("canvas");c.width=900;
+  var rows=[["PLAYER USERNAME",localStorage.getItem("lg_game_user")||"-"],["PASSWORD","********  (sent securely)"],
+    ["GAME",h.game||"-"],["AMOUNT","$"+t.amt.toFixed(2)],[t.bonusLabel.toUpperCase(),"$"+t.bonus.toFixed(2)],
+    ["TOTAL LOADED","$"+t.total.toFixed(2)],["CASHOUT MINIMUM",t.cmin],["CASHOUT MAXIMUM","$"+t.cmax.toFixed(2)],
+    ["REFERENCE",h.ref||"-"],["DATE / TIME",(h.at||"").slice(0,16).replace("T"," ")],["STATUS",h.status||"PENDING"]];
+  c.height=640+rows.length*92+260;
+  var x=c.getContext("2d");x.fillStyle="#07070d";x.fillRect(0,0,c.width,c.height);
+  function center(txt,y,sz,col,bold){x.font=(bold?"bold ":"")+sz+"px Arial";x.fillStyle=col;x.textAlign="center";x.fillText(txt,450,y);return y+sz+18}
+  function draw(logo){
+    var y=55;
+    if(logo){x.drawImage(logo,355,y,190,190);y+=215}
+    y=center("LAGERTHA GAMING",y+40,42,"#c4cdeb",true);
+    y=center("$"+t.total.toFixed(2),y+110,118,"#ffffff",true);
+    y=center(t.kind,y+45,34,"#ff7a18",true);y+=35;
+    x.strokeStyle="#343a5c";x.beginPath();x.moveTo(120,y);x.lineTo(780,y);x.stroke();y+=55;
+    x.textAlign="left";
+    rows.forEach(function(r){x.font="bold 24px Arial";x.fillStyle="#9aa3c7";x.fillText(r[0],120,y);
+      x.font="bold 32px Arial";x.fillStyle=(r[0]==="STATUS"||r[0]==="TOTAL LOADED"||r[0]==="CASHOUT MAXIMUM")?"#ff7a18":"#ffffff";
+      x.fillText(String(r[1]),120,y+42);y+=92});
+    y+=20;t.rules.concat(["21+ only. Play responsibly."]).forEach(function(r){y=center(r,y+25,25,"#9aa3c7",false)});
+    center("Support: support@lagerthagaming.cv  |  lagerthagaming.cv",y+35,26,"#ffffff",true);
+    var a=document.createElement("a");a.download="lagertha-invoice-"+(h.ref||"invoice")+".png";
+    a.href=c.toDataURL("image/png");a.click();
+  }
+  var img=new Image();img.onload=function(){draw(img)};img.onerror=function(){draw(null)};img.src="/logo.png";
+};
+function render(){
+  var hist=history();
+  var host=document.getElementById("lgInvoices");
+  if(!host){
+    host=document.createElement("section");host.className="lg-sec card";host.id="lgInvoices";
+    var anchor=document.getElementById("phist")||document.getElementById("pdash");
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(host,anchor.nextSibling);
+    else{var m=document.querySelector("main");if(!m)return;m.appendChild(host)}
+  }
+  var html="<h2>🧾 My Invoices</h2>";
+  if(!hist.length)html+='<p class="note">No invoice yet. Claim $3 free play or deposit — invoice appears here for download.</p>';
+  hist.forEach(function(h,i){var t=terms(h);
+    html+='<div style="border:1px solid #343a5c;border-radius:16px;padding:16px;margin:12px 0;background:#0a0d22">'
+      +"<b>"+esc(h.type||"")+" — $"+t.total.toFixed(2)+"</b> · "+esc(h.game||"")+"<br>"
+      +"Deposit/Amount: $"+t.amt.toFixed(2)+" · "+esc(t.bonusLabel)+": $"+t.bonus.toFixed(2)
+      +" · Cashout max: $"+t.cmax.toFixed(2)+"<br>Reference: <b>"+esc(h.ref||"-")+"</b> · "
+      +esc((h.at||"").slice(0,10))+" · "+esc(h.status||"Pending")+"<br>"
+      +'<button class="btn" style="margin-top:10px" onclick="lgDownloadInvoice('+i+')">⬇️ Download Invoice</button></div>';
+  });
+  if(host.innerHTML!==html)host.innerHTML=html;
+}
+render();setInterval(render,3000);
+})();
