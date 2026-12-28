@@ -77,7 +77,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e8c15a;outline-offset
 .lg-side nav a{transition:all .18s ease}.lg-side nav a:hover{transform:translateX(3px)}
 table.lg-tbl tr{transition:background .15s ease}table.lg-tbl tr:hover{background:rgba(232,193,90,.06)}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#6b5518;border-radius:99px}::-webkit-scrollbar-track{background:#0b0b0b}
-</style><link rel="manifest" href="/admin-portal/manifest.json"><meta name="theme-color" content="#070b1d"><link rel="icon" href="/admin-portal/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/admin-portal/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+</style><link rel="manifest" href="/admin-portal/manifest.json"><meta name="theme-color" content="#0B0E11"><link rel="icon" href="/admin-portal/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/admin-portal/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LG Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <style id="babal-theme">
 @keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 body{background:radial-gradient(circle at 50% -10%,rgba(245,197,66,.28),transparent 55%),radial-gradient(circle at 10% 30%,rgba(16,185,129,.22),transparent 40%),#050505!important}
@@ -153,8 +153,8 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 ::selection{background:rgba(139,92,255,.5)}
 @media(max-width:860px){.lg-stat .v{font-size:24px}.card{border-radius:16px!important}}
 /*LG-FIGMA-V3-END*/
-</style></head>
-<body><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
+</style><link rel="stylesheet" href="/lagertha-ds.css?v=1"></head>
+<body class="lg-app-admin"><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/admin-portal/">Admin Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
 <nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/admin-portal/">👑 Admin</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><main class="wrap"><aside class="lg-side" id="lgSide"><div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Private Console • Owner Only</div><nav><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Request Queue</a><a class="" href="#aplr">🧑 Players</a><a class="" href="#cash">💰 Cashin / Cashout</a><a class="" href="#profit">📈 Profit</a><a class="" href="#agents">🤝 Agents</a><a class="" href="#settings">⚙️ Settings</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><div class="lg-age">USA 21+ ONLY</div></aside><div class="lg-top"><button class="lg-burger" onclick="document.getElementById('lgSide').classList.toggle('open')">☰</button><b>Admin Dashboard</b><span class="lg-clock" id="lgClock"></span></div><nav class="lg-mnav"><a class="on" href="#ovw">🏠 Overview</a><a class="" href="#queue">📥 Queue</a><a class="" href="#cash">💰 Cash</a><a class="" href="#profit">📈 Profit</a><a class="" href="#settings">⚙️ Settings</a></nav><script>setInterval(()=>{var e=document.getElementById("lgClock");if(e)e.textContent=new Date().toLocaleString([],{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"})},1000);document.querySelectorAll(".lg-side nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".lg-side nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");document.getElementById("lgSide").classList.remove("open")})</script>
@@ -332,7 +332,7 @@ async function lgCtl(id,status){var key=lgAdminKey.value.trim();
 if(!key||id==='sample'){lgMsg.textContent='⏳ This is a sample row — live control will work after the VPS API connection and admin key. Action: '+status;return}
 try{var r=await lgApi('/admin/status',{account_id:id,status:status},{'X-Admin-Key':key});
 lgMsg.textContent=r.ok?'✅ Status updated: '+status:'⚠️ '+r.error;if(r.ok)lgAdminLoad()}
-catch(e){lgMsg.textContent='⚠️ API connect bhayena.'}}
+catch(e){lgMsg.textContent='⚠️ API connection failed.'}}
 async function lgAdminLoad(){var key=lgAdminKey.value.trim();
 if(!key){lgMsg.textContent='⚠️ Please enter the admin key.';return}
 try{var d=await (await fetch(LG_API+'/admin/overview',{headers:{'X-Admin-Key':key}})).json();

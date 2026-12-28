@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lagertha Gaming | Lagertha Gaming</title>
+<title>Lagertha Gaming — Premium Gaming Platform</title>
 <meta name="description" content="Lagertha Gaming at lagerthagaming.cv — Premium Gaming Platform. $3 free play, 100% signup, 20% regular, 11 games. USA 21+ only, where eligible. Support: support@lagerthagaming.cv"><meta property="og:type" content="website"><meta property="og:site_name" content="Lagertha Gaming"><meta property="og:title" content="Lagertha Gaming — Premium Gaming Platform"><meta property="og:description" content="Lagertha Gaming Premium Gaming Platform — $3 free play, 100% signup, 20% regular, 11 games. USA 21+ only, where eligible."><meta property="og:url" content="https://lagerthagaming.cv/"><meta property="og:image" content="https://graph.facebook.com/legerthagaming/picture?width=1200&height=630"><meta property="og:image:secure_url" content="https://graph.facebook.com/legerthagaming/picture?width=1200&height=630"><meta property="og:image:alt" content="Lagertha Gaming logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Lagertha Gaming — Premium Gaming Platform"><meta name="twitter:description" content="Lagertha Gaming Premium Gaming Platform — $3 free play, 100% signup, 20% regular, 11 games. USA 21+ only, where eligible."><meta name="twitter:image" content="https://graph.facebook.com/legerthagaming/picture?width=1200&height=630"><link rel="icon" href="https://lagerthagaming.cv/icon.svg">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050505;color:#fff;font-family:Inter,Arial,sans-serif}
@@ -99,7 +99,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e8c15a;outline-offset
 .lg-side nav a{transition:all .18s ease}.lg-side nav a:hover{transform:translateX(3px)}
 table.lg-tbl tr{transition:background .15s ease}table.lg-tbl tr:hover{background:rgba(232,193,90,.06)}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#6b5518;border-radius:99px}::-webkit-scrollbar-track{background:#0b0b0b}
-</style><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#070b1d"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lagertha"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+</style><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0B0E11"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lagertha"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 
 </style><style>
 /*LG-FIGMA-V3*/
@@ -166,7 +166,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 ::selection{background:rgba(139,92,255,.5)}
 @media(max-width:860px){.lg-stat .v{font-size:24px}.card{border-radius:16px!important}}
 /*LG-FIGMA-V3-END*/
-</style></head><body>
+</style><link rel="stylesheet" href="/lagertha-ds.css?v=1"></head><body class="lg-app-main">
 <div id="gate"><div class="gatebox"><img class="logo-img" width="100" alt="Lagertha Gaming"><h2>Are you 21+?</h2><p>Lagertha Gaming is for USA adults 21+ only, where eligible. Terms apply.</p><button class="btn" onclick="document.getElementById('gate').remove()">Yes, I am 21+</button></div></div>
 <div class="ticker"><span>🎁 $3 FREE PLAY • 100% SIGNUP BONUS • 20% REGULAR BONUS • 11 GAMES • lagerthagaming.cv • USA 21+ • 🎁 $3 FREE PLAY • 100% SIGNUP BONUS • 20% REGULAR BONUS • 11 GAMES • lagerthagaming.cv • USA 21+ •&nbsp;</span></div>
 <header><div class="wrap nav"><a class="brand" href="#"><img class="logo-img" alt="">LAGERTHA <span class="gold">GAMING</span></a>
@@ -345,7 +345,7 @@ async function lgLogin(){var mail=lgMail.value.trim().toLowerCase(),pass=lgPass.
 if(!/^[^@\s]+@gmail\.com$/.test(mail)||!pass){lgMsg.textContent='⚠️ Please enter your Gmail and password.';return}
 try{var r=await lgApi('/login',{gmail:mail,password:pass,device_fp:await lgFp()});
 if(r.ok){localStorage.setItem('lg_token',r.token);location.href=r.dashboard}
-else lgMsg.textContent='⚠️ Login bhayena: '+r.error}
+else lgMsg.textContent='⚠️ Login failed: '+r.error}
 catch(e){var role=lgRole.value;
 lgMsg.innerHTML='⏳ The login system is being connected — for now, continue from your portal:<br><a class="btn" href="/player-portal/">👤 Player Dashboard</a> <a class="btn btn2" href="/agent-dashboard/">🤝 Agent Dashboard</a>'}}
 </script>

@@ -1,0 +1,86 @@
+/* Lagertha Design System v1 — Binance-style layout, casino theme.
+   One system, three separate apps: Player (gold) / Agent (green) / Admin (red).
+   Tokens */
+:root{
+ --lg-bg:#0B0E11; --lg-bg2:#12161C; --lg-card:#1E2329; --lg-card2:#2B3139;
+ --lg-line:#2B3139; --lg-text:#EAECEF; --lg-muted:#848E9C;
+ --lg-yellow:#F0B90B; --lg-green:#0ECB81; --lg-red:#F6465D;
+ --lg-accent:#F0B90B; --lg-on-accent:#0B0E11;
+ --lg-r:8px; --lg-r-sm:4px;
+ --lg-font:"Binance Plex",Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+body.lg-app-agent{--lg-accent:#0ECB81}
+body.lg-app-admin{--lg-accent:#F6465D;--lg-on-accent:#fff}
+body.lg-app-player,body.lg-app-main{--lg-accent:#F0B90B}
+
+/* Base — kill light theme, Binance dark everywhere */
+html{background:var(--lg-bg)!important}
+body,body.lg-light{background:var(--lg-bg)!important;color:var(--lg-text)!important;
+ font-family:var(--lg-font)!important;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--lg-text)} .gold{color:var(--lg-accent)!important}
+h1,h2,h3{color:var(--lg-text)!important;letter-spacing:-.01em}
+.sub,.note,.lg-note,p{color:var(--lg-muted)}
+b,strong{color:var(--lg-text)}
+
+/* Top bar / ticker — Binance header */
+header,.lg-top{background:rgba(11,14,17,.97)!important;border-bottom:1px solid var(--lg-line)!important;backdrop-filter:none!important}
+.ticker{background:var(--lg-bg2)!important;color:var(--lg-accent)!important;border-bottom:1px solid var(--lg-line);
+ font-size:13px;font-weight:600;letter-spacing:.02em}
+.links a,.lg-side a{color:var(--lg-muted)!important;font-size:14px;font-weight:500}
+.links a:hover,.lg-side a:hover,.lg-side a.on{color:var(--lg-accent)!important}
+
+/* Cards / panels — flat Binance surfaces, casino gold edge on hover */
+.card,.lg-stat,.promo,.game{background:var(--lg-card)!important;border:1px solid var(--lg-line)!important;
+ border-radius:var(--lg-r)!important;box-shadow:none!important;color:var(--lg-text)!important}
+.card:hover,.game:hover{border-color:var(--lg-accent)!important}
+.stats b,.promo b,.lg-stat .v{color:var(--lg-accent)!important;font-variant-numeric:tabular-nums}
+.lg-stat .k,.lg-stat .s{color:var(--lg-muted)!important}
+
+/* Buttons — Binance yellow primary, flat, 4px radius */
+.btn{background:var(--lg-accent)!important;color:var(--lg-on-accent)!important;border:0!important;
+ border-radius:var(--lg-r-sm)!important;box-shadow:none!important;font-weight:600!important}
+.btn:hover{filter:brightness(1.08)}
+.btn2{background:var(--lg-card2)!important;color:var(--lg-text)!important;border:0!important}
+.btn2:hover{color:var(--lg-accent)!important;filter:none}
+.pill{background:var(--lg-card)!important;border:1px solid var(--lg-line)!important;color:var(--lg-muted)!important;border-radius:999px!important}
+.pill.on{background:var(--lg-accent)!important;color:var(--lg-on-accent)!important;border-color:var(--lg-accent)!important}
+
+/* Inputs — Binance form fields, big tap targets kept */
+input,select,textarea{background:var(--lg-bg2)!important;color:var(--lg-text)!important;
+ border:1px solid var(--lg-line)!important;border-radius:var(--lg-r-sm)!important;font-family:var(--lg-font)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--lg-accent)!important;outline:none!important}
+input::placeholder,textarea::placeholder{color:var(--lg-muted)!important}
+label{color:var(--lg-muted)!important}
+.search{border-radius:var(--lg-r-sm)!important;background:var(--lg-bg2)!important;border-color:var(--lg-line)!important;color:var(--lg-text)!important}
+.lg-invalid{border-color:var(--lg-red)!important}
+.req-star,.lg-err{color:var(--lg-red)!important}
+.lg-ok{color:var(--lg-green)!important}
+
+/* Tables / lists — dense Binance rows */
+.lg-tbl{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.lg-tbl th{color:var(--lg-muted)!important;font-size:12px;font-weight:500;text-align:left;
+ border-bottom:1px solid var(--lg-line);padding:10px 12px;background:transparent!important}
+.lg-tbl td{color:var(--lg-text)!important;border-bottom:1px solid var(--lg-bg2);padding:12px;font-size:14px}
+.lg-tbl tr:hover td{background:var(--lg-bg2)}
+.row{border-bottom:1px solid var(--lg-bg2)}
+
+/* Status pills */
+.lg-pill{border-radius:var(--lg-r-sm)!important;font-size:12px;font-weight:600;padding:3px 8px}
+.lg-pend{background:rgba(240,185,11,.15)!important;color:var(--lg-yellow)!important}
+.lg-tag{background:rgba(240,185,11,.15)!important;color:var(--lg-accent)!important;border-radius:var(--lg-r-sm)!important}
+
+/* Hero — casino glow over Binance dark */
+.hero{background:radial-gradient(circle at 50% 0,rgba(240,185,11,.14),transparent 55%),
+ radial-gradient(circle at 12% 35%,rgba(14,203,129,.10),transparent 38%),var(--lg-bg)!important}
+.hero img{filter:drop-shadow(0 0 26px rgba(240,185,11,.4))}
+
+/* Sidebar + mobile bottom nav — Binance app feel */
+.lg-side{background:var(--lg-bg2)!important;border-right:1px solid var(--lg-line)!important}
+.lg-mnav{background:rgba(11,14,17,.98)!important;border-top:1px solid var(--lg-line)!important}
+.lg-mnav a{color:var(--lg-muted)!important;font-size:11px}
+.lg-mnav a.on{color:var(--lg-accent)!important}
+
+/* Footer / misc */
+footer{border-top:1px solid var(--lg-line)!important;color:var(--lg-muted)!important;background:var(--lg-bg)!important}
+::selection{background:var(--lg-accent);color:var(--lg-on-accent)}
+@media(max-width:640px){body{font-size:15px}.card{border-radius:var(--lg-r)!important}}
