@@ -173,3 +173,221 @@ window.lgSecurity={history:function(){return store("lg_login_history")||[]},
   knownDevices:function(){return store("lg_known_devices")||[]},
   deviceId:deviceId,fingerprint:fingerprint,esc:esc};
 })();
+
+/* ---- Verified Player auto-check + Chime cashout gate + invoice ---- */
+(function(){
+"use strict";
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse";
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var US=["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC",
+"Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+function verification(){
+  var p=store("lg_player")||{};
+  var email=(p.email||p.gmail||"").trim();
+  var phone=(p.phone||"").replace(/\D/g,"");
+  var fb=(p.facebook_url||p.fb_url||"").trim();
+  var ageOk=!!p.age21||sessionStorage.getItem("lagertha_age_verified")==="true"||
+    (+localStorage.getItem("lagertha_age_verified_until")||0)>Date.now();
+  var checks=[
+    {key:"gmail",label:"Gmail",ok:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)},
+    {key:"phone",label:"Real phone number",ok:phone.length>=10&&phone.length<=15},
+    {key:"state",label:"US state",ok:US.indexOf((p.state||"").trim())>-1},
+    {key:"fb",label:"Facebook profile",ok:/facebook\.com\/.+/i.test(fb)},
+    {key:"device",label:"Device fingerprint",ok:!!localStorage.getItem("lg_device_fp")||!!localStorage.getItem("lg_device_id")},
+    {key:"age",label:"21+ confirmed",ok:ageOk},
+    {key:"clean",label:"No duplicate/abuse flags",ok:!store("lg_abuse_flag")}
+  ];
+  var done=checks.filter(function(c){return c.ok}).length;
+  return {verified:done===checks.length,done:done,total:checks.length,
+          checks:checks,missing:checks.filter(function(c){return !c.ok}),player:p};
+}
+function checklistHtml(v){
+  return "<ul style='list-style:none;padding:0;margin:10px 0;font-size:17px;line-height:2'>"+
+    v.checks.map(function(c){return "<li>"+(c.ok?"✅":"⬜")+" "+esc(c.label)+"</li>"}).join("")+"</ul>"+
+    (v.verified
+      ?"<p style='font-size:20px;font-weight:900;color:#0ECB81'>✅ Verified Player</p>"
+      :"<p style='font-size:18px;font-weight:900;color:#F0B90B'>Verified: "+v.done+"/"+v.total+" — complete the missing steps to unlock Chime cashout.</p>"+
+       '<a href="/player-portal/security/" style="display:block;text-align:center;background:#F0B90B;color:#111;font-weight:900;font-size:19px;padding:18px;border-radius:12px;text-decoration:none;margin-top:10px">Complete Verification →</a>');
+}
+function invoiceHtml(inv){
+  var rows=[["Player",inv.player],["Verified Player",inv.verified?"YES ✅":"NO"],
+    ["Game",inv.game],["Game Username",inv.username],
+    ["Cashout Amount","$"+Number(inv.amount).toFixed(2)],
+    ["Chime Name",inv.chime_name],["Chime Tag",inv.chime_tag],
+    ["Deposit Amount","$"+Number(inv.deposit).toFixed(2)],
+    ["Wagering Rule",inv.wagering],["Reference",inv.ref],
+    ["Date / Time",new Date(inv.ts).toLocaleString()],["Status",inv.status]];
+  return '<div style="background:#07070d;color:#fff;font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:32px 28px;border-radius:12px">'
+    +'<div style="text-align:center;color:#c4cdeb;letter-spacing:3px">LAGERTHA GAMING</div>'
+    +'<div style="text-align:center;font-size:56px;font-weight:bold;margin:14px 0 4px">$'+Number(inv.amount).toFixed(2)+'</div>'
+    +'<div style="text-align:center;color:#ff7a18;font-weight:bold;letter-spacing:2px">CASHOUT INVOICE</div>'
+    +'<table style="width:100%;border-collapse:collapse;margin-top:24px">'
+    +rows.map(function(r){return '<tr><td style="padding:8px 0;color:#9aa3c7;font-size:13px;letter-spacing:1px">'+esc(r[0]).toUpperCase()+'</td><td style="padding:8px 0;font-weight:bold;text-align:right">'+esc(r[1]||"-")+'</td></tr>'}).join("")
+    +'</table><p style="color:#9aa3c7;line-height:1.7">Pending Review — no auto payment. Payment only after approval + Final Received verification. First mistake: we inform you, 1 correction chance.<br>21+ only. Play responsibly.<br>Support: support@lagerthagaming.cv</p></div>';
+}
+function downloadInvoice(inv){
+  var blob=new Blob(["<!doctype html><html><body style='background:#0B0E11'>"+invoiceHtml(inv)+"</body></html>"],{type:"text/html"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="invoice-"+inv.ref+".html";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+function showInvoice(inv){
+  var m=document.createElement("div");
+  m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9998;overflow:auto;padding:18px";
+  m.innerHTML=invoiceHtml(inv)
+    +'<div style="max-width:560px;margin:16px auto;display:grid;gap:12px">'
+    +'<button id="lgInvDl" style="height:64px;border:0;border-radius:12px;background:#F0B90B;color:#111;font-size:19px;font-weight:900;cursor:pointer">⬇ Download Invoice</button>'
+    +'<button id="lgInvClose" style="height:60px;border:1px solid #474D57;border-radius:12px;background:#2B3139;color:#fff;font-size:18px;font-weight:800;cursor:pointer">Close — Status: Pending Review</button></div>';
+  document.body.appendChild(m);
+  m.querySelector("#lgInvDl").onclick=function(){downloadInvoice(inv)};
+  m.querySelector("#lgInvClose").onclick=function(){m.remove()};
+}
+function wagering(dep,amt){
+  var mult=dep>=51?3:5,max=dep>=51?1000:500;
+  return {mult:mult,max:max,required:dep*mult,
+    text:"$"+(dep*mult).toLocaleString()+" ("+mult+"x the deposit amount), max cashout $"+max.toLocaleString(),
+    over:amt>max};
+}
+function cashoutGate(){
+  var sec=document.getElementById("cashout");if(!sec||document.getElementById("lgVerifiedCard"))return;
+  var v=verification();
+  var card=document.createElement("section");card.id="lgVerifiedCard";
+  card.style.cssText="border:1px solid #F0B90B;border-radius:16px;padding:20px;margin:18px 0;background:#1E2329;color:#EAECEF";
+  card.innerHTML="<h2 style='margin:0'>🛡️ Verified Player Check</h2>"+checklistHtml(v)
+    +"<p style='color:#B7BDC6'>Only a Verified Player (real person, real phone) can request cashout to Chime.</p>";
+  sec.parentNode.insertBefore(card,sec);
+  /* Chime fields inside cashout section */
+  if(!document.getElementById("cchimeName")){
+    var d=document.createElement("div");
+    d.innerHTML='<label>Cashout Type *</label><select id="ccashType"><option>Deposit winnings</option><option>Free play win</option><option>Wheel prize</option><option>Bonus</option></select>'
+      +'<label>Original Deposit Date</label><input id="cdepDate" type="date">'
+      +'<label>Original Deposit Method</label><select id="cdepMethod"><option>Chime</option><option>BTC</option><option>Free Play (no deposit)</option><option>Wheel Prize (no deposit)</option></select>'
+      +'<label>Bonus Applied ($)</label><input id="cbonus" type="number" min="0" placeholder="0">'
+      +'<label>Wagering Done ($)</label><input id="cwagerDone" type="number" min="0" placeholder="How much you have wagered">'
+      +'<label>Chime Name *</label><input id="cchimeName" placeholder="Name on your Chime account" autocomplete="name">'
+      +'<label>Chime Tag *</label><input id="cchimeTag" placeholder="$YourChimeTag">'
+      +'<p id="lgWagerMsg" style="font-weight:800;color:#F0B90B"></p>'
+      +'<p id="lgCashMsg" aria-live="polite" style="font-weight:900"></p>';
+    var btn=sec.querySelector("button");
+    if(btn)sec.insertBefore(d,btn);else sec.appendChild(d);
+  }
+  function wagerMsg(){
+    var dep=+((document.getElementById("cdeposit")||{}).value||0);
+    var amt=+((document.getElementById("camt")||{}).value||0);
+    var el=document.getElementById("lgWagerMsg");if(!el)return;
+    if(dep>=5){var w=wagering(dep,amt);
+      el.textContent="Wagering rule: wager "+w.text+(w.over?" — ⚠️ amount over max, please lower it (1 correction chance, not blocked).":"");
+      el.style.color=w.over?"#F6465D":"#F0B90B";}
+    else el.textContent="Wagering: $5–$50 deposit → wager 5x the deposit amount, max $500 · $51+ → wager 3x, max $1,000.";
+  }
+  ["cdeposit","camt"].forEach(function(id){var el=document.getElementById(id);
+    if(el)el.addEventListener("input",wagerMsg)});wagerMsg();
+  /* intercept cashout submit */
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("button"):null;if(!btn)return;
+    if((btn.textContent||"").indexOf("Cashout Request")===-1)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    var msg=document.getElementById("lgCashMsg");
+    var v2=verification();
+    if(!v2.verified){
+      msg.textContent="⬜ Not verified yet ("+v2.done+"/"+v2.total+"). Missing: "+
+        v2.missing.map(function(c){return c.label}).join(", ")+". Tap Complete Verification above.";
+      msg.style.color="#F6465D";
+      card.scrollIntoView({behavior:"smooth",block:"center"});return;
+    }
+    var amt=+document.getElementById("camt").value||0;
+    var dep=+document.getElementById("cdeposit").value||0;
+    var user=document.getElementById("caccount").value.trim();
+    var depRef=document.getElementById("cref").value.trim();
+    var game=document.getElementById("cgame").value;
+    var chimeName=document.getElementById("cchimeName").value.trim();
+    var chimeTag=document.getElementById("cchimeTag").value.trim();
+    if(chimeTag&&chimeTag[0]!=="$")chimeTag="$"+chimeTag;
+    var w=wagering(dep,amt),bad=[];
+    if(!(amt>0))bad.push("cashout amount");
+    if(!user)bad.push("game username");
+    if(!depRef)bad.push("reference number");
+    if(dep<5)bad.push("deposit amount (min $5)");
+    if(!chimeName)bad.push("Chime name");
+    if(!/^\$[A-Za-z][A-Za-z0-9\-]{2,}$/.test(chimeTag))bad.push("valid $Chime tag");
+    if(w.over)bad.push("amount over max $"+w.max+" for your deposit");
+    if(bad.length){
+      msg.textContent="Please fix: "+bad.join(", ")+". First mistake — you get 1 correction chance, not blocked.";
+      msg.style.color="#F6465D";return;
+    }
+    var p=v2.player;
+    var ref="LG-CASH-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    var cashType=document.getElementById("ccashType").value;
+    var depDate=document.getElementById("cdepDate").value;
+    var depMethod=document.getElementById("cdepMethod").value;
+    var bonusAmt=+document.getElementById("cbonus").value||0;
+    var wagerDone=+document.getElementById("cwagerDone").value||0;
+    var inv={ref:ref,player:p.name||p.email||"-",verified:true,amount:amt,
+      cash_type:cashType,deposit_date:depDate,deposit_method:depMethod,
+      bonus:bonusAmt,wagering_done:wagerDone,
+      chime_name:chimeName,chime_tag:chimeTag,game:game,username:user,
+      deposit:dep,deposit_ref:depRef,wagering:w.text,
+      status:"Pending Review",ts:new Date().toISOString()};
+    var details=["CASHOUT REQUEST","Reference: "+ref,
+      "Deposit Reference: "+depRef,
+      "Player Code: "+(p.player_code||"-"),
+      "Name: "+(p.name||"-"),"Email/Gmail: "+(p.email||p.gmail||"-"),
+      "Phone: "+(p.phone||"-"),"US State: "+(p.state||"-"),
+      "Facebook Profile: "+(p.facebook_url||p.fb_url||"-"),
+      "Verified Player: YES",
+      "Amount: $"+amt,"Deposit Amount: $"+dep,
+      "Cashout Type: "+cashType,
+      "Original Deposit Date: "+(depDate||"-"),
+      "Original Deposit Method: "+depMethod,
+      "Bonus Applied: $"+bonusAmt,
+      "Wagering Rule: "+w.text,
+      "Wagering Done: $"+wagerDone,
+      "Verified Checklist: Gmail/phone/state/Facebook/device/21+/no-abuse all passed",
+      "Game: "+game,"Game Username: "+user,
+      "Chime Name: "+chimeName,"Chime Tag: "+chimeTag,
+      "Device ID: "+(localStorage.getItem("lg_device_id")||"-"),
+      "Device Fingerprint: "+(localStorage.getItem("lg_device_fp")||"-"),
+      "Status: Pending Review - NO auto payment, Lucas/shifter approval + Final Received verify pachi matra Chime payment",
+      "Invoice: cashout invoice created, Signal Deposit Verification queue"].join("\n");
+    var b=new URLSearchParams();
+    b.append("entry.177036121","CASHOUT");b.append("entry.2059074653",ref);
+    b.append("entry.1470218985",details);
+    fetch(FORM,{method:"POST",mode:"no-cors",body:b}).catch(function(){});
+    var invs=store("lg_invoices")||[];invs.unshift(inv);store("lg_invoices",invs.slice(0,30));
+    var email=(p.email||p.gmail||"").toLowerCase();
+    if(email){var hist=store("lg_history_"+email)||[];
+      hist.unshift({type:"Cashout",amount:amt,game:game,reference:ref,status:"Pending Review",ts:inv.ts});
+      store("lg_history_"+email,hist.slice(0,50));}
+    msg.textContent="✅ Cashout request sent! Invoice "+ref+" — Status: Pending Review. We verify, then pay to your Chime. No auto payment.";
+    msg.style.color="#0ECB81";
+    showInvoice(inv);
+  },true);
+}
+function dashboardVerified(){
+  if(location.pathname.indexOf("/player-portal/dashboard/")!==0)return;
+  var card=document.getElementById("lgSecurityCard");
+  var v=verification();
+  if(card&&!document.getElementById("lgVerifiedBadge")){
+    var d=document.createElement("div");d.id="lgVerifiedBadge";
+    d.innerHTML=checklistHtml(v);card.appendChild(d);
+  }
+  var main=document.querySelector("main")||document.body;
+  var invs=store("lg_invoices")||[];
+  if(invs.length&&!document.getElementById("lgMyInvoices")){
+    var s=document.createElement("section");s.id="lgMyInvoices";
+    s.style.cssText="border:1px solid #2B3139;border-radius:16px;padding:18px;margin:18px 0;background:#1E2329;color:#EAECEF";
+    s.innerHTML="<h2 style='margin:0 0 10px'>🧾 My Invoices</h2>"+invs.map(function(inv,i){
+      return "<p style='display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap'><span><b>"+esc(inv.ref)+"</b> · $"+Number(inv.amount).toFixed(2)+" · "+esc(inv.status)+"</span>"
+        +"<button data-inv='"+i+"' style='background:#F0B90B;color:#111;font-weight:900;border:0;border-radius:10px;padding:10px 16px;cursor:pointer'>⬇ Download</button></p>"}).join("");
+    main.appendChild(s);
+    s.querySelectorAll("[data-inv]").forEach(function(b){
+      b.onclick=function(){downloadInvoice(invs[+b.dataset.inv])}});
+  }
+}
+function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
+ready(function(){cashoutGate();setTimeout(dashboardVerified,400)});
+window.lgSecurity=window.lgSecurity||{};
+window.lgSecurity.verification=verification;
+window.lgSecurity.checklistHtml=checklistHtml;
+})();

@@ -34,6 +34,20 @@ th{color:#B7BDC6}.badge{background:#F0B90B;color:#111;border-radius:999px;paddin
 <p class="sub">Protect your account. USA 21+ only.</p>
 
 <section class="card">
+<h2>✅ Verified Player — Auto Check</h2>
+<div id="verifyChecklist"><p class="note">Checking…</p></div>
+<label for="vname">Full name</label><input id="vname" autocomplete="name">
+<label for="vgmail">Gmail</label><input id="vgmail" autocomplete="email" placeholder="you@gmail.com">
+<label for="vphone">Real phone number</label><input id="vphone" autocomplete="tel" placeholder="+1 555 123 4567">
+<label for="vstate">US State</label><input id="vstate" placeholder="Texas or TX">
+<label for="vfb">Facebook profile URL</label><input id="vfb" placeholder="https://facebook.com/your.profile">
+<label class="check"><input type="checkbox" id="vage"><span>I am 21+ and in the USA where eligible</span></label>
+<button class="btn" id="vSave" type="button">Save &amp; Auto-Check →</button>
+<p class="msg" id="vMsg" aria-live="polite"></p>
+<p class="note">Only a Verified Player can request cashout to Chime. System auto-checks Gmail, phone, state, Facebook, device and duplicate/abuse flags.</p>
+</section>
+
+<section class="card">
 <h2>📧 Verify with Code (OTP)</h2>
 <p class="note">We send a 6-digit code to your Gmail or phone. Code expires in 10 minutes.</p>
 <label for="channel">Send code to</label>
@@ -146,6 +160,30 @@ $("logoutBtn").onclick=function(){
   location.href="/player-portal/login/";
 };
 setTimeout(render,300);render();
+/* verified checklist + completion form */
+function renderVerify(){
+  var box=$("verifyChecklist");if(!box||!window.lgSecurity||!lgSecurity.verification)return;
+  box.innerHTML=lgSecurity.checklistHtml(lgSecurity.verification());
+  var pl=store("lg_player")||{};
+  if(!$("vname").value)$("vname").value=pl.name||"";
+  if(!$("vgmail").value)$("vgmail").value=pl.email||pl.gmail||"";
+  if(!$("vphone").value)$("vphone").value=pl.phone||"";
+  if(!$("vstate").value)$("vstate").value=pl.state||"";
+  if(!$("vfb").value)$("vfb").value=pl.facebook_url||pl.fb_url||"";
+  if(pl.age21)$("vage").checked=true;
+}
+$("vSave").onclick=function(){
+  var pl=store("lg_player")||{};
+  pl.name=$("vname").value.trim();pl.email=$("vgmail").value.trim().toLowerCase();
+  pl.phone=$("vphone").value.trim();pl.state=$("vstate").value.trim();
+  pl.facebook_url=$("vfb").value.trim();pl.age21=$("vage").checked;
+  store("lg_player",pl);renderVerify();
+  var v=lgSecurity.verification();
+  $("vMsg").textContent=v.verified?"✅ Verified Player! Chime cashout unlocked.":
+    "Saved. Still missing: "+v.missing.map(function(c){return c.label}).join(", ");
+  $("vMsg").className="msg "+(v.verified?"ok":"warn");
+};
+setTimeout(renderVerify,350);
 })();
 </script>
 </body></html>
