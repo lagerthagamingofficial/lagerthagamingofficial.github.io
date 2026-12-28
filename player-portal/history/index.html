@@ -564,6 +564,30 @@ window.lgShowError=function(el,msg){if(!el)return;el.classList.add('lg-invalid')
 })();
 </script>
 
+
+
+
+
+<style id="lg-ultra-easy-css">
+.lg-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+.lg-tile{padding:16px 10px;border-radius:16px;border:2px solid rgba(139,92,246,.6);background:linear-gradient(160deg,#141b45,#0a0f2a);color:#fff;font-weight:900;font-size:16px;cursor:pointer;min-height:56px}
+.lg-tile.on{background:linear-gradient(90deg,#ff7a18,#ff9a3d);color:#160a00;border-color:#ffb347}
+#lgHelp{position:fixed;right:16px;bottom:84px;z-index:80;background:linear-gradient(90deg,#ff7a18,#ff9a3d);color:#160a00;font-weight:900;border-radius:999px;padding:15px 20px;text-decoration:none;box-shadow:0 12px 32px rgba(255,122,24,.45);font-size:16px}
+</style>
+<script id="lg-ultra-easy-js">
+(function(){
+['pgame','dgame','cgame'].forEach(function(id){var sel=document.getElementById(id);if(!sel||sel.dataset.tiles)return;sel.dataset.tiles='1';
+ var wrap=document.createElement('div');wrap.className='lg-tiles';
+ [].slice.call(sel.options).forEach(function(o){var b=document.createElement('button');b.type='button';b.className='lg-tile'+(o.selected?' on':'');b.textContent='🎰 '+o.text;
+  b.onclick=function(){sel.value=o.value;wrap.querySelectorAll('.lg-tile').forEach(function(x){x.classList.remove('on')});b.classList.add('on');sel.dispatchEvent(new Event('change'))};
+  wrap.appendChild(b)});
+ sel.parentNode.insertBefore(wrap,sel.nextSibling);sel.style.display='none';
+ var lab=document.createElement('p');lab.className='note';lab.innerHTML='<b>Tap your game 👇</b>';wrap.parentNode.insertBefore(lab,wrap);
+});
+if(!document.getElementById('lgHelp')){var a=document.createElement('a');a.id='lgHelp';a.href='https://t.me/lagerthagamingofficial';a.textContent='💬 Help';document.body.appendChild(a)}
+})();
+</script>
+
 <style id="lg-unlock-premium">
 #tgChoice{background:rgba(4,6,20,.86)!important;backdrop-filter:blur(10px)}
 #tgChoice>div{background:linear-gradient(160deg,#0d1230,#070b1d 55%,#160b2e)!important;color:#f4f6ff!important;border:1px solid rgba(139,92,246,.65)!important;border-radius:26px!important;padding:30px 26px!important;box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 45px rgba(79,70,229,.45),inset 0 1px 0 rgba(255,255,255,.12)!important;max-width:520px!important}
