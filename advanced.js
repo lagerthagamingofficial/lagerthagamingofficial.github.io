@@ -308,48 +308,30 @@ function agentAdsPanel(){
   if(!isAgent||$("lgAdReq"))return;
   var host=$("aads");if(!host)return;
   var states=LG_STATES.map(function(s){return "<option>"+s+"</option>"}).join("");
-  host.innerHTML="<h2>📣 Ads Request — Agent Ad System</h2>"+
-   "<p class='lg-note2'>Pay for your ad, send the request, and <b>Lagertha runs the ad for you</b> after payment is verified and Lucas/Admin approves. <b>No ad spend happens without Lucas approval + verified payment.</b> Players who join from your ad link are tracked to your agent code and counted in the daily <b>Facebook Ads</b> report column. USA 21+ only, eligible states only.</p>"+
+  host.innerHTML="<h2>📣 We Run Ads For Your Page</h2>"+
+   "<p class='lg-note2'><b>Just give your Page link + budget + payment — Lagertha/Muse runs the ad for your Page.</b> Nothing else needed from you. Ad starts after payment is verified and Lucas/Admin approves. <b>No ad spend without Lucas approval + verified payment.</b> Players from your ad are tracked to you and counted in the daily <b>Facebook Ads</b> report. USA 21+ only, eligible states only.</p>"+
    '<div class="lg-adv" id="lgAdReq" style="margin:0">'+
-   '<label>Your agent code *</label><input id="lgAdCode" placeholder="LG-A-XXXXXX" value="'+esc(agentFromUrl())+'">'+
-   '<label>Agent name / Gmail *</label><input id="lgAdWho" placeholder="Your name or Gmail">'+
-   '<label>Campaign name *</label><input id="lgAdName" placeholder="e.g. Facebook $3 Free Play - Texas">'+
-   '<label>Platform *</label><select id="lgAdPlatform"><option>Facebook Ads</option><option>Instagram Ads</option><option>TikTok Ads</option><option>Telegram Ads</option><option>Google Ads</option><option>Other</option></select>'+
+   '<label>Your Facebook Page link *</label><input id="lgAdPage" placeholder="https://www.facebook.com/YourPage">'+
    '<label>Total budget ($) *</label><input id="lgAdBudget" type="number" min="1" step="1" placeholder="50">'+
-   '<label>Duration (days) *</label><input id="lgAdDays" type="number" min="1" max="90" placeholder="7">'+
-   '<p class="lg-note2" id="lgAdDaily"></p>'+
-   '<label>Target USA state *</label><select id="lgAdState">'+states+'</select>'+
-   '<label>Creative link (video / photo / reel URL)</label><input id="lgAdCreative" placeholder="https://... your ad creative link">'+
-   '<label>Or upload creative (photo / video)</label><input id="lgAdFile" type="file" accept="image/*,video/*"><div id="lgAdPreview"></div>'+
-   '<label>Payment method</label><select id="lgAdPayMethod"><option>Chime</option><option>CashApp</option><option>Binance Pay</option><option>RedotPay</option><option>PayPal</option><option>Other (confirm with support)</option></select>'+
+   '<label>Payment method *</label><select id="lgAdPayMethod"><option>Binance Pay</option><option>Chime</option><option>CashApp</option><option>RedotPay</option><option>PayPal</option><option>Other (confirm with support)</option></select>'+
    '<label>Payment proof / reference (after you pay)</label><input id="lgAdPayRef" placeholder="Payment reference / transaction ID">'+
    '<label>Payment screenshot</label><input id="lgAdProof" type="file" accept="image/*">'+
-   '<label>Notes</label><input id="lgAdNotes" placeholder="Audience, game to push, anything else">'+
-   '<label class="lg-check"><input id="lgAdAgree" type="checkbox"><span>I agree: ad runs only after my payment is verified and Lucas/Admin approves. Budget is spent only on my approved campaign.</span></label>'+
+   '<label>Your agent code (if you have one)</label><input id="lgAdCode" placeholder="LG-A-XXXXXX" value="'+esc(agentFromUrl())+'">'+
+   '<label>Notes (optional)</label><input id="lgAdNotes" placeholder="Anything else? (optional)">'+
+   '<label class="lg-check"><input id="lgAdAgree" type="checkbox"><span>I agree: Lagertha runs the ad for my Page only after my payment is verified and Lucas/Admin approves. Budget is spent only on my Page ad.</span></label>'+
    '<p class="lg-err" id="lgAdErr"></p>'+
    '<div class="row"><button type="button" class="btn" id="lgAdBtn">📩 Send Ad Request</button></div>'+
    '<p class="lg-note2" id="lgAdMsg"></p><div id="lgAdMine" class="lg-note2"></div></div>';
-  function daily(){var b=+$("lgAdBudget").value,d=+$("lgAdDays").value;
-    $("lgAdDaily").innerHTML=(b>0&&d>0)?"Daily budget: <b>$"+(b/d).toFixed(2)+"/day</b> for "+d+" days":"";}
-  $("lgAdBudget").addEventListener("input",daily);$("lgAdDays").addEventListener("input",daily);
-  $("lgAdFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;
-    var url=URL.createObjectURL(f);
-    $("lgAdPreview").innerHTML=f.type.indexOf("video")===0?
-      '<video src="'+url+'" controls style="max-width:260px;border-radius:12px;margin-top:10px"></video>':
-      '<img src="'+url+'" alt="Creative preview" style="max-width:260px;border-radius:12px;margin-top:10px">';});
   function renderMine(){var q=store("lg_ad_requests")||[];
     $("lgAdMine").innerHTML=q.length?"<br><b>My ad requests:</b><br>"+q.map(function(x){
-      return esc(x.ref)+" • "+esc(x.campaign)+" • $"+esc(x.budget)+" • "+esc(x.state)+" • "+adStatusPill(x.status)+
-      '<br><span style="word-break:break-all">Tracking link: '+esc(x.link)+"</span>";}).join("<br><br>"):"";}
+      return esc(x.ref)+" • "+esc(x.page||x.campaign||"")+" • $"+esc(x.budget)+" • "+adStatusPill(x.status);}).join("<br>"):"";}
   renderMine();
   $("lgAdBtn").onclick=function(){
-    var code=$("lgAdCode"),who=$("lgAdWho"),name=$("lgAdName"),budget=$("lgAdBudget"),days=$("lgAdDays"),
-        creative=$("lgAdCreative"),file=$("lgAdFile"),agree=$("lgAdAgree"),err=$("lgAdErr"),bad=[];
+    var code=$("lgAdCode"),page=$("lgAdPage"),budget=$("lgAdBudget"),
+        agree=$("lgAdAgree"),err=$("lgAdErr"),bad=[];
     function req(el,ok,label){mark(el,!ok);if(!ok)bad.push(label)}
-    req(code,!!code.value.trim(),"agent code");req(who,!!who.value.trim(),"agent name / Gmail");
-    req(name,!!name.value.trim(),"campaign name");req(budget,+budget.value>0,"budget");
-    req(days,+days.value>=1&&+days.value<=90,"duration 1-90 days");
-    req(creative,!!creative.value.trim()||!!file.files[0],"creative link or upload");
+    req(page,/facebook\.com\//i.test(page.value.trim()),"your Facebook Page link");
+    req(budget,+budget.value>0,"budget");
     req(agree,agree.checked,"agreement checkbox");
     err.style.display=bad.length?"block":"none";
     err.textContent=bad.length?("Please fix the red field: "+bad.join(", ")+"."):"";
@@ -357,22 +339,24 @@ function agentAdsPanel(){
     var ref="LG-AD-"+Math.random().toString(36).slice(2,8).toUpperCase();
     var payRef=$("lgAdPayRef").value.trim(),proof=$("lgAdProof").files[0];
     var status=(payRef||proof)?"Paid — Pending Verification":"Pending Payment";
-    var item={ref:ref,agent_code:code.value.trim().toUpperCase(),who:who.value.trim(),campaign:name.value.trim(),
-      platform:$("lgAdPlatform").value,budget:+budget.value,days:+days.value,state:$("lgAdState").value,
-      creative:creative.value.trim(),creative_file:file.files[0]?file.files[0].name:"",
+    var pageLink=page.value.trim();if(!/^https?:\/\//i.test(pageLink))pageLink="https://"+pageLink;
+    var slug=(pageLink.replace(/\/+$/,"").split("/").pop()||"page").replace(/[^a-z0-9]+/gi,"-");
+    var item={ref:ref,agent_code:code.value.trim().toUpperCase(),page:pageLink,
+      campaign:"Page Ad - "+slug,platform:"Facebook Ads",budget:+budget.value,
+      state:"All USA (eligible states only)",
       pay_method:$("lgAdPayMethod").value,pay_ref:payRef,proof_file:proof?proof.name:"",
       notes:$("lgAdNotes").value.trim(),status:status,ts:new Date().toISOString()};
     item.link=adTrackLink(item.agent_code,item.platform,item.campaign);
     var q=store("lg_ad_requests")||[];q.unshift(item);store("lg_ad_requests",q.slice(0,50));
-    localStorage.setItem("lg_agent_code",item.agent_code);
-    queue("AGENT AD REQUEST",ref,["AGENT AD REQUEST","Reference: "+ref,"Agent Code: "+item.agent_code,
-      "Agent: "+item.who,"Campaign: "+item.campaign,"Platform: "+item.platform,
-      "Budget: $"+item.budget,"Duration: "+item.days+" days","Daily Budget: $"+(item.budget/item.days).toFixed(2),
-      "Target State: "+item.state,"Creative Link: "+(item.creative||"-"),
-      "Creative File: "+(item.creative_file||"-")+" (agent has file on device; ask agent to send it if needed)",
+    if(item.agent_code)localStorage.setItem("lg_agent_code",item.agent_code);
+    queue("AGENT AD REQUEST",ref,["AGENT AD REQUEST","Reference: "+ref,
+      "Page Link: "+item.page,"Campaign: "+item.campaign,
+      "Agent Code: "+(item.agent_code||"-"),"Platform: Facebook Ads",
+      "Budget: $"+item.budget,"Target State: "+item.state,
       "Payment Method: "+item.pay_method,"Payment Reference: "+(item.pay_ref||"-"),
       "Payment Proof File: "+(item.proof_file||"-")+" (agent has file on device; ask agent to send it if needed)",
       "Status: "+status,"Tracking Link: "+item.link,"Source: Facebook Ads",
+      "Service: Lagertha/Muse runs the ad for the agent Page — agent only gave Page link + budget + payment",
       "Gate: NO ad spend without Lucas exact approval + payment verified",
       "Notes: "+(item.notes||"-"),"Device: "+deviceId()].join("\n"));
     renderMine();
@@ -389,14 +373,15 @@ function adminAdsPanel(){
   var host=document.querySelector("main");if(!host)return;
   var d=document.createElement("section");d.className="lg-adv";d.id="lgAdminAds";
   d.innerHTML="<h3>📣 Agent Ad Requests — Lucas Approval</h3>"+
-   "<p class='lg-note2'>Agent ad requests arrive in the form/Sheet queue as <b>AGENT AD REQUEST</b> (reference LG-AD-XXXXXX) with a Signal alert. Flow: <b>Pending Payment → Paid — Pending Verification → Running</b>. Approve/run <b>only</b> after payment is verified <b>and</b> Lucas gives exact approval for that budget. Muse then runs the ad with the agent tracking link; signups count in the daily report <b>Facebook Ads</b> column + agent code.</p>"+
+   "<p class='lg-note2'>Agent ad requests arrive in the form/Sheet queue as <b>AGENT AD REQUEST</b> (reference LG-AD-XXXXXX) with a Signal alert. Flow: <b>Pending Payment → Paid — Pending Verification → Running</b>. Approve/run <b>only</b> after payment is verified <b>and</b> Lucas gives exact approval for that budget. Agent only gives Page link + budget + payment; Muse then runs the ad for that Page with the agent tracking link; signups count in the daily report <b>Facebook Ads</b> column + agent code.</p>"+
    '<div id="lgAdminAdList" class="lg-note2"></div>';
   host.insertBefore(d,host.firstChild);
   function render(){var q=store("lg_ad_requests")||[];
     $("lgAdminAdList").innerHTML=q.length?q.map(function(x,i){
       return "<div style='border:1px solid #444;border-radius:12px;padding:12px;margin:10px 0'>"+
        "<b>"+esc(x.ref)+"</b> • "+esc(x.campaign)+" • Agent "+esc(x.agent_code)+"<br>"+
-       esc(x.platform)+" • Budget $"+esc(x.budget)+" • "+esc(x.days)+" days • "+esc(x.state)+"<br>"+
+       esc(x.platform||"Facebook Ads")+" • Budget $"+esc(x.budget)+"<br>"+
+       "Page: "+esc(x.page||"-")+"<br>"+
        "Payment: "+esc(x.pay_method)+" • Ref: "+esc(x.pay_ref||"-")+" • Status: "+adStatusPill(x.status)+"<br>"+
        '<span style="word-break:break-all">'+esc(x.link)+"</span>"+
        (x.status!=="Running"?'<div class="row"><button type="button" class="btn" data-adok="'+i+'">✅ Payment Verified + Lucas Approve → Running</button>'+
