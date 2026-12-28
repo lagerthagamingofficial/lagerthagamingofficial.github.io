@@ -3,7 +3,7 @@
    Tokens */
 :root{
  --lg-bg:#0B0E11; --lg-bg2:#12161C; --lg-card:#1E2329; --lg-card2:#2B3139;
- --lg-line:#2B3139; --lg-text:#EAECEF; --lg-muted:#848E9C;
+ --lg-line:#2B3139; --lg-text:#EAECEF; --lg-muted:#A7B1BC;
  --lg-yellow:#F0B90B; --lg-green:#0ECB81; --lg-red:#F6465D;
  --lg-accent:#F0B90B; --lg-on-accent:#0B0E11;
  --lg-r:8px; --lg-r-sm:4px;
@@ -93,3 +93,37 @@ input,select,textarea{font-size:16px}
 .lg-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .lg-tbl{min-width:520px}
 body{font-size:15px;line-height:1.55}
+
+/* WCAG 2.1 AA merge 2026-12-28 (Muse audit): contrast, focus, targets,
+   skip link, age gate, reduced motion, no horizontal overflow.
+   Muted #A7B1BC = 8.9:1 on bg, 7.3:1 on card. Error text #FF6B81 = 5.8:1 on card. */
+:root{--lg-red-text:#FF6B81}
+html,body{overflow-x:hidden;max-width:100%}
+img,video,table{max-width:100%}
+:focus-visible{outline:3px solid var(--lg-accent)!important;outline-offset:2px!important}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--lg-accent)!important;outline-offset:1px}
+.lg-skip{position:absolute;top:-60px;left:8px;z-index:999;background:var(--lg-accent);color:#0B0E11;
+ font-weight:800;padding:14px 20px;border-radius:0 0 8px 8px;text-decoration:none}
+.lg-skip:focus{top:0}
+.btn,button,.pill,.lg-mnav a{min-height:44px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center}
+.links a,.lg-side a{display:inline-flex;align-items:center;min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:24px;accent-color:var(--lg-accent)}
+label{display:block;font-weight:600;color:var(--lg-text)!important;margin:10px 0 6px}
+.lg-err,.err,.req-star,.error-message{color:var(--lg-red-text)!important;font-weight:600}
+.lg-hint{color:var(--lg-muted);font-size:14px;margin:6px 0}
+.lg-agegate{position:fixed;inset:0;z-index:1000;background:rgba(5,7,10,.96);display:flex;
+ align-items:center;justify-content:center;padding:18px}
+.lg-agegate .box{background:var(--lg-card);border:1px solid var(--lg-accent);border-radius:14px;
+ max-width:440px;width:100%;padding:28px;text-align:center}
+.lg-agegate h2{font-size:28px;margin:0 0 10px}
+.lg-agegate p{font-size:17px}
+.lg-agegate .btn{width:100%;min-height:60px;font-size:18px;margin-top:12px}
+.lg-pwbar{height:8px;background:var(--lg-card2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.lg-pwbar i{display:block;height:100%;width:0;background:var(--lg-red-text);transition:width .2s}
+.lg-games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+@media(max-width:640px){.lg-games-grid{grid-template-columns:repeat(2,1fr)}
+ .lg-tbl{min-width:0} table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;
+ animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

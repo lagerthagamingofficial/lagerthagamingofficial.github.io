@@ -976,7 +976,7 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var toastEl=null,toastT=null;
 window.lgToast=function(msg){
-  if(!toastEl){toastEl=document.createElement("div");toastEl.className="lg-toast";toastEl.setAttribute("role","status");document.body.appendChild(toastEl)}
+  if(!toastEl){toastEl=document.createElement("div");toastEl.className="lg-toast";toastEl.setAttribute("role","status");toastEl.setAttribute("aria-live","polite");document.body.appendChild(toastEl)}
   toastEl.textContent=String(msg||"");toastEl.classList.add("on");
   clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("on")},4200);
 };
@@ -1108,4 +1108,110 @@ window.lgFbLogin=function(){
 function init(){formify();supportInSite();gameLinks();dashboardData()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 setTimeout(init,800);
+})();
+
+/* LG-WCAG-MERGE-20261228: 21+ age gate on direct login/signup, skip link,
+   password strength/show, phone hint, honest dashboard. Wiring untouched. */
+(function(){
+"use strict";
+var path=location.pathname;
+function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
+/* Skip link + main landmark id */
+ready(function(){
+  var main=document.querySelector("main")||document.querySelector("section");
+  if(main&&!main.id)main.id="main-content";
+  if(main&&!document.querySelector(".lg-skip")){
+    var a=document.createElement("a");a.className="lg-skip";a.href="#"+main.id;
+    a.textContent="Skip to main content";document.body.insertBefore(a,document.body.firstChild);
+  }
+});
+/* 21+ age gate: direct /login/ /signup/ (+ player equivalents), once per session */
+var gated=["/login/","/signup/","/player-portal/login/","/player-portal/signup/"];
+if(gated.indexOf(path)>-1){
+  var ok=false;try{ok=sessionStorage.getItem("lagertha_age_verified")==="true"}catch(e){}
+  if(!ok)ready(function(){
+    if(document.getElementById("lgAgeGate"))return;
+    var d=document.createElement("div");d.className="lg-agegate";d.id="lgAgeGate";
+    d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+    d.setAttribute("aria-labelledby","lgAgeTitle");
+    d.innerHTML='<div class="box"><h2 id="lgAgeTitle">Are you 21+?</h2>'+
+     '<p>Lagertha Gaming is for USA adults 21+ only, where eligible. Terms apply.</p>'+
+     '<button type="button" class="btn" id="lgAgeYes">Yes, I am 21+</button>'+
+     '<button type="button" class="btn btn2" id="lgAgeNo">No, I am under 21</button>'+
+     '<p class="lg-hint"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/rules/">Rules</a></p></div>';
+    document.body.appendChild(d);
+    document.getElementById("lgAgeYes").focus();
+    document.getElementById("lgAgeYes").onclick=function(){
+      try{sessionStorage.setItem("lagertha_age_verified","true")}catch(e){}
+      d.remove();
+      var f=document.querySelector("input:not([type=hidden])");if(f)f.focus();
+    };
+    document.getElementById("lgAgeNo").onclick=function(){
+      d.querySelector(".box").innerHTML='<h2>Access restricted</h2>'+
+       '<p>You must be 21+ to use Lagertha Gaming. Thank you for understanding.</p>'+
+       '<a class="btn" href="/">Back to home</a>';
+    };
+  });
+}
+/* Password strength meter (signup) + show toggle (login) + phone hint */
+ready(function(){
+  var sp=document.getElementById("spass");
+  if(sp&&!document.getElementById("lgPwBar")){
+    var bar=document.createElement("div");bar.className="lg-pwbar";bar.id="lgPwBar";
+    bar.setAttribute("aria-hidden","true");bar.innerHTML="<i></i>";
+    var note=document.createElement("p");note.className="lg-hint";note.id="lgPwNote";
+    note.setAttribute("aria-live","polite");note.textContent="At least 8 characters, with letters and numbers.";
+    var anchor=sp.closest(".pwrow")||sp;
+    anchor.parentNode.insertBefore(bar,anchor.nextSibling);
+    bar.parentNode.insertBefore(note,bar.nextSibling);
+    sp.addEventListener("input",function(){
+      var v=sp.value,sc=0;
+      if(v.length>=8)sc++;if(/[a-zA-Z]/.test(v))sc++;if(/\d/.test(v))sc++;
+      if(v.length>=12||/[^a-zA-Z0-9]/.test(v))sc++;
+      var i=bar.querySelector("i");i.style.width=(sc*25)+"%";
+      i.style.background=sc<=1?"#FF6B81":sc===2?"#F0B90B":"#0ECB81";
+      note.textContent=!v?"At least 8 characters, with letters and numbers.":
+        sc<=1?"Weak password — add letters and numbers.":
+        sc===2?"Okay password — longer is stronger.":"Strong password ✅";
+    });
+  }
+  ["lpass"].forEach(function(id){
+    var p=document.getElementById(id);
+    if(p&&!document.getElementById("lgShow_"+id)){
+      var b=document.createElement("button");b.type="button";b.className="btn btn2";
+      b.id="lgShow_"+id;b.textContent="Show password";b.style.marginTop="8px";
+      b.setAttribute("aria-label","Show password");
+      p.parentNode.insertBefore(b,p.nextSibling);
+      b.onclick=function(){p.type=p.type==="password"?"text":"password";
+        b.textContent=p.type==="password"?"Show password":"Hide password";p.focus()};
+    }
+  });
+  var ph=document.getElementById("sphone");
+  if(ph&&!document.getElementById("lgPhoneHint")){
+    var h=document.createElement("p");h.className="lg-hint";h.id="lgPhoneHint";
+    h.textContent="With country code, e.g. +1 555 123 4567.";
+    ph.parentNode.insertBefore(h,ph.nextSibling);
+  }
+});
+/* Dashboard honesty: real history values, no fake $0/Ready over real data */
+ready(function(){
+  if(path.indexOf("/player-portal/")!==0)return;
+  try{
+    var pl=JSON.parse(localStorage.getItem("lg_player")||"null");
+    var hist=(pl&&pl.email)?JSON.parse(localStorage.getItem("lg_history_"+pl.email)||"[]"):[];
+    var bal=document.getElementById("lgBalV");
+    if(bal&&hist.length&&!localStorage.getItem("lg_token")){
+      var dep=hist.filter(function(h){return /deposit/i.test(h.type||"")})
+        .reduce(function(a,h){return a+(+h.amount||0)},0);
+      bal.textContent=dep>0?("$"+dep.toFixed(2)+" deposited"):"See history below";
+      bal.title="Support confirms your exact game balance. This shows your deposits on this device.";
+    }
+    var depEl=document.getElementById("lgDepV"),loadEl=document.getElementById("lgLoadV");
+    var lastDep=hist.filter(function(h){return /deposit/i.test(h.type||"")})[0];
+    if(lastDep&&depEl&&/No deposit/.test(depEl.textContent))
+      depEl.textContent="$"+(+lastDep.amount||0)+" • "+(lastDep.ref||"");
+    if(hist.length&&loadEl&&/No request/.test(loadEl.textContent))
+      loadEl.textContent=hist[0].status||"Pending";
+  }catch(e){}
+});
 })();

@@ -43,7 +43,7 @@ input.bad{border-color:#F6465D;background:#2a1416}
 .success p{color:#B7BDC6;font-size:18px;line-height:1.55}
 .pcode{display:inline-block;background:#2B3139;border:1px dashed #F0B90B;color:#F0B90B;font-weight:900;font-size:21px;padding:12px 20px;border-radius:10px;margin:8px 0}
 .hide{display:none}
-</style></head><body>
+</style><link rel="stylesheet" href="/lagertha-ds.css?v=2"></head><body>
 <header class="top"><a href="/"><img src="/logo.png" alt="Lagertha Gaming"></a>
 <a class="brand" href="/">LAGERTHA <b>GAMING</b></a>
 <a class="support" href="https://t.me/lagerthagamingofficial">💬 Support</a></header>
@@ -70,7 +70,7 @@ input.bad{border-color:#F6465D;background:#2a1416}
 <div class="err" id="err-spass"></div>
 <label for="sagent">Agent code <span style="color:#848E9C;font-weight:400">(leave empty if nobody invited you)</span></label>
 <input id="sagent" type="text" placeholder="LG-A-XXXXXX" style="text-transform:uppercase">
-<label class="check"><input id="sterms" type="checkbox"><span>I am 21+ and I agree to the <a href="/rules/" target="_blank" rel="noopener">Terms &amp; Rules</a>. <span class="req">*</span></span></label>
+<label class="check"><input id="sterms" type="checkbox"><span>I am 21+ and I agree to the <a href="/terms/" target="_blank" rel="noopener">Terms &amp; Rules</a>. <span class="req">*</span></span></label>
 <div class="err" id="err-sterms"></div>
 <button class="next" id="next1" type="submit">Next → Send My Code</button>
 </form>
@@ -226,4 +226,22 @@ $("next2").onclick=async function(){
 };
 })();
 </script>
-</body></html>
+<script>/* 21+ gate + pw strength (WCAG merge) */
+(function(){try{if(sessionStorage.getItem('lagertha_age_verified')!=='true'){
+var d=document.createElement('div');d.className='lg-agegate';d.id='lgAgeGate';
+d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','lgAgeTitle');
+d.innerHTML='<div class="box"><h2 id="lgAgeTitle">Are you 21+?</h2><p>Lagertha Gaming is for USA adults 21+ only, where eligible. Terms apply.</p><button type="button" class="btn" id="lgAgeYes">Yes, I am 21+</button><button type="button" class="btn btn2" id="lgAgeNo">No, I am under 21</button><p class="lg-hint"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Rules</a></p></div>';
+document.body.appendChild(d);document.getElementById('lgAgeYes').focus();
+document.getElementById('lgAgeYes').onclick=function(){try{sessionStorage.setItem('lagertha_age_verified','true')}catch(e){}d.remove();var f=document.querySelector('input');if(f)f.focus()};
+document.getElementById('lgAgeNo').onclick=function(){d.querySelector('.box').innerHTML='<h2>Access restricted</h2><p>You must be 21+ to use Lagertha Gaming. Thank you for understanding.</p><a class="btn" href="/">Back to home</a>'};
+}}catch(e){}
+var sp=document.getElementById('spass');
+if(sp&&!document.getElementById('lgPwBar')){var bar=document.createElement('div');bar.className='lg-pwbar';bar.id='lgPwBar';bar.innerHTML='<i></i>';
+var note=document.createElement('p');note.className='lg-hint';note.setAttribute('aria-live','polite');note.textContent='At least 8 characters, with letters and numbers.';
+var a=sp.closest('.pwrow')||sp;a.parentNode.insertBefore(bar,a.nextSibling);bar.parentNode.insertBefore(note,bar.nextSibling);
+sp.addEventListener('input',function(){var v=sp.value,sc=0;if(v.length>=8)sc++;if(/[a-zA-Z]/.test(v))sc++;if(/\d/.test(v))sc++;if(v.length>=12||/[^a-zA-Z0-9]/.test(v))sc++;
+var i=bar.querySelector('i');i.style.width=(sc*25)+'%';i.style.background=sc<=1?'#FF6B81':sc===2?'#F0B90B':'#0ECB81';
+note.textContent=!v?'At least 8 characters, with letters and numbers.':sc<=1?'Weak password — add letters and numbers.':sc===2?'Okay password — longer is stronger.':'Strong password ✅';});}
+var ph=document.getElementById('sphone');
+if(ph&&!document.getElementById('lgPhoneHint')){var h=document.createElement('p');h.className='lg-hint';h.id='lgPhoneHint';h.textContent='With country code, e.g. +1 555 123 4567.';ph.parentNode.insertBefore(h,ph.nextSibling);}
+})();</script></body></html>
