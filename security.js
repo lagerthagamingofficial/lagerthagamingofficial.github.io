@@ -260,9 +260,10 @@ function cashoutGate(){
   /* Chime fields inside cashout section */
   if(!document.getElementById("cchimeName")){
     var d=document.createElement("div");
-    d.innerHTML='<label>Cashout Type *</label><select id="ccashType"><option>Deposit winnings</option><option>Free play win</option><option>Wheel prize</option><option>Bonus</option></select>'
+    d.innerHTML='<label>Cashout Type *</label><select id="ccashType"><option>Deposit winnings</option><option value="FREE_PLAY_CASHOUT">Free play $3 win</option><option value="WHEEL_CASHOUT">Wheel free play win</option><option>Bonus</option></select>'
       +'<label>Original Deposit Date</label><input id="cdepDate" type="date">'
       +'<label>Original Deposit Method</label><select id="cdepMethod"><option>Chime</option><option>BTC</option><option>Free Play (no deposit)</option><option>Wheel Prize (no deposit)</option></select>'
+      +'<label>Load Proof (invoice reference / loaded screenshot note)</label><input id="cloadProof" placeholder="Invoice reference or loaded proof">'
       +'<label>Bonus Applied ($)</label><input id="cbonus" type="number" min="0" placeholder="0">'
       +'<label>Wagering Done ($)</label><input id="cwagerDone" type="number" min="0" placeholder="How much you have wagered">'
       +'<label>Chime Name *</label><input id="cchimeName" placeholder="Name on your Chime account" autocomplete="name">'
@@ -273,6 +274,12 @@ function cashoutGate(){
     if(btn)sec.insertBefore(d,btn);else sec.appendChild(d);
   }
   function wagerMsg(){
+    var typeEl=document.getElementById("ccashType");
+    var el0=document.getElementById("lgWagerMsg");
+    if(typeEl&&(typeEl.value==="FREE_PLAY_CASHOUT"||typeEl.value==="WHEEL_CASHOUT")&&el0){
+      var amt0=+((document.getElementById("camt")||{}).value||0);
+      el0.textContent="Free play rule: reach 50 points to redeem $10 (20%), max counted points 50, max cashout $10."+(amt0>10?" ⚠️ amount over $10 max, please lower it (1 correction chance).":"");
+      el0.style.color=amt0>10?"#F6465D":"#F0B90B";return}
     var dep=+((document.getElementById("cdeposit")||{}).value||0);
     var amt=+((document.getElementById("camt")||{}).value||0);
     var el=document.getElementById("lgWagerMsg");if(!el)return;
@@ -281,8 +288,8 @@ function cashoutGate(){
       el.style.color=w.over?"#F6465D":"#F0B90B";}
     else el.textContent="Wagering: $5–$50 deposit → wager 5x the deposit amount, max $500 · $51+ → wager 3x, max $1,000.";
   }
-  ["cdeposit","camt"].forEach(function(id){var el=document.getElementById(id);
-    if(el)el.addEventListener("input",wagerMsg)});wagerMsg();
+  ["cdeposit","camt","ccashType"].forEach(function(id){var el=document.getElementById(id);
+    if(el){el.addEventListener("input",wagerMsg);el.addEventListener("change",wagerMsg)}});wagerMsg();
   /* intercept cashout submit */
   document.addEventListener("click",function(e){
     var btn=e.target.closest?e.target.closest("button"):null;if(!btn)return;
@@ -304,11 +311,17 @@ function cashoutGate(){
     var chimeName=document.getElementById("cchimeName").value.trim();
     var chimeTag=document.getElementById("cchimeTag").value.trim();
     if(chimeTag&&chimeTag[0]!=="$")chimeTag="$"+chimeTag;
-    var w=wagering(dep,amt),bad=[];
+    var cashType0=document.getElementById("ccashType").value;
+    var isFree=cashType0==="FREE_PLAY_CASHOUT"||cashType0==="WHEEL_CASHOUT";
+    var w=isFree?{mult:0,max:10,required:50,over:amt>10,
+      text:"Reach 50 points to redeem $10 (20%), max counted points 50, max cashout $10"}
+      :wagering(dep,amt),bad=[];
     if(!(amt>0))bad.push("cashout amount");
     if(!user)bad.push("game username");
     if(!depRef)bad.push("reference number");
-    if(dep<5)bad.push("deposit amount (min $5)");
+    if(!isFree&&dep<5)bad.push("deposit amount (min $5)");
+    var loadProof=document.getElementById("cloadProof").value.trim();
+    if(isFree&&!loadProof)bad.push("load proof (invoice reference)");
     if(!chimeName)bad.push("Chime name");
     if(!/^\$[A-Za-z][A-Za-z0-9\-]{2,}$/.test(chimeTag))bad.push("valid $Chime tag");
     if(w.over)bad.push("amount over max $"+w.max+" for your deposit");
@@ -338,6 +351,8 @@ function cashoutGate(){
       "Verified Player: YES",
       "Amount: $"+amt,"Deposit Amount: $"+dep,
       "Cashout Type: "+cashType,
+      "Original Claim Reference: "+depRef,
+      "Load Proof: "+(loadProof||"-"),
       "Original Deposit Date: "+(depDate||"-"),
       "Original Deposit Method: "+depMethod,
       "Bonus Applied: $"+bonusAmt,
