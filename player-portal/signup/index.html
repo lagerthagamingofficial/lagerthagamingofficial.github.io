@@ -357,6 +357,9 @@ damt.oninput=()=>{const a=+damt.value||0;dcalc.innerText=a?'First deposit with 1
 <p class="note"><b>Step 1:</b> Follow our Facebook Page<br><b>Step 2:</b> Comment <b>Hi</b> on the pinned / latest post<br><b>Step 3:</b> Leave a review on our Facebook Page — recommend us and share your honest rating &amp; comment<br><b>Step 4:</b> Enter your Facebook name below</p>
 <a class="btn" style="display:block;text-align:center;margin:12px 0" href="https://www.facebook.com/legerthagaming" target="_blank" rel="noopener">📘 Open Facebook Page — Follow &amp; Comment</a>
 <a class="btn btn2" style="display:block;text-align:center;margin:12px 0" href="https://www.facebook.com/legerthagaming/reviews" target="_blank" rel="noopener">⭐ Leave a Review on Our Facebook Page</a>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input id="lgStepFollow" type="checkbox" style="width:auto;margin-top:4px"><span>I followed the Facebook Page</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input id="lgStepComment" type="checkbox" style="width:auto;margin-top:4px"><span>I commented Hi on the pinned / latest post</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input id="lgStepReview" type="checkbox" style="width:auto;margin-top:4px"><span>I left a review / recommendation with my honest rating</span></label>
 <label>Your Facebook name</label><input id="fbName" placeholder="Name on your Facebook profile">
 <button class="btn" style="display:block;width:100%" onclick="lgFbDone()">✅ I Followed &amp; Commented — Unlock My Claim</button>
 <p class="note" style="margin-top:14px">Optional extra: join Telegram for updates and support.</p>
@@ -364,7 +367,7 @@ damt.oninput=()=>{const a=+damt.value||0;dcalc.innerText=a?'First deposit with 1
 </div></div>
 <script>
 function lgShowChoice(){tgChoice.style.display='flex'}
-function lgFbDone(){const n=fbName.value.trim();if(!n){alert('Enter your Facebook name so we can verify your comment');return}window.lgClaimPath='facebook-follow-comment-review';window.lgFbName=n;tgChoice.style.display='none';window.lgChoiceDone=true;makeReq('FREE PLAY');
+function lgFbDone(){const n=fbName.value.trim();if(!document.getElementById('lgStepFollow').checked||!document.getElementById('lgStepComment').checked||!document.getElementById('lgStepReview').checked){alert('Please complete all steps: Follow, Comment Hi, and Review. Claim cannot proceed if any step is skipped.');return}if(!n){alert('Enter your Facebook name so we can verify your comment');fbName.focus();return}window.lgClaimPath='facebook-follow-comment-review';window.lgFbName=n;tgChoice.style.display='none';window.lgChoiceDone=true;makeReq('FREE PLAY');
 setTimeout(function(){var refM=(lastReq.match(/Reference: ([^\n]+)/)||[])[1]||'';
  if(refM&&window.lgFormSubmittedRef!==refM){var body=new URLSearchParams();
   body.append('entry.177036121','FREE PLAY');body.append('entry.2059074653',refM);
@@ -513,6 +516,26 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('lg-in')})},2500);
 
 
 
+
+
+
+
+
+<script id="lg-validation">
+(function(){
+function bad(el,msg){if(el){el.style.border='2px solid #ff4d4d';el.focus()}alert(msg);return false}
+function req(id,label){var e=document.getElementById(id);if(!e||!e.value.trim())return bad(e,'Please fill: '+label+'. All fields are required.');e.style.border='';return true}
+function gmail(id,label){var e=document.getElementById(id);if(!e||!/^[^@\s]+@gmail\.com$/i.test(e.value.trim()))return bad(e,'Please enter a valid Gmail for: '+label);return true}
+var _mr=makeReq;
+makeReq=function(type){
+ if(type==='FREE PLAY'){if(!req('pname','Your name'))return;if(!gmail('pgmail','Your Gmail'))return;if(!req('pstate','Your US State'))return;if(!req('pgame','Game'))return}
+ if(type==='DEPOSIT'){var a=document.getElementById('damt');if(!a||!(+a.value>=5))return bad(a,'Deposit amount must be at least $5.');if(!req('dgame','Game'))return}
+ if(type==='CASHOUT'){var c=document.getElementById('camt');if(!c||!(+c.value>0))return bad(c,'Please enter cashout amount.');if(!req('caccount','Game Account Username'))return;if(!req('cref','Reference Number'))return;var d=document.getElementById('cdeposit');if(!d||!(+d.value>=5))return bad(d,'Deposit amount must be at least $5.');if(!req('cgame','Game'))return}
+ return _mr(type)};
+if(typeof psignup==='function'){var _ps=psignup;psignup=function(){if(!gmail('sgmail','Your Gmail'))return;var p1=document.getElementById('spass'),p2=document.getElementById('spass2');if(!p1||p1.value.length<8)return bad(p1,'Password must be at least 8 characters.');if(p1.value!==p2.value)return bad(p2,'Passwords do not match.');if(!document.getElementById('sterms').checked)return bad(document.getElementById('sterms'),'Please confirm you are 21+ and agree to the Terms.');return _ps()}}
+if(typeof plogin==='function'){var _pl=plogin;plogin=function(){if(!gmail('lemail','Your Gmail'))return;if(!req('lpass','Your password'))return;return _pl()}}
+})();
+</script>
 
 <style id="lg-unlock-premium">
 #tgChoice{background:rgba(4,6,20,.86)!important;backdrop-filter:blur(10px)}
