@@ -352,9 +352,36 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('lg-in')})},2500);
 
 <script id="lg-validation">
 (function(){
-function bad(el,msg){if(el){el.style.border='2px solid #ff4d4d';el.focus()}alert(msg);return false}
+function bad(el,msg){if(window.lgShowError)lgShowError(el,msg);else if(el){el.style.border='2px solid #ff4d4d';el.focus()}return false}
 if(typeof agentSignup==='function'){var _as=agentSignup;agentSignup=function(){var n=document.getElementById('agName'),m=document.getElementById('agMail'),p=document.getElementById('agPass');if(!n.value.trim())return bad(n,'Please fill: Full name. All fields are required.');if(!/^[^@\s]+@gmail\.com$/i.test(m.value.trim()))return bad(m,'Please enter a valid Gmail.');if(p.value.length<8)return bad(p,'Password must be at least 8 characters.');return _as()}}
 if(typeof unlock==='function'){var _u=unlock;unlock=function(){var pin=document.getElementById('pin');if(!/^\d{4,8}$/.test(pin.value.trim()))return bad(pin,'Please enter your 4-8 digit PIN.');return _u()}}
+})();
+</script>
+
+
+
+
+
+<style id="lg-easy-css">
+.lg-err{color:#ff5a5a;font-weight:800;font-size:14px;margin:6px 0 10px}
+.lg-invalid{border:2px solid #ff4d4d!important;box-shadow:0 0 0 3px rgba(255,77,77,.25)!important;animation:lgshake .3s}
+@keyframes lgshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.req-star{color:#ff5a5a;font-weight:900}
+button.btn,.btn{min-height:52px;font-size:17px}
+input,select,textarea{min-height:50px;font-size:16px}
+</style>
+<script id="lg-easy-js">
+(function(){
+var reqIds=['pname','pgmail','pstate','pgame','damt','dgame','camt','caccount','cref','cdeposit','cgame','sgmail','spass','spass2','lemail','lpass','fbName','agName','agMail','agPass','pin','aemail','apass','acode2'];
+reqIds.forEach(function(id){var e=document.getElementById(id);if(!e)return;e.setAttribute('required','required');e.setAttribute('aria-required','true');
+ var lab=e.previousElementSibling;if(lab&&lab.tagName==='LABEL'&&!lab.querySelector('.req-star'))lab.innerHTML+=' <span class="req-star">*</span>';
+ e.addEventListener('input',function(){if(e.value.trim()){e.classList.remove('lg-invalid');e.style.border='';var er=document.getElementById('err-'+id);if(er)er.remove()}});
+ e.addEventListener('change',function(){if(e.value.trim()){e.classList.remove('lg-invalid');var er=document.getElementById('err-'+id);if(er)er.remove()}});
+});
+window.lgShowError=function(el,msg){if(!el)return;el.classList.add('lg-invalid');el.focus();
+ var id='err-'+(el.id||'field');var er=document.getElementById(id);
+ if(!er){er=document.createElement('div');er.id=id;er.className='lg-err';el.parentNode.insertBefore(er,el.nextSibling)}
+ er.textContent='⚠️ '+msg+' Please complete this field.'};
 })();
 </script>
 

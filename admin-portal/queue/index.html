@@ -399,6 +399,33 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('lg-in')})},2500);
 
 
 
+
+
+
+
+<style id="lg-easy-css">
+.lg-err{color:#ff5a5a;font-weight:800;font-size:14px;margin:6px 0 10px}
+.lg-invalid{border:2px solid #ff4d4d!important;box-shadow:0 0 0 3px rgba(255,77,77,.25)!important;animation:lgshake .3s}
+@keyframes lgshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.req-star{color:#ff5a5a;font-weight:900}
+button.btn,.btn{min-height:52px;font-size:17px}
+input,select,textarea{min-height:50px;font-size:16px}
+</style>
+<script id="lg-easy-js">
+(function(){
+var reqIds=['pname','pgmail','pstate','pgame','damt','dgame','camt','caccount','cref','cdeposit','cgame','sgmail','spass','spass2','lemail','lpass','fbName','agName','agMail','agPass','pin','aemail','apass','acode2'];
+reqIds.forEach(function(id){var e=document.getElementById(id);if(!e)return;e.setAttribute('required','required');e.setAttribute('aria-required','true');
+ var lab=e.previousElementSibling;if(lab&&lab.tagName==='LABEL'&&!lab.querySelector('.req-star'))lab.innerHTML+=' <span class="req-star">*</span>';
+ e.addEventListener('input',function(){if(e.value.trim()){e.classList.remove('lg-invalid');e.style.border='';var er=document.getElementById('err-'+id);if(er)er.remove()}});
+ e.addEventListener('change',function(){if(e.value.trim()){e.classList.remove('lg-invalid');var er=document.getElementById('err-'+id);if(er)er.remove()}});
+});
+window.lgShowError=function(el,msg){if(!el)return;el.classList.add('lg-invalid');el.focus();
+ var id='err-'+(el.id||'field');var er=document.getElementById(id);
+ if(!er){er=document.createElement('div');er.id=id;er.className='lg-err';el.parentNode.insertBefore(er,el.nextSibling)}
+ er.textContent='⚠️ '+msg+' Please complete this field.'};
+})();
+</script>
+
 <style id="lg-unlock-premium">
 #tgChoice{background:rgba(4,6,20,.86)!important;backdrop-filter:blur(10px)}
 #tgChoice>div{background:linear-gradient(160deg,#0d1230,#070b1d 55%,#160b2e)!important;color:#f4f6ff!important;border:1px solid rgba(139,92,246,.65)!important;border-radius:26px!important;padding:30px 26px!important;box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 45px rgba(79,70,229,.45),inset 0 1px 0 rgba(255,255,255,.12)!important;max-width:520px!important}
