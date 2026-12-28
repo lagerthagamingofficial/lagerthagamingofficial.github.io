@@ -569,7 +569,7 @@ function supportWidget(){
    ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device, once every 24 hours. Reach 50 points to redeem 20% ($10)."],
    ["How do I deposit?","Min deposit $5. Payment methods: Chime (active) and BTC (Bitcoin). Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
    ["How does cashout work?","$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000. Account + reference must match and deposit must be Final Received. One mistake = 1 correction chance."],
-   ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral commission after your invited player’s deposit is Final Received and verified. Terms apply. USA 21+ only, where eligible."]];
+   ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral credit after your invited player's deposit is Final Received and verified — request load to any game, no extra bonus stacks, cashout wager 3x bonus, max 5x bonus (example $30 → wager $90 → max $150). USA 21+ only, where eligible."]];
   var b=document.createElement("button");b.id="lgSupportBtn";b.textContent="💬 Support";
   var p=document.createElement("div");p.id="lgSupportPanel";
   p.innerHTML="<h3 style='margin:0 0 6px'>💬 Lagertha Support</h3>"+

@@ -260,9 +260,9 @@ function cashoutGate(){
   /* Chime fields inside cashout section */
   if(!document.getElementById("cchimeName")){
     var d=document.createElement("div");
-    d.innerHTML='<label>Cashout Type *</label><select id="ccashType"><option>Deposit winnings</option><option value="FREE_PLAY_CASHOUT">Free play $3 win</option><option value="WHEEL_CASHOUT">Wheel free play win</option><option>Bonus</option></select>'
+    d.innerHTML='<label>Cashout Type *</label><select id="ccashType"><option>Deposit winnings</option><option value="FREE_PLAY_CASHOUT">Free play $3 win</option><option value="WHEEL_CASHOUT">Wheel free play win</option><option value="REFERRAL_CASHOUT">Referral 30% credit win</option><option>Bonus</option></select>'
       +'<label>Original Deposit Date</label><input id="cdepDate" type="date">'
-      +'<label>Original Deposit Method</label><select id="cdepMethod"><option>Chime</option><option>BTC</option><option>Free Play (no deposit)</option><option>Wheel Prize (no deposit)</option></select>'
+      +'<label>Original Deposit Method</label><select id="cdepMethod"><option>Chime</option><option>BTC</option><option>Free Play (no deposit)</option><option>Wheel Prize (no deposit)</option><option>Referral Credit (no deposit)</option></select>'
       +'<label>Load Proof (invoice reference / loaded screenshot note)</label><input id="cloadProof" placeholder="Invoice reference or loaded proof">'
       +'<label>Bonus Applied ($)</label><input id="cbonus" type="number" min="0" placeholder="0">'
       +'<label>Wagering Done ($)</label><input id="cwagerDone" type="number" min="0" placeholder="How much you have wagered">'
@@ -276,6 +276,12 @@ function cashoutGate(){
   function wagerMsg(){
     var typeEl=document.getElementById("ccashType");
     var el0=document.getElementById("lgWagerMsg");
+    if(typeEl&&typeEl.value==="REFERRAL_CASHOUT"&&el0){
+      var rb=+((document.getElementById("cbonus")||{}).value||0);
+      var amtR=+((document.getElementById("camt")||{}).value||0);
+      el0.textContent=rb>0?("Referral rule: wager 3x bonus = $"+(rb*3).toLocaleString()+", max cashout 5x bonus = $"+(rb*5).toLocaleString()+". No extra bonus stacks on referral credit."+(amtR>rb*5?" ⚠️ amount over $"+(rb*5).toLocaleString()+" max, please lower it (1 correction chance).":""))
+        :"Referral rule: enter your referral bonus amount below. Wager 3x the bonus, max cashout 5x the bonus. Example: $30 bonus → wager $90 → max $150.";
+      el0.style.color=(rb>0&&amtR>rb*5)?"#F6465D":"#F0B90B";return}
     if(typeEl&&(typeEl.value==="FREE_PLAY_CASHOUT"||typeEl.value==="WHEEL_CASHOUT")&&el0){
       var amt0=+((document.getElementById("camt")||{}).value||0);
       el0.textContent="Free play rule: reach 50 points to redeem $10 (20%), max counted points 50, max cashout $10."+(amt0>10?" ⚠️ amount over $10 max, please lower it (1 correction chance).":"");
@@ -288,7 +294,7 @@ function cashoutGate(){
       el.style.color=w.over?"#F6465D":"#F0B90B";}
     else el.textContent="Wagering: $5–$50 deposit → wager 5x the deposit amount, max $500 · $51+ → wager 3x, max $1,000.";
   }
-  ["cdeposit","camt","ccashType"].forEach(function(id){var el=document.getElementById(id);
+  ["cdeposit","camt","ccashType","cbonus"].forEach(function(id){var el=document.getElementById(id);
     if(el){el.addEventListener("input",wagerMsg);el.addEventListener("change",wagerMsg)}});wagerMsg();
   /* intercept cashout submit */
   document.addEventListener("click",function(e){
@@ -313,18 +319,25 @@ function cashoutGate(){
     if(chimeTag&&chimeTag[0]!=="$")chimeTag="$"+chimeTag;
     var cashType0=document.getElementById("ccashType").value;
     var isFree=cashType0==="FREE_PLAY_CASHOUT"||cashType0==="WHEEL_CASHOUT";
+    var isRef=cashType0==="REFERRAL_CASHOUT";
+    var refBonus=+document.getElementById("cbonus").value||0;
+    var wagerDone0=+document.getElementById("cwagerDone").value||0;
     var w=isFree?{mult:0,max:10,required:50,over:amt>10,
       text:"Reach 50 points to redeem $10 (20%), max counted points 50, max cashout $10"}
+      :isRef?{mult:3,max:refBonus*5,required:refBonus*3,over:amt>refBonus*5,
+      text:"Referral: wager 3x bonus ($"+(refBonus*3).toLocaleString()+"), max cashout 5x bonus ($"+(refBonus*5).toLocaleString()+"), no extra bonus stacking"}
       :wagering(dep,amt),bad=[];
     if(!(amt>0))bad.push("cashout amount");
     if(!user)bad.push("game username");
     if(!depRef)bad.push("reference number");
-    if(!isFree&&dep<5)bad.push("deposit amount (min $5)");
+    if(!isFree&&!isRef&&dep<5)bad.push("deposit amount (min $5)");
+    if(isRef&&!(refBonus>0))bad.push("referral bonus amount");
+    if(isRef&&refBonus>0&&wagerDone0<refBonus*3)bad.push("wagering not complete: wager 3x bonus = $"+(refBonus*3).toLocaleString()+" (you entered $"+wagerDone0.toLocaleString()+")");
     var loadProof=document.getElementById("cloadProof").value.trim();
-    if(isFree&&!loadProof)bad.push("load proof (invoice reference)");
+    if((isFree||isRef)&&!loadProof)bad.push("load proof (invoice / referral credit reference)");
     if(!chimeName)bad.push("Chime name");
     if(!/^\$[A-Za-z][A-Za-z0-9\-]{2,}$/.test(chimeTag))bad.push("valid $Chime tag");
-    if(w.over)bad.push("amount over max $"+w.max+" for your deposit");
+    if(w.over)bad.push("amount over max $"+w.max.toLocaleString()+(isRef?" (5x referral bonus)":" for your deposit"));
     if(bad.length){
       msg.textContent="Please fix: "+bad.join(", ")+". First mistake — you get 1 correction chance, not blocked.";
       msg.style.color="#F6465D";return;
@@ -356,6 +369,7 @@ function cashoutGate(){
       "Original Deposit Date: "+(depDate||"-"),
       "Original Deposit Method: "+depMethod,
       "Bonus Applied: $"+bonusAmt,
+      (cashType==="REFERRAL_CASHOUT"?"Referral Rule: 30% credit, load verified, NO extra bonus stacking, wager 3x bonus, max cashout 5x bonus":"Bonus Stacking: n/a"),
       "Wagering Rule: "+w.text,
       "Wagering Done: $"+wagerDone,
       "Verified Checklist: Gmail/phone/state/Facebook/device/21+/no-abuse all passed",
@@ -431,7 +445,7 @@ function referralCard(){
       Number(h.deposit||0).toFixed(2)+"</td><td>$"+Number(h.bonus||0).toFixed(2)+
       "</td><td>"+esc(h.status||"Pending")+"</td></tr>"}).join("");
   s.innerHTML="<h2 style='margin:0 0 8px'>🤝 Referral Balance — 30%</h2>"
-    +"<p style='color:#B7BDC6'>Invite friends. You earn <b>30%</b> only after their deposit is <b>Final Received</b>, identity verified, with your own Chime tag. Duplicate/self-referral blocked.</p>"
+    +"<p style='color:#B7BDC6'>Invite friends. You earn <b>30% credit</b> only after their deposit is <b>Final Received</b>, identity verified, with your own Chime tag. <b>Request load to any game</b> below — we verify, then load. <b>No extra bonus stacks</b> on referral credit. Cashout: <b>wager 3x bonus, max cashout 5x bonus</b> (example $30 → wager $90 → max $150). Duplicate/self-referral blocked.</p>"
     +"<label style='font-weight:800'>Your referral link</label>"
     +"<div style='display:flex;gap:10px;flex-wrap:wrap;margin:8px 0'>"
     +"<input id='lgRefLink' readonly value='"+esc(link)+"' style='flex:1 1 260px;height:60px;padding:0 14px;font-size:16px;border-radius:10px;border:2px solid #474D57;background:#2B3139;color:#fff'>"
@@ -445,6 +459,15 @@ function referralCard(){
        ["Bonus Paid","$"+Number(bal.paid||0).toFixed(2)]].map(function(x){
         return "<div style='background:#2B3139;border-radius:12px;padding:16px;text-align:center'><div style='font-size:26px;font-weight:900;color:#F0B90B'>"+esc(x[1])+"</div><div style='color:#B7BDC6'>"+esc(x[0])+"</div></div>"}).join("")
     +"</div>"
+    +"<h3 style='margin:18px 0 8px'>🎮 Request Referral Load — any game</h3>"
+    +"<p style='color:#B7BDC6'>Choose game + username + amount. System verifies your referral balance, then loads. No extra bonus stacks on referral credit.</p>"
+    +"<div style='display:grid;gap:10px'>"
+    +"<select id='lgRefGame' style='height:60px;font-size:17px;border-radius:10px;border:2px solid #474D57;background:#2B3139;color:#fff;padding:0 12px'>"
+    +["Juwa","Milky Way","Juwa 2.0","Game Vault","Fire Kirin","Orion Stars","Panda Master","River Sweeps","Vegas Sweeps","Game Room","VBLink"].map(function(g){return "<option>"+g+"</option>"}).join("")+"</select>"
+    +"<input id='lgRefUser' placeholder='Game username *' style='height:60px;font-size:17px;border-radius:10px;border:2px solid #474D57;background:#2B3139;color:#fff;padding:0 14px'>"
+    +"<input id='lgRefAmt' type='number' min='1' placeholder='Referral credit amount ($) *' style='height:60px;font-size:17px;border-radius:10px;border:2px solid #474D57;background:#2B3139;color:#fff;padding:0 14px'>"
+    +"<button id='lgRefLoad' style='height:64px;border:0;border-radius:12px;background:#F0B90B;color:#111;font-weight:900;font-size:19px;cursor:pointer'>Next → Request Load</button>"
+    +"<p id='lgRefMsg' aria-live='polite' style='font-weight:900'></p></div>"
     +(hist?"<table style='width:100%;border-collapse:collapse;font-size:15px'><tr><th style='text-align:left;padding:8px'>Date</th><th style='text-align:left;padding:8px'>Invited</th><th style='text-align:left;padding:8px'>Deposit</th><th style='text-align:left;padding:8px'>30% Bonus</th><th style='text-align:left;padding:8px'>Status</th></tr>"+hist+"</table>"
           :"<p style='color:#B7BDC6'>No referral yet. Share your link — balance appears here after your friend's deposit is Final Received and verified.</p>");
   main.appendChild(s);
@@ -452,6 +475,28 @@ function referralCard(){
     var el=document.getElementById("lgRefLink");el.select();
     if(navigator.clipboard)navigator.clipboard.writeText(el.value);
     this.textContent="✅ Copied";
+  };
+  document.getElementById("lgRefLoad").onclick=function(){
+    var game=document.getElementById("lgRefGame").value;
+    var user=document.getElementById("lgRefUser").value.trim();
+    var amt=+document.getElementById("lgRefAmt").value||0;
+    var msg=document.getElementById("lgRefMsg");
+    if(!user||!(amt>0)){msg.textContent="Please fill game username + amount. First mistake — 1 correction chance.";msg.style.color="#F6465D";return}
+    var ref="LG-REFLOAD-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    var details=["REFERRAL LOAD REQUEST","Reference: "+ref,
+      "Player Code: "+(p.player_code||code),"Name: "+(p.name||"-"),
+      "Email/Gmail: "+(p.email||p.gmail||"-"),"Phone: "+(p.phone||"-"),
+      "Game: "+game,"Game Username: "+user,"Referral Credit Amount: $"+amt,
+      "Referral Rule: 30% credit, verify balance then load to any game, NO extra bonus stacking, cashout wager 3x bonus max 5x bonus",
+      "Device ID: "+(localStorage.getItem("lg_device_id")||"-"),
+      "Device Fingerprint: "+(localStorage.getItem("lg_device_fp")||"-"),
+      "Status: Pending verification - load only after referral balance verified"].join("\n");
+    var b=new URLSearchParams();
+    b.append("entry.177036121","REFERRAL_LOAD");b.append("entry.2059074653",ref);
+    b.append("entry.1470218985",details);
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse",{method:"POST",mode:"no-cors",body:b}).catch(function(){});
+    msg.textContent="✅ Load request sent! Reference "+ref+" — we verify your referral balance, then load to "+game+". Cashout later: wager 3x, max 5x.";
+    msg.style.color="#0ECB81";
   };
 }
 function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
