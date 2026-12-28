@@ -289,7 +289,7 @@ makeReq=function(type){
    alert('Free play already claimed on this device. One free play per person/device — changing Gmail does not reset it.');return}
  _make(type);
  if(window.lgDevice){lastReq+='\nFingerprint: '+(window.lgDevice.fp||'-')+'\nType: '+(window.lgDevice.type||'-')+'\nRisk: '+(window.lgDevice.risk||'-');rtext.innerText=lastReq}
- if(type==='FREE PLAY')localStorage.setItem('lg_free_claimed',new Date().toISOString());
+ if(type==='FREE PLAY'){lastReq+='\nStatus: LOAD NOW\nLoad: $3 Free Play - load immediately after verification';rtext.innerText=lastReq;localStorage.setItem('lg_free_claimed',new Date().toISOString());}
 };
 </script>
 
@@ -302,7 +302,7 @@ makeReq=function(type){_make2(type);window.lgFormSubmittedRef=(lastReq.match(/Re
  body.append('entry.2059074653',refMatch?refMatch[1]:'');
  body.append('entry.1470218985',lastReq);
  fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse',{method:'POST',mode:'no-cors',body})
- .then(()=>{rtext.innerText=lastReq+'\n\n✅ Sent automatically to Lagertha support. Keep your reference number.'})
+ .then(()=>{rtext.innerText=lastReq+'\n\n⏳ Loading... Claim sent to load queue (LOAD NOW). Keep your reference number. Loaded status shows only after load is confirmed.'})
  .catch(()=>{rtext.innerText=lastReq+'\n\n⚠️ Auto-send failed. Use Emergency Contact below.'});
 };
 </script>
@@ -369,7 +369,7 @@ setTimeout(function(){var refM=(lastReq.match(/Reference: ([^\n]+)/)||[])[1]||''
  if(refM&&window.lgFormSubmittedRef!==refM){var body=new URLSearchParams();
   body.append('entry.177036121','FREE PLAY');body.append('entry.2059074653',refM);
   body.append('entry.1470218985',lastReq+'\nFacebook Name: '+n+'\nGame: '+(document.getElementById('pgame')?pgame.value:'-')+'\nType: Free Play Claim\nDevice: '+(window.lgDevice?window.lgDevice.id+' / '+(window.lgDevice.model||'')+' / '+(window.lgDevice.ip||''):'-'));
-  fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse',{method:'POST',mode:'no-cors',body}).then(function(){window.lgFormSubmittedRef=refM;rtext.innerText=lastReq+'\n\n✅ Claim sent to Lagertha support for verification. Keep your reference number. Load happens from Store after verification — not automatic.'}).catch(function(){rtext.innerText=lastReq+'\n\n⚠️ Auto-send failed. Use Emergency Contact below with your reference number.'});}
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse',{method:'POST',mode:'no-cors',body}).then(function(){window.lgFormSubmittedRef=refM;rtext.innerText=lastReq+'\n\n⏳ Loading... Claim sent to load queue (LOAD NOW) for verification. Keep your reference number. Loaded status shows only after load is confirmed from Store.'}).catch(function(){rtext.innerText=lastReq+'\n\n⚠️ Auto-send failed. Use Emergency Contact below with your reference number.'});}
 },400)}
 const _makeFinal=makeReq;
 makeReq=function(type){if(type==='FREE PLAY'&&!window.lgChoiceDone){if(localStorage.getItem('lg_free_claimed')){alert('Free play already claimed on this device. One free play per person/device.');return}lgShowChoice();return}_makeFinal(type)};
@@ -501,6 +501,10 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en
 els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('lg-in')})}
 setTimeout(function(){els.forEach(function(e){e.classList.add('lg-in')})},2500);})();
 </script>
+
+
+
+
 
 
 
