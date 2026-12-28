@@ -193,16 +193,20 @@ function depositPanel(){
   if(!isPlayer)return;var host=$("deposit");if(!host||$("lgVerifyAdv"))return;
   var d=document.createElement("div");d.className="lg-adv";d.id="lgVerifyAdv";
   d.innerHTML="<h3>💳 Payment method</h3>"+
-   '<label>Choose how you pay *</label><select id="lgPayMethod"><option value="Chime">Chime — Active</option><option value="Binance Pay / USDT">🟡 Binance Pay / USDT</option><option value="RedotPay">RedotPay — ask support</option><option value="PayPal">PayPal — ask support</option></select>'+
+   '<label>Choose how you pay *</label><select id="lgPayMethod"><option value="Chime">Chime — Active</option><option value="BTC (Bitcoin)">₿ BTC (Bitcoin)</option><option value="Binance Pay / USDT">🟡 Binance Pay / USDT</option><option value="RedotPay">RedotPay — ask support</option><option value="PayPal">PayPal — ask support</option></select>'+
    '<div id="lgBinanceBox" style="display:none;border:1px solid #f0b90b;border-radius:14px;padding:14px;margin-top:12px;background:#171307">'+
    "<p class='lg-note2'><b>🟡 Binance Pay / USDT deposit</b><br>1) Enter your deposit amount above (min $5).<br>2) Tap <b>Create my reference</b> — your reference number is made automatically.<br>3) Support confirms the Binance Pay details for your reference before you pay — never pay to an address from anyone else.<br>4) Pay in USDT, write <b>only your reference number</b> in the payment note.<br>5) Send your Binance transaction ID + screenshot below. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. Your invoice is created with your reference.</p>"+
    '<div class="row"><button type="button" class="btn" id="lgBinRefBtn">🟡 Create my Binance reference</button></div>'+
    '<p class="lg-note2" id="lgBinRefOut"></p></div>'+
+   '<div id="lgBtcBox" style="display:none;border:1px solid #f7931a;border-radius:14px;padding:14px;margin-top:12px;background:#171106">'+
+   "<p class='lg-note2'><b>₿ BTC (Bitcoin) deposit</b><br>1) Enter your deposit amount above (min $5).<br>2) Tap <b>Create my reference</b> — your reference number is made automatically.<br>3) Support confirms the <b>BTC address + network</b> for your reference before you pay — never pay to an address from anyone else.<br>4) Send BTC equal to your USD amount to that address only.<br>5) Send your <b>BTC transaction ID (TXID)</b> + screenshot below. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. Your invoice is created with your reference.</p>"+
+   '<div class="row"><button type="button" class="btn" id="lgBtcRefBtn">₿ Create my BTC reference</button></div>'+
+   '<p class="lg-note2" id="lgBtcRefOut"></p></div>'+
    "<h3>🧾 Payment verification</h3>"+
    "<p class='lg-note2'>After you pay, upload your payment screenshot and enter your reference number. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. We never fake-confirm a payment.</p>"+
    '<label>Reference number *</label><input id="lgVRef" placeholder="LG-0000">'+
    '<label>Amount paid ($) *</label><input id="lgVAmt" type="number" min="5" placeholder="20">'+
-   '<div id="lgTxWrap" style="display:none"><label>Binance transaction ID *</label><input id="lgVTx" placeholder="Binance Pay / USDT transaction ID"></div>'+
+   '<div id="lgTxWrap" style="display:none"><label id="lgTxLabel">Transaction ID *</label><input id="lgVTx" placeholder="Transaction ID"></div>'+
    '<label>Payment screenshot *</label><input id="lgVShot" type="file" accept="image/*">'+
    '<div id="lgVPreview"></div><p class="lg-err" id="lgVErr"></p>'+
    '<div class="row"><button type="button" class="btn" id="lgVBtn">Send for verification</button></div>'+
@@ -211,23 +215,28 @@ function depositPanel(){
   function renderQ(){var q=store("lg_verify_queue")||[];$("lgVQueue").innerHTML=q.length?
     "<b>Your verification queue:</b><br>"+q.map(function(x){return esc(x.ref)+" • $"+esc(x.amount)+" • <b>"+esc(x.status)+"</b>"}).join("<br>"):""}
   renderQ();
-  function syncMethod(){var m=$("lgPayMethod").value,bin=m.indexOf("Binance")===0;
-    $("lgBinanceBox").style.display=bin?"block":"none";$("lgTxWrap").style.display=bin?"block":"none"}
+  function syncMethod(){var m=$("lgPayMethod").value,bin=m.indexOf("Binance")===0,btc=m.indexOf("BTC")===0;
+    $("lgBinanceBox").style.display=bin?"block":"none";$("lgBtcBox").style.display=btc?"block":"none";
+    $("lgTxWrap").style.display=(bin||btc)?"block":"none";
+    $("lgTxLabel").textContent=btc?"BTC transaction ID (TXID) *":"Binance transaction ID *";
+    $("lgVTx").placeholder=btc?"BTC TXID from your wallet":"Binance Pay / USDT transaction ID"}
   $("lgPayMethod").addEventListener("change",syncMethod);syncMethod();
-  $("lgBinRefBtn").onclick=function(){
-    var amtEl=$("damt"),amt=amtEl?+amtEl.value:0;
-    if(!(amt>=5)){mark(amtEl,true);$("lgBinRefOut").innerHTML="<span class='lg-err' style='display:block'>Please enter deposit amount (min $5) in the red field above first.</span>";if(amtEl)amtEl.focus();return}
+  function makeCryptoRef(method,outId,detail){
+    var amtEl=$("damt"),amt=amtEl?+amtEl.value:0,out=$(outId);
+    if(!(amt>=5)){mark(amtEl,true);out.innerHTML="<span class='lg-err' style='display:block'>Please enter deposit amount (min $5) in the red field above first.</span>";if(amtEl)amtEl.focus();return}
     mark(amtEl,false);
     var ref="LG-"+Math.random().toString(36).slice(2,10).toUpperCase();
     var refs=store("lg_deposit_refs")||[];refs.unshift(ref);store("lg_deposit_refs",refs.slice(0,50));
     $("lgVRef").value=ref;$("lgVAmt").value=amt;
     var game=($("dgame")||{}).value||"";
-    queue("DEPOSIT",ref,["DEPOSIT REQUEST","Payment Method: Binance Pay / USDT","Amount: $"+amt,"Game: "+game,
+    queue("DEPOSIT",ref,["DEPOSIT REQUEST","Payment Method: "+method,"Amount: $"+amt,"Game: "+game,
       "Reference: "+ref,"Status: Pending verification","Invoice: create deposit invoice for this reference",
-      "Gate: load ONLY after Final Received confirmation. Support confirms Binance Pay details before player pays.",
+      "Gate: load ONLY after Final Received confirmation. Support confirms "+detail+" before player pays.",
       "Player Code: "+playerCode(($("pgmail")||{}).value||""),"Agent Code: "+agentFromUrl(),"Device: "+deviceId()].join("\n"));
-    $("lgBinRefOut").innerHTML="✅ Your reference: <b>"+esc(ref)+"</b> • $"+esc(amt)+" • Binance Pay / USDT<br>⏳ <b>Pending verification.</b> Support confirms the Binance Pay details for this reference, then pay in USDT with only this reference in the note, and send your transaction ID + screenshot below. Invoice is created with this reference.";
-  };
+    out.innerHTML="✅ Your reference: <b>"+esc(ref)+"</b> • $"+esc(amt)+" • "+esc(method)+"<br>⏳ <b>Pending verification.</b> Support confirms the "+esc(detail)+" for this reference, then pay and send your transaction ID + screenshot below. Invoice is created with this reference.";
+  }
+  $("lgBinRefBtn").onclick=function(){makeCryptoRef("Binance Pay / USDT","lgBinRefOut","Binance Pay details")};
+  $("lgBtcRefBtn").onclick=function(){makeCryptoRef("BTC (Bitcoin)","lgBtcRefOut","BTC address + network")};
   $("lgVShot").addEventListener("change",function(){var f=this.files[0];if(!f)return;
     var img=document.createElement("img");img.style.cssText="max-width:220px;border-radius:12px;margin-top:10px";img.alt="Payment screenshot preview";
     img.src=URL.createObjectURL(f);$("lgVPreview").innerHTML="";$("lgVPreview").appendChild(img)});
@@ -237,7 +246,8 @@ function depositPanel(){
     mark(amt,!(+amt.value>=5));if(!(+amt.value>=5))bad.push("amount (min $5)");
     mark(shot,!shot.files[0]);if(!shot.files[0])bad.push("payment screenshot");
     var method=$("lgPayMethod").value,tx=$("lgVTx");
-    if(method.indexOf("Binance")===0){mark(tx,!tx.value.trim());if(!tx.value.trim())bad.push("Binance transaction ID")}
+    var crypto=method.indexOf("Binance")===0||method.indexOf("BTC")===0;
+    if(crypto){mark(tx,!tx.value.trim());if(!tx.value.trim())bad.push(method.indexOf("BTC")===0?"BTC transaction ID (TXID)":"Binance transaction ID")}
     err.style.display=bad.length?"block":"none";err.textContent=bad.length?("Please fix the red field: "+bad.join(", ")+"."):"";
     if(bad.length)return;
     var known=(store("lg_deposit_refs")||[]).indexOf(ref.value.trim().toUpperCase())>-1;
@@ -245,7 +255,7 @@ function depositPanel(){
       status:"Pending verification",match:known?"Reference matched":"Reference not matched yet",ts:new Date().toISOString()};
     var q=store("lg_verify_queue")||[];q.unshift(item);store("lg_verify_queue",q.slice(0,50));renderQ();
     queue("PAYMENT VERIFICATION",item.ref,["PAYMENT VERIFICATION","Payment Method: "+method,
-      (method.indexOf("Binance")===0?"Binance Transaction ID: "+tx.value.trim():""),
+      (crypto?(method.indexOf("BTC")===0?"BTC Transaction ID (TXID): ":"Binance Transaction ID: ")+tx.value.trim():""),
       "Reference: "+item.ref,"Amount: $"+item.amount,
       "Screenshot file: "+item.screenshot+" (player has it on device; ask player to send it if needed)",
       "Auto-match: "+item.match,"Status: Pending verification","Gate: load ONLY after Final Received confirmation",
@@ -533,7 +543,7 @@ function supportWidget(){
   if(isAdmin||isAgent||$("lgSupportBtn"))return;
   var faqs=[
    ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device, once every 24 hours. Reach 50 points to redeem 20% ($10)."],
-   ["How do I deposit?","Min deposit $5. Support confirms the active payment method (Chime active) and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
+   ["How do I deposit?","Min deposit $5. Payment methods: Chime (active), BTC (Bitcoin) and Binance Pay / USDT. Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
    ["How does cashout work?","$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000. Account + reference must match and deposit must be Final Received. One mistake = 1 correction chance."],
    ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral commission after your invited player’s deposit is Final Received and verified. Terms apply. USA 21+ only, where eligible."]];
   var b=document.createElement("button");b.id="lgSupportBtn";b.textContent="💬 Support";
