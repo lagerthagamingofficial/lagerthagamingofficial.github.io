@@ -777,3 +777,154 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 var grid=document.getElementById("gamesGrid");
 if(grid&&window.MutationObserver){var busy=false;new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){busy=false;enhance();},50);}).observe(grid,{childList:true});}
 })();
+
+/* LG-AGENT-TABS-GATE-20261228: Lucas order - advanced agent features
+   signup/login pachhi matra tab ma dekhiwos; main interface ma chaine
+   kura matra (Dashboard, Gmail Signup, Login, Support). */
+(function(){
+"use strict";
+if(location.pathname.indexOf("/agent-dashboard/")!==0)return;
+var ADV_HASH=["#ateam","#aplayers","#adaily","#areport","#aads","#awithdraw","#apassw","#adist"];
+var ADV_PATH=["/agent-dashboard/team/","/agent-dashboard/players/","/agent-dashboard/transactions/","/agent-dashboard/report/","/agent-dashboard/ads/","/agent-dashboard/withdraw/","/agent-dashboard/password/","/agent-dashboard/distributor/"];
+function authed(){
+  try{
+    if(sessionStorage.getItem("lg_agent_open"))return true;
+    var a=JSON.parse(localStorage.getItem("lg_agent")||"null");
+    return !!(a&&a.mail);
+  }catch(e){return false}
+}
+function isAdv(href){
+  if(!href)return false;
+  for(var i=0;i<ADV_HASH.length;i++)if(href===ADV_HASH[i]||href.endsWith(ADV_HASH[i]))return true;
+  for(var j=0;j<ADV_PATH.length;j++)if(href.indexOf(ADV_PATH[j])>-1)return true;
+  return false;
+}
+function apply(){
+  var on=authed();
+  document.documentElement.setAttribute("data-lg-agent-authed",on?"1":"0");
+  document.querySelectorAll(".lg-side nav a,.lg-mnav a,.links a,main a").forEach(function(a){
+    var href=a.getAttribute("href")||"";
+    if(isAdv(href)){
+      a.style.display=on?"":"none";
+      a.setAttribute("data-lg-adv-tab","1");
+    }
+  });
+  /* Login tab: signup/login aghi matra chaine */
+  var side=document.querySelector(".lg-side nav");
+  if(side&&!document.getElementById("lgAgentLoginTab")){
+    var li=document.createElement("a");
+    li.id="lgAgentLoginTab";li.href="/agent-dashboard/login/";
+    li.textContent="🔑 Agent Login";
+    var su=side.querySelector('a[href="#asignup"]');
+    if(su&&su.nextSibling)side.insertBefore(li,su.nextSibling);else side.appendChild(li);
+  }
+  var lt=document.getElementById("lgAgentLoginTab");
+  if(lt)lt.style.display=on?"none":"";
+  return on;
+}
+var on=apply();
+/* Direct advanced page before signup/login -> signup page */
+if(!on&&ADV_PATH.indexOf(location.pathname)>-1){
+  location.replace("/agent-dashboard/signup/");
+  return;
+}
+/* Signup/login bhayepachhi turuntai advanced tabs dekhaune */
+var last=on;
+setInterval(function(){var now=authed();if(now!==last){last=now;apply()}},500);
+addEventListener("storage",apply);
+window.lgAgentTabsApply=apply;
+})();
+
+/* LG-ALL-PORTALS-GATE-20261228: Lucas order - signup garera login
+   bhayepachhi aafno dashboard dekhinxa, teha sabai thok hunxa.
+   Same system every portal: main interface ma chaine kura matra,
+   advanced features login pachhi matra tab + section ma dekhiwos. */
+(function(){
+"use strict";
+var path=location.pathname;
+var portal=path.indexOf("/player-portal/")===0?"player":
+  path.indexOf("/agent-dashboard/")===0?"agent":
+  path.indexOf("/admin-portal/")===0?"admin":"main";
+var ADV={
+ player:{hash:["#pdash","#lg-myaccount","#deposit","#cashout","#pgames","#preff","#phist"],
+  paths:["/player-portal/dashboard/","/player-portal/account/","/player-portal/deposit/",
+   "/player-portal/cashout/","/player-portal/games/","/player-portal/referral/",
+   "/player-portal/history/","/player-portal/lookup/"],
+  login:"/player-portal/login/",signup:"/player-portal/signup/",dash:"/player-portal/dashboard/",
+  loginLabel:"🔑 Player Login",signupLabel:"✉️ Player Signup"},
+ agent:{hash:["#adash2","#ateam","#aplayers","#adaily","#areport","#aads","#awithdraw","#apassw","#adist"],
+  paths:["/agent-dashboard/dashboard/","/agent-dashboard/team/","/agent-dashboard/players/",
+   "/agent-dashboard/transactions/","/agent-dashboard/report/","/agent-dashboard/ads/",
+   "/agent-dashboard/withdraw/","/agent-dashboard/password/","/agent-dashboard/distributor/"],
+  login:"/agent-dashboard/login/",signup:"/agent-dashboard/signup/",dash:"/agent-dashboard/dashboard/",
+  loginLabel:"🔑 Agent Login",signupLabel:"✉️ Agent Gmail Signup"},
+ admin:{hash:["#ovw","#queue","#aplr","#cash","#profit","#agents","#settings","#support","#tracking","#lg-tracking"],
+  paths:["/admin-portal/dashboard/","/admin-portal/queue/","/admin-portal/players/",
+   "/admin-portal/cash/","/admin-portal/profit/","/admin-portal/agents/",
+   "/admin-portal/settings/","/admin-portal/support/","/admin-portal/tracking/"],
+  login:"/admin-portal/login/",signup:"",dash:"/admin-portal/dashboard/",
+  loginLabel:"🔑 Admin Login",signupLabel:""},
+ main:{hash:[],paths:[],login:"/player-portal/login/",signup:"/player-portal/signup/",
+  dash:"/player-portal/dashboard/",loginLabel:"",signupLabel:""}
+};
+var cfg=ADV[portal];
+function authed(){
+  try{
+    if(portal==="player"){var p=JSON.parse(localStorage.getItem("lg_player")||"null");return !!(p&&(p.email||p.gmail));}
+    if(portal==="agent"){if(sessionStorage.getItem("lg_agent_open"))return true;
+      var a=JSON.parse(localStorage.getItem("lg_agent")||"null");return !!(a&&a.mail);}
+    if(portal==="admin")return !!sessionStorage.getItem("lg_admin_open");
+    var m=JSON.parse(localStorage.getItem("lg_player")||"null");return !!(m&&(m.email||m.gmail));
+  }catch(e){return false}
+}
+function isAdv(href){
+  if(!href)return false;
+  if(portal==="main")return href.indexOf("#deposit")>-1||href.indexOf("#cashout")>-1||
+    href.indexOf("/player-portal/deposit/")>-1||href.indexOf("/player-portal/cashout/")>-1;
+  for(var i=0;i<cfg.hash.length;i++)if(href===cfg.hash[i]||href.endsWith(cfg.hash[i]))return true;
+  for(var j=0;j<cfg.paths.length;j++)if(href.indexOf(cfg.paths[j])>-1)return true;
+  return false;
+}
+function apply(){
+  var on=authed();
+  document.documentElement.setAttribute("data-lg-"+portal+"-authed",on?"1":"0");
+  document.querySelectorAll("a").forEach(function(a){
+    var href=a.getAttribute("href")||"";
+    if(isAdv(href)){a.style.display=on?"":"none";a.setAttribute("data-lg-adv-tab","1");}
+  });
+  /* Advanced sections pani login aghi nadekhaune (scroll ma ni) */
+  cfg.hash.forEach(function(h){
+    var s=document.getElementById(h.slice(1));
+    if(s){s.style.display=on?"":"none";s.setAttribute("data-lg-adv-section","1");}
+  });
+  /* Main interface: chaine Signup/Login tab matra, login pachhi hide */
+  var side=document.querySelector(".lg-side nav");
+  if(side&&portal!=="main"){
+    [["lgGateLoginTab",cfg.login,cfg.loginLabel],["lgGateSignupTab",cfg.signup,cfg.signupLabel]]
+    .forEach(function(t){
+      if(!t[1]||document.getElementById(t[0]))return;
+      var a=document.createElement("a");a.id=t[0];a.href=t[1];a.textContent=t[2];
+      side.insertBefore(a,side.firstChild);
+    });
+    ["lgGateLoginTab","lgGateSignupTab"].forEach(function(id){
+      var el=document.getElementById(id);if(el)el.style.display=on?"none":"";
+    });
+  }
+  return on;
+}
+var on=apply();
+/* Direct advanced page login bina -> login page */
+if(!on&&cfg.paths.indexOf(path)>-1){location.replace(cfg.login);return;}
+/* Signup/login success -> aafno dashboard, teha sabai thok */
+var last=on;
+setInterval(function(){
+  var now=authed();
+  if(now!==last){
+    last=now;apply();
+    if(now&&(path===cfg.login||path===cfg.signup)&&portal!=="admin")
+      location.href=cfg.dash;
+  }
+},500);
+addEventListener("storage",apply);
+window.lgPortalGateApply=apply;
+})();
