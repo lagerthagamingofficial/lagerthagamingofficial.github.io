@@ -70,7 +70,7 @@ var css=document.createElement("style");css.textContent=
 ".lg-side{box-sizing:border-box!important;width:min(262px,86vw)!important;overflow-x:hidden!important}"+
 ".lg-side *{box-sizing:border-box!important;max-width:100%!important}"+
 ".lg-side .btn,.lg-side button{width:100%!important;white-space:normal!important}"+
-"#lgInstallAdv{text-align:center!important}#lgInstallAdv h3,#lgInstallAdv p{text-align:center!important}#lgInstallAdv .row{justify-content:center!important}#lgInstallAdvBtn{display:block;margin:6px auto!important;min-width:min(320px,100%)!important;text-align:center!important}"+
+"#lgInstallAdv{text-align:center!important}#lgInstallAdv h3,#lgInstallAdv p{text-align:center!important}.lg-app-tabs{display:flex;gap:10px;max-width:520px;margin:14px auto}.lg-app-tab{flex:1;min-height:58px;padding:14px 10px;border-radius:14px;border:2px solid #f5c542;background:#111;color:#fff;font-size:19px;font-weight:900;cursor:pointer}.lg-app-tab[aria-selected=true]{background:#f5c542;color:#111}.lg-app-tab:focus-visible,.lg-app-dl:focus-visible{outline:3px solid #fff;outline-offset:3px}.lg-app-panel{max-width:520px;margin:0 auto}.lg-app-dl{display:block;width:100%;min-height:66px;margin:8px auto;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#ffe27a,#d99a00);color:#111;font-size:21px;font-weight:900;cursor:pointer;text-align:center}.lg-app-steps{text-align:left!important;color:#eee;font-size:17px;line-height:1.65;margin:14px auto;padding-left:26px;max-width:480px}"+
 "#installBtn{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:76px!important;z-index:90!important;max-width:min(220px,calc(100vw - 32px))!important;white-space:normal!important;line-height:1.25!important;text-align:center!important;box-sizing:border-box!important}"+
 "#soundToggle{z-index:90!important;max-width:calc(100vw - 32px)!important;box-sizing:border-box!important}"+
 "html,body{overflow-x:hidden!important}"+
@@ -182,25 +182,54 @@ function loginPanel(){
   };
 }
 loginPanel();
-/* ---- install app (main + player): Android prompt + iOS instructions ---- */
+/* ---- Get the App (main + player): Android / iOS tabs ---- */
 var deferredPrompt=null;
-addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;var b=$("lgInstallAdvBtn");if(b)b.style.display="inline-block"});
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e});
 function installPanel(){
   if(isAdmin||isAgent||/\/signup\/?$/.test(path)||$("lgInstallAdv"))return;
   var host=document.querySelector("main");if(!host)return;
-  var d=document.createElement("section");d.className="lg-adv";d.id="lgInstallAdv";
-  d.style.textAlign="center";
-  d.innerHTML="<h3 style='text-align:center'>📱 Install the Lagertha app</h3><p class='lg-note2' style='text-align:center'>Install for one-tap opening, like a real app. Free.</p>"+
-   '<div class="row" style="justify-content:center;text-align:center"><button type="button" class="btn" id="lgInstallAdvBtn" style="display:block;margin:6px auto;min-width:min(320px,100%)">📱 Install App</button></div>'+
-   '<p class="lg-note2" id="lgInstallMsg"></p>';
+  var ua=navigator.userAgent||"";
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var d=document.createElement("section");d.className="lg-adv";d.id="lgInstallAdv";d.style.textAlign="center";
+  d.innerHTML="<h3 style='text-align:center'>📱 Get the App</h3>"+
+   "<p class='lg-note2' style='text-align:center'>Download the free Lagertha app for one-tap opening, like a real app.</p>"+
+   '<div class="lg-app-tabs" role="tablist" aria-label="Choose your phone">'+
+   '<button type="button" class="lg-app-tab" id="lgTabAndroid" role="tab" aria-controls="lgPanelAndroid" aria-selected="false">🤖 Android</button>'+
+   '<button type="button" class="lg-app-tab" id="lgTabIOS" role="tab" aria-controls="lgPanelIOS" aria-selected="false">🍎 iOS</button></div>'+
+   '<div class="lg-app-panel" id="lgPanelAndroid" role="tabpanel" aria-labelledby="lgTabAndroid">'+
+   '<button type="button" class="lg-app-dl" id="lgDownloadAndroid">⬇️ Download for Android</button>'+
+   '<ol class="lg-app-steps" id="lgAndroidSteps" hidden><li>Tap the Chrome menu <b>⋮</b> (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install / Add</b>. The Lagertha icon will appear on your home screen.</li></ol></div>'+
+   '<div class="lg-app-panel" id="lgPanelIOS" role="tabpanel" aria-labelledby="lgTabIOS" hidden>'+
+   '<button type="button" class="lg-app-dl" id="lgDownloadIOS">⬇️ Download for iOS</button>'+
+   '<ol class="lg-app-steps" id="lgIOSSteps" hidden><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with arrow up).</li><li>Tap <b>Add to Home Screen</b>, then tap <b>Add</b>. The Lagertha icon will appear on your home screen.</li></ol></div>'+
+   '<p class="lg-note2" id="lgInstallMsg" aria-live="polite"></p>';
   host.appendChild(d);
-  $("lgInstallAdvBtn").onclick=async function(){
+  function selectTab(which,focus){
+    var android=which==="android";
+    $("lgTabAndroid").setAttribute("aria-selected",android?"true":"false");
+    $("lgTabIOS").setAttribute("aria-selected",android?"false":"true");
+    $("lgPanelAndroid").hidden=!android;$("lgPanelIOS").hidden=android;
+    if(focus)$(android?"lgTabAndroid":"lgTabIOS").focus();
+  }
+  $("lgTabAndroid").onclick=function(){selectTab("android")};
+  $("lgTabIOS").onclick=function(){selectTab("ios")};
+  d.querySelector(".lg-app-tabs").addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();selectTab($("lgPanelAndroid").hidden?"android":"ios",true)}
+  });
+  selectTab(isIOS?"ios":"android");
+  $("lgDownloadAndroid").onclick=async function(){
     var m=$("lgInstallMsg");
     if(deferredPrompt){deferredPrompt.prompt();var c=await deferredPrompt.userChoice;deferredPrompt=null;
-      m.textContent=c&&c.outcome==="accepted"?"✅ Installing… check your home screen.":"Install cancelled. You can install anytime from this button.";return}
-    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-    m.innerHTML=ios?"<b>iPhone / iPad:</b> tap the <b>Share</b> button in Safari, then tap <b>“Add to Home Screen”</b>, then <b>Add</b>. The Lagertha icon will appear on your home screen.":
-      "<b>Android:</b> tap the browser menu <b>⋮</b>, then <b>“Install app”</b> or <b>“Add to Home screen”</b>. If you already installed it, open it from your home screen.";
+      m.textContent=c&&c.outcome==="accepted"?"✅ Installing… check your home screen.":"Install cancelled. Tap Download for Android again, or follow the steps below.";
+      if(!c||c.outcome!=="accepted")$("lgAndroidSteps").hidden=false;return}
+    $("lgAndroidSteps").hidden=false;
+    m.textContent="Follow these easy steps in Chrome:";
+    $("lgAndroidSteps").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  $("lgDownloadIOS").onclick=function(){
+    $("lgIOSSteps").hidden=false;
+    $("lgInstallMsg").textContent="Follow these easy steps in Safari:";
+    $("lgIOSSteps").scrollIntoView({behavior:"smooth",block:"center"});
   };
 }
 installPanel();
