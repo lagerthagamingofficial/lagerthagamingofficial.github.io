@@ -70,7 +70,8 @@ var css=document.createElement("style");css.textContent=
 ".lg-side{box-sizing:border-box!important;width:min(262px,86vw)!important;overflow-x:hidden!important}"+
 ".lg-side *{box-sizing:border-box!important;max-width:100%!important}"+
 ".lg-side .btn,.lg-side button{width:100%!important;white-space:normal!important}"+
-"#installBtn{position:fixed!important;left:16px!important;bottom:76px!important;z-index:90!important;max-width:min(220px,calc(100vw - 32px))!important;white-space:normal!important;line-height:1.25!important;text-align:center!important;box-sizing:border-box!important}"+
+"#lgInstallAdv{text-align:center!important}#lgInstallAdv h3,#lgInstallAdv p{text-align:center!important}#lgInstallAdv .row{justify-content:center!important}#lgInstallAdvBtn{display:block;margin:6px auto!important;min-width:min(320px,100%)!important;text-align:center!important}"+
+"#installBtn{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:76px!important;z-index:90!important;max-width:min(220px,calc(100vw - 32px))!important;white-space:normal!important;line-height:1.25!important;text-align:center!important;box-sizing:border-box!important}"+
 "#soundToggle{z-index:90!important;max-width:calc(100vw - 32px)!important;box-sizing:border-box!important}"+
 "html,body{overflow-x:hidden!important}"+
 ".lg-gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.lg-gamegrid a{border:1px solid #444;border-radius:14px;padding:14px;text-align:center;font-weight:800}";
@@ -188,8 +189,9 @@ function installPanel(){
   if(isAdmin||isAgent||/\/signup\/?$/.test(path)||$("lgInstallAdv"))return;
   var host=document.querySelector("main");if(!host)return;
   var d=document.createElement("section");d.className="lg-adv";d.id="lgInstallAdv";
-  d.innerHTML="<h3>📱 Install the Lagertha app</h3><p class='lg-note2'>Install for one-tap opening, like a real app. Free.</p>"+
-   '<div class="row"><button type="button" class="btn" id="lgInstallAdvBtn">📱 Install App</button></div>'+
+  d.style.textAlign="center";
+  d.innerHTML="<h3 style='text-align:center'>📱 Install the Lagertha app</h3><p class='lg-note2' style='text-align:center'>Install for one-tap opening, like a real app. Free.</p>"+
+   '<div class="row" style="justify-content:center;text-align:center"><button type="button" class="btn" id="lgInstallAdvBtn" style="display:block;margin:6px auto;min-width:min(320px,100%)">📱 Install App</button></div>'+
    '<p class="lg-note2" id="lgInstallMsg"></p>';
   host.appendChild(d);
   $("lgInstallAdvBtn").onclick=async function(){
