@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create Account | Lagertha Gaming</title>
-<meta name="description" content="Create your Lagertha Gaming player account. USA 21+ only, where eligible.">
+<meta name="description" content="Create your Lagertha Gaming player account in 3 easy steps. USA 21+ only, where eligible.">
 <meta name="theme-color" content="#0B0E11">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/player-portal/manifest.json">
@@ -15,61 +15,95 @@ a{color:#F0B90B;text-decoration:none;font-weight:700}
 .top .support{margin-left:auto;font-size:15px}
 main{max-width:560px;margin:auto;padding:8px 20px 48px}
 .card{background:#1E2329;border:1px solid #2B3139;border-radius:16px;padding:26px 22px}
-h1{font-size:30px;margin:0 0 6px}.sub{color:#848E9C;font-size:16px;margin:0 0 20px;line-height:1.5}
-label{display:block;font-size:16px;font-weight:700;margin:18px 0 8px}
+.steps{display:flex;gap:8px;margin-bottom:20px}
+.step{flex:1;text-align:center;font-size:14px;font-weight:800;color:#848E9C;padding:10px 4px;border-radius:8px;background:#2B3139}
+.step.on{background:#F0B90B;color:#0B0E11}
+h1{font-size:30px;margin:0 0 6px}.sub{color:#848E9C;font-size:17px;margin:0 0 8px;line-height:1.5}
+label{display:block;font-size:17px;font-weight:700;margin:18px 0 8px}
 label .req{color:#F6465D}
-input[type=text],input[type=email],input[type=tel],input[type=password]{width:100%;height:64px;padding:0 16px;font-size:18px;color:#EAECEF;background:#2B3139;border:2px solid #2B3139;border-radius:10px;outline:none}
+input[type=text],input[type=email],input[type=tel],input[type=password]{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;background:#2B3139;border:2px solid #2B3139;border-radius:10px;outline:none}
 input:focus{border-color:#F0B90B}
 input.bad{border-color:#F6465D;background:#2a1416}
-.err{display:none;color:#F6465D;font-weight:700;font-size:15px;margin-top:6px}
+.err{display:none;color:#F6465D;font-weight:700;font-size:16px;margin-top:6px}
 .pwrow{position:relative}.pwrow button{position:absolute;right:8px;top:8px;height:48px;padding:0 16px;border:0;border-radius:8px;background:#1E2329;color:#F0B90B;font-weight:800;font-size:15px;cursor:pointer}
-.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;line-height:1.45;cursor:pointer}
-.check input{width:26px;height:26px;flex:0 0 26px;margin-top:1px;accent-color:#F0B90B}
-.next{width:100%;height:68px;margin-top:26px;border:0;border-radius:10px;background:#F0B90B;color:#0B0E11;font-size:21px;font-weight:900;cursor:pointer}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:17px;line-height:1.45;cursor:pointer}
+.check input{width:28px;height:28px;flex:0 0 28px;margin-top:1px;accent-color:#F0B90B}
+.next{width:100%;height:70px;margin-top:26px;border:0;border-radius:10px;background:#F0B90B;color:#0B0E11;font-size:22px;font-weight:900;cursor:pointer;display:block;text-align:center;line-height:70px}
 .next:disabled{opacity:.55}
+.alt{display:block;width:100%;height:62px;line-height:62px;margin-top:14px;border:1px solid #474D57;border-radius:10px;color:#EAECEF;font-size:18px;text-align:center;background:none;cursor:pointer;font-weight:700}
 .login{text-align:center;font-size:16px;color:#848E9C;margin:22px 0 0}
 .age{text-align:center;color:#848E9C;font-size:14px;margin-top:18px}
-.success{text-align:center;padding:14px 0}
-.success .big{font-size:56px}.success h2{font-size:27px;margin:10px 0 8px}
-.success p{color:#B7BDC6;font-size:17px;line-height:1.55}
-.code{display:inline-block;background:#2B3139;border:1px dashed #F0B90B;color:#F0B90B;font-weight:900;font-size:20px;padding:12px 20px;border-radius:10px;margin:8px 0}
-.alt{display:block;width:100%;height:60px;line-height:60px;margin-top:14px;border:1px solid #474D57;border-radius:10px;color:#EAECEF;font-size:18px;text-align:center}
+.chan{display:flex;gap:10px;margin-top:14px}
+.chan button{flex:1;height:64px;border-radius:10px;border:2px solid #474D57;background:#2B3139;color:#EAECEF;font-size:18px;font-weight:800;cursor:pointer}
+.chan button.on{border-color:#F0B90B;background:#3a2f08;color:#F0B90B}
+.codebox{width:100%;height:80px;text-align:center;font-size:36px;font-weight:900;letter-spacing:12px;color:#F0B90B;background:#2B3139;border:2px solid #F0B90B;border-radius:12px;outline:none;margin-top:8px}
+.note{color:#B7BDC6;font-size:16px;line-height:1.55;margin-top:14px}
+.success{text-align:center;padding:10px 0}
+.success .big{font-size:60px}.success h2{font-size:29px;margin:10px 0 8px}
+.success p{color:#B7BDC6;font-size:18px;line-height:1.55}
+.pcode{display:inline-block;background:#2B3139;border:1px dashed #F0B90B;color:#F0B90B;font-weight:900;font-size:21px;padding:12px 20px;border-radius:10px;margin:8px 0}
+.hide{display:none}
 </style></head><body>
 <header class="top"><a href="/"><img src="/logo.png" alt="Lagertha Gaming"></a>
 <a class="brand" href="/">LAGERTHA <b>GAMING</b></a>
 <a class="support" href="https://t.me/lagerthagamingofficial">💬 Support</a></header>
-<main><section class="card" id="card">
-<h1>Create your account</h1>
-<p class="sub">🎁 $3 free play + 100% signup bonus. Fill this once — that's it.</p>
-<form id="suForm" novalidate>
-<label for="sname">Full name <span class="req">*</span></label>
-<input id="sname" type="text" autocomplete="name" placeholder="Your full name">
-<div class="err" id="err-sname"></div>
+<main><section class="card">
+<div class="steps"><div class="step on" id="st1">1. Your details</div><div class="step" id="st2">2. Enter code</div><div class="step" id="st3">3. Done ✅</div></div>
 
-<label for="sgmail">Gmail <span class="req">*</span></label>
+<!-- STEP 1 : one short form -->
+<div id="step1">
+<h1>Create your account</h1>
+<p class="sub">🎁 $3 free play + 100% signup bonus.<br>Fill this one form, then tap <b>Next</b>.</p>
+<form id="suForm" novalidate>
+<label for="sname">Your full name <span class="req">*</span></label>
+<input id="sname" type="text" autocomplete="name" placeholder="Example: John Smith">
+<div class="err" id="err-sname"></div>
+<label for="sgmail">Your Gmail <span class="req">*</span></label>
 <input id="sgmail" type="email" autocomplete="email" placeholder="you@gmail.com">
 <div class="err" id="err-sgmail"></div>
-
-<label for="sphone">Phone number <span class="req">*</span></label>
+<label for="sphone">Your phone number <span class="req">*</span></label>
 <input id="sphone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567">
 <div class="err" id="err-sphone"></div>
-
-<label for="spass">Password <span class="req">*</span></label>
+<label for="spass">Make a password <span class="req">*</span></label>
 <div class="pwrow"><input id="spass" type="password" autocomplete="new-password" placeholder="8+ characters, letters + numbers">
 <button type="button" id="showPw">Show</button></div>
 <div class="err" id="err-spass"></div>
-
-<label for="sagent">Agent code <span style="color:#848E9C;font-weight:400">(only if an agent invited you)</span></label>
+<label for="sagent">Agent code <span style="color:#848E9C;font-weight:400">(leave empty if nobody invited you)</span></label>
 <input id="sagent" type="text" placeholder="LG-A-XXXXXX" style="text-transform:uppercase">
-
 <label class="check"><input id="sterms" type="checkbox"><span>I am 21+ and I agree to the <a href="/rules/" target="_blank" rel="noopener">Terms &amp; Rules</a>. <span class="req">*</span></span></label>
 <div class="err" id="err-sterms"></div>
-
-<label class="check"><input id="supdates" type="checkbox" checked><span>Send me free play &amp; bonus updates. I can opt out anytime.</span></label>
-
-<button class="next" id="nextBtn" type="submit">Next → Create Account</button>
+<button class="next" id="next1" type="submit">Next → Send My Code</button>
 </form>
 <p class="login">Already have an account? <a href="/player-portal/login/">Login</a></p>
+</div>
+
+<!-- STEP 2 : code -->
+<div id="step2" class="hide">
+<h1>Enter your code</h1>
+<p class="sub" id="codeSub">We sent a 6-number code. Type it below, then tap <b>Next</b>.</p>
+<label>Send code to:</label>
+<div class="chan">
+<button type="button" id="chGmail" class="on">📧 My Gmail</button>
+<button type="button" id="chPhone">📱 My Phone</button>
+</div>
+<label for="scode">6-number code</label>
+<input id="scode" class="codebox" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">
+<div class="err" id="err-scode"></div>
+<p class="note" id="codeNote"></p>
+<button class="next" id="next2" type="button">Next → Create My Account</button>
+<button class="alt" id="resend" type="button">Send code again</button>
+<button class="alt" id="back1" type="button">← Back to my details</button>
+</div>
+
+<!-- STEP 3 : ready -->
+<div id="step3" class="hide"><div class="success">
+<div class="big">✅</div><h2>Your account is ready!</h2>
+<p id="readyText">Welcome to Lagertha Gaming.</p>
+<div class="pcode" id="readyCode"></div>
+<p>Tap below to open <b>your personal dashboard</b>.<br>You are already logged in.</p>
+<a class="next" href="/player-portal/dashboard/">Next → Open My Dashboard</a>
+<a class="alt" href="/player-portal/claim/">🎁 Claim $3 Free Play</a>
+</div></div>
 </section>
 <p class="age">USA 21+ only, where eligible. Terms apply.</p>
 </main>
@@ -77,6 +111,7 @@ input.bad{border-color:#F6465D;background:#2a1416}
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
+var API="https://api.lagerthagaming.cv";
 var q=new URLSearchParams(location.search);
 var agent=(q.get("agent")||q.get("ref")||q.get("code")||localStorage.getItem("lg_agent_code")||"").toUpperCase();
 if(agent){$("sagent").value=agent;localStorage.setItem("lg_agent_code",agent)}
@@ -85,28 +120,47 @@ function playerCode(email){var map=store("lg_player_codes")||{};var key=email.to
  if(map[key])return map[key];var c="LG-P-"+Math.random().toString(36).slice(2,8).toUpperCase();
  map[key]=c;store("lg_player_codes",map);return c}
 function deviceId(){var d=localStorage.getItem("lg_device_id");if(!d){d="DEV-"+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("lg_device_id",d)}return d}
-function success(email,code){
- $("card").innerHTML='<div class="success"><div class="big">✅</div><h2>Account created!</h2>'+
- '<p>Welcome to Lagertha Gaming, <b>'+email.replace(/[<>&"]/g,"")+'</b><br>Your player code:</p>'+
- '<div class="code">'+code+'</div>'+
- '<a class="next" style="display:block;line-height:68px;text-align:center" href="/player-portal/claim/">Next → Claim $3 Free Play 🎁</a>'+
- '<a class="alt" href="/player-portal/dashboard/">Go to My Dashboard</a></div>';
- window.scrollTo(0,0);
-}
+function show(n){[1,2,3].forEach(function(i){$("step"+i).classList.toggle("hide",i!==n);
+ $("st"+i).classList.toggle("on",i===n)});window.scrollTo(0,0)}
+var D=null,channel="gmail",codeSent=false,resendAt=0;
 var sess=store("lg_player");
-if(sess&&sess.email){success(sess.email,playerCode(sess.email));return}
+if(sess&&sess.email){$("readyText").textContent="Welcome back, "+sess.email;
+ $("readyCode").textContent=playerCode(sess.email);show(3);return}
 $("showPw").onclick=function(){var p=$("spass");p.type=p.type==="password"?"text":"password";this.textContent=p.type==="password"?"Show":"Hide"};
 function bad(id,msg){var e=$(id),er=$("err-"+id);if(e)e.classList.add("bad");
  if(er){er.textContent="⚠️ "+msg;er.style.display="block"}if(e)e.focus();return false}
-["sname","sgmail","sphone","spass","sterms"].forEach(function(id){var e=$(id);
- e.addEventListener("input",function(){e.classList.remove("bad");var er=$("err-"+id);if(er)er.style.display="none"});
- e.addEventListener("change",function(){var er=$("err-"+id);if(er)er.style.display="none"})});
-function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))}
-async function pwHash(pw){var salt=crypto.getRandomValues(new Uint8Array(16));
- var key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
- var bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:salt,iterations:120000,hash:"SHA-256"},key,256);
- return{salt:b64(salt.buffer),hash:b64(bits)}}
-$("suForm").addEventListener("submit",async function(ev){
+["sname","sgmail","sphone","spass","sterms","scode"].forEach(function(id){var e=$(id);if(!e)return;
+ e.addEventListener("input",function(){e.classList.remove("bad");var er=$("err-"+id);if(er)er.style.display="none"})});
+$("scode").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,6)});
+async function api(path,body){var r=await fetch(API+path,{method:"POST",
+ headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ return r.json()}
+async function sendCode(){
+ var btn=$("resend");btn.disabled=true;
+ $("codeNote").textContent="Sending your code…";
+ try{
+  var j=await api("/otp/send",{channel:channel,gmail:D.email,phone:D.phone});
+  if(j&&j.ok){codeSent=true;resendAt=Date.now()+60000;
+   $("codeSub").innerHTML="We sent a 6-number code to your <b>"+
+    (channel==="gmail"?D.email:D.phone)+"</b>.<br>Type it below, then tap <b>Next</b>.";
+   $("codeNote").textContent="Code is good for 10 minutes. Check Spam/Junk too.";
+  }else{
+   codeSent=false;
+   $("codeNote").innerHTML="⚠️ Code sending is not ready yet. Tap <b>Next</b> — we will create your account now and verify you later. Nothing is lost.";
+  }
+ }catch(e){codeSent=false;
+  $("codeNote").innerHTML="⚠️ Code sending is not ready yet. Tap <b>Next</b> — we will create your account now and verify you later. Nothing is lost."}
+ btn.disabled=false;$("scode").focus();
+}
+function setChannel(c){channel=c;$("chGmail").classList.toggle("on",c==="gmail");
+ $("chPhone").classList.toggle("on",c==="phone");sendCode()}
+$("chGmail").onclick=function(){setChannel("gmail")};
+$("chPhone").onclick=function(){setChannel("phone")};
+$("resend").onclick=function(){
+ if(Date.now()<resendAt){$("codeNote").textContent="Please wait a few seconds, then tap Send code again.";return}
+ sendCode()};
+$("back1").onclick=function(){show(1)};
+$("suForm").addEventListener("submit",function(ev){
  ev.preventDefault();
  var name=$("sname").value.trim(),email=$("sgmail").value.trim().toLowerCase(),
  phone=$("sphone").value.trim(),pw=$("spass").value,
@@ -116,34 +170,60 @@ $("suForm").addEventListener("submit",async function(ev){
  var digits=phone.replace(/\D/g,"");
  if(digits.length<10||digits.length>15)return bad("sphone","Please enter a valid phone number with country code, e.g. +1 555 123 4567.");
  if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))return bad("spass","Password must be 8+ characters with letters and numbers.");
- if(!$("sterms").checked)return bad("sterms","Please confirm you are 21+ and agree to the Terms.");
- var btn=$("nextBtn");btn.disabled=true;btn.textContent="Creating your account…";
- var code=playerCode(email);
- var accts=store("lg_accounts")||{};
- if(!accts[email]){var h=await pwHash(pw);accts[email]={salt:h.salt,hash:h.hash,name:name,phone:phone,created:new Date().toISOString()};store("lg_accounts",accts)}
- store("lg_player",{email:email,name:name,phone:phone,player_code:code});
- if(agentCode)localStorage.setItem("lg_agent_code",agentCode);
- var rec={player_code:code,agent_code:agentCode,email:email,phone:phone,
-  crm_consent:$("supdates").checked,device_id:deviceId(),ts:new Date().toISOString(),page:location.pathname};
- var players=store("lg_players")||[];players=players.filter(function(p){return p.email!==email});
- players.unshift(rec);store("lg_players",players.slice(0,100));
- var details=["SIGNUP","Name: "+name,"Player Code: "+code,"Agent Code: "+(agentCode||"-"),
-  "Email/Gmail: "+email,"Phone: "+phone,"CRM consent: "+(rec.crm_consent?"YES":"NO / opt-out"),
-  "Device: "+rec.device_id,"Source: "+(localStorage.getItem("lg_source")||"Organic")].join("\n");
- /* Popup-free: backend API first, Google Form only as fallback. Password never sent. */
- try{
-   var r=await fetch("https://api.lagerthagaming.cv/requests",{method:"POST",
-     headers:{"Content-Type":"application/json"},
-     body:JSON.stringify({type:"SIGNUP",ref:code,details:details})});
-   if(!r.ok)throw new Error("api");
- }catch(e){
-   try{var b=new URLSearchParams();b.append("entry.177036121","SIGNUP");
-     b.append("entry.2059074653",code);b.append("entry.1470218985",details);
-     fetch("https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse",
-       {method:"POST",mode:"no-cors",body:b}).catch(function(){})}catch(_){}
- }
- success(email,code);
+ if(!$("sterms").checked)return bad("sterms","Please tap the box to confirm you are 21+.");
+ D={name:name,email:email,phone:phone,pw:pw,agentCode:agentCode};
+ show(2);sendCode();
 });
+function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))}
+async function pwHash(pw){var salt=crypto.getRandomValues(new Uint8Array(16));
+ var key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+ var bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:salt,iterations:120000,hash:"SHA-256"},key,256);
+ return{salt:b64(salt.buffer),hash:b64(bits)}}
+async function createAccount(verified){
+ var code=playerCode(D.email);
+ var accts=store("lg_accounts")||{};
+ if(!accts[D.email]){var h=await pwHash(D.pw);
+  accts[D.email]={salt:h.salt,hash:h.hash,name:D.name,phone:D.phone,created:new Date().toISOString()};
+  store("lg_accounts",accts)}
+ store("lg_player",{email:D.email,name:D.name,phone:D.phone,player_code:code,verified:!!verified});
+ if(D.agentCode)localStorage.setItem("lg_agent_code",D.agentCode);
+ var rec={player_code:code,agent_code:D.agentCode,email:D.email,phone:D.phone,
+  device_id:deviceId(),ts:new Date().toISOString(),page:location.pathname};
+ var players=store("lg_players")||[];players=players.filter(function(p){return p.email!==D.email});
+ players.unshift(rec);store("lg_players",players.slice(0,100));
+ var details=["SIGNUP","Name: "+D.name,"Player Code: "+code,"Agent Code: "+(D.agentCode||"-"),
+  "Email/Gmail: "+D.email,"Phone: "+D.phone,"Code verified: "+(verified?"YES ("+channel+")":"PENDING"),
+  "Device: "+rec.device_id,"Source: "+(localStorage.getItem("lg_source")||"Organic")].join("\n");
+ /* Backend register + popup-free intake. Password only to /register (hashed server-side), never in details. */
+ try{var j=await api("/register",{role:"player",name:D.name,gmail:D.email,password:D.pw,
+   device_fp:deviceId(),agent_code:D.agentCode});
+  if(j&&j.token)localStorage.setItem("lg_token",j.token)}catch(e){}
+ try{await api("/requests",{type:"SIGNUP",ref:code,details:details})}catch(e){
+  try{var b=new URLSearchParams();b.append("entry.177036121","SIGNUP");
+   b.append("entry.2059074653",code);b.append("entry.1470218985",details);
+   fetch("https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse",
+     {method:"POST",mode:"no-cors",body:b}).catch(function(){})}catch(_){}}
+ $("readyText").innerHTML="Welcome, <b>"+D.name.replace(/[<>&"]/g,"")+"</b>!<br>Your player code:";
+ $("readyCode").textContent=code;show(3);
+ setTimeout(function(){location.href="/player-portal/dashboard/"},6000);
+}
+$("next2").onclick=async function(){
+ var btn=this;btn.disabled=true;btn.textContent="Creating your account…";
+ try{
+  if(codeSent){
+   var code=$("scode").value.trim();
+   if(code.length!==6){btn.disabled=false;btn.textContent="Next → Create My Account";
+    return bad("scode","Please type the 6 numbers from your code.")}
+   var j=await api("/otp/verify",{channel:channel,gmail:D.email,phone:D.phone,code:code});
+   if(!(j&&j.ok)){btn.disabled=false;btn.textContent="Next → Create My Account";
+    return bad("scode","That code is not correct. Check it, or tap Send code again.")}
+   await createAccount(true);
+  }else{
+   await createAccount(false);
+  }
+ }catch(e){btn.disabled=false;btn.textContent="Next → Create My Account";
+  bad("scode","Something went wrong. Please tap Next again.")}
+};
 })();
 </script>
 </body></html>
