@@ -29,7 +29,17 @@ table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
 td,th{padding:10px;border-bottom:1px solid #2B3139;text-align:left}th{color:#B7BDC6}
 label{display:block;text-align:left;font-size:17px;font-weight:700;margin:16px 0 8px}
 input,select{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;background:#2B3139;border:2px solid #2B3139;border-radius:10px}
-.hide{display:none}.note{color:#B7BDC6;font-size:15px;line-height:1.55}
+.hide{display:none}
+.step{text-align:left;background:#141A21;border:1px solid #2B3139;border-radius:12px;padding:16px;margin-top:14px}
+.step h2{font-size:19px;margin:0 0 4px}.step p{color:#B7BDC6;font-size:15px;margin:0;line-height:1.5}
+.step label{margin-top:10px}
+.bigbtn{display:block;width:100%;min-height:64px;line-height:64px;text-align:center;border-radius:10px;background:#1877F2;color:#fff!important;font-size:19px;font-weight:900;margin-top:12px}
+.bigbtn.alt2{background:#2B3139;border:1px solid #474D57}
+.check{display:flex;gap:14px;align-items:center;text-align:left;background:#2B3139;border:2px solid #2B3139;border-radius:10px;padding:16px;margin-top:12px;font-size:18px;font-weight:700;cursor:pointer;min-height:64px}
+.check input{width:30px;height:30px;flex:0 0 30px;accent-color:#F0B90B}
+.err{border-color:#F6465D!important;outline:2px solid rgba(246,70,93,.35)}
+.errmsg{display:none;color:#FF7A90;font-size:16px;font-weight:800;text-align:left;margin-top:8px}
+.errmsg.show{display:block}.note{color:#B7BDC6;font-size:15px;line-height:1.55}
 .sound{margin-top:12px;background:none;border:1px solid #474D57;color:#EAECEF;border-radius:10px;height:48px;padding:0 18px;font-weight:800;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#wheel{transition-duration:.6s}}
 </style></head><body>
@@ -46,13 +56,51 @@ input,select{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;
 <button class="spin" id="spinBtn" type="button">🎡 SPIN</button>
 <button class="sound" id="soundBtn" type="button" aria-pressed="false">🔇 Sound: OFF</button>
 
-<form id="loadForm" class="hide">
-<p class="sub">You won free play! Tell us where to load it:</p>
+<form id="loadForm" class="hide" novalidate>
+<p class="sub">🎉 You won free play! Complete these easy steps to claim your prize. Your details save to your dashboard:</p>
+
+<div class="step"><h2>1️⃣ Your details</h2>
+<label for="wname">Your full name</label>
+<input id="wname" type="text" autocomplete="name" placeholder="Your full name">
+<div class="errmsg" id="e-wname">⚠️ Please enter your full name.</div>
+<label for="wemail">Your Gmail</label>
+<input id="wemail" type="email" autocomplete="email" placeholder="you@gmail.com">
+<div class="errmsg" id="e-wemail">⚠️ Please enter a valid Gmail.</div></div>
+
+<div class="step"><h2>2️⃣ Phone &amp; state</h2>
+<label for="wphone">Your phone number</label>
+<input id="wphone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567">
+<div class="errmsg" id="e-wphone">⚠️ Please enter your phone number.</div>
+<label for="wstate">Your US State</label>
+<select id="wstate"><option value="">Select your state</option></select>
+<div class="errmsg" id="e-wstate">⚠️ Please select your US state.</div></div>
+
+<div class="step"><h2>3️⃣ Your game account</h2>
 <label for="wgame">Choose your game</label>
-<select id="wgame" required><option value="">Select a game</option></select>
+<select id="wgame"><option value="">Select a game</option></select>
+<div class="errmsg" id="e-wgame">⚠️ Please choose your game.</div>
 <label for="wuser">Your game username</label>
-<input id="wuser" type="text" autocomplete="username" placeholder="Your username in that game" required>
-<button class="spin" type="submit" style="margin-top:18px">Load My Prize →</button>
+<input id="wuser" type="text" autocomplete="username" placeholder="Your username in that game">
+<div class="errmsg" id="e-wuser">⚠️ Please enter your game username.</div></div>
+
+<div class="step"><h2>4️⃣ Facebook verification</h2>
+<p>Tap both buttons, then tick the box below.</p>
+<a class="bigbtn" href="https://www.facebook.com/legerthagaming" target="_blank" rel="noopener">📘 1. Follow Our Facebook Page</a>
+<a class="bigbtn alt2" href="https://www.facebook.com/legerthagaming" target="_blank" rel="noopener">💬 2. Comment “Hi” on a Post</a>
+<label class="check" for="wfb"><input id="wfb" type="checkbox"> I followed and commented ✅</label>
+<div class="errmsg" id="e-wfb">⚠️ Please follow, comment, then tick this box.</div>
+<label for="wfburl">Your Facebook profile link</label>
+<input id="wfburl" type="url" autocomplete="url" placeholder="facebook.com/yourname">
+<div class="errmsg" id="e-wfburl">⚠️ Please paste your Facebook profile link (for identity check).</div>
+<label for="wagent">Agent code (optional)</label>
+<input id="wagent" type="text" placeholder="Only if someone invited you"></div>
+
+<div class="step"><h2>5️⃣ Age confirmation</h2>
+<label class="check" for="wage"><input id="wage" type="checkbox"> I am 21+ and in the USA where eligible ✅</label>
+<div class="errmsg" id="e-wage">⚠️ Please confirm you are 21+.</div></div>
+
+<button class="spin" type="submit" style="margin-top:18px">Next → Claim My Prize 🎁</button>
+<p class="note">All steps are required (agent code is optional). We check Gmail, phone, state and game account before loading — duplicate or fake claims are rejected.</p>
 </form>
 <a class="alt" href="/player-portal/dashboard/">Open My Dashboard</a>
 
@@ -102,6 +150,8 @@ function budgetBlocked(){if(WHEEL_BUDGET.paused)return"Wheel is paused by admin.
 var GAMES=["Juwa","Milky Way","Juwa 2.0","Game Vault","Fire Kirin","Orion Stars","Panda Master","River Sweeps","Vegas Sweeps","Game Room","VBLink"];
 var $=function(id){return document.getElementById(id)};
 GAMES.forEach(function(g){var o=document.createElement("option");o.value=g;o.textContent=g;$("wgame").appendChild(o)});
+var STATES=["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+STATES.forEach(function(x){var o=document.createElement("option");o.value=x;o.textContent=x;$("wstate").appendChild(o)});
 /* draw wheel: segment i centred at angle i*seg (0 = top, clockwise) */
 var cv=$("wheel"),ctx=cv.getContext("2d"),C=380,R=372,seg=360/PRIZES.length;
 PRIZES.forEach(function(p,i){
@@ -167,8 +217,8 @@ $("spinBtn").onclick=async function(){
  var hist=store("lg_wheel_history")||[];hist.unshift(rec);store("lg_wheel_history",hist.slice(0,30));
  if(prize.type==="bonus"||prize.type==="points"){
   var bal=store("lg_wheel_balance")||{points:0,bonus:null};
-  if(prize.type==="points")bal.points=(bal.points||0)+prize.value;
-  if(prize.type==="bonus")bal.bonus={pct:prize.value,ref:ref,ts:ts};
+  if(prize.type==="points"){bal.points=(bal.points||0)+prize.value;bal.verification_needed=true;}
+  if(prize.type==="bonus")bal.bonus={pct:prize.value,ref:ref,ts:ts,verification_needed:true};
   store("lg_wheel_balance",bal);
  }
  var details=["WHEEL SPIN","Reference: "+ref,"Player Code: "+code,"Name: "+(p.name||"-"),
@@ -189,28 +239,58 @@ $("spinBtn").onclick=async function(){
  setTimeout(async function(){
   spinning=false;beep(prize.type==="none"?220:880,.35);
   $("result").textContent=prize.type==="none"?"Try Again tomorrow! 🍀":"🎉 You won: "+prize.label+"!";
-  $("ref").textContent="Reference: "+ref+" — saved to your dashboard.";
+  $("ref").textContent="Reference: "+ref+" — saved to your dashboard."+
+   (prize.type==="bonus"||prize.type==="points"?" Verification (Gmail, phone, state, Facebook follow/comment, 21+) will be needed when you deposit to use this prize.":"");
   if(prize.type==="freeplay"){pendingLoad=rec;$("loadForm").classList.remove("hide");
+   $("wname").value=p.name||"";$("wemail").value=p.email||p.gmail||"";$("wphone").value=p.phone||"";
+   $("wfburl").value=p.facebook_url||p.fb_url||"";$("wagent").value=p.agent_code||"";
+   if(p.state)$("wstate").value=p.state;
    var saved=store("lg_game_accounts")||{};var first=Object.keys(saved)[0];
-   if(first){$("wgame").value=first;$("wuser").value=saved[first]||""}}
+   if(first){$("wgame").value=first;$("wuser").value=saved[first]||""}
+   $("loadForm").scrollIntoView({behavior:"smooth",block:"start"})}
   await sent;refresh();
   if(prize.type==="freeplay"){$("spinBtn").disabled=true}
  },5400);
 };
+function markErr(id,bad){var el=$(id),msg=$("e-"+id);
+ el.classList.toggle("err",bad);el.setAttribute("aria-invalid",bad?"true":"false");
+ if(msg)msg.classList.toggle("show",bad);return !bad}
+["wname","wemail","wphone","wstate","wgame","wuser","wfb","wfburl","wage"].forEach(function(id){
+ $(id).addEventListener("input",function(){markErr(id,false)});
+ $(id).addEventListener("change",function(){markErr(id,false)});});
 $("loadForm").addEventListener("submit",async function(ev){
  ev.preventDefault();if(!pendingLoad)return;
- var game=$("wgame").value,user=$("wuser").value.trim();
- if(!game||!user)return;
+ var name=$("wname").value.trim(),email=$("wemail").value.trim(),phone=$("wphone").value.trim(),
+     fburl=$("wfburl").value.trim(),agent=$("wagent").value.trim(),
+     state=$("wstate").value,game=$("wgame").value,user=$("wuser").value.trim(),
+     fb=$("wfb").checked,age=$("wage").checked;
+ var checks=[
+  ["wname",name.length<2],
+  ["wemail",!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],
+  ["wphone",phone.replace(/\D/g,"").length<10||phone.replace(/\D/g,"").length>15],
+  ["wstate",!state],["wgame",!game],["wuser",!user],
+  ["wfb",!fb],
+  ["wfburl",!/facebook\.com\/.+/i.test(fburl)],
+  ["wage",!age]];
+ var firstBad=null;
+ checks.forEach(function(c){if(!markErr(c[0],c[1])&&!firstBad)firstBad=c[0]});
+ if(firstBad){$(firstBad).focus();$(firstBad).scrollIntoView({behavior:"smooth",block:"center"});return}
  var p=player()||{},code=pendingLoad.player_code;
  var details=["WHEEL LOAD","Reference: "+pendingLoad.ref,"Player Code: "+code,
-  "Name: "+(p.name||"-"),"Email/Gmail: "+(p.email||"-"),"Phone: "+(p.phone||"-"),
+  "Name: "+name,"Email/Gmail: "+email,"Phone: "+phone,
+  "US State: "+state,
   "Prize: "+pendingLoad.prize,"Load Amount: $"+pendingLoad.value,
   "Game: "+game,"Game Username: "+user,"Device Hash: "+pendingLoad.device_hash,
-  "Action: LOAD wheel free play after duplicate check (same ref/player 24h = reject)"].join("\n");
+  "Facebook Profile: "+fburl,
+  "Agent Code: "+(agent||"-"),
+  "Facebook Follow+Comment: player self-confirmed (verify profile before load)",
+  "Age 21+ USA: player confirmed",
+  "Action: LOAD wheel free play after verification + duplicate check (same ref/player/Gmail/phone/device 24h = reject)"].join("\n");
  var ok=await submitRecord("WHEEL_LOAD",pendingLoad.ref,details);
  var accts=store("lg_game_accounts")||{};accts[game]=user;store("lg_game_accounts",accts);
+ p.name=name;p.email=email;p.phone=phone;p.state=state;p.facebook_url=fburl;if(agent)p.agent_code=agent;store("lg_player",p);
  $("loadForm").classList.add("hide");
- $("result").textContent=ok?"✅ Load request sent! Watch your dashboard.":"⚠️ Saved — support will load from your reference.";
+ $("result").textContent=ok?"✅ Prize claim sent! We verify, then load. Watch your dashboard.":"⚠️ Saved — support will verify and load from your reference.";
  pendingLoad=null;refresh();
 });
 refresh();setInterval(refresh,60000);

@@ -1248,6 +1248,7 @@ ready(function(){var dash=document.getElementById("pdash");if(!dash||document.ge
  var status=left>0?("Next spin in "+Math.floor(left/3600000)+"h "+Math.floor(left%3600000/60000)+"m"):"Free spin ready 🎡";
  var prize=last&&last.prize?("Last prize: <b>"+last.prize+"</b> · "+(last.ref||"")):"No spin yet";
  var extra=bal?((bal.points?" · "+bal.points+" wheel points":"")+(bal.bonus?" · "+bal.bonus.pct+"% wheel bonus saved":"")):"";
+ if(bal&&(bal.bonus||bal.points))extra+="<br>⚠️ Wheel prize verification needed at deposit: confirm Gmail, phone, US state, Facebook follow/comment and 21+ before the bonus/points are applied.";
  var s=document.createElement("section");s.className="lg-sec";s.id="lgWheelCard";
  s.innerHTML='<h2>🎡 Bonus Wheel</h2><p class="lg-note">'+prize+extra+'<br>'+status+' · 1 spin every 24 hours · bonus prizes, not cash.</p><p><a class="btn" href="/player-portal/wheel/">🎡 Open Bonus Wheel</a></p>';
  dash.parentNode.insertBefore(s,dash.nextSibling);});})();
@@ -1276,3 +1277,13 @@ ready(function(){if(document.getElementById("lgWheelAdmin"))return;
    paused:document.getElementById("lgWPause").checked};
   try{localStorage.setItem("lg_wheel_admin",JSON.stringify(v))}catch(e){}
   document.getElementById("lgWMsg").textContent="Saved ✅ Daily $"+v.dailyCapUsd+" · Monthly $"+v.monthlyCapUsd+(v.paused?" · PAUSED":" · Running");};});})();
+
+/* Wheel bonus/points: verification needed at deposit */
+(function(){if(location.pathname.indexOf("/player-portal/deposit/")!==0)return;
+function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
+ready(function(){var bal=null;try{bal=JSON.parse(localStorage.getItem("lg_wheel_balance")||"null")}catch(e){}
+ if(!bal||(!bal.bonus&&!bal.points)||document.getElementById("lgWheelVerify"))return;
+ var prize=bal.bonus?(bal.bonus.pct+"% wheel bonus"):(bal.points+" wheel points");
+ var d=document.createElement("section");d.className="lg-sec";d.id="lgWheelVerify";
+ d.innerHTML="<h2>🎡 Wheel Prize Verification</h2><p class='lg-note'>You have <b>"+prize+"</b> saved. To use it on this deposit, verification is needed: confirm your Gmail, phone, US state, game username, Facebook follow/comment and 21+. Support verifies before applying the bonus — duplicate or fake claims are rejected.</p>";
+ var main=document.querySelector("main")||document.body;main.insertBefore(d,main.firstChild);});})();
