@@ -502,3 +502,106 @@ function referralCard(){
 function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
 ready(function(){setTimeout(referralCard,450)});
 })();
+
+/* ---- Referral growth: share buttons, QR, leaderboard, invite prompt, landing ---- */
+(function(){
+"use strict";
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function myCode(){var p=store("lg_player")||{};var c=p.player_code||localStorage.getItem("lg_referral_code")||"";
+  if(!c){c="LG-P-"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem("lg_referral_code",c)}return c}
+function myLink(){return "https://lagerthagaming.cv/player-portal/signup/?ref="+encodeURIComponent(myCode())}
+function shareMsg(){return "Join Lagertha Gaming, get $3 free play + 100% signup bonus. USA 21+ "+myLink()}
+var BTN="display:flex;align-items:center;justify-content:center;min-height:60px;padding:14px 18px;border-radius:12px;font-weight:900;font-size:17px;text-decoration:none;color:#fff;border:0;cursor:pointer;text-align:center";
+function shareHtml(idp){
+  var link=myLink(),msg=shareMsg(),e=encodeURIComponent;
+  return "<h3 style='margin:18px 0 8px'>📣 Invite Friends — Earn 30%</h3>"
+  +"<p style='color:#B7BDC6'>Share your link. You earn <b>30% credit</b> after your friend's deposit is Final Received and verified. No guaranteed winnings — play responsibly, USA 21+.</p>"
+  +"<div style='background:#2B3139;border-radius:12px;padding:14px;margin:10px 0;color:#EAECEF'>"+esc(msg)+"</div>"
+  +"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px'>"
+  +"<a style='"+BTN+";background:#1877F2' target='_blank' rel='noopener' href='https://www.facebook.com/sharer/sharer.php?u="+e(link)+"&quote="+e(msg)+"'>📘 Facebook</a>"
+  +"<a style='"+BTN+";background:#0084FF' href='fb-messenger://share/?link="+e(link)+"'>💬 Messenger</a>"
+  +"<a style='"+BTN+";background:#25D366;color:#111' target='_blank' rel='noopener' href='https://wa.me/?text="+e(msg)+"'>🟢 WhatsApp</a>"
+  +"<a style='"+BTN+";background:#229ED9' target='_blank' rel='noopener' href='https://t.me/share/url?url="+e(link)+"&text="+e(msg)+"'>✈️ Telegram</a>"
+  +"<button id='"+idp+"Copy' style='"+BTN+";background:#F0B90B;color:#111'>📋 Copy Link</button>"
+  +"<button id='"+idp+"CopyMsg' style='"+BTN+";background:#474D57'>✉️ Copy Message</button></div>"
+  +"<div style='text-align:center;margin:16px 0'><img alt='QR code for your referral link' width='200' height='200' style='background:#fff;padding:10px;border-radius:14px' src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+e(link)+"'>"
+  +"<p style='color:#B7BDC6'>📱 Friend scans QR → signup with your code <b>"+esc(myCode())+"</b></p></div>";
+}
+function wireCopy(idp){
+  var a=document.getElementById(idp+"Copy"),b=document.getElementById(idp+"CopyMsg");
+  function cp(btn,text){if(navigator.clipboard)navigator.clipboard.writeText(text);btn.textContent="✅ Copied"}
+  if(a)a.onclick=function(){cp(a,myLink())};
+  if(b)b.onclick=function(){cp(b,shareMsg())};
+}
+function leaderboard(){
+  if(document.getElementById("lgRefBoard"))return;
+  var bal=store("lg_referral_balance")||{invited:0,pending:0,verified_deposits:0,earned:0,pending_bonus:0,paid:0,history:[]};
+  var main=document.querySelector("main")||document.body;
+  var s=document.createElement("section");s.id="lgRefBoard";
+  s.style.cssText="border:1px solid #474D57;border-radius:16px;padding:20px;margin:18px 0;background:#1E2329;color:#EAECEF";
+  var hist=(bal.history||[]).length
+    ? "<p style='color:#B7BDC6'>Invite history is in your Referral Balance card above.</p>"
+    : "<p style='color:#B7BDC6'>No invites yet. Share your link above — invites show here as Pending, then Verified after deposit.</p>";
+  s.innerHTML="<h2 style='margin:0 0 8px'>🏆 Referral Leaderboard</h2>"
+  +"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0'>"
+  +[["Your Invites",bal.invited||0],["Pending",bal.pending||0],["Verified",bal.verified_deposits||0],
+     ["30% Earned","$"+Number(bal.earned||0).toFixed(2)]].map(function(x){
+      return "<div style='background:#2B3139;border-radius:12px;padding:16px;text-align:center'><div style='font-size:26px;font-weight:900;color:#F0B90B'>"+esc(x[1])+"</div><div style='color:#B7BDC6'>"+esc(x[0])+"</div></div>"}).join("")
+  +"</div>"+hist
+  +"<h3 style='margin:16px 0 8px'>Top Referrers</h3>"
+  +"<p style='color:#B7BDC6'>🏁 Leaderboard starts soon — be the first top referrer. Invite friends and earn 30% after their verified deposit.</p>";
+  main.appendChild(s);
+}
+function addShareToCard(tries){
+  var card=document.getElementById("lgReferralBalance");
+  if(!card){if(tries>0)setTimeout(function(){addShareToCard(tries-1)},400);return}
+  if(document.getElementById("lgRefShare"))return;
+  var d=document.createElement("div");d.id="lgRefShare";d.innerHTML=shareHtml("lgShare");
+  card.appendChild(d);wireCopy("lgShare");leaderboard();
+}
+function invitePrompt(){
+  if(document.getElementById("lgInvitePrompt"))return;
+  var main=document.querySelector("main")||document.body;
+  var s=document.createElement("section");s.id="lgInvitePrompt";
+  s.style.cssText="border:1px solid #F0B90B;border-radius:16px;padding:20px;margin:18px 0;background:#1E2329;color:#EAECEF";
+  s.innerHTML="<h2 style='margin:0 0 8px'>🎉 Invite Friends — Earn 30%</h2>"+shareHtml("lgInv");
+  main.appendChild(s);wireCopy("lgInv");
+  s.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function watchSuccess(){
+  var done=false;
+  function check(){
+    if(done)return;
+    var t=document.body.innerText||"";
+    if(/request sent|Pending Review|deposit.*received|✅.*sent|invoice/i.test(t)&&
+       /(sent|Pending Review|received)/i.test(t)){done=true;invitePrompt()}
+  }
+  new MutationObserver(check).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+function landing(){
+  var q=new URLSearchParams(location.search);
+  var ref=(q.get("ref")||"").trim().toUpperCase();
+  if(!ref)ref=localStorage.getItem("lg_inviter_code")||"";
+  if(!ref)return;
+  localStorage.setItem("lg_inviter_code",ref);
+  localStorage.setItem("lg_agent_code",ref);
+  if(document.getElementById("lgRefWelcome"))return;
+  var main=document.querySelector("main")||document.body;
+  var d=document.createElement("div");d.id="lgRefWelcome";
+  d.style.cssText="border:1px solid #F0B90B;border-radius:16px;padding:18px;margin:16px 0;background:#1E2329;color:#EAECEF;text-align:center";
+  d.innerHTML="<div style='font-size:22px;font-weight:900'>🎉 You were invited to Lagertha Gaming!</div>"
+  +"<p style='color:#B7BDC6'>Inviter code: <b style='color:#F0B90B'>"+esc(ref)+"</b> · Get <b>$3 free play + 100% signup bonus</b>. USA 21+ only, where eligible. No guaranteed winnings.</p>"
+  +"<p style='color:#B7BDC6'>Create your free account below — your invite code is already saved.</p>";
+  main.insertBefore(d,main.firstChild);
+  var ag=document.getElementById("sagent");if(ag&&!ag.value)ag.value=ref;
+}
+function init(){
+  var path=location.pathname;
+  landing();
+  if(path.indexOf("/player-portal/dashboard/")===0||path.indexOf("/player-portal/referral/")===0)addShareToCard(10);
+  if(path.indexOf("/player-portal/deposit/")===0||path.indexOf("/player-portal/cashout/")===0)watchSuccess();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,500)});
+else setTimeout(init,500);
+})();
