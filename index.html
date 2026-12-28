@@ -295,12 +295,12 @@ document.getElementById('soundToggle').addEventListener('click',function(){
 </script>
 <!-- LG-PLATFORM-V3 -->
 <section class="card lg-sec" id="lg-accounts"><h2>👤 Create Account / 🔑 Single Login</h2>
-<p class="note">Main website batai account banau — Player wa Agent. <b>One device/IP = one Gmail account matra.</b> Login garepachhi afno dashboard afai khulcha.</p>
+<p class="note">Create your account from the main website — Player or Agent. <b>One device/IP = one Gmail account only.</b> Your dashboard opens automatically after login.</p>
 <label>Account type</label><select id="lgRole"><option value="player">👤 Player Account</option><option value="agent">🤝 Agent Account</option></select>
 <label>Full name</label><input id="lgName" placeholder="Your full name">
 <label>Gmail</label><input id="lgMail" type="email" placeholder="you@gmail.com" autocomplete="email">
 <label>Password (min 8)</label><input id="lgPass" type="password" placeholder="••••••••" autocomplete="new-password">
-<label>Agent code (player only, chha bhane)</label><input id="lgCode" placeholder="LG-XXXXXX">
+<label>Agent code (players only, if you have one)</label><input id="lgCode" placeholder="LG-XXXXXX">
 <div class="row"><button class="btn" onclick="lgRegister()">✅ Create Account</button>
 <button class="btn btn2" onclick="lgLogin()">🔑 Login — My Dashboard</button></div>
 <p class="note" id="lgMsg"></p></section>
@@ -311,7 +311,7 @@ async function lgFp(){try{var s=navigator.userAgent+'|'+screen.width+'x'+screen.
 var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
 return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}catch(e){return ''}}
 function lgDeviceGuard(gmail){var prev=localStorage.getItem('lg_registered_gmail');
-if(prev&&prev!==gmail.toLowerCase())return '⚠️ One device = one account. Yo device bata already account banisakeko chha ('+prev+'). Tyahi Gmail bata login gara.';
+if(prev&&prev!==gmail.toLowerCase())return '⚠️ One device = one account. An account has already been created on this device ('+prev+'). Please log in with that Gmail.';
 return ''}
 async function lgApi(path,body,headers){var r=await fetch(LG_API+path,{method:'POST',
 headers:Object.assign({'Content-Type':'application/json'},headers||{}),body:JSON.stringify(body)});
@@ -320,7 +320,7 @@ if(!r.ok)throw new Error('api '+r.status);return r.json()}
 
 <script>
 async function lgRegister(){var role=lgRole.value,name=lgName.value.trim(),mail=lgMail.value.trim().toLowerCase(),pass=lgPass.value;
-if(!name||!/^[^@\s]+@gmail\.com$/.test(mail)||pass.length<8){lgMsg.textContent='⚠️ Name, sahi Gmail ra 8+ password halnu hos.';return}
+if(!name||!/^[^@\s]+@gmail\.com$/.test(mail)||pass.length<8){lgMsg.textContent='⚠️ Please enter your name, a valid Gmail, and an 8+ character password.';return}
 var g=lgDeviceGuard(mail);if(g){lgMsg.textContent=g;return}
 var fp=await lgFp();
 try{var r=await lgApi('/register',{role:role,name:name,gmail:mail,password:pass,device_fp:fp,agent_code:lgCode.value.trim()});
@@ -328,14 +328,14 @@ if(r.ok){localStorage.setItem('lg_registered_gmail',mail);
 lgMsg.innerHTML='✅ <b>Account created!</b> '+(r.agent_code?'Agent code: <b>'+r.agent_code+'</b> • ':'')+r.message+'<br><a class="btn" href="'+(role==='agent'?'/agent-dashboard/':'/player-portal/')+'">Open My Dashboard →</a>'}
 else lgMsg.textContent='⚠️ '+(r.message||r.error)}
 catch(e){localStorage.setItem('lg_registered_gmail',mail);
-lgMsg.innerHTML='⏳ <b>Signup received — approval/verification pending.</b><br>'+mail+' ('+role+')<br>Account system connect hudai chha; support le verify garera dashboard access dincha. Password kasailai nadeu.'}}
+lgMsg.innerHTML='⏳ <b>Signup received — approval/verification pending.</b><br>'+mail+' ('+role+')<br>The account system is being connected; support will verify you and grant dashboard access. Never share your password with anyone.'}}
 async function lgLogin(){var mail=lgMail.value.trim().toLowerCase(),pass=lgPass.value;
-if(!/^[^@\s]+@gmail\.com$/.test(mail)||!pass){lgMsg.textContent='⚠️ Gmail ra password halnu hos.';return}
+if(!/^[^@\s]+@gmail\.com$/.test(mail)||!pass){lgMsg.textContent='⚠️ Please enter your Gmail and password.';return}
 try{var r=await lgApi('/login',{gmail:mail,password:pass,device_fp:await lgFp()});
 if(r.ok){localStorage.setItem('lg_token',r.token);location.href=r.dashboard}
 else lgMsg.textContent='⚠️ Login bhayena: '+r.error}
 catch(e){var role=lgRole.value;
-lgMsg.innerHTML='⏳ Login system connect hudai chha — ahile afno portal bata continue gara:<br><a class="btn" href="/player-portal/">👤 Player Dashboard</a> <a class="btn btn2" href="/agent-dashboard/">🤝 Agent Dashboard</a>'}}
+lgMsg.innerHTML='⏳ The login system is being connected — for now, continue from your portal:<br><a class="btn" href="/player-portal/">👤 Player Dashboard</a> <a class="btn btn2" href="/agent-dashboard/">🤝 Agent Dashboard</a>'}}
 </script>
 
 
