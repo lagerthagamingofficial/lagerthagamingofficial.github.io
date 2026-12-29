@@ -246,12 +246,12 @@ function spinWheel(){var p=['$3 Free Play','100% Signup','20% Regular','VIP Bonu
 <p><a href="https://t.me/lagerthagamingofficial">Telegram</a> • <a href="https://www.facebook.com/legerthagaming">Facebook</a> • <a href="https://www.facebook.com/groups/1551609163690375">Group</a></p>
 <p>USA 21+ only, where eligible. Play responsibly. Bonus and cashout terms apply and are confirmed by support.<br>Official site: lagerthagaming.cv • Support: <a href="mailto:support@lagerthagaming.cv">support@lagerthagaming.cv</a></p></div><p class="lg-hint" style="text-align:center;padding:10px"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/rules/">Rules</a> · <a href="/bonuses/">Bonuses</a> · <a href="/games/">Games</a><br>USA 21+ only, where eligible. Play responsibly.</p></footer>
 <a class="btn float" href="/player-portal/#claim">🎁 Claim $3</a>
-<script>
-const games=[["Juwa","🎰","sweeps"],["Milky Way","🌌","sweeps"],["Juwa 2.0","👑","sweeps"],["Game Vault","🏦","sweeps"],["Fire Kirin","🔥","fish"],["Orion Stars","⭐","fish"],["Panda Master","🐼","fish"],["River Sweeps","🌊","sweeps"],["Vegas Sweeps","🎲","sweeps"],["Game Room","🕹️","sweeps"],["VBLink","💎","sweeps"]];
+<script src="/game-logos.js"></script><script>
+const games=[["Juwa","juwa","sweeps"],["Milky Way","milky-way","sweeps"],["Juwa 2.0","juwa-2","sweeps"],["Game Vault","game-vault","sweeps"],["Fire Kirin","fire-kirin","fish"],["Orion Stars","orion-stars","fish"],["Panda Master","panda-master","fish"],["River Sweeps","river-sweeps","sweeps"],["Vegas Sweeps","vegas-sweeps","sweeps"],["Game Room","game-room","sweeps"],["VBLink","vblink","sweeps"]];
 let cat="all";
 function render(){const q=document.getElementById('q').value.toLowerCase();
 document.getElementById('gamesGrid').innerHTML=games.filter(g=>(cat==="all"||g[2]===cat)&&g[0].toLowerCase().includes(q))
-.map(g=>`<div class="card game"><div class="icon">${g[1]}</div><h3>${g[0]}</h3><p>${g[2]==="fish"?"Fish Game":"Slots & Sweeps"}</p><a class="btn" href="https://t.me/lagerthagamingofficial">Play Now</a></div>`).join("")||"<p>No game found.</p>"}
+.map(g=>`<div class="card game"><div class="icon"><img src="${window.GAME_LOGOS[g[1]]}" alt="${g[0]} official logo" loading="lazy" style="width:120px;height:120px;object-fit:cover;border-radius:24px"></div><h3>${g[0]}</h3><p>${g[2]==="fish"?"Fish Game":"Slots & Sweeps"}</p><a class="btn" href="https://t.me/lagerthagamingofficial">Play Now</a></div>`).join("")||"<p>No game found.</p>"}
 function filterGames(){render()}
 function setCat(el,c){cat=c;document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');render()}
 render();
