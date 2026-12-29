@@ -61,10 +61,7 @@ function vip(total){var L=[["Bronze",0,20],["Silver",100,25],["Gold",500,30],["D
  var cur=L[0],next=null;for(var i=0;i<L.length;i++){if(total>=L[i][1])cur=L[i];else{next=L[i];break}}
  return{cur:cur,next:next}}
 function submitRecord(type,ref,details){
- var b=new URLSearchParams();b.append("entry.177036121",type);b.append("entry.2059074653",ref);b.append("entry.1470218985",details);
- fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({type:type,reference:ref,details:details})}).catch(function(){
-  fetch("https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse",{method:"POST",mode:"no-cors",body:b}).catch(function(){})});
+ fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:type,ref:ref,details:details})}).catch(function(){});
 }
 var CARD="border:1px solid #474D57;border-radius:16px;padding:20px;margin:18px 0;background:#1E2329;color:#EAECEF";
 var BIGBTN="min-height:60px;padding:14px 22px;border:0;border-radius:12px;background:#F0B90B;color:#111;font-weight:900;font-size:18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center";

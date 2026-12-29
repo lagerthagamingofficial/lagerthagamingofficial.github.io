@@ -301,7 +301,7 @@ makeReq=function(type){_make2(type);window.lgFormSubmittedRef=(lastReq.match(/Re
  body.append('entry.177036121',type);
  body.append('entry.2059074653',refMatch?refMatch[1]:'');
  body.append('entry.1470218985',lastReq);
- fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse',{method:'POST',mode:'no-cors',body})
+ fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:body.get('entry.177036121')||"",ref:body.get('entry.2059074653')||"",details:body.get('entry.1470218985')||""})}).then(function(x){if(!x.ok)throw 0;return x})
  .then(()=>{rtext.innerText=lastReq+'\n\n⏳ Loading... Claim sent to load queue (LOAD NOW). Keep your reference number. Loaded status shows only after load is confirmed.'})
  .catch(()=>{rtext.innerText=lastReq+'\n\n⚠️ Auto-send failed. Use Emergency Contact below.'});
 };window.__lgMakeChain=makeReq;
@@ -374,7 +374,7 @@ setTimeout(function(){var refM=(lastReq.match(/Reference: ([^\n]+)/)||[])[1]||''
  if(refM&&window.lgFormSubmittedRef!==refM){var body=new URLSearchParams();
   body.append('entry.177036121','FREE PLAY');body.append('entry.2059074653',refM);
   body.append('entry.1470218985',lastReq+'\nFacebook Name: '+n+'\nGame: '+(document.getElementById('pgame')?pgame.value:'-')+'\nType: Free Play Claim\nDevice: '+(window.lgDevice?window.lgDevice.id+' / '+(window.lgDevice.model||'')+' / '+(window.lgDevice.ip||''):'-'));
-  fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse',{method:'POST',mode:'no-cors',body}).then(function(){window.lgFormSubmittedRef=refM;rtext.innerText=lastReq+'\n\n⏳ Loading... Claim sent to load queue (LOAD NOW) for verification. Keep your reference number. Loaded status shows only after load is confirmed from Store.'}).catch(function(){rtext.innerText=lastReq+'\n\n⚠️ Auto-send failed. Use Emergency Contact below with your reference number.'});}
+  fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:body.get('entry.177036121')||"",ref:body.get('entry.2059074653')||"",details:body.get('entry.1470218985')||""})}).then(function(x){if(!x.ok)throw 0;return x}).then(function(){window.lgFormSubmittedRef=refM;rtext.innerText=lastReq+'\n\n⏳ Loading... Claim sent to load queue (LOAD NOW) for verification. Keep your reference number. Loaded status shows only after load is confirmed from Store.'}).catch(function(){rtext.innerText=lastReq+'\n\n⚠️ Auto-send failed. Use Emergency Contact below with your reference number.'});}
 },400)}
 const _makeFinal=makeReq;
 makeReq=function(type){if(type==='FREE PLAY'&&!window.lgChoiceDone){if(localStorage.getItem('lg_free_claimed')){lgToast('Free play already claimed on this device. One free play per person/device.');return}lgShowChoice();return}_makeFinal(type)};

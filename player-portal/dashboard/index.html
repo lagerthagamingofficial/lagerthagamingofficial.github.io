@@ -80,7 +80,6 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <script src="/region-gate.js?v=1"></script>
 <script>
 var API='https://api.lagerthagaming.cv';
-var GFORM='https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse';
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s||'').replace(/[<>&"]/g,'')}
 function ref(p){return p+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}
@@ -89,8 +88,7 @@ function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_h
 async function sendReq(type,r,details){
  saveReq(type,r,details);
  try{var res=await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details})});if(res.ok)return true}catch(e){}
- try{var b=new URLSearchParams();b.append('entry.177036121',type);b.append('entry.2059074653',r);b.append('entry.1470218985',details);
-  await fetch(GFORM,{method:'POST',mode:'no-cors',body:b});return true}catch(e){return false}}
+ return false}
 function showOk(html){var o=$('ok');o.innerHTML=html;o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'})}
 function showErr(t){var o=$('err');o.textContent=t;o.style.display='block'}
 function chime(p){var f=$(p+'First').value.trim(),l=$(p+'Last').value.trim(),t=$(p+'Tag').value.trim().replace(/\s+/g,'');

@@ -215,10 +215,7 @@ function refresh(){
 async function submitRecord(type,ref,details){
  try{var r=await fetch(API+"/requests",{method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify({type:type,ref:ref,details:details})});if(r.ok)return true;throw 0}
- catch(e){try{var b=new URLSearchParams();b.append("entry.177036121",type);
-  b.append("entry.2059074653",ref);b.append("entry.1470218985",details);
-  await fetch("https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse",
-   {method:"POST",mode:"no-cors",body:b});return true}catch(_){return false}}
+ catch(e){return false}
 }
 var spinning=false,pendingLoad=null;
 $("spinBtn").onclick=async function(){

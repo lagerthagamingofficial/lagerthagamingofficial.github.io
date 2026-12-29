@@ -5,7 +5,6 @@
 "use strict";
 window.LG_API = "https://api.lagerthagaming.cv";
 window.LG_FB_APP_ID = window.LG_FB_APP_ID || ""; /* placeholder */
-var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse";
 var GAMES = ["Juwa","Milky Way","Juwa 2.0","Game Vault","Fire Kirin","Orion Stars","Panda Master","River Sweeps","Vegas Sweeps","Game Room","VBLink"];
 var path = location.pathname;
 var isAdmin = /^\/admin/.test(path);
@@ -18,12 +17,10 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
 function deviceId(){var d=localStorage.getItem("lg_device_id");if(!d){d="DEV-"+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("lg_device_id",d)}return d}
 function queue(type,ref,details){
   var b=new URLSearchParams();b.append("entry.177036121",type);b.append("entry.2059074653",ref||"");b.append("entry.1470218985",details);
-  try{var pr=fetch(FORM,{method:"POST",mode:"no-cors",body:b});if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+  try{var pr=fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:b.get("entry.177036121")||"",ref:b.get("entry.2059074653")||"",details:b.get("entry.1470218985")||""})});if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
 }
-/* Popup-free intake: every Google Form POST (claim/deposit/cashout/signup/
-   agent ad/withdraw/lookup, inline page scripts + queue() above) is rerouted
-   to backend API POST /requests first. Form is fallback ONLY if API fails,
-   so once API v4 is live no Form traffic and no approval popup in automation. */
+/* Signal-only intake: requests go to backend API POST /requests;
+   watcher forwards slips to Signal. No Google Forms anywhere. */
 (function(){
   var origFetch=window.fetch.bind(window);
   function apiSend(type,ref,details){
@@ -37,15 +34,6 @@ function queue(type,ref,details){
   window.lgApiSend=apiSend;
   window.fetch=function(url,opts){
     var u=String(url&&url.url||url||"");
-    if(u.indexOf("docs.google.com/forms")>-1&&opts&&opts.body){
-      var type="",ref="",details="";
-      try{var b=opts.body;
-        if(b instanceof URLSearchParams){type=b.get("entry.177036121")||"";ref=b.get("entry.2059074653")||"";details=b.get("entry.1470218985")||""}
-        else if(window.FormData&&b instanceof FormData){type=b.get("entry.177036121")||"";ref=b.get("entry.2059074653")||"";details=b.get("entry.1470218985")||""}
-      }catch(e){}
-      if(details)return apiSend(type,ref,details).catch(function(){
-        return origFetch(url,opts)}); /* API down -> old Form fallback, claim never lost */
-    }
     return origFetch(url,opts);
   };
 })();
@@ -694,7 +682,6 @@ render();setInterval(render,3000);
 (function(){
 "use strict";
 if(location.pathname.indexOf("/player-portal/")!==0)return;
-var FORM="https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse";
 var DAY=86400000;
 function lastClaim(){
   var a=+localStorage.getItem("lg_fp_last")||0;
@@ -747,7 +734,7 @@ if(typeof window.makeReq==="function"&&!window.__lgCrmWrapped){
 function queue(type,details){
   var b=new URLSearchParams();b.append("entry.177036121",type);
   b.append("entry.2059074653","");b.append("entry.1470218985",details);
-  try{var p=fetch(FORM,{method:"POST",mode:"no-cors",body:b});if(p&&p.catch)p.catch(function(){})}catch(e){}
+  try{var p=fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:b.get("entry.177036121")||"",ref:b.get("entry.2059074653")||"",details:b.get("entry.1470218985")||""})});if(p&&p.catch)p.catch(function(){})}catch(e){}
 }
 function card(){
   if(document.getElementById("lgCrmCard"))return;

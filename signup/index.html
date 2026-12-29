@@ -201,8 +201,7 @@ async function createAccount(verified){
  try{await api("/requests",{type:"SIGNUP",ref:code,details:details})}catch(e){
   try{var b=new URLSearchParams();b.append("entry.177036121","SIGNUP");
    b.append("entry.2059074653",code);b.append("entry.1470218985",details);
-   fetch("https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse",
-     {method:"POST",mode:"no-cors",body:b}).catch(function(){})}catch(_){}}
+   fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:b.get("entry.177036121")||"",ref:b.get("entry.2059074653")||"",details:b.get("entry.1470218985")||""})}).catch(function(){})}catch(_){}}
  $("readyText").innerHTML="Welcome, <b>"+D.name.replace(/[<>&"]/g,"")+"</b>!<br>Your player code:";
  $("readyCode").textContent=code;show(3);
  setTimeout(function(){location.href="/player-portal/dashboard/"},6000);

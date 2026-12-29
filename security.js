@@ -4,7 +4,6 @@
    real gate; this only sends honest signals with each record. */
 (function(){
 "use strict";
-var FORM="https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse";
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function deviceId(){var d=localStorage.getItem("lg_device_id");if(!d){d="DEV-"+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("lg_device_id",d)}return d}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -32,13 +31,7 @@ var origFetch=window.fetch.bind(window);
 window.fetch=function(url,opts){
   var u=String(url&&url.url||url||"");
   try{
-    if(opts&&opts.body&&u.indexOf("docs.google.com/forms")>-1){
-      var b=opts.body;
-      if(b instanceof URLSearchParams){
-        var d=b.get("entry.1470218985")||"";
-        if(d&&d.indexOf("Honeypot:")===-1){b.set("entry.1470218985",d+"\n"+botLines());opts.body=b}
-      }
-    }else if(opts&&opts.body&&u.indexOf("/requests")>-1&&typeof opts.body==="string"){
+    if(opts&&opts.body&&u.indexOf("/requests")>-1&&typeof opts.body==="string"){
       var j=JSON.parse(opts.body);
       if(j.details&&j.details.indexOf("Honeypot:")===-1){
         j.details+="\n"+botLines();opts.body=JSON.stringify(j)}
@@ -143,7 +136,7 @@ function recordLogin(){
       b.append("entry.177036121","SECURITY_NEW_DEVICE");
       b.append("entry.2059074653",ref);
       b.append("entry.1470218985",details);
-      try{fetch(FORM,{method:"POST",mode:"no-cors",body:b})}catch(e){}
+      try{fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:b.get("entry.177036121")||"",ref:b.get("entry.2059074653")||"",details:b.get("entry.1470218985")||""})})}catch(e){}
     }
     var banner=document.createElement("div");
     banner.style.cssText="background:#3a2a00;color:#ffe27a;border:1px solid #F0B90B;border-radius:12px;padding:14px 16px;margin:12px;font-weight:800";
@@ -177,7 +170,6 @@ window.lgSecurity={history:function(){return store("lg_login_history")||[]},
 /* ---- Verified Player auto-check + Chime cashout gate + invoice ---- */
 (function(){
 "use strict";
-var FORM="https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse";
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var US=["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC",
@@ -382,7 +374,7 @@ function cashoutGate(){
     var b=new URLSearchParams();
     b.append("entry.177036121","CASHOUT");b.append("entry.2059074653",ref);
     b.append("entry.1470218985",details);
-    fetch(FORM,{method:"POST",mode:"no-cors",body:b}).catch(function(){});
+    fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:b.get("entry.177036121")||"",ref:b.get("entry.2059074653")||"",details:b.get("entry.1470218985")||""})}).catch(function(){});
     var invs=store("lg_invoices")||[];invs.unshift(inv);store("lg_invoices",invs.slice(0,30));
     var email=(p.email||p.gmail||"").toLowerCase();
     if(email){var hist=store("lg_history_"+email)||[];
@@ -494,7 +486,7 @@ function referralCard(){
     var b=new URLSearchParams();
     b.append("entry.177036121","REFERRAL_LOAD");b.append("entry.2059074653",ref);
     b.append("entry.1470218985",details);
-    fetch("https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse",{method:"POST",mode:"no-cors",body:b}).catch(function(){});
+    fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:b.get("entry.177036121")||"",ref:b.get("entry.2059074653")||"",details:b.get("entry.1470218985")||""})}).catch(function(){});
     msg.textContent="✅ Load request sent! Reference "+ref+" — we verify your referral balance, then load to "+game+". Cashout later: wager 3x, max 5x.";
     msg.style.color="#0ECB81";
   };

@@ -2,7 +2,6 @@
    App features explained; no app = play via chat. Choice saved + sent once. */
 (function(){
 var KEY='lg_play_method';
-var GFORM='https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse';
 function saved(){try{return localStorage.getItem(KEY)||''}catch(e){return''}}
 function player(){try{return JSON.parse(localStorage.getItem('lg_player')||'null')||{}}catch(e){return{}}}
 function isTest(p){return p.player_code==='LG-ARDM71'||p.player_code==='LG-HMXZDO'||/virginia/i.test((p.email||'')+(p.name||''))}
@@ -12,7 +11,7 @@ function notify(method){
     '\nPlayer: '+(p.name||'-')+'\nGmail: '+(p.email||'-')+'\nPlayer Code: '+(p.player_code||'-')+
     (isTest(p)?'\nTEST - NO LOAD':'');
   try{var b=new URLSearchParams();b.append('entry.177036121','SUPPORT');b.append('entry.2059074653',r);b.append('entry.1470218985',d);
-    fetch(GFORM,{method:'POST',mode:'no-cors',body:b})}catch(e){}
+    fetch('https://api.lagerthagaming.cv/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'SUPPORT',ref:r,details:d})})}catch(e){}
 }
 var css='.pm{margin:0 0 18px}.pm h2{font-size:23px;font-weight:900;margin-bottom:6px}.pm .pmsub{color:#94a3b8;font-size:15px;line-height:1.55;margin-bottom:16px}'
 +'.pmgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}'

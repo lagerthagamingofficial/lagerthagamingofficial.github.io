@@ -182,7 +182,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 function agRef(){return 'LG-AG-'+Date.now().toString(36).toUpperCase()}
 function agSend(type,extra){var fd=new FormData();
 fd.append('entry.177036121',type);fd.append('entry.2059074653',extra);fd.append('entry.1470218985',location.href);
-fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse',{method:'POST',mode:'no-cors',body:fd}).catch(function(){})}
+fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:fd.get("entry.177036121")||"",ref:fd.get("entry.2059074653")||"",details:fd.get("entry.1470218985")||""})}).catch(function(){})}
 function agentGoogle(){var r=agRef();agSend('AGENT SIGNUP (GOOGLE)','Ref: '+r+' | Agent wants Google/Gmail signup. Approval pending.');
 document.getElementById('agMsg').innerHTML='⏳ <b>Request sent.</b> Reference: <b>'+r+'</b><br>Google one-tap login is being connected — create your account with Gmail and password in the form below. The full agent dashboard will open after Lucas/Admin approval.'}
 function agentSignup(){var n=agName.value.trim(),m=agMail.value.trim(),p=agPass.value,c=agCode.value.trim();
