@@ -163,7 +163,7 @@ function dashboardCard(){
   s.innerHTML="<h2 style='margin:0 0 8px'>🛡️ Security</h2>"
     +"<p style='color:#B7BDC6'>Login history: "+hist.length+" record(s) · "
     +"Known devices: "+(store("lg_known_devices")||[]).length+"</p>"
-    +'<a href="/player-portal/security/" style="display:inline-block;background:#F0B90B;color:#111;font-weight:900;padding:14px 20px;border-radius:12px;text-decoration:none">Open Security Settings →</a>';
+    +'<a href="/player-portal/security/" style="display:inline-block;background:#F0B90B;color:#111;font-weight:900;padding:14px 20px;border-radius:12px;text-decoration:none">Open Safety →</a>';
   main.appendChild(s);
 }
 function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
@@ -224,7 +224,7 @@ function invoiceHtml(inv){
     +'<div style="text-align:center;color:#ff7a18;font-weight:bold;letter-spacing:2px">CASHOUT INVOICE</div>'
     +'<table style="width:100%;border-collapse:collapse;margin-top:24px">'
     +rows.map(function(r){return '<tr><td style="padding:8px 0;color:#9aa3c7;font-size:13px;letter-spacing:1px">'+esc(r[0]).toUpperCase()+'</td><td style="padding:8px 0;font-weight:bold;text-align:right">'+esc(r[1]||"-")+'</td></tr>'}).join("")
-    +'</table><p style="color:#9aa3c7;line-height:1.7">Pending Review — no auto payment. Payment only after approval + Final Received verification. First mistake: we inform you, 1 correction chance.<br>21+ only. Play responsibly.<br>Support: support@lagerthagaming.cv</p></div>';
+    +'</table><p style="color:#9aa3c7;line-height:1.7">Pending Review — no auto payment. Payment only after approval + we check your payment. First mistake: we inform you, 1 correction chance.<br>21+ only. Play responsibly.<br>Support: support@lagerthagaming.cv</p></div>';
 }
 function downloadInvoice(inv){
   var blob=new Blob(["<!doctype html><html><body style='background:#0B0E11'>"+invoiceHtml(inv)+"</body></html>"],{type:"text/html"});
@@ -260,7 +260,7 @@ function cashoutGate(){
   /* Chime fields inside cashout section */
   if(!document.getElementById("cchimeName")){
     var d=document.createElement("div");
-    d.innerHTML='<label>Cashout Type *</label><select id="ccashType"><option>Deposit winnings</option><option value="FREE_PLAY_CASHOUT">Free play $3 win</option><option value="WHEEL_CASHOUT">Wheel free play win</option><option value="REFERRAL_CASHOUT">Referral 30% credit win</option><option>Bonus</option></select>'
+    d.innerHTML='<label>Cashout Type *</label><select id="ccashType"><option>Deposit winnings</option><option value="FREE_PLAY_CASHOUT">Free play $3 win</option><option value="WHEEL_CASHOUT">Wheel free play win</option><option value="REFERRAL_CASHOUT">Invite Friends — Earn 30% credit win</option><option>Bonus</option></select>'
       +'<label>Original Deposit Date</label><input id="cdepDate" type="date">'
       +'<label>Original Deposit Method</label><select id="cdepMethod"><option>Chime</option><option>BTC</option><option>Free Play (no deposit)</option><option>Wheel Prize (no deposit)</option><option>Referral Credit (no deposit)</option></select>'
       +'<label>Load Proof (invoice reference / loaded screenshot note)</label><input id="cloadProof" placeholder="Invoice reference or loaded proof">'
@@ -377,7 +377,7 @@ function cashoutGate(){
       "Chime Name: "+chimeName,"Chime Tag: "+chimeTag,
       "Device ID: "+(localStorage.getItem("lg_device_id")||"-"),
       "Device Fingerprint: "+(localStorage.getItem("lg_device_fp")||"-"),
-      "Status: Pending Review - NO auto payment, Lucas/shifter approval + Final Received verify pachi matra Chime payment",
+      "Status: Pending Review - NO auto payment, Lucas/shifter approval + payment checked verify pachi matra Chime payment",
       "Invoice: cashout invoice created, Signal Deposit Verification queue"].join("\n");
     var b=new URLSearchParams();
     b.append("entry.177036121","CASHOUT");b.append("entry.2059074653",ref);
@@ -421,7 +421,7 @@ window.lgSecurity.verification=verification;
 window.lgSecurity.checklistHtml=checklistHtml;
 })();
 
-/* ---- Referral balance card (30% after Final Received verification) ---- */
+/* ---- Referral balance card (30% after we check your payment) ---- */
 (function(){
 "use strict";
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
@@ -445,7 +445,7 @@ function referralCard(){
       Number(h.deposit||0).toFixed(2)+"</td><td>$"+Number(h.bonus||0).toFixed(2)+
       "</td><td>"+esc(h.status||"Pending")+"</td></tr>"}).join("");
   s.innerHTML="<h2 style='margin:0 0 8px'>🤝 Referral Balance — 30%</h2>"
-    +"<p style='color:#B7BDC6'>Invite friends. You earn <b>30% credit</b> only after their deposit is <b>Final Received</b>, identity verified, with your own Chime tag. <b>Request load to any game</b> below — we verify, then load. <b>No extra bonus stacks</b> on referral credit. Cashout: <b>wager 3x bonus, max cashout 5x bonus</b> (example $30 → wager $90 → max $150). Duplicate/self-referral blocked.</p>"
+    +"<p style='color:#B7BDC6'>Invite friends. You earn <b>30% credit</b> only after their deposit is <b>payment checked</b>, identity verified, with your own Chime tag. <b>Request load to any game</b> below — we verify, then load. <b>No extra bonus stacks</b> on referral credit. Cashout: <b>wager 3x bonus, max cashout 5x bonus</b> (example $30 → wager $90 → max $150). Duplicate/self-referral blocked.</p>"
     +"<label style='font-weight:800'>Your referral link</label>"
     +"<div style='display:flex;gap:10px;flex-wrap:wrap;margin:8px 0'>"
     +"<input id='lgRefLink' readonly value='"+esc(link)+"' style='flex:1 1 260px;height:60px;padding:0 14px;font-size:16px;border-radius:10px;border:2px solid #474D57;background:#2B3139;color:#fff'>"
@@ -469,7 +469,7 @@ function referralCard(){
     +"<button id='lgRefLoad' style='height:64px;border:0;border-radius:12px;background:#F0B90B;color:#111;font-weight:900;font-size:19px;cursor:pointer'>Next → Request Load</button>"
     +"<p id='lgRefMsg' aria-live='polite' style='font-weight:900'></p></div>"
     +(hist?"<table style='width:100%;border-collapse:collapse;font-size:15px'><tr><th style='text-align:left;padding:8px'>Date</th><th style='text-align:left;padding:8px'>Invited</th><th style='text-align:left;padding:8px'>Deposit</th><th style='text-align:left;padding:8px'>30% Bonus</th><th style='text-align:left;padding:8px'>Status</th></tr>"+hist+"</table>"
-          :"<p style='color:#B7BDC6'>No referral yet. Share your link — balance appears here after your friend's deposit is Final Received and verified.</p>");
+          :"<p style='color:#B7BDC6'>No referral yet. Share your link — balance appears here after your friend's deposit is checked and verified.</p>");
   main.appendChild(s);
   document.getElementById("lgRefCopy").onclick=function(){
     var el=document.getElementById("lgRefLink");el.select();
@@ -516,7 +516,7 @@ var BTN="display:flex;align-items:center;justify-content:center;min-height:60px;
 function shareHtml(idp){
   var link=myLink(),msg=shareMsg(),e=encodeURIComponent;
   return "<h3 style='margin:18px 0 8px'>📣 Invite Friends — Earn 30%</h3>"
-  +"<p style='color:#B7BDC6'>Share your link. You earn <b>30% credit</b> after your friend's deposit is Final Received and verified. No guaranteed winnings — play responsibly, USA 21+.</p>"
+  +"<p style='color:#B7BDC6'>Share your link. You earn <b>30% credit</b> after your friend's deposit is checked and verified. No guaranteed winnings — play responsibly, USA 21+.</p>"
   +"<div style='background:#2B3139;border-radius:12px;padding:14px;margin:10px 0;color:#EAECEF'>"+esc(msg)+"</div>"
   +"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px'>"
   +"<a style='"+BTN+";background:#1877F2' target='_blank' rel='noopener' href='https://www.facebook.com/sharer/sharer.php?u="+e(link)+"&quote="+e(msg)+"'>📘 Facebook</a>"

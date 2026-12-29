@@ -22,9 +22,9 @@ document.body.appendChild(box);fab.onclick=()=>box.classList.toggle('open');box.
 const log=box.querySelector('#lg-support-log');const renderLog=()=>{log.innerHTML=read('lg_support_messages',[]).slice(-20).map(m=>'<div>'+m.text.replace(/</g,'&lt;')+'</div>').join('');log.scrollTop=log.scrollHeight};renderLog();
 const faqBot=t=>{const s=t.toLowerCase();
  if(/free|claim|\$3/.test(s))return 'To claim $3 free play: Player Portal → Claim $3, fill your name, Gmail, phone, US state and game. One per person/device every 24 hours. Reach 50 points to redeem 20% ($10).';
- if(/deposit|chime|btc|bitcoin|pay/.test(s))return 'Minimum deposit is $5 by Chime or BTC. Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received.';
- if(/cash ?out|redeem|withdraw/.test(s))return 'Cashout: $5–$50 deposit → wager 5x, max $500. $51+ → wager 3x, max $1,000. Account + reference must match and deposit must be Final Received. One mistake gets 1 correction chance.';
- if(/bonus|signup|regular|referral/.test(s))return 'Bonuses: 100% signup, 20% regular, $3 free play, 30% referral credit after your invited player deposit is Final Received and verified. Terms apply, USA 21+ only where eligible.';
+ if(/deposit|chime|btc|bitcoin|pay/.test(s))return 'Minimum deposit is $5 by Chime or BTC. Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after we check your payment.';
+ if(/cash ?out|redeem|withdraw/.test(s))return 'Cashout: $5–$50 deposit → wager 5x, max $500. $51+ → wager 3x, max $1,000. Account + reference must match and deposit must be checked. One mistake gets 1 correction chance.';
+ if(/bonus|signup|regular|referral/.test(s))return 'Bonuses: 100% signup, 20% regular, $3 free play, 30% referral credit after your invited player deposit is checked and verified. Terms apply, USA 21+ only where eligible.';
  if(/login|password|account/.test(s))return 'Use Player Portal → Login with your Gmail and password. Never share your password with anyone — support never asks for it.';
  if(/game|juwa|milky|kirin|orion|panda|river|vegas|vault|vblink/.test(s))return 'We have 11 games: Juwa, Milky Way, Juwa 2.0, Game Vault, Fire Kirin, Orion Stars, Panda Master, River Sweeps, Vegas Sweeps, Game Room and VBLink. Get your account first, then download/play.';
  return 'Thanks! A support member will reply here. For a faster human reply, message us on Telegram (t.me/lagerthagamingofficial) or Messenger, or email support@lagerthagaming.cv with your reference number.'};
@@ -212,11 +212,11 @@ document.addEventListener('submit',function(e){
   var amt=data.amount||data.deposit_amount||data.cashout_amount||'';
   setTimeout(function(){
     var reqs=read('lg_pending_requests',[]);var last=reqs[reqs.length-1];
-    if(/deposit/.test(path)&&role==='player')add('deposit','💰 Deposit Request Received','Amount $'+(amt||'-')+' · Reference '+(last?last.id:'-')+' · Points load after Final Received verification.',{reference:last?last.id:'',amount:amt,url:'/player-portal/history/'});
+    if(/deposit/.test(path)&&role==='player')add('deposit','💰 Deposit Request Received','Amount $'+(amt||'-')+' · Reference '+(last?last.id:'-')+' · Points load after we check your payment.',{reference:last?last.id:'',amount:amt,url:'/player-portal/history/'});
     if(/cashout/.test(path)&&role==='player')add('cashout','🏆 Cashout Request Received','Amount $'+(amt||'-')+' · Reference '+(last?last.id:'-')+' · Pending review.',{reference:last?last.id:'',amount:amt,url:'/player-portal/history/'});
     if(/claim/.test(path)&&role==='player')add('bonus','🎁 $3 Free Play Claim','Claim received. Your invoice will appear here after loading.',{amount:3,url:'/player-portal/history/'});
-    if(/wheel/.test(path)&&role==='player')add('wheel','🎡 Bonus Wheel','Wheel result record bhayo. History ma hernus.',{url:'/player-portal/history/'});
-    if(/referral/.test(path)&&role==='player')add('referral','🤝 Referral Update','Referral recorded. You earn 30% credit after your friend deposit is Final Received and verified.',{url:'/player-portal/referral/'});
+    if(/wheel/.test(path)&&role==='player')add('wheel','🎡 Free Spin','Your wheel result is saved. See History.',{url:'/player-portal/history/'});
+    if(/referral/.test(path)&&role==='player')add('referral','🤝 Referral Update','Referral recorded. You earn 30% credit after your friend deposit is checked and verified.',{url:'/player-portal/referral/'});
     if(/withdraw/.test(path)&&role==='agent')add('withdraw','💸 Withdraw Request','Amount $'+(amt||'-')+' · Pending Lucas Approve.',{amount:amt,url:'/agent-dashboard/withdraw/'});
     if(/signup/.test(path)&&role==='agent')add('signup','👑 Agent Account Created','Welcome! Your agent link dashboard ma chha.',{url:'/agent-dashboard/'});
     sync();
@@ -245,7 +245,7 @@ function render(){
   var b=bell.querySelector('.bdg');b.textContent=unread>99?'99+':unread;b.style.display=unread?'flex':'none';
   var perm=('Notification'in window)?Notification.permission:'unsupported';
   panel.innerHTML='<h3>🔔 Notifications '+(unread?'('+unread+' new)':'')+'</h3>'
-   +'<p style="font-size:14px;color:#555;margin:4px 0">Invoice, deposit, cashout, bonus updates yahi aauchha. Notifications always ON chha — app ma off garne option chhaina.</p>'
+   +'<p style="font-size:14px;color:#555;margin:4px 0">Invoice, deposit, cashout and bonus updates come here. Notifications are always ON.</p>'
    +(perm==='granted'?'<p style="font-weight:800;color:#067a52">✅ Phone notifications ON — always on</p><button class="lg-nbtn lg-nbtn2" id="lg-test-push">📲 Send Test Notification</button>'
      :perm==='denied'?'<p style="font-weight:800;color:#b91c1c">Notifications blocked. Please allow notifications in your browser/app settings.</p>'
      :'<button class="lg-nbtn" id="lg-enable-push">🔔 Allow Phone Notifications (one time)</button>')
@@ -290,7 +290,7 @@ async function enablePush(){
   var rec={id:'push-sub-'+role+'-'+Date.now(),role:role,subscription:sub?sub.toJSON():null,
     permission:perm,ua:navigator.userAgent,at:new Date().toISOString()};
   store('lg_push_subscription_'+role,rec);apiQueue(rec);
-  add('push','✅ Push Notifications ON','Phone top bar ma invoice/deposit notification aauchha.',{id:'push-on-'+role});
+  add('push','✅ Push Notifications ON','Invoice and deposit alerts come to your phone.',{id:'push-on-'+role});
   await showLocal('👑 Lagertha Gaming','Push notifications ON. Invoice updates will appear here.');
   render();
 }
@@ -350,3 +350,6 @@ function gate(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gate);else gate();
 })();
+
+// Simple big buttons: one clear action first (2026-12-29)
+(function(){var p=location.pathname;if(p.indexOf('/admin-portal')===0||p.indexOf('/agent-dashboard')===0)return;if(document.querySelector('.lg-quick'))return;var q=document.createElement('nav');q.className='lg-quick';q.setAttribute('aria-label','Quick actions');q.innerHTML='<a class="green" href="/player-portal/deposit/">💰 Deposit</a><a href="/player-portal/cashout/">🏧 Cashout</a><a href="/player-portal/claim/">🎁 Claim $3</a><a class="dark" href="/games/">🎮 Games</a><a class="dark" href="/player-portal/help/">🎧 Support</a>';var h=document.querySelector('h1');if(h&&h.parentNode)h.parentNode.insertBefore(q,h.nextSibling);else document.body.insertBefore(q,document.body.firstChild)})();

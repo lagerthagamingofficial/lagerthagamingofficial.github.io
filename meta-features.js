@@ -27,7 +27,7 @@ if(path==='/'||path.indexOf('/player-portal')===0){
  +'<li><b>Dec 29:</b> App notifications are live — turn on Allow to get invoice and deposit alerts on your phone.</li>'
  +'<li><b>Dec 29:</b> Chime First Name + Last Name + Tag are now required on deposit, cashout and claim forms.</li>'
  +'<li><b>Dec 28:</b> New 3D theme live across Player, Agent and Admin portals. English only.</li>'
- +'<li><b>Always:</b> USA 21+ only, where eligible. Points load only after Final Received.</li></ul>');
+ +'<li><b>Always:</b> USA 21+ only, where eligible. Points load only after we check your payment.</li></ul>');
 }
 
 /* Login Accounts Center extras */
@@ -52,7 +52,7 @@ if(path==='/login/'||path.indexOf('/login/')>0){
  }
 }
 
-/* Player: timeline + playthrough + game manager + favorites */
+/* Player: timeline + play needed + game manager + favorites */
 if(path.indexOf('/player-portal')===0){
  var reqs=read('lg_pending_requests',[]);
  var hist=read('lg_history',[]);
@@ -70,7 +70,7 @@ if(path.indexOf('/player-portal')===0){
   +(last?'<p><b>'+esc(last.type)+'</b> '+esc(last.id)+' — '+esc(last.status)+'</p>':'<p>No request yet. Claim $3 free play or deposit to start.</p>')
   +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+steps.map(function(s,i){
     return '<span style="padding:10px 14px;border-radius:999px;border:1px solid #d4af37;'+(i<=stage&&last?'background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;font-weight:900':'opacity:.65')+'">'+(i<stage||(i===stage&&last)?'✓ ':'')+s+'</span>'}).join('<span style="align-self:center">→</span>')+'</div>'
-  +'<h3 style="margin-top:20px">🎯 Bonus Playthrough</h3>'
+  +'<h3 style="margin-top:20px">🎯 Bonus Play needed</h3>'
   +(dep?'<p>Deposit $'+dep+' · Wager needed $'+need+' · Wagered $'+wagered+' · Remaining $'+Math.max(0,need-wagered)+' · Cashout cap $'+cap+'</p>'
         +'<div style="height:16px;background:#222;border-radius:999px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#d4af37,#2ee6a6)"></div></div><p>'+pct+'% complete</p>'
        :'<p>After your first deposit, your wager remaining and cashout cap progress will show here. Rules: $5–$50 → wager 5x, max $500. $51+ → wager 3x, max $1,000.</p>')
@@ -81,7 +81,7 @@ if(path.indexOf('/player-portal')===0){
      +'<button class="btn btn2 lg-fav2" data-g="'+g+'" type="button">'+(favs.indexOf(g)>=0?'★ Favorite':'☆ Favorite')+'</button>'
      +'<button class="btn btn2 lg-reset" data-g="'+g+'" type="button">Password reset request</button></div>'}).join('')+'</div>'
   +'<p class="note">Favorites and history save on this device and sync to your account when the server sync is connected. Launch a game from My Game Accounts after your account is loaded.</p>'
-  +'<p><a class="btn btn2" href="/player-portal/deposit-settings/">⚙️ My Deposit Settings</a> <a class="btn btn2" href="/player-portal/security/">🛡️ Security Center</a></p>');
+  +'<p><a class="btn btn2" href="/player-portal/deposit-settings/">⚙️ Deposit Choice</a> <a class="btn btn2" href="/player-portal/security/">🛡️ Security Center</a></p>');
  document.querySelectorAll('.lg-fav2').forEach(function(b){b.onclick=function(){
    var f=read('lg_favs',[]),g=b.dataset.g,i=f.indexOf(g);
    if(i>=0)f.splice(i,1);else f.push(g);store('lg_favs',f);queue('favorites_sync',{favorites:f});

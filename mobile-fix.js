@@ -11,7 +11,7 @@ ready(function(){
  var side=document.querySelector(".lg-side");
  if(!side){
    side=document.createElement("aside");side.className="lg-side";side.id="lgSide";
-   side.innerHTML='<div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Premium Gaming Platform</div><nav>'+
+   side.innerHTML='<div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Play Games Online</div><nav>'+
     '<a href="/">🏠 Dashboard</a><a href="/games/">🎰 Games</a><a href="/bonuses/">🎁 Bonuses</a>'+
     '<a href="/rules/">📜 Rules</a><a href="/faq/">❓ FAQ</a><a href="/player-portal/">👤 Player Portal</a>'+
     '<a href="/agent-dashboard/">🤝 Agent Portal</a><a href="https://t.me/lagerthagamingofficial">💬 Support</a></nav>'+
@@ -122,7 +122,7 @@ ready(function(){
  if((path==="/"||path==="/player-portal/dashboard/"||path==="/player-portal/")&&!document.getElementById("lgQuick")){
    var q=document.createElement("nav");q.id="lgQuick";q.className="lg-quick";q.setAttribute("aria-label","Quick actions");
    q.innerHTML='<a href="/player-portal/claim/">🎁 Claim $3</a><a href="/player-portal/deposit/">💰 Deposit</a>'+
-    '<a href="/player-portal/cashout/">🏧 Cashout</a><a href="/player-portal/wheel/">🎡 Bonus Wheel</a>';
+    '<a href="/player-portal/cashout/">🏧 Cashout</a><a href="/player-portal/wheel/">🎡 Free Spin</a>';
    var main=document.querySelector("main");
    if(top&&top.parentNode)top.parentNode.insertBefore(q,top.nextSibling);
    else if(main)main.insertBefore(q,main.firstChild);

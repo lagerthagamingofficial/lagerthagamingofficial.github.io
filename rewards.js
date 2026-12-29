@@ -93,7 +93,7 @@ function dashboardCards(){
  +"<p style='color:#B7BDC6'>Total deposits: <b style='color:#F0B90B'>$"+total.toFixed(2)+"</b><br>Your bonus level: <b>"+v.cur[2]+"%</b> regular bonus display. Support confirms bonus on each deposit.</p>"
  +"<div style='height:14px;background:#111827;border-radius:99px;overflow:hidden'><div style='height:100%;width:"+pct+"%;background:#F0B90B'></div></div>"
  +"<p style='color:#B7BDC6'>"+(v.next?("Next: <b>"+v.next[0]+"</b> at $"+v.next[1]+" deposits ("+v.next[2]+"% bonus)"):"Top level reached 🏆")+"<br>Bronze $0 · Silver $100 · Gold $500 · Diamond $2,000</p></div>"
- +"<div style='background:#2B3139;border-radius:14px;padding:18px'><h3 style='margin:0 0 8px'>🏆 Weekly Tournament</h3>"
+ +"<div style='background:#2B3139;border-radius:14px;padding:18px'><h3 style='margin:0 0 8px'>🏆 Tournament</h3>"
  +"<p style='color:#B7BDC6'>Weekly leaderboard coming soon. Prize comes from player budget, announced before start. No guaranteed prize.</p>"
  +"<a href='/player-portal/tournament/' style='"+BIGBTN+"'>🏆 View Tournament</a></div>"
  +"<div style='background:#2B3139;border-radius:14px;padding:18px'><h3 style='margin:0 0 8px'>💬 Fast Support</h3>"

@@ -246,18 +246,18 @@ function gamesPanel(){
   })});
 }
 gamesPanel();
-/* ---- deposit screenshot + reference auto-match queue (Final Received gate) ---- */
+/* ---- deposit screenshot + reference auto-match queue (payment checked gate) ---- */
 function depositPanel(){
   if(!isPlayer)return;var host=$("deposit");if(!host||$("lgVerifyAdv"))return;
   var d=document.createElement("div");d.className="lg-adv";d.id="lgVerifyAdv";
   d.innerHTML="<h3>💳 Payment method</h3>"+
    '<label>Choose how you pay *</label><select id="lgPayMethod"><option value="Chime">Chime — Active</option><option value="BTC (Bitcoin)">₿ BTC (Bitcoin)</option></select>'+
    '<div id="lgBtcBox" style="display:none;border:1px solid #f7931a;border-radius:14px;padding:14px;margin-top:12px;background:#171106">'+
-   "<p class='lg-note2'><b>₿ BTC (Bitcoin) deposit</b><br>1) Enter your deposit amount above (min $5).<br>2) Tap <b>Create my reference</b> — your reference number is made automatically.<br>3) Support confirms the <b>BTC address + network</b> for your reference before you pay — never pay to an address from anyone else.<br>4) Send BTC equal to your USD amount to that address only.<br>5) Send your <b>BTC transaction ID (TXID)</b> + screenshot below. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. Your invoice is created with your reference.</p>"+
+   "<p class='lg-note2'><b>₿ BTC (Bitcoin) deposit</b><br>1) Enter your deposit amount above (min $5).<br>2) Tap <b>Create my reference</b> — your reference number is made automatically.<br>3) Support confirms the <b>BTC address + network</b> for your reference before you pay — never pay to an address from anyone else.<br>4) Send BTC equal to your USD amount to that address only.<br>5) Send your <b>BTC transaction ID (TXID)</b> + screenshot below. Status stays <b>Pending verification</b> until support confirms <b>payment checked</b> — points load only after that. Your invoice is created with your reference.</p>"+
    '<div class="row"><button type="button" class="btn" id="lgBtcRefBtn">₿ Create my BTC reference</button></div>'+
    '<p class="lg-note2" id="lgBtcRefOut"></p></div>'+
    "<h3>🧾 Payment verification</h3>"+
-   "<p class='lg-note2'>After you pay, upload your payment screenshot and enter your reference number. Status stays <b>Pending verification</b> until support confirms <b>Final Received</b> — points load only after that. We never fake-confirm a payment.</p>"+
+   "<p class='lg-note2'>After you pay, upload your payment screenshot and enter your reference number. Status stays <b>Pending verification</b> until support confirms <b>payment checked</b> — points load only after that. We never fake-confirm a payment.</p>"+
    '<label>Reference number *</label><input id="lgVRef" placeholder="LG-0000">'+
    '<label>Amount paid ($) *</label><input id="lgVAmt" type="number" min="5" placeholder="20">'+
    '<div id="lgTxWrap" style="display:none"><label id="lgTxLabel">Transaction ID *</label><input id="lgVTx" placeholder="Transaction ID"></div>'+
@@ -285,7 +285,7 @@ function depositPanel(){
     var game=($("dgame")||{}).value||"";
     queue("DEPOSIT",ref,["DEPOSIT REQUEST","Payment Method: "+method,"Amount: $"+amt,"Game: "+game,
       "Reference: "+ref,"Status: Pending verification","Invoice: create deposit invoice for this reference",
-      "Gate: load ONLY after Final Received confirmation. Support confirms "+detail+" before player pays.",
+      "Gate: load ONLY after we check your payment. Support confirms "+detail+" before player pays.",
       "Player Code: "+playerCode(($("pgmail")||{}).value||""),"Agent Code: "+agentFromUrl(),"Device: "+deviceId()].join("\n"));
     out.innerHTML="✅ Your reference: <b>"+esc(ref)+"</b> • $"+esc(amt)+" • "+esc(method)+"<br>⏳ <b>Pending verification.</b> Support confirms the "+esc(detail)+" for this reference, then pay and send your transaction ID + screenshot below. Invoice is created with this reference.";
   }
@@ -311,9 +311,9 @@ function depositPanel(){
       (crypto?(method.indexOf("BTC")===0?"BTC Transaction ID (TXID): ":"Binance Transaction ID: ")+tx.value.trim():""),
       "Reference: "+item.ref,"Amount: $"+item.amount,
       "Screenshot file: "+item.screenshot+" (player has it on device; ask player to send it if needed)",
-      "Auto-match: "+item.match,"Status: Pending verification","Gate: load ONLY after Final Received confirmation",
+      "Auto-match: "+item.match,"Status: Pending verification","Gate: load ONLY after we check your payment",
       "Player Code: "+playerCode(($("pgmail")||{}).value||""),"Agent Code: "+agentFromUrl(),"Device: "+deviceId()].join("\n"));
-    $("lgVStatus").innerHTML="⏳ <b>Pending verification.</b> "+esc(item.match)+". Support confirms Final Received, then your points load. If support asks, send this screenshot on Telegram/Messenger.";
+    $("lgVStatus").innerHTML="⏳ <b>Pending verification.</b> "+esc(item.match)+". Support confirms your payment, then your points load. If support asks, send this screenshot on Telegram/Messenger.";
   };
 }
 depositPanel();
@@ -486,7 +486,7 @@ function agentWithdrawPanel(){
   var host=$("awithdraw");
   if(!host){var m=document.querySelector("main");if(!m)return;
     host=document.createElement("section");host.className="card lg-sec";host.id="awithdraw";m.appendChild(host);}
-  host.innerHTML="<h2>🟡 Binance Withdraw — Agent Profit</h2>"+
+  host.innerHTML="<h2>🟡 Withdraw Money — Agent Profit</h2>"+
    "<p class='lg-note2'>Withdraw <b>your profit share</b> to your own Binance. Flow: your profit is held in the <b>Lagertha Binance</b> account → you send this request → <b>Lucas approves</b> → payment is sent from Lagertha Binance to <b>your Binance UID / address</b> below. <b>No auto withdraw — nothing is sent without Lucas approval</b> and profit-balance verification.</p>"+
    '<div class="lg-adv" id="lgWdReq" style="margin:0">'+
    '<label>Your agent code *</label><input id="lgWdCode" placeholder="LG-A-XXXXXX" value="'+esc(agentFromUrl())+'">'+
@@ -558,7 +558,7 @@ function adminWithdrawPanel(){
   if(!isAdmin||path.indexOf("/queue")<0||$("lgAdminWd"))return;
   var host=document.querySelector("main");if(!host)return;
   var d=document.createElement("section");d.className="lg-adv";d.id="lgAdminWd";
-  d.innerHTML="<h3>🟡 Agent Binance Withdraw — Lucas Approval</h3>"+
+  d.innerHTML="<h3>🟡 Agent Withdraw Money — Lucas Approval</h3>"+
    "<p class='lg-note2'>Agent withdraw requests arrive in the form/Sheet queue as <b>AGENT BINANCE WITHDRAW</b> (reference LG-WD-XXXXXX) with a Signal alert (UID/address masked in Signal, full destination in the queue). Flow: <b>Pending Lucas Approve → Paid</b> (or Hold). Pay <b>only</b> from Lagertha Binance to the agent Binance UID/address after verifying the agent profit balance in accounting. <b>No auto withdraw.</b> On Paid: deduct the amount from the agent profit balance and record the Binance TX ID.</p>"+
    '<div id="lgAdminWdList" class="lg-note2"></div>';
   var ads=$("lgAdminAds");
@@ -596,9 +596,9 @@ function supportWidget(){return; /* single support widget lives in final3d.js */
   if(isAdmin||isAgent||$("lgSupportBtn"))return;
   var faqs=[
    ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device, once every 24 hours. Reach 50 points to redeem 20% ($10)."],
-   ["How do I deposit?","Min deposit $5. Payment methods: Chime (active) and BTC (Bitcoin). Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received."],
-   ["How does cashout work?","$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000. Account + reference must match and deposit must be Final Received. One mistake = 1 correction chance."],
-   ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral credit after your invited player's deposit is Final Received and verified — request load to any game, no extra bonus stacks, cashout wager 3x bonus, max 5x bonus (example $30 → wager $90 → max $150). USA 21+ only, where eligible."]];
+   ["How do I deposit?","Min deposit $5. Payment methods: Chime (active) and BTC (Bitcoin). Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after we check your payment."],
+   ["How does cashout work?","$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000. Account + reference must match and deposit must be checked. One mistake = 1 correction chance."],
+   ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral credit after your invited player's deposit is checked and verified — request load to any game, no extra bonus stacks, cashout wager 3x bonus, max 5x bonus (example $30 → wager $90 → max $150). USA 21+ only, where eligible."]];
   var b=document.createElement("button");b.id="lgSupportBtn";b.textContent="💬 Support";
   var p=document.createElement("div");p.id="lgSupportPanel";
   p.innerHTML="<h3 style='margin:0 0 6px'>💬 Lagertha Support</h3>"+
@@ -628,7 +628,7 @@ function terms(h){
   var bonus=signup?amt:amt*0.20;
   return{kind:"DEPOSIT INVOICE",amt:amt,bonusLabel:signup?"Signup Bonus 100%":"Regular Bonus 20%",bonus:bonus,
     total:amt+bonus,cmin:amt>=51?"$"+(amt*3)+" (3x deposit)":"$"+(amt*5)+" (5x deposit)",cmax:amt>=51?1000:500,
-    rules:["Points load only after Final Received confirmation"]};
+    rules:["Points load only after we check your payment"]};
 }
 function history(){
   try{var s=JSON.parse(localStorage.getItem("lg_player")||"null");
@@ -1271,7 +1271,7 @@ ready(function(){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 })();
 
-/* Bonus Wheel dashboard card: prize + next-spin timer */
+/* Free Spin dashboard card: prize + next-spin timer */
 (function(){function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
 ready(function(){var dash=document.getElementById("pdash");if(!dash||document.getElementById("lgWheelCard"))return;
  var last=null,bal=null;try{last=JSON.parse(localStorage.getItem("lg_wheel_last")||"null");bal=JSON.parse(localStorage.getItem("lg_wheel_balance")||"null")}catch(e){}
@@ -1281,10 +1281,10 @@ ready(function(){var dash=document.getElementById("pdash");if(!dash||document.ge
  var extra=bal?((bal.points?" · "+bal.points+" wheel points":"")+(bal.bonus?" · "+bal.bonus.pct+"% wheel bonus saved":"")):"";
  if(bal&&(bal.bonus||bal.points))extra+="<br>⚠️ Wheel prize verification needed at deposit: confirm Gmail, phone, US state, Facebook follow/comment and 21+ before the bonus/points are applied.";
  var s=document.createElement("section");s.className="lg-sec";s.id="lgWheelCard";
- s.innerHTML='<h2>🎡 Bonus Wheel</h2><p class="lg-note">'+prize+extra+'<br>'+status+' · 1 spin every 24 hours · bonus prizes, not cash.</p><p><a class="btn" href="/player-portal/wheel/">🎡 Open Bonus Wheel</a></p>';
+ s.innerHTML='<h2>🎡 Free Spin</h2><p class="lg-note">'+prize+extra+'<br>'+status+' · 1 spin every 24 hours · bonus prizes, not cash.</p><p><a class="btn" href="/player-portal/wheel/">🎡 Open Free Spin</a></p>';
  dash.parentNode.insertBefore(s,dash.nextSibling);});})();
 
-/* Admin: Bonus Wheel budget cap + pause (Lucas: 6-10% profit reinvest,
+/* Admin: Free Spin budget cap + pause (Lucas: 6-10% profit reinvest,
    $5k profit = $300-$500/month; defaults low until profit proven) */
 (function(){if(location.pathname.indexOf("/admin-portal/")!==0)return;
 function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
@@ -1292,7 +1292,7 @@ ready(function(){if(document.getElementById("lgWheelAdmin"))return;
  var adm={dailyCapUsd:2,monthlyCapUsd:40,paused:false};
  try{Object.assign(adm,JSON.parse(localStorage.getItem("lg_wheel_admin")||"{}"))}catch(e){}
  var s=document.createElement("section");s.className="lg-sec card";s.id="lgWheelAdmin";
- s.innerHTML='<h2>🎡 Bonus Wheel Budget</h2><p class="lg-note">No-loss reinvestment ladder by NET profit: $1K→$30-40/mo · $2K→$50-100 · $3K→$100-200 · $4K→$250-300 · $5K→$300-400. Expected cost ≈ $0.33 free play per spin (+ points/bonus). Watcher/admin queue enforces the global cap; this sets the cap + pause.</p>'
+ s.innerHTML='<h2>🎡 Free Spin Budget</h2><p class="lg-note">No-loss reinvestment ladder by NET profit: $1K→$30-40/mo · $2K→$50-100 · $3K→$100-200 · $4K→$250-300 · $5K→$300-400. Expected cost ≈ $0.33 free play per spin (+ points/bonus). Watcher/admin queue enforces the global cap; this sets the cap + pause.</p>'
  +'<label>Profit tier <select id="lgWTier"><option value="">Custom</option><option value="40">$1K net → $40/mo</option><option value="100">$2K net → $100/mo</option><option value="200">$3K net → $200/mo</option><option value="300">$4K net → $300/mo</option><option value="400">$5K net → $400/mo</option></select></label>'
  +'<label>Daily cap ($) <input id="lgWDay" type="number" min="0" step="1" value="'+adm.dailyCapUsd+'"></label>'
  +'<label>Monthly cap ($) <input id="lgWMon" type="number" min="0" step="10" value="'+adm.monthlyCapUsd+'"></label>'
