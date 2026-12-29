@@ -304,8 +304,8 @@ setInterval(sync,30000);
    No in-app off toggle. OS/browser Allow is one-time and required. */
 (function(){
 var path=location.pathname;
-var gated=(path.indexOf('/player-portal/signup')===0||path.indexOf('/player-portal/deposit')===0||
-           path.indexOf('/agent-dashboard/signup')===0);
+var gated=(/^\/player-portal\/signup\/?$/.test(path)||/^\/player-portal\/deposit\/?$/.test(path)||
+           /^\/agent-dashboard\/signup\/?$/.test(path));
 if(!gated)return;
 var ua=navigator.userAgent||'';
 var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
