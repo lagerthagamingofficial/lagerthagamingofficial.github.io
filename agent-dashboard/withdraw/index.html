@@ -67,13 +67,20 @@ table{display:block;overflow-x:auto;white-space:nowrap}}
 <h2>Request Withdrawal</h2>
 <div class="card"><div class="grid g3">
 <div><label>Amount</label><input type="number" id="wAmt" placeholder="Enter amount"></div>
-<div><label>Payment Method</label><select id="wMethod"><option>Chime</option><option>Bitcoin (BTC)</option><option>USDT (TRC20)</option><option>USDT (ERC20)</option></select></div>
-<div><label>Payment Details</label><input id="wDetails" placeholder="Tag / Email / Wallet"></div>
+<div><label>Payment Method</label><select id="wMethod" onchange="wToggle()"><option>Binance (USDT)</option><option>Chime</option><option>CashApp</option></select></div>
+<div id="wBinanceBox"><label>Binance UID / Wallet Address</label><input id="wDetails" placeholder="Binance UID or USDT wallet address"></div>
 </div>
-<div class="grid g3" style="margin-top:16px">
+<div class="grid g3" id="wBinanceNet" style="margin-top:16px">
+<div><label>Network</label><select id="wNetwork"><option>Binance UID (Internal)</option><option>TRC20</option><option>BEP20 (BSC)</option><option>ERC20</option></select></div>
+</div>
+<div class="grid g3" id="wChimeBox" style="margin-top:16px;display:none">
 <div><label>Chime First Name</label><input id="wFirst" placeholder="First name"></div>
 <div><label>Chime Last Name</label><input id="wLast" placeholder="Last name"></div>
 <div><label>Chime Tag</label><input id="wTag" placeholder="$Your-Tag"></div>
+</div>
+<div class="grid g3" id="wCashBox" style="margin-top:16px;display:none">
+<div><label>CashApp Name</label><input id="wCashName" placeholder="Full name"></div>
+<div><label>CashApp Tag</label><input id="wCashTag" placeholder="$YourTag"></div>
 </div>
 <button class="btn" style="width:100%;margin-top:20px;padding:16px" onclick="wd()">Submit Withdrawal Request</button>
 <p id="wMsg" style="color:var(--mut);font-size:13px;margin-top:12px;text-align:center"></p></div>
@@ -85,9 +92,17 @@ table{display:block;overflow-x:auto;white-space:nowrap}}
 function wds(){try{return JSON.parse(localStorage.getItem('lg_agent_withdrawals')||'[]')}catch(e){return[]}}
 function renderW(){let w=wds();document.getElementById('wEmpty').style.display=w.length?'none':'block';
 document.getElementById('wRows').innerHTML=w.map(x=>'<tr><td>'+x.id+'</td><td>$'+x.amount+'</td><td>'+x.method+'</td><td>'+x.details+'</td><td><span class="pilltag">Pending</span></td><td>'+x.date+'</td></tr>').join('')}
+function wToggle(){let m=document.getElementById('wMethod').value;
+document.getElementById('wBinanceBox').style.display=m.startsWith('Binance')?'block':'none';
+document.getElementById('wBinanceNet').style.display=m.startsWith('Binance')?'grid':'none';
+document.getElementById('wChimeBox').style.display=m==='Chime'?'grid':'none';
+document.getElementById('wCashBox').style.display=m==='CashApp'?'grid':'none'}
 function wd(){let m=document.getElementById('wMsg'),a=document.getElementById('wAmt').value;
-if(!a||!document.getElementById('wFirst').value||!document.getElementById('wLast').value||!document.getElementById('wTag').value){m.textContent='Enter amount and Chime first name, last name and tag.';return}
-let w=wds();w.unshift({id:'WD-'+Date.now().toString().slice(-6),amount:a,method:document.getElementById('wMethod').value,details:document.getElementById('wTag').value,date:new Date().toLocaleString()});
+let meth=document.getElementById('wMethod').value,det='';
+if(meth.startsWith('Binance')){det=document.getElementById('wDetails').value;if(!a||!det){m.textContent='Enter amount and your Binance UID or wallet address.';return}det+=' ('+document.getElementById('wNetwork').value+')'}
+else if(meth==='Chime'){let f=document.getElementById('wFirst').value,l=document.getElementById('wLast').value,t=document.getElementById('wTag').value;if(!a||!f||!l||!t){m.textContent='Enter amount and Chime first name, last name and tag.';return}det=f+' '+l+' '+t}
+else{let n=document.getElementById('wCashName').value,t=document.getElementById('wCashTag').value;if(!a||!n||!t){m.textContent='Enter amount and CashApp name and tag.';return}det=n+' '+t}
+let w=wds();w.unshift({id:'WD-'+Date.now().toString().slice(-6),amount:a,method:document.getElementById('wMethod').value,details:det,date:new Date().toLocaleString()});
 localStorage.setItem('lg_agent_withdrawals',JSON.stringify(w));renderW();
 m.textContent='Withdrawal request sent ✓ Admin will approve or disapprove.'}
 renderW();
