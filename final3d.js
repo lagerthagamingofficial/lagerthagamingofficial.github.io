@@ -17,10 +17,18 @@ $$('table').forEach(t=>{if(!t.parentElement.classList.contains('lg-scroll')){con
 const s=document.createElement('input');s.placeholder='Search data...';s.style.cssText='width:100%;margin:8px 0;padding:12px;border-radius:12px';s.oninput=()=>{const v=s.value.toLowerCase();t.querySelectorAll('tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLowerCase().includes(v)?'':'none'})};w.parentNode.insertBefore(s,w)}});
 // Support message + voice inside app
 const fab=document.createElement('button');fab.id='lg-support-fab';fab.textContent='🎧 Support';document.body.appendChild(fab);
-const box=document.createElement('div');box.id='lg-support-box';box.innerHTML='<h3>🎧 Player Support</h3><p>Chat inside the app. Tap the microphone and speak.</p><div id="lg-support-log"></div><input id="lg-support-input" placeholder="Type your message..." style="width:100%;padding:12px;border-radius:12px"><div style="display:flex;gap:8px;margin-top:8px"><button id="lg-support-send" style="flex:1">Send</button><button id="lg-support-voice" style="flex:1">🎤 Voice</button></div>';
-document.body.appendChild(box);fab.onclick=()=>box.classList.toggle('open');
+const box=document.createElement('div');box.id='lg-support-box';box.innerHTML='<button id="lg-support-close" aria-label="Close support" style="float:right;background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button><h3>🎧 Player Support</h3><p>Chat inside the app. Tap the microphone and speak. Quick answers are instant; a human can continue on Telegram/Messenger.</p><div id="lg-support-log"></div><input id="lg-support-input" placeholder="Type your message..." style="width:100%;padding:12px;border-radius:12px"><div style="display:flex;gap:8px;margin-top:8px"><button id="lg-support-send" style="flex:1">Send</button><button id="lg-support-voice" style="flex:1">🎤 Voice</button></div>';
+document.body.appendChild(box);fab.onclick=()=>box.classList.toggle('open');box.querySelector('#lg-support-close').onclick=()=>box.classList.remove('open');
 const log=box.querySelector('#lg-support-log');const renderLog=()=>{log.innerHTML=read('lg_support_messages',[]).slice(-20).map(m=>'<div>'+m.text.replace(/</g,'&lt;')+'</div>').join('');log.scrollTop=log.scrollHeight};renderLog();
-async function sendSupport(text){if(!text.trim())return;const msgs=read('lg_support_messages',[]);msgs.push({text,at:new Date().toISOString(),page:location.pathname});store('lg_support_messages',msgs);renderLog();const ok=await post('/support/message',{text,page:location.pathname});toast(ok?'Message sent to Player Support.':'Message saved. Support will reply here.')}
+const faqBot=t=>{const s=t.toLowerCase();
+ if(/free|claim|\$3/.test(s))return 'To claim $3 free play: Player Portal → Claim $3, fill your name, Gmail, phone, US state and game. One per person/device every 24 hours. Reach 50 points to redeem 20% ($10).';
+ if(/deposit|chime|btc|bitcoin|pay/.test(s))return 'Minimum deposit is $5 by Chime or BTC. Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after Final Received.';
+ if(/cash ?out|redeem|withdraw/.test(s))return 'Cashout: $5–$50 deposit → wager 5x, max $500. $51+ → wager 3x, max $1,000. Account + reference must match and deposit must be Final Received. One mistake gets 1 correction chance.';
+ if(/bonus|signup|regular|referral/.test(s))return 'Bonuses: 100% signup, 20% regular, $3 free play, 30% referral credit after your invited player deposit is Final Received and verified. Terms apply, USA 21+ only where eligible.';
+ if(/login|password|account/.test(s))return 'Use Player Portal → Login with your Gmail and password. Never share your password with anyone — support never asks for it.';
+ if(/game|juwa|milky|kirin|orion|panda|river|vegas|vault|vblink/.test(s))return 'We have 11 games: Juwa, Milky Way, Juwa 2.0, Game Vault, Fire Kirin, Orion Stars, Panda Master, River Sweeps, Vegas Sweeps, Game Room and VBLink. Get your account first, then download/play.';
+ return 'Thanks! A support member will reply here. For a faster human reply, message us on Telegram (t.me/lagerthagamingofficial) or Messenger, or email support@lagerthagaming.cv with your reference number.'};
+async function sendSupport(text){if(!text.trim())return;const msgs=read('lg_support_messages',[]);msgs.push({text,at:new Date().toISOString(),page:location.pathname});store('lg_support_messages',msgs);renderLog();const ok=await post('/support/message',{text,page:location.pathname});const m2=read('lg_support_messages',[]);m2.push({text:'Support: '+faqBot(text),at:new Date().toISOString(),page:location.pathname});store('lg_support_messages',m2);renderLog();toast(ok?'Message sent to Player Support.':'Message saved. Support will reply here.')}
 box.querySelector('#lg-support-send').onclick=()=>{const i=box.querySelector('#lg-support-input');sendSupport(i.value);i.value=''};
 box.querySelector('#lg-support-voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice typing is not supported on this browser. Please type your message.');return}const r=new SR();r.lang='en-US';r.onresult=e=>{const t=e.results[0][0].transcript;box.querySelector('#lg-support-input').value=t;sendSupport(t)};r.onerror=()=>toast('Voice could not be heard. Please try again.');r.start();toast('Listening... speak now.')};
 // Signup notification: email / phone / Facebook + agent record
@@ -55,10 +63,6 @@ if(/admin-portal|agent-dashboard/.test(location.pathname)){
  render();(document.querySelector('main')||document.body).appendChild(sec);
  const pending=read('lg_pending_requests',[]).filter(r=>r.status==='Pending').length;if(pending)notify('Lagertha Admin',pending+' pending request(s) need approval.');
 }
-// Footer backlinks
-const links=[['Home','/'],['Games','/games/'],['Bonuses','/bonuses/'],['Player Portal','/player-portal/'],['Player Dashboard','/player-portal/dashboard/'],['Deposit','/player-portal/deposit/'],['Cashout','/player-portal/cashout/'],['Claim $3 Free Play','/player-portal/claim/'],['Bonus Wheel','/player-portal/wheel/'],['Referral','/player-portal/referral/'],['Agent Portal','/agent-dashboard/'],['Download App','/download/'],['iPhone App','/download/ios/'],['Android App','/download/android/'],['All Links','/links/'],['FAQ','/faq/'],['Rules','/rules/'],['Terms','/terms/'],['Privacy','/privacy/']];
-const foot=document.createElement('nav');foot.className='lg-links';foot.innerHTML='<b>Lagertha Gaming</b><br>'+links.map(l=>'<a href="'+l[1]+'">'+l[0]+'</a>').join('')+'<br>USA 21+ only, where eligible. Support: support@lagerthagaming.cv';
-document.body.appendChild(foot);
 })();
 
 /* ---- Lagertha Install System v3 (2026-12-29): every download/install button visibly acts ---- */
@@ -208,11 +212,11 @@ document.addEventListener('submit',function(e){
   var amt=data.amount||data.deposit_amount||data.cashout_amount||'';
   setTimeout(function(){
     var reqs=read('lg_pending_requests',[]);var last=reqs[reqs.length-1];
-    if(/deposit/.test(path)&&role==='player')add('deposit','💰 Deposit Request Received','Amount $'+(amt||'-')+' · Reference '+(last?last.id:'-')+' · Final Received verify pachhi load huncha.',{reference:last?last.id:'',amount:amt,url:'/player-portal/history/'});
+    if(/deposit/.test(path)&&role==='player')add('deposit','💰 Deposit Request Received','Amount $'+(amt||'-')+' · Reference '+(last?last.id:'-')+' · Points load after Final Received verification.',{reference:last?last.id:'',amount:amt,url:'/player-portal/history/'});
     if(/cashout/.test(path)&&role==='player')add('cashout','🏆 Cashout Request Received','Amount $'+(amt||'-')+' · Reference '+(last?last.id:'-')+' · Pending review.',{reference:last?last.id:'',amount:amt,url:'/player-portal/history/'});
-    if(/claim/.test(path)&&role==='player')add('bonus','🎁 $3 Free Play Claim','Claim received. Load bhayepachhi invoice yahi aauchha.',{amount:3,url:'/player-portal/history/'});
+    if(/claim/.test(path)&&role==='player')add('bonus','🎁 $3 Free Play Claim','Claim received. Your invoice will appear here after loading.',{amount:3,url:'/player-portal/history/'});
     if(/wheel/.test(path)&&role==='player')add('wheel','🎡 Bonus Wheel','Wheel result record bhayo. History ma hernus.',{url:'/player-portal/history/'});
-    if(/referral/.test(path)&&role==='player')add('referral','🤝 Referral Update','Referral record bhayo. Friend deposit Final Received pachhi 30% credit.',{url:'/player-portal/referral/'});
+    if(/referral/.test(path)&&role==='player')add('referral','🤝 Referral Update','Referral recorded. You earn 30% credit after your friend deposit is Final Received and verified.',{url:'/player-portal/referral/'});
     if(/withdraw/.test(path)&&role==='agent')add('withdraw','💸 Withdraw Request','Amount $'+(amt||'-')+' · Pending Lucas Approve.',{amount:amt,url:'/agent-dashboard/withdraw/'});
     if(/signup/.test(path)&&role==='agent')add('signup','👑 Agent Account Created','Welcome! Your agent link dashboard ma chha.',{url:'/agent-dashboard/'});
     sync();
@@ -243,7 +247,7 @@ function render(){
   panel.innerHTML='<h3>🔔 Notifications '+(unread?'('+unread+' new)':'')+'</h3>'
    +'<p style="font-size:14px;color:#555;margin:4px 0">Invoice, deposit, cashout, bonus updates yahi aauchha. Notifications always ON chha — app ma off garne option chhaina.</p>'
    +(perm==='granted'?'<p style="font-weight:800;color:#067a52">✅ Phone notifications ON — always on</p><button class="lg-nbtn lg-nbtn2" id="lg-test-push">📲 Send Test Notification</button>'
-     :perm==='denied'?'<p style="font-weight:800;color:#b91c1c">Notifications blocked. Browser/app settings bata Allow garnus.</p>'
+     :perm==='denied'?'<p style="font-weight:800;color:#b91c1c">Notifications blocked. Please allow notifications in your browser/app settings.</p>'
      :'<button class="lg-nbtn" id="lg-enable-push">🔔 Allow Phone Notifications (one time)</button>')
    +'<button class="lg-nbtn lg-nbtn2" id="lg-mark-read">✓ Mark All Read</button>'
    +(l.length?l.map(function(n){return '<div class="lg-nitem'+(n.read?' read':'')+'" data-id="'+esc(n.id)+'" data-url="'+esc(n.url)+'"><b>'+esc(n.title)+'</b><p>'+esc(n.body)+'</p>'
@@ -275,7 +279,7 @@ async function showLocal(title,body){
   return false;
 }
 async function enablePush(){
-  if(!('Notification'in window)){alert('This browser does not support notifications. iPhone ma: Share → Add to Home Screen, ani app bata Enable garnus.');return}
+  if(!('Notification'in window)){alert('This browser does not support notifications. On iPhone: Share → Add to Home Screen, then enable notifications in the app.');return}
   var perm=await Notification.requestPermission();
   if(perm!=='granted'){render();return}
   var reg=await registration();

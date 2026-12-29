@@ -23,3 +23,13 @@ html,body{overflow-x:clip!important;max-width:100%!important}body::before{overfl
 
 /* install button/modal above sticky header + support fab (2026-12-29) */
 #installBtn{z-index:9998!important;bottom:150px!important}#installHelp{z-index:10001!important}
+
+/* 2026-12-29 audit fixes */
+.lg-side .lg-logo{white-space:normal!important;overflow:visible!important;font-size:19px!important;line-height:1.25;word-break:break-word}
+.lg-age{white-space:normal!important;overflow:visible!important;text-align:center}
+.lg-top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.logo-img{background:transparent!important;border-radius:50%;mix-blend-mode:screen}
+.game .icon{font-size:54px;background:radial-gradient(circle at 50% 35%,rgba(245,197,66,.35),rgba(16,185,129,.18) 60%,transparent);border-radius:18px;padding:18px 0;margin-bottom:6px}
+#lg-support-fab{bottom:calc(84px + env(safe-area-inset-bottom))!important;right:14px!important;z-index:95!important}
+#lg-support-box{z-index:96!important;bottom:calc(140px + env(safe-area-inset-bottom))!important}
+@media(max-width:640px){.lg-top b{max-width:44vw;font-size:15px}#lg-support-fab{bottom:calc(150px + env(safe-area-inset-bottom))!important;padding:10px 14px!important}}

@@ -592,7 +592,7 @@ function adminWithdrawPanel(){
 }
 adminWithdrawPanel();
 /* ---- support chat widget (website + player): FAQ + Telegram/Messenger, no fake live agent ---- */
-function supportWidget(){
+function supportWidget(){return; /* single support widget lives in final3d.js */
   if(isAdmin||isAgent||$("lgSupportBtn"))return;
   var faqs=[
    ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device, once every 24 hours. Reach 50 points to redeem 20% ($10)."],
@@ -795,9 +795,9 @@ var LINKS={
 "Milky Way":"https://milkywayapp.xyz/",
 "Juwa 2.0":"https://m.juwa2.com/",
 "Game Vault":"https://download.gamevault999.com/",
-"Fire Kirin":"http://start.firekirin.xyz:8580/index.html",
-"Orion Stars":"http://start.orionstars.vip:8580/",
-"Panda Master":"http://pandamaster.vip:8888/index.html",
+"Fire Kirin":"https://www.firekirindistributors.com/fire-kirin-download/",
+"Orion Stars":"https://orionstarsdistributors.com/orion-stars-download/",
+"Panda Master":"https://firekirindeveloper.com/blog/how-to-download-fire-kirin-and-panda-master/",
 "Vegas Sweeps":"https://m.lasvegassweeps.com/",
 "Game Room":"https://gameroom777.com/m",
 "VBLink":"https://vblink777.club/"
@@ -832,7 +832,7 @@ function enhance(){
       var name=h.textContent.trim();
       var play=card.querySelector("a.btn");
       if(play){play.href="/player-portal/#claim";play.textContent="Get Account";}
-      if(LINKS[name]){var a=dl(name);a.className="btn btn2";card.appendChild(a);}
+      if(LINKS[name]){var a=dl(name);a.className="btn btn2";card.appendChild(a);}else if(name==="River Sweeps"&&!card.querySelector("[data-lg-river]")){var s=document.createElement("span");s.setAttribute("data-lg-river","1");s.textContent="Download link comes with your account — claim first";s.style.cssText="display:block;margin-top:6px;opacity:.8;font-size:13px";card.appendChild(s);}
     });
   }
 }
@@ -1049,8 +1049,8 @@ function supportInSite(){
 /* verified player game links (games-links.json 2026-12-28); River = claim only */
 var GAME_LINKS={"Juwa":"https://dl.juwa777.com/","Milky Way":"https://milkywayapp.xyz/",
 "Juwa 2.0":"https://m.juwa2.com/","Game Vault":"https://download.gamevault999.com/",
-"Fire Kirin":"http://start.firekirin.xyz:8580/index.html","Orion Stars":"http://start.orionstars.vip:8580/",
-"Panda Master":"http://pandamaster.vip:8888/index.html","Vegas Sweeps":"https://m.lasvegassweeps.com/",
+"Fire Kirin":"https://www.firekirindistributors.com/fire-kirin-download/","Orion Stars":"https://orionstarsdistributors.com/orion-stars-download/",
+"Panda Master":"https://firekirindeveloper.com/blog/how-to-download-fire-kirin-and-panda-master/","Vegas Sweeps":"https://m.lasvegassweeps.com/",
 "Game Room":"https://gameroom777.com/m","VBLink":"https://vblink777.club/"};
 function gameLinks(){
   document.querySelectorAll("#lgGamesAdv a[data-game]").forEach(function(a){
