@@ -85,9 +85,14 @@ function player(){try{return JSON.parse(localStorage.getItem('lg_player')||'null
 function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');var em=((details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';h=h.filter(function(x){if(x.ref===r)return false;if(type==='SIGNUP'&&x.type==='SIGNUP'){var xe=((x.details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';if(!em||!xe||xe.toLowerCase()===em.toLowerCase())return false}return true});h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
 async function sendReq(type,r,details){
  saveReq(type,r,details);
- try{var res=await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details})});if(res.ok)return true}catch(e){}
- try{var b=new URLSearchParams();b.append('entry.177036121',type);b.append('entry.2059074653',r);b.append('entry.1470218985',details);
-  await fetch(GFORM,{method:'POST',mode:'no-cors',body:b});return true}catch(e){return false}}
+ var sent=[];try{sent=JSON.parse(localStorage.getItem('lg_sent_refs')||'[]')}catch(e){}
+ if(sent.indexOf(r)>=0)return true; /* dedupe: same reference never submitted twice */
+ sent.push(r);try{localStorage.setItem('lg_sent_refs',JSON.stringify(sent.slice(-200)))}catch(e){}
+ if(details.indexOf('Reference:')<0)details=details+'\nReference: '+r;
+ var b=new URLSearchParams();b.append('entry.177036121',type);b.append('entry.2059074653',r);b.append('entry.1470218985',details);
+ var jobs=[fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details})}).then(function(x){return x.ok}).catch(function(){return false}),
+  fetch(GFORM,{method:'POST',mode:'no-cors',body:b}).then(function(){return true}).catch(function(){return false})];
+ var res=await Promise.all(jobs);return res[0]||res[1]}
 function showOk(html){var o=$('ok');o.innerHTML=html;o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'})}
 function showErr(t){var o=$('err');o.textContent=t;o.style.display='block'}
 function chime(p){var f=$(p+'First').value.trim(),l=$(p+'Last').value.trim(),t=$(p+'Tag').value.trim().replace(/\s+/g,'');
@@ -101,7 +106,7 @@ document.addEventListener('DOMContentLoaded',function(){
 $('f').onsubmit=async function(e){e.preventDefault();var c=chime('c');
  if(!c.ok)return showErr('Please fill Chime First Name, Last Name and Tag — all three.');
  var p=player()||{},r=ref('LG-CLAIM');
- var d=['CLAIM $3 FREE PLAY','Game: '+$('game').value,'Username: '+$('user').value.trim(),
+ var d=['CLAIM $3 FREE PLAY','Game: '+$('game').value,'Game Username: '+$('user').value.trim(),
  'Chime First Name: '+c.first,'Chime Last Name: '+c.last,'Chime Tag: '+c.tag,
  'Player Code: '+(p.player_code||'-'),'Gmail: '+(p.email||'-'),'Phone: '+(p.phone||'-')].join('\n');
  await sendReq('CLAIM',r,d);
