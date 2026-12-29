@@ -17,7 +17,7 @@ input,select{width:100%;height:54px;padding:0 14px;font-size:17px;color:#fff;bac
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
 </style><script src="/region-gate.js?v=1"></script></head><body>
 <header class="top"><span class="brand">LAGERTHA <b>GAMING</b></span><a href="/player-portal/dashboard/">← Dashboard</a></header>
-<main><h1>🛡️ Security</h1><p class="sub">Password, code, devices and login alerts. USA 21+ only.</p>
+<main><h1><img class="hic" data-icon="shield" alt=""> Security</h1><p class="sub">Password, code, devices and login alerts. USA 21+ only.</p>
 
 <section class="card"><h2>🔑 Change Password</h2>
 <label>Current password<input id="curPass" type="password" autocomplete="current-password"></label>
@@ -86,4 +86,5 @@ function save(){store("lg_security",{new_device_alerts:$("alertToggle").checked,
 $("alertToggle").onchange=save;$("challengeToggle").onchange=save;render();
 })();
 </script><script src="/player-account.js?v=1"></script>
+<script src="/icons-3d.js?v=1"></script>
 </body></html>

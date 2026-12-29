@@ -51,6 +51,9 @@ td{padding:14px 12px;border-top:1px solid #16233c;color:#e2e8f0}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid #16233c;font-size:15.5px}
 .kv b{color:#fff}.kv span{color:var(--mut)}
 .burger{display:none}
+.ic img{width:32px;height:32px;border-radius:8px;object-fit:cover;display:block}
+.quick a img{width:76px;height:76px;border-radius:16px;object-fit:cover;display:block;margin:0 auto 10px}
+h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-align:-8px}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#cbd5e1}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
 @media(max-width:1000px){h1{font-size:29px}.side{position:fixed;left:12px;top:12px;z-index:70;width:284px;flex-basis:284px;transform:translateX(-114%);transition:.25s;max-height:calc(100vh - 24px);overflow:auto}
@@ -58,21 +61,21 @@ td{padding:14px 12px;border-top:1px solid #16233c;color:#e2e8f0}
 </style></head><body>
 <div class="layout">
 <aside class="side" id="side"><div class="brand"><div class="logo">L</div><div><b>Lagertha Gaming</b><span>Player Portal · USA 21+</span></div></div>
-<nav class="nav"><a class="on" href="/player-portal/"><span class="ic">📊</span>Dashboard</a><a class="" href="/player-portal/signup/"><span class="ic">✍️</span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic">🔑</span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic">👤</span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic">🎁</span>Claim $3 Free Play</a><a class="" href="/player-portal/deposit/"><span class="ic">💰</span>Deposit</a><a class="" href="/player-portal/cashout/"><span class="ic">🏧</span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic">🎮</span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic">🤝</span>Invite Friends 30%</a><a class="" href="/player-portal/history/"><span class="ic">🧾</span>History</a><a class="" href="/player-portal/help/"><span class="ic">🎧</span>Support</a><a href="#" id="logout"><span class="ic">🚪</span>Logout</a></nav></aside>
+<nav class="nav"><a class="on" href="/player-portal/"><span class="ic"><img data-icon="dashboard" alt=""></span>Dashboard</a><a class="" href="/player-portal/signup/"><span class="ic"><img data-icon="signup" alt=""></span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic"><img data-icon="key" alt=""></span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic"><img data-icon="account" alt=""></span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic"><img data-icon="gift" alt=""></span>Claim $3 Free Play</a><a class="" href="/player-portal/deposit/"><span class="ic"><img data-icon="money" alt=""></span>Deposit</a><a class="" href="/player-portal/cashout/"><span class="ic"><img data-icon="cashout" alt=""></span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic"><img data-icon="games" alt=""></span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic"><img data-icon="referral" alt=""></span>Invite Friends 30%</a><a class="" href="/player-portal/history/"><span class="ic"><img data-icon="history" alt=""></span>History</a><a class="" href="/player-portal/help/"><span class="ic"><img data-icon="support" alt=""></span>Support</a><a href="#" id="logout"><span class="ic"><img data-icon="logout" alt=""></span>Logout</a></nav></aside>
 <main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
-<h1>Welcome, <span id="who">Player</span> 👋</h1><p class="sub">What do you want to do? Pick one — simple.</p>
+<h1>Welcome, <span id="who">Player</span></h1><p class="sub">What do you want to do? Pick one — simple.</p>
 <div class="quick">
-<a class="q1" href="/player-portal/claim/"><span>🎁</span>Claim $3 Free Play</a>
-<a class="q2" href="/player-portal/deposit/"><span>💰</span>Deposit</a>
-<a class="q3" href="/player-portal/help/"><span>🎧</span>Support</a></div>
+<a class="q1" href="/player-portal/claim/"><img data-icon="gift" alt="">Claim $3 Free Play</a>
+<a class="q2" href="/player-portal/deposit/"><img data-icon="money" alt="">Deposit</a>
+<a class="q3" href="/player-portal/help/"><img data-icon="support" alt="">Support</a></div>
 <div class="card"><div class="kv"><span>Signup Bonus</span><b>100% on first deposit</b></div>
 <div class="kv"><span>Free Play</span><b>$3 on signup</b></div>
 <div class="kv"><span>Minimum Deposit</span><b>$5</b></div>
 <div class="kv"><span>Cashout</span><b>Fast cashout after verification</b></div>
 <div class="kv"><span>Player Code</span><b id="pcode">—</b></div></div>
 <div class="quick" style="grid-template-columns:1fr 1fr">
-<a href="/player-portal/cashout/"><span>🏧</span>Cashout</a>
-<a href="/player-portal/games/"><span>🎮</span>Game Accounts</a></div>
+<a href="/player-portal/cashout/"><img data-icon="cashout" alt="">Cashout</a>
+<a href="/player-portal/games/"><img data-icon="games" alt="">Game Accounts</a></div>
 </main></div>
 <script src="/region-gate.js?v=1"></script>
 <script>
@@ -99,4 +102,5 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 var p=player();if(p&&p.player_code)$('pcode').textContent=p.player_code;</script>
 <script src="/player-account.js?v=1"></script>
+<script src="/icons-3d.js?v=1"></script>
 </body></html>

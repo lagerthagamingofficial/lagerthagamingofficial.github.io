@@ -51,6 +51,9 @@ td{padding:14px 12px;border-top:1px solid #16233c;color:#e2e8f0}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid #16233c;font-size:15.5px}
 .kv b{color:#fff}.kv span{color:var(--mut)}
 .burger{display:none}
+.ic img{width:32px;height:32px;border-radius:8px;object-fit:cover;display:block}
+.quick a img{width:76px;height:76px;border-radius:16px;object-fit:cover;display:block;margin:0 auto 10px}
+h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-align:-8px}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#cbd5e1}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
 @media(max-width:1000px){h1{font-size:29px}.side{position:fixed;left:12px;top:12px;z-index:70;width:284px;flex-basis:284px;transform:translateX(-114%);transition:.25s;max-height:calc(100vh - 24px);overflow:auto}
@@ -58,9 +61,9 @@ td{padding:14px 12px;border-top:1px solid #16233c;color:#e2e8f0}
 </style></head><body>
 <div class="layout">
 <aside class="side" id="side"><div class="brand"><div class="logo">L</div><div><b>Lagertha Gaming</b><span>Player Portal · USA 21+</span></div></div>
-<nav class="nav"><a class="" href="/player-portal/"><span class="ic">📊</span>Dashboard</a><a class="" href="/player-portal/signup/"><span class="ic">✍️</span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic">🔑</span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic">👤</span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic">🎁</span>Claim $3 Free Play</a><a class="" href="/player-portal/deposit/"><span class="ic">💰</span>Deposit</a><a class="on" href="/player-portal/cashout/"><span class="ic">🏧</span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic">🎮</span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic">🤝</span>Invite Friends 30%</a><a class="" href="/player-portal/history/"><span class="ic">🧾</span>History</a><a class="" href="/player-portal/help/"><span class="ic">🎧</span>Support</a><a href="#" id="logout"><span class="ic">🚪</span>Logout</a></nav></aside>
+<nav class="nav"><a class="" href="/player-portal/"><span class="ic"><img data-icon="dashboard" alt=""></span>Dashboard</a><a class="" href="/player-portal/signup/"><span class="ic"><img data-icon="signup" alt=""></span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic"><img data-icon="key" alt=""></span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic"><img data-icon="account" alt=""></span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic"><img data-icon="gift" alt=""></span>Claim $3 Free Play</a><a class="" href="/player-portal/deposit/"><span class="ic"><img data-icon="money" alt=""></span>Deposit</a><a class="on" href="/player-portal/cashout/"><span class="ic"><img data-icon="cashout" alt=""></span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic"><img data-icon="games" alt=""></span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic"><img data-icon="referral" alt=""></span>Invite Friends 30%</a><a class="" href="/player-portal/history/"><span class="ic"><img data-icon="history" alt=""></span>History</a><a class="" href="/player-portal/help/"><span class="ic"><img data-icon="support" alt=""></span>Support</a><a href="#" id="logout"><span class="ic"><img data-icon="logout" alt=""></span>Logout</a></nav></aside>
 <main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
-<h1>Cashout 🏧</h1><p class="sub">Fast cashout after verification.</p>
+<h1>Cashout <img class="hic" data-icon="cashout" alt=""></h1><p class="sub">Fast cashout after verification.</p>
 <div class="card"><form id="f">
 <div class="f"><label>Cashout Amount ($) *</label><input id="amt" type="number" min="1" step="1" placeholder="50" required></div>
 <div class="f"><label>Choose Your Game *</label><select id="game"><option>Juwa</option><option>Milky Way</option><option>Juwa 2.0</option><option>Game Vault</option><option>Fire Kirin</option><option>Orion Stars</option><option>Panda Master</option><option>River Sweeps</option><option>Vegas Sweeps</option><option>Game Room</option><option>VBLink</option></select></div>
@@ -107,4 +110,5 @@ $('f').onsubmit=async function(e){e.preventDefault();var c=chime('w'),a=parseFlo
  showOk('✅ <b>Cashout request received!</b><br>Reference: <b>'+r+'</b><br>We check your account and send fast cashout after verification.');};
 </script>
 <script src="/player-account.js?v=1"></script>
+<script src="/icons-3d.js?v=1"></script>
 </body></html>
