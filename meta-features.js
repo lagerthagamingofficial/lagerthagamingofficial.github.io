@@ -22,7 +22,7 @@ if(!read('lg_cookie_ok',false)){
 }
 
 /* Announcements feed: real updates only */
-if(path==='/'||path.indexOf('/player-portal')===0){
+if(path==='/'||path==='/player-portal/'||path==='/player-portal/dashboard/'){
  box('<h2>📢 Announcements</h2><ul style="line-height:1.8">'
  +'<li><b>Dec 29:</b> App notifications are live — turn on Allow to get invoice and deposit alerts on your phone.</li>'
  +'<li><b>Dec 29:</b> Chime First Name + Last Name + Tag are now required on deposit, cashout and claim forms.</li>'
@@ -31,7 +31,7 @@ if(path==='/'||path.indexOf('/player-portal')===0){
 }
 
 /* Login Accounts Center extras */
-if(path==='/login/'||path.indexOf('/login/')>0){
+if(path==='/login/'){
  var a=$('#lg-accounts')||document.querySelector('main');
  if(a&&!$('#lg-accounts-center')){
   var d=document.createElement('div');d.id='lg-accounts-center';d.className='bw-box';
@@ -53,7 +53,7 @@ if(path==='/login/'||path.indexOf('/login/')>0){
 }
 
 /* Player: timeline + play needed + game manager + favorites */
-if(path.indexOf('/player-portal')===0){
+if(path==='/player-portal/dashboard/'||path==='/player-portal/history/'||path==='/player-portal/'){
  var reqs=read('lg_pending_requests',[]);
  var hist=read('lg_history',[]);
  var last=reqs[reqs.length-1];

@@ -1,189 +1,88 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Safety | Lagertha Gaming</title><link rel="canonical" href="https://lagerthagaming.cv/player-portal/security/">
-<meta name="description" content="Lagertha Gaming security: OTP verification, login history, known devices. USA 21+ only.">
-<meta name="theme-color" content="#0B0E11">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="manifest" href="/player-portal/manifest.json">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0B0E11;color:#EAECEF;font-family:Inter,Arial,sans-serif}
-a{color:#F0B90B;font-weight:700}.top{display:flex;align-items:center;gap:12px;padding:16px 20px;max-width:720px;margin:auto}
-.top img{width:44px;height:44px;border-radius:10px}.brand{font-weight:900;font-size:19px}.brand b{color:#F0B90B}
-main{max-width:720px;margin:auto;padding:8px 20px 56px}
-.card{background:#1E2329;border:1px solid #2B3139;border-radius:16px;padding:24px 22px;margin-bottom:18px}
-h1{font-size:30px;margin:0 0 6px}h2{font-size:22px;margin:0 0 8px}
-.sub,.note{color:#B7BDC6;font-size:16px;line-height:1.55}
-label{display:block;font-size:17px;font-weight:700;margin:16px 0 8px}
-input,select{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;background:#2B3139;border:2px solid #474D57;border-radius:10px}
-.btn{width:100%;height:68px;border:0;border-radius:12px;background:#F0B90B;color:#0B0E11;font-size:20px;font-weight:900;cursor:pointer;margin-top:16px}
-.btn.alt{background:#2B3139;color:#EAECEF;border:1px solid #474D57}
-.btn:disabled{opacity:.5}.msg{font-size:17px;font-weight:800;margin-top:14px;min-height:24px}
-.ok{color:#0ECB81}.warn{color:#F0B90B}.bad{color:#F6465D}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{padding:10px 8px;border-bottom:1px solid #2B3139;text-align:left;vertical-align:top}
-th{color:#B7BDC6}.badge{background:#F0B90B;color:#111;border-radius:999px;padding:2px 10px;font-weight:900;font-size:13px}
-.check{display:flex;gap:14px;align-items:center;background:#2B3139;border-radius:10px;padding:16px;margin-top:12px;font-size:17px;font-weight:700;min-height:64px;cursor:pointer}
-.check input{width:30px;height:30px;flex:0 0 30px;accent-color:#F0B90B}
-.code{font-size:30px;letter-spacing:10px;text-align:center}
-@media(max-width:560px){table{font-size:13px}td,th{padding:8px 5px}}
-</style><link rel="stylesheet" href="/mobile-fix.css?v=4"><link rel="stylesheet" href="/bw-theme.css?v=1"><link rel="stylesheet" href="/final3d.css?v=8"><script src="/region-gate.js?v=1"></script></head><body>
-<header class="top"><img src="/icon.svg" alt="Lagertha Gaming"><span class="brand">LAGERTHA <b>GAMING</b></span></header>
-<main>
-<h1>🛡️ Safety</h1>
-<p class="sub">Protect your account. USA 21+ only.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security | Lagertha Gaming</title><link rel="canonical" href="https://lagerthagaming.cv/player-portal/security/">
+<meta name="description" content="Lagertha Gaming security: password, 2FA code, devices and login alerts. USA 21+ only.">
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/player-portal/manifest.json">
+<style>*{box-sizing:border-box}body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto;padding:16px}
+.top a{color:#f2d57e;font-weight:800;text-decoration:none}.brand{font-weight:900}.brand b{color:#f2d57e}
+main{max-width:760px;margin:auto;padding:6px 16px 60px}h1{font-size:30px;margin:8px 0 4px}.sub{color:#b7c3d6;margin:0 0 16px}
+.card{background:#101d31;border:1px solid #29405f;border-radius:16px;padding:18px;margin:14px 0}h2{font-size:20px;margin:0 0 8px}
+.note{color:#b7c3d6;line-height:1.5}label{display:block;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;height:54px;padding:0 14px;font-size:17px;color:#fff;background:#0b1626;border:1px solid #3a5578;border-radius:10px}
+.btn{width:100%;height:56px;border:0;border-radius:12px;background:linear-gradient(180deg,#ffe9a8,#d4af37);font-size:18px;font-weight:900;cursor:pointer;margin-top:14px}
+.btn.alt{background:#1c2f4a;color:#fff;border:1px solid #3a5578}.msg{font-weight:800;min-height:22px}.ok{color:#2ee6a6}.warn{color:#f2d57e}.bad{color:#ff7a90}
+.check{display:flex;gap:12px;align-items:center;background:#0b1626;border-radius:10px;padding:14px;margin-top:10px;font-weight:700;cursor:pointer}
+.check input{width:26px;height:26px;accent-color:#d4af37}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #29405f;text-align:left}
+.badge{background:#d4af37;color:#111;border-radius:999px;padding:2px 9px;font-weight:900;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style><script src="/region-gate.js?v=1"></script></head><body>
+<header class="top"><span class="brand">LAGERTHA <b>GAMING</b></span><a href="/player-portal/dashboard/">← Dashboard</a></header>
+<main><h1>🛡️ Security</h1><p class="sub">Password, code, devices and login alerts. USA 21+ only.</p>
 
-<section class="card">
-<h2>✅ Verified Player — Auto Check</h2>
-<div id="verifyChecklist"><p class="note">Checking…</p></div>
-<label for="vname">Full name</label><input id="vname" autocomplete="name">
-<label for="vgmail">Gmail</label><input id="vgmail" autocomplete="email" placeholder="you@gmail.com">
-<label for="vphone">Real phone number</label><input id="vphone" autocomplete="tel" placeholder="+1 555 123 4567">
-<label for="vstate">US State</label><input id="vstate" placeholder="Texas or TX">
-<label for="vfb">Facebook profile URL</label><input id="vfb" placeholder="https://facebook.com/your.profile">
-<label class="check"><input type="checkbox" id="vage"><span>I am 21+ and in the USA where eligible</span></label>
-<button class="btn" id="vSave" type="button">Save &amp; Auto-Check →</button>
-<p class="msg" id="vMsg" aria-live="polite"></p>
-<p class="note">Only a Verified Player can request cashout to Chime. System auto-checks Gmail, phone, state, Facebook, device and duplicate/abuse flags.</p>
-</section>
+<section class="card"><h2>🔑 Change Password</h2>
+<label>Current password<input id="curPass" type="password" autocomplete="current-password"></label>
+<div class="row"><label>New password<input id="newPass" type="password" autocomplete="new-password"></label>
+<label>Confirm new password<input id="newPass2" type="password" autocomplete="new-password"></label></div>
+<button class="btn" id="passBtn" type="button">Update Password</button>
+<p><a href="#" id="forgotLink" style="color:#f2d57e;font-weight:800">Forgot your password?</a></p>
+<div id="forgotBox" hidden><label>Your Gmail<input id="forgotMail" type="email" placeholder="you@gmail.com"></label>
+<button class="btn alt" id="forgotBtn" type="button">Send Reset Link to Gmail</button></div>
+<p class="msg" id="passMsg" aria-live="polite"></p></section>
 
-<section class="card">
-<h2>📧 Verify with Code (OTP)</h2>
-<p class="note">We send a 6-digit code to your Gmail or phone. Code expires in 10 minutes.</p>
-<label for="channel">Send code to</label>
-<select id="channel"><option value="gmail">My Gmail</option><option value="phone">My Phone</option></select>
-<label for="target">Gmail or phone number</label>
-<input id="target" autocomplete="email" placeholder="you@gmail.com">
-<button class="btn" id="sendBtn" type="button">Next → Send My Code</button>
-<label for="code">6-digit code</label>
-<input id="code" class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------">
+<section class="card"><h2>📧 2FA — Verify with Code</h2>
+<p class="note">We send a 6-digit code to your Gmail or phone.</p>
+<div class="row"><label>Send code to<select id="channel"><option value="gmail">My Gmail</option><option value="phone">My Phone</option></select></label>
+<label>Gmail or phone<input id="target" placeholder="you@gmail.com"></label></div>
+<button class="btn" id="sendBtn" type="button">Send My Code</button>
+<label>6-digit code<input id="code" inputmode="numeric" maxlength="6" placeholder="------" style="text-align:center;letter-spacing:8px;font-size:24px"></label>
 <button class="btn alt" id="verifyBtn" type="button">Verify Code ✅</button>
-<p class="msg" id="otpMsg" aria-live="polite"></p>
-</section>
+<p class="msg" id="otpMsg" aria-live="polite"></p></section>
 
-<section class="card">
-<h2>🕘 Login History</h2>
-<p class="note">Your recent logins on this account (device, IP, time). New device = alert sent to our team.</p>
-<div id="history"><p class="note">No login history yet on this device.</p></div>
-</section>
-
-<section class="card">
-<h2>📱 Known Devices</h2>
-<div id="devices"><p class="note">No known devices yet.</p></div>
+<section class="card"><h2>📱 My Devices</h2><div id="devices"><p class="note">No known devices yet.</p></div>
 <button class="btn alt" id="trustBtn" type="button">Trust This Device</button>
-</section>
+<button class="btn alt" id="logoutAllBtn" type="button">Log Out From All Devices</button></section>
 
-<section class="card">
-<h2>⚙️ Security Options</h2>
+<section class="card"><h2>🔔 Login Alerts & History</h2>
 <label class="check"><input type="checkbox" id="alertToggle" checked><span>New-device login alerts</span></label>
 <label class="check"><input type="checkbox" id="challengeToggle"><span>Always ask quick verify before claims</span></label>
-<p class="msg ok" id="optMsg"></p>
-<button class="btn alt" id="logoutBtn" type="button">Log Out This Device</button>
-<p class="note" style="margin-top:14px">Duplicate accounts, bots and fake claims are blocked by our anti-abuse system: device, IP, Gmail, phone and Facebook checks on every claim. One account per person.</p>
-<p><a href="/player-portal/dashboard/">← Back to My Dashboard</a></p>
-</section>
+<p class="msg ok" id="optMsg"></p><div id="history"><p class="note">No login history yet on this device.</p></div>
+<p style="margin-top:16px"><a href="/player-portal/help/" style="color:#f2d57e;font-weight:800">🎧 Support</a> · <a href="/player-portal/account/" style="color:#f2d57e;font-weight:800">My Account</a></p></section>
 </main>
-<script src="../../security.js?v=3" defer></script>
 <script>
-(function(){
-"use strict";
-var API="https://api.lagerthagaming.cv";
-function $(id){return document.getElementById(id)}
+(function(){"use strict";var API="https://api.lagerthagaming.cv";
+function $(i){return document.getElementById(i)}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var p=store("lg_player")||{};
-$("target").value=p.email||p.gmail||p.phone||"";
-function msg(t,cls){var m=$("otpMsg");m.textContent=t;m.className="msg "+(cls||"")}
-function payload(){var ch=$("channel").value,t=$("target").value.trim();
-  return ch==="gmail"?{channel:ch,gmail:t}:{channel:ch,phone:t}}
-$("sendBtn").onclick=async function(){
-  var t=$("target").value.trim();
-  if(!t){msg("Please enter your Gmail or phone first.","bad");$("target").focus();return}
-  $("sendBtn").disabled=true;msg("Sending code…","warn");
-  try{
-    var r=await fetch(API+"/otp/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())});
-    var j=await r.json().catch(function(){return{}});
-    if(r.ok&&j.ok)msg("✅ Code sent! Check your "+($("channel").value==="gmail"?"Gmail inbox (and Spam)":"phone messages")+".","ok");
-    else msg("Code sending is not ready yet. Your account is safe — tap Verify later, or message support. You are not blocked.","warn");
-  }catch(e){
-    msg("Code sending is not ready yet. Your account is safe — tap Verify later, or message support. You are not blocked.","warn");
-  }
-  $("sendBtn").disabled=false;
-};
-$("verifyBtn").onclick=async function(){
-  var code=$("code").value.trim();
-  if(!/^\d{6}$/.test(code)){msg("Please enter the 6-digit code.","bad");$("code").focus();return}
-  $("verifyBtn").disabled=true;msg("Checking code…","warn");
-  try{
-    var body=payload();body.code=code;
-    var r=await fetch(API+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-    var j=await r.json().catch(function(){return{}});
-    if(r.ok&&j.ok){msg("✅ Verified! Your account is confirmed.","ok");
-      var pl=store("lg_player")||{};pl.otp_verified=true;pl.otp_verified_at=new Date().toISOString();store("lg_player",pl);}
-    else if(j.error==="otp_unavailable")msg("Code checking is not ready yet. Your account is safe and not blocked.","warn");
-    else msg("❌ Wrong or expired code. Tap Send My Code again.","bad");
-  }catch(e){msg("Code checking is not ready yet. Your account is safe and not blocked.","warn")}
-  $("verifyBtn").disabled=false;
-};
-/* history + devices */
-function render(){
-  var hist=store("lg_login_history")||[];
-  if(hist.length){
-    $("history").innerHTML="<table><tr><th>Time</th><th>Device</th><th>IP</th><th></th></tr>"+
-      hist.map(function(h){return "<tr><td>"+esc(new Date(h.ts).toLocaleString())+"</td><td>"+esc(h.device)+"<br><span style='color:#B7BDC6'>"+esc((h.fingerprint||"").slice(0,18))+"</span></td><td>"+esc(h.ip)+"</td><td>"+(h.new_device?"<span class='badge'>NEW</span>":"")+"</td></tr>"}).join("")+"</table>";
-  }
-  var known=store("lg_known_devices")||[],cur=localStorage.getItem("lg_device_id")||"";
-  if(known.length){
-    $("devices").innerHTML="<table><tr><th>Device</th><th></th></tr>"+
-      known.map(function(d){return "<tr><td>"+esc(d)+"</td><td>"+(d===cur?"<span class='badge'>THIS DEVICE</span>":"")+"</td></tr>"}).join("")+"</table>";
-  }
-}
-$("trustBtn").onclick=function(){
-  var cur=localStorage.getItem("lg_device_id");if(!cur)return;
-  var known=store("lg_known_devices")||[];
-  if(known.indexOf(cur)===-1){known.push(cur);store("lg_known_devices",known)}
-  render();$("optMsg").textContent="This device is trusted ✅";
-};
-var settings=store("lg_security")||{};
-$("alertToggle").checked=settings.new_device_alerts!==false;
-$("challengeToggle").checked=!!settings.challenge_always;
-function saveSettings(){
-  store("lg_security",{new_device_alerts:$("alertToggle").checked,
-    challenge_always:$("challengeToggle").checked});
-  $("optMsg").textContent="Saved ✅";
-}
-$("alertToggle").onchange=saveSettings;
-$("challengeToggle").onchange=saveSettings;
-$("logoutBtn").onclick=function(){
-  ["lg_player","lg_agent"].forEach(function(k){localStorage.removeItem(k)});
-  sessionStorage.clear();
-  location.href="/player-portal/login/";
-};
-setTimeout(render,300);render();
-/* verified checklist + completion form */
-function renderVerify(){
-  var box=$("verifyChecklist");if(!box||!window.lgSecurity||!lgSecurity.verification)return;
-  box.innerHTML=lgSecurity.checklistHtml(lgSecurity.verification());
-  var pl=store("lg_player")||{};
-  if(!$("vname").value)$("vname").value=pl.name||"";
-  if(!$("vgmail").value)$("vgmail").value=pl.email||pl.gmail||"";
-  if(!$("vphone").value)$("vphone").value=pl.phone||"";
-  if(!$("vstate").value)$("vstate").value=pl.state||"";
-  if(!$("vfb").value)$("vfb").value=pl.facebook_url||pl.fb_url||"";
-  if(pl.age21)$("vage").checked=true;
-}
-$("vSave").onclick=function(){
-  var pl=store("lg_player")||{};
-  pl.name=$("vname").value.trim();pl.email=$("vgmail").value.trim().toLowerCase();
-  pl.phone=$("vphone").value.trim();pl.state=$("vstate").value.trim();
-  pl.facebook_url=$("vfb").value.trim();pl.age21=$("vage").checked;
-  store("lg_player",pl);renderVerify();
-  var v=lgSecurity.verification();
-  $("vMsg").textContent=v.verified?"✅ Verified Player! Chime cashout unlocked.":
-    "Saved. Still missing: "+v.missing.map(function(c){return c.label}).join(", ");
-  $("vMsg").className="msg "+(v.verified?"ok":"warn");
-};
-setTimeout(renderVerify,350);
+var p=store("lg_player")||{};$("target").value=p.email||p.gmail||p.phone||"";$("forgotMail").value=p.email||p.gmail||"";
+function setMsg(id,t,c){var m=$(id);m.textContent=t;m.className="msg "+(c||"")}
+$("forgotLink").onclick=function(e){e.preventDefault();$("forgotBox").hidden=!$("forgotBox").hidden};
+$("forgotBtn").onclick=function(){var e=$("forgotMail").value.trim();if(!e){setMsg("passMsg","Enter your Gmail first.","bad");return}
+ setMsg("passMsg","Reset link sending is being connected. Message Support and we will help you reset safely.","warn")};
+$("passBtn").onclick=function(){var a=$("newPass").value,b=$("newPass2").value;
+ if(!$("curPass").value){setMsg("passMsg","Enter your current password.","bad");return}
+ if(a.length<8){setMsg("passMsg","New password must be at least 8 characters.","bad");return}
+ if(a!==b){setMsg("passMsg","New passwords do not match.","bad");return}
+ setMsg("passMsg","Password update is being connected. Message Support to change it safely.","warn")};
+function payload(){var ch=$("channel").value,t=$("target").value.trim();return ch==="gmail"?{channel:ch,gmail:t}:{channel:ch,phone:t}}
+$("sendBtn").onclick=async function(){if(!$("target").value.trim()){setMsg("otpMsg","Enter your Gmail or phone first.","bad");return}
+ $("sendBtn").disabled=true;setMsg("otpMsg","Sending code…","warn");
+ try{var r=await fetch(API+"/otp/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())});var j=await r.json().catch(function(){return{}});
+  setMsg("otpMsg",r.ok&&j.ok?"✅ Code sent! Check your inbox / messages.":"Code sending is not ready yet. Your account is safe — message Support.","warn");
+ }catch(e){setMsg("otpMsg","Code sending is not ready yet. Your account is safe — message Support.","warn")}
+ $("sendBtn").disabled=false};
+$("verifyBtn").onclick=async function(){var code=$("code").value.trim();if(!/^\d{6}$/.test(code)){setMsg("otpMsg","Enter the 6-digit code.","bad");return}
+ try{var body=payload();body.code=code;var r=await fetch(API+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});var j=await r.json().catch(function(){return{}});
+  if(r.ok&&j.ok){setMsg("otpMsg","✅ Verified!","ok");var pl=store("lg_player")||{};pl.otp_verified=true;store("lg_player",pl)}
+  else setMsg("otpMsg","Code checking is not ready yet, or code is wrong/expired.","warn");
+ }catch(e){setMsg("otpMsg","Code checking is not ready yet. Your account is safe.","warn")}};
+function render(){var hist=store("lg_login_history")||[];
+ if(hist.length)$("history").innerHTML="<table><tr><th>Time</th><th>Device</th><th></th></tr>"+hist.slice(-5).map(function(h){return "<tr><td>"+esc(new Date(h.ts).toLocaleString())+"</td><td>"+esc(h.device)+"</td><td>"+(h.new_device?"<span class='badge'>NEW</span>":"")+"</td></tr>"}).join("")+"</table>";
+ var known=store("lg_known_devices")||[],cur=localStorage.getItem("lg_device_id")||"";
+ if(known.length)$("devices").innerHTML="<table><tr><th>Device</th><th></th></tr>"+known.map(function(d){return "<tr><td>"+esc(d)+"</td><td>"+(d===cur?"<span class='badge'>THIS DEVICE</span>":"")+"</td></tr>"}).join("")+"</table>"}
+$("trustBtn").onclick=function(){var cur=localStorage.getItem("lg_device_id");if(!cur)return;var k=store("lg_known_devices")||[];if(k.indexOf(cur)<0){k.push(cur);store("lg_known_devices",k)}render();setMsg("optMsg","This device is trusted ✅","ok")};
+$("logoutAllBtn").onclick=function(){localStorage.removeItem("lg_known_devices");["lg_player","lg_agent"].forEach(function(k){localStorage.removeItem(k)});sessionStorage.clear();location.href="/player-portal/login/"};
+var st=store("lg_security")||{};$("alertToggle").checked=st.new_device_alerts!==false;$("challengeToggle").checked=!!st.challenge_always;
+function save(){store("lg_security",{new_device_alerts:$("alertToggle").checked,challenge_always:$("challengeToggle").checked});setMsg("optMsg","Saved ✅","ok")}
+$("alertToggle").onchange=save;$("challengeToggle").onchange=save;render();
 })();
-</script>
-<script src="/mobile-fix.js?v=2"></script><script src="/bw-features.js?v=3"></script><script src="/final3d.js?v=8" defer></script><script src="/meta-features.js?v=1" defer></script></body></html>
+</script></body></html>
