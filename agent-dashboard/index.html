@@ -67,7 +67,7 @@ table{display:block;overflow-x:auto;white-space:nowrap}}
 <h2>Request Withdrawal</h2>
 <div class="card"><div class="grid g3">
 <div><label>Amount</label><input type="number" id="wAmt" placeholder="Enter amount"></div>
-<div><label>Payment Method</label><select id="wMethod" onchange="wToggle()"><option>Binance (USDT)</option><option>Chime</option><option>CashApp</option></select></div>
+<div><label>Payment Method</label><select id="wMethod" onchange="wToggle()"><option>Binance (USDT) — All Countries</option><option>Chime (For US Agent Only)</option><option>CashApp (For US Agent Only)</option></select></div>
 <div id="wBinanceBox"><label>Binance UID / Wallet Address</label><input id="wDetails" placeholder="Binance UID or USDT wallet address"></div>
 </div>
 <div class="grid g3" id="wBinanceNet" style="margin-top:16px">
@@ -95,12 +95,12 @@ document.getElementById('wRows').innerHTML=w.map(x=>'<tr><td>'+x.id+'</td><td>$'
 function wToggle(){let m=document.getElementById('wMethod').value;
 document.getElementById('wBinanceBox').style.display=m.startsWith('Binance')?'block':'none';
 document.getElementById('wBinanceNet').style.display=m.startsWith('Binance')?'grid':'none';
-document.getElementById('wChimeBox').style.display=m==='Chime'?'grid':'none';
-document.getElementById('wCashBox').style.display=m==='CashApp'?'grid':'none'}
+document.getElementById('wChimeBox').style.display=m.startsWith('Chime')?'grid':'none';
+document.getElementById('wCashBox').style.display=m.startsWith('CashApp')?'grid':'none'}
 function wd(){let m=document.getElementById('wMsg'),a=document.getElementById('wAmt').value;
 let meth=document.getElementById('wMethod').value,det='';
 if(meth.startsWith('Binance')){det=document.getElementById('wDetails').value;if(!a||!det){m.textContent='Enter amount and your Binance UID or wallet address.';return}det+=' ('+document.getElementById('wNetwork').value+')'}
-else if(meth==='Chime'){let f=document.getElementById('wFirst').value,l=document.getElementById('wLast').value,t=document.getElementById('wTag').value;if(!a||!f||!l||!t){m.textContent='Enter amount and Chime first name, last name and tag.';return}det=f+' '+l+' '+t}
+else if(meth.startsWith('Chime')){let f=document.getElementById('wFirst').value,l=document.getElementById('wLast').value,t=document.getElementById('wTag').value;if(!a||!f||!l||!t){m.textContent='Enter amount and Chime first name, last name and tag.';return}det=f+' '+l+' '+t}
 else{let n=document.getElementById('wCashName').value,t=document.getElementById('wCashTag').value;if(!a||!n||!t){m.textContent='Enter amount and CashApp name and tag.';return}det=n+' '+t}
 let w=wds();w.unshift({id:'WD-'+Date.now().toString().slice(-6),amount:a,method:document.getElementById('wMethod').value,details:det,date:new Date().toLocaleString()});
 localStorage.setItem('lg_agent_withdrawals',JSON.stringify(w));renderW();
