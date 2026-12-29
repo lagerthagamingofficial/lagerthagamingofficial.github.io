@@ -69,7 +69,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <div class="f"><label>Password *</label><input id="pass" type="password" autocomplete="current-password" placeholder="Your password" required></div>
 <button class="btn gold wide" type="submit">LOGIN</button>
 <div class="ok" id="ok"></div><div class="err" id="err"></div></form>
-<p class="note" style="margin-top:16px"><a href="#" id="forgot" style="color:var(--gold);font-weight:800">Forgot your password?</a></p>
+<p class="note" style="margin-top:16px"><a href="#" id="forgot" style="color:var(--gold);font-weight:900;font-size:18px;text-decoration:underline">Forgot your password? Reset here</a></p>
 <div id="reset" style="display:none;margin-top:16px"><div class="f"><label>Your Gmail</label><input id="rgmail" type="email" placeholder="you@gmail.com"></div>
 <button class="btn wide" id="rsend">Send Reset Request</button><p class="note" id="rmsg" style="margin-top:10px"></p></div></div>
 <p class="note">New player? <a href="/player-portal/signup/" style="color:var(--gold);font-weight:800">Player Signup</a> — get $3 free play.</p>
@@ -110,7 +110,7 @@ $('f').onsubmit=async function(e){e.preventDefault();
 $('forgot').onclick=function(e){e.preventDefault();$('reset').style.display='block';$('rgmail').value=$('gmail').value};
 $('rsend').onclick=async function(){var g=$('rgmail').value.trim();if(!g)return;
  var r=ref('LG-RESET');await sendReq('PASSWORD_RESET',r,'Player password reset request\nGmail: '+g);
- $('rmsg').textContent='Reset request received ('+r+'). The reset link will be sent to your Gmail. If it does not arrive, message Support with this reference.'};
+ $('rmsg').textContent='Reset request received ('+r+'). Email reset link is being connected, so no email was sent yet. Support ticket created — message Support with this reference and we will reset safely.'};
 </script>
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
