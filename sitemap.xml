@@ -1,16 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://lagerthagaming.cv/admin-portal/agents/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/cash/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/dashboard/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/login/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/players/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/profit/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/queue/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/settings/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/support/</loc></url>
-<url><loc>https://lagerthagaming.cv/admin-portal/tracking/</loc></url>
 <url><loc>https://lagerthagaming.cv/agent-dashboard/ads/</loc></url>
 <url><loc>https://lagerthagaming.cv/agent-dashboard/dashboard/</loc></url>
 <url><loc>https://lagerthagaming.cv/agent-dashboard/distributor/</loc></url>
