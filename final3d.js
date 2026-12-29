@@ -60,3 +60,97 @@ const links=[['Home','/'],['Games','/games/'],['Bonuses','/bonuses/'],['Player P
 const foot=document.createElement('nav');foot.className='lg-links';foot.innerHTML='<b>Lagertha Gaming</b><br>'+links.map(l=>'<a href="'+l[1]+'">'+l[0]+'</a>').join('')+'<br>USA 21+ only, where eligible. Support: support@lagerthagaming.cv';
 document.body.appendChild(foot);
 })();
+
+/* ---- Lagertha Install System v3 (2026-12-29): every download/install button visibly acts ---- */
+(function(){
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/i.test(ua);
+var inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|Telegram|Line\/|Twitter/i.test(ua);
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;window.__lgDeferredPrompt=e;});
+window.addEventListener('appinstalled',function(){deferred=null;toast2('✅ Lagertha app installed. Check your home screen.');});
+if('serviceWorker' in navigator&&location.pathname.indexOf('/admin-portal/')!==0){
+  navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});
+}
+function toast2(m){var t=document.getElementById('lg-toast');if(!t){t=document.createElement('div');t.id='lg-toast';document.body.appendChild(t);}t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none';},7000);}
+function portal(){return location.pathname.indexOf('/agent-dashboard/')===0?'/agent-dashboard/':'/player-portal/';}
+function copyLink(btn){
+  var url='https://lagerthagaming.cv/download/';
+  function done(){if(btn)btn.textContent='✅ Link Copied';toast2('Link copied. Paste it in '+(isIOS?'Safari':'Chrome')+' to install.');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast2('Copy this link: '+url);}ta.remove();}
+}
+function stepsHTML(platform){
+  if(platform==='ios')return '<ol style="font-size:18px;line-height:1.7;padding-left:26px;margin:12px 0;text-align:left">'
+    +'<li>Open this page in <b>Safari</b>'+(inApp?' (you are inside another app now — tap <b>Copy Link</b> below and paste it in Safari)':'')+'.</li>'
+    +'<li>Tap the <b>Share</b> button (square with arrow up) at the bottom.</li>'
+    +'<li>Tap <b>Add to Home Screen</b>.</li>'
+    +'<li>Tap <b>Add</b>. The Lagertha icon appears on your home screen.</li></ol>';
+  return '<ol style="font-size:18px;line-height:1.7;padding-left:26px;margin:12px 0;text-align:left">'
+    +'<li>Open this page in <b>Chrome</b>'+(inApp?' (you are inside another app now — tap <b>Copy Link</b> below and paste it in Chrome)':'')+'.</li>'
+    +'<li>Tap the Chrome menu <b>⋮</b> (top right).</li>'
+    +'<li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li>'
+    +'<li>Tap <b>Install / Add</b>. The Lagertha icon appears on your home screen.</li></ol>';
+}
+function openInstall(platform){
+  platform=platform||(isIOS?'ios':'android');
+  var old=document.getElementById('lg-install-modal');if(old)old.remove();
+  var m=document.createElement('div');m.id='lg-install-modal';m.className='open';
+  m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Install Lagertha App');
+  m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:10002;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
+  var canPrompt=platform==='android'&&!!deferred;
+  m.innerHTML='<div style="background:linear-gradient(160deg,#102544,#050a14);color:#fff;border:1px solid #d4af37;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-sizing:border-box;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.65)">'
+    +'<div style="font-size:44px">👑</div>'
+    +'<h2 style="margin:6px 0;font-size:26px;color:#ffe9a8">Install Lagertha App</h2>'
+    +(standalone?'<p style="font-size:18px">✅ The app is already installed on this device.</p>'
+      :'<p style="font-size:17px;margin:6px 0">Free. One tap opening, like a real app.</p>'
+      +'<div style="display:flex;gap:10px;margin:14px 0">'
+      +'<button type="button" data-lg-tab="android" style="flex:1;min-height:56px;font-size:18px;border-radius:14px;cursor:pointer;background:'+(platform==='android'?'linear-gradient(180deg,#ffe9a8,#d4af37)':'#fff')+';color:#231a02;border:2px solid #d4af37;font-weight:900">🤖 Android</button>'
+      +'<button type="button" data-lg-tab="ios" style="flex:1;min-height:56px;font-size:18px;border-radius:14px;cursor:pointer;background:'+(platform==='ios'?'linear-gradient(180deg,#ffe9a8,#d4af37)':'#fff')+';color:#231a02;border:2px solid #d4af37;font-weight:900">🍎 iPhone</button></div>'
+      +(canPrompt?'<button type="button" data-lg-install-now style="width:100%;min-height:64px;font-size:21px;font-weight:900;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;margin:6px 0">⬇️ Install Now</button>':'')
+      +'<div data-lg-steps>'+stepsHTML(platform)+'</div>'
+      +'<p data-lg-msg aria-live="polite" style="font-size:16px;min-height:22px"></p>'
+      +(inApp?'<button type="button" data-lg-copy style="width:100%;min-height:58px;font-size:18px;font-weight:900;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#ffe9a8,#d4af37);color:#231a02;margin:6px 0">📋 Copy Link</button>':''))
+    +'<a href="'+portal()+'" style="display:block;text-align:center;padding:17px;font-size:19px;font-weight:900;border-radius:16px;margin:10px 0;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;text-decoration:none">▶ Open '+(portal()==='/agent-dashboard/'?'Agent':'Player')+' Portal</a>'
+    +'<button type="button" data-lg-close style="width:100%;min-height:54px;font-size:17px;font-weight:800;border-radius:14px;cursor:pointer;background:transparent;color:#ffe9a8;border:1px solid #d4af37">Close</button>'
+    +'<p style="font-size:13px;opacity:.8;margin:10px 0 0">USA 21+ only, where eligible.</p></div>';
+  document.body.appendChild(m);
+  m.addEventListener('click',function(e){if(e.target===m)m.remove();});
+  m.querySelector('[data-lg-close]').onclick=function(){m.remove();};
+  m.querySelectorAll('[data-lg-tab]').forEach(function(b){b.onclick=function(){openInstall(b.getAttribute('data-lg-tab'));};});
+  var cp=m.querySelector('[data-lg-copy]');if(cp)cp.onclick=function(){copyLink(cp);};
+  var now=m.querySelector('[data-lg-install-now]');
+  if(now)now.onclick=async function(){
+    var msg=m.querySelector('[data-lg-msg]');
+    if(!deferred){msg.textContent='Follow the steps below:';return;}
+    try{deferred.prompt();var c=await deferred.userChoice;deferred=null;
+      if(c&&c.outcome==='accepted'){msg.textContent='✅ Installing… check your home screen.';now.style.display='none';}
+      else{msg.textContent='Install cancelled. You can also follow the steps below.';}
+    }catch(err){msg.textContent='Follow the steps below:';}
+  };
+  var closeBtn=m.querySelector('[data-lg-close]');if(closeBtn)closeBtn.focus();
+}
+window.lgInstall=openInstall;
+if(!standalone){setTimeout(function(){var b=document.getElementById('installBtn');if(b)b.style.display='block';},900);}
+var IDS={iosBtn:'ios',andBtn:'android',homeDownloadIOS:'ios',homeDownloadAndroid:'android',lgDownloadIOS:'ios',lgDownloadAndroid:'android',installBtn:null};
+document.addEventListener('click',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('a,button'):null;
+  if(!el||el.closest('#lg-install-modal'))return;
+  var platform=null,hit=false;
+  if(el.id&&Object.prototype.hasOwnProperty.call(IDS,el.id)){hit=true;platform=IDS[el.id];}
+  var href=el.getAttribute&&el.getAttribute('href');
+  if(href){try{var p=new URL(href,location.href).pathname;
+    if(p==='/download/ios/'||p==='/app/ios/'){hit=true;platform='ios';}
+    else if(p==='/download/android/'||p==='/app/android/'){hit=true;platform='android';}
+    else if(p==='/download/'||p==='/app/'){hit=true;}
+  }catch(err){}}
+  if(!hit){var txt=(el.innerText||'').trim();
+    if(/^(📱\s*)?(get the app|download app|install( lagertha| player| agent)? app)$/i.test(txt))hit=true;}
+  if(!hit)return;
+  e.preventDefault();e.stopPropagation();
+  openInstall(platform||(isIOS?'ios':'android'));
+},true);
+})();
