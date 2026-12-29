@@ -65,8 +65,11 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
 <h1>Support <img class="hic" data-icon="support" alt=""></h1><p class="sub">Problem? Message us — we reply fast.</p>
 <div class="card"><div id="log" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px"></div>
-<div class="row" style="grid-template-columns:1fr auto"><input id="msg" placeholder="Type your question...">
-<button class="btn" id="send">Send</button></div></div>
+<div id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"></div>
+<div class="row" style="grid-template-columns:1fr auto auto"><input id="msg" placeholder="Type your question...">
+<button class="btn dark" id="mic" title="Voice" aria-label="Voice">🎤</button>
+<button class="btn" id="send">Send</button></div>
+<p class="note" id="micnote" style="margin-top:10px"></p></div>
 <div class="quick" style="grid-template-columns:1fr 1fr">
 <a href="https://m.me/legerthagaming" target="_blank" rel="noopener"><img data-icon="chat" alt="">Messenger</a>
 <a href="https://t.me/lagerthagamingofficial" target="_blank" rel="noopener"><span>✈️</span>Telegram</a></div>
@@ -96,20 +99,66 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 function add(t,me){var d=document.createElement('div');d.textContent=t;
- d.style.cssText='padding:12px 16px;border-radius:14px;max-width:85%;line-height:1.55;'+(me?'background:#155e75;align-self:flex-end':'background:#16233c');
- $('log').appendChild(d)}
-add('Hi! 👋 How can we help? Ask about free play, deposit, cashout or games.');
-function reply(q){q=q.toLowerCase();
- if(q.includes('free'))return 'Tap Claim $3 Free Play in the menu, fill the short form, and we load $3 to your game.';
- if(q.includes('deposit'))return 'Minimum deposit is $5. Tap Deposit in the menu — first deposit gets 100% bonus.';
- if(q.includes('cashout')||q.includes('withdraw'))return 'Tap Cashout in the menu. Fast cashout after verification. Rules: $5–$50 deposit play 5x max $500; $51+ play 3x max $1,000.';
- if(q.includes('bonus'))return '100% signup bonus on first deposit, 20% regular bonus, plus $3 free play on signup.';
- if(q.includes('game'))return 'We have Juwa, Milky Way, Juwa 2.0, Game Vault, Fire Kirin, Orion Stars, Panda Master, River Sweeps, Vegas Sweeps, Game Room and VBLink. Tap Game Accounts.';
- return 'Got it! A support agent will reply here soon. For urgent help, message us on Messenger or Telegram below.'}
-$('send').onclick=async function(){var v=$('msg').value.trim();if(!v)return;add(v,true);$('msg').value='';
- setTimeout(function(){add(reply(v))},500);
- var p=player()||{};await sendReq('SUPPORT',ref('LG-SUP'),'Support message\n'+v+'\nGmail: '+(p.email||'-')+'\nPlayer Code: '+(p.player_code||'-'))};
+ d.style.cssText='padding:12px 16px;border-radius:14px;max-width:85%;line-height:1.55;white-space:pre-wrap;'+(me?'background:#155e75;align-self:flex-end':'background:#16233c');
+ $('log').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'})}
+var firstName=((player()||{}).name||'').split(' ')[0];
+add('Hi'+(firstName?' '+firstName:'')+'! 👋 I am Lagertha Support. Ask me about $3 free play, deposit, cashout or games — or tap Talk to Agent for a human.');
+var GAMES='Juwa, Milky Way, Juwa 2.0, Game Vault, Fire Kirin, Orion Stars, Panda Master, River Sweeps, Vegas Sweeps, Game Room and VBLink';
+function reply(q){var t=' '+q.toLowerCase().trim()+' ';
+ if(/^\s*(hi|hello|hey|yo|hii+|namaste)[!. ]*$/.test(q.toLowerCase().trim()))
+  return 'Hi'+(firstName?' '+firstName:'')+'! 👋 How can I help — $3 free play, deposit, cashout, or games?';
+ if(/(agent|human|real person|live chat|talk to|customer service|representative)/.test(t))return '__AGENT__';
+ if(/(free ?play|freeplay|\$3|3 dollar|claim)/.test(t))
+  return 'Yes — $3 free play for new USA 21+ players. Tap Claim $3 Free Play in the menu, choose your game and username, and we load $3 after checking. Which game do you want — Juwa, Fire Kirin, Orion Stars?';
+ if(/(deposit|add money|load money|chime|bitcoin|btc|pay)/.test(t))
+  return 'Deposit is easy: minimum $5, first deposit gets 100% bonus (deposit $10 = $20 to play). Tap Deposit in the menu — you will see our Chime name and tag with copy buttons and your reference. Send payment, upload the screenshot there, and points load after payment is checked. Which game and how much do you want to deposit?';
+ if(/(cashout|cash out|withdraw|redeem|payout)/.test(t))
+  return 'Cashout: tap Cashout in the menu and fill your Chime first name, last name and tag. Fast cashout after verification. Rules: $5–$50 deposit = play 5x, max $500; $51+ deposit = play 3x, max $1,000.';
+ if(/(bonus|signup bonus|welcome)/.test(t))
+  return 'Bonuses: 100% signup bonus on your first deposit, 20% regular bonus, plus $3 free play. Example: deposit $10, play with $20.';
+ if(/(game|juwa|milky|vault|kirin|orion|panda|river|vegas|vblink|slot|fish)/.test(t))
+  return 'Our games: '+GAMES+'. Tap Game Accounts in the menu to play or download. Which one do you like?';
+ if(/(sign ?up|register|create account|join)/.test(t))
+  return 'Tap Player Signup in the menu — 3 simple steps: your details, password, done. USA 21+ only. After signup you get $3 free play + 100% first-deposit bonus.';
+ if(/(log ?in|password|forgot)/.test(t))
+  return 'Tap Player Login in the menu. Forgot password? Use "Forgot password?" on the login page, or tap Talk to Agent and we will help.';
+ if(/(refer|invite|friend|30%)/.test(t))
+  return 'Invite Friends 30%: share your link from Invite Friends 30% in the menu. When your friend deposits and is verified, you get 30% credit.';
+ if(/(wheel|spin|daily|reward|points)/.test(t))
+  return 'Free Spin wheel and daily rewards are in your dashboard — 50 points = $10. Tap Dashboard to check.';
+ if(/(download|app|android|iphone|ios)/.test(t))
+  return 'Tap Game Accounts for game downloads, or add this site to your home screen to use it like an app.';
+ if(/(thank|thanks|ok|okay|good|great|nice)/.test(t))
+  return 'You are welcome! 😊 Anything else — free play, deposit, or cashout?';
+ if(/(bye|goodbye)/.test(t))return 'Bye for now! Message us anytime — support is 24/7. 👋';
+ if(/(scam|legit|real|trust|safe)/.test(t))
+  return 'We are Lagertha Gaming for USA 21+ players. Small $5 minimum deposit, $3 free play first so you can test us, and fast cashout after verification.';
+ return '__UNKNOWN__'}
+async function ticket(v,why){var r=ref('LG-SUP');var p=player()||{};
+ await sendReq('SUPPORT',r,'Support Ticket\nReference: '+r+'\nReason: '+why+'\nMessage: '+v+
+  '\nPlayer: '+(p.name||'-')+'\nGmail: '+(p.email||'-')+'\nPlayer Code: '+(p.player_code||'-'));
+ return r}
+async function ask(v){if(!v)return;add(v,true);$('msg').value='';
+ var a=reply(v);
+ setTimeout(async function(){
+  if(a==='__AGENT__'){var r=await ticket(v,'human agent requested');
+   add('Connecting you to a human agent now. ✅ Your ticket is '+r+' — our team has it and will reply here / on your Gmail. For faster reply, tap Messenger or Telegram below.');}
+  else if(a==='__UNKNOWN__'){var r2=await ticket(v,'unanswered question');
+   add('Good question — I sent it to our support team. ✅ Ticket '+r2+'. Meanwhile ask me about $3 free play, deposit, cashout or games, or tap Messenger below for a fast human reply.');}
+  else add(a);
+ },450)}
+$('send').onclick=function(){ask($('msg').value.trim())};
 $('msg').addEventListener('keydown',function(e){if(e.key==='Enter')$('send').click()});
+['Claim $3 Free Play','How to deposit?','Cashout rules','Our games','Talk to Agent'].forEach(function(c){
+ var b=document.createElement('button');b.className='btn dark';b.style.cssText='padding:10px 16px;min-height:44px;font-size:14.5px';
+ b.textContent=c;b.onclick=function(){ask(c==='Talk to Agent'?'I need a human agent please':c)};$('chips').appendChild(b)});
+// Voice mic: speech -> text -> send; reply spoken if voice used
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=function(){if(!SR){$('micnote').textContent='Voice is not supported in this browser — please type, or use Chrome.';return}
+ var rec=new SR();rec.lang='en-US';$('micnote').textContent='Listening… speak now 🎤';
+ rec.onresult=function(e){var v=e.results[0][0].transcript;$('micnote').textContent='';ask(v)};
+ rec.onerror=function(){$('micnote').textContent='Mic blocked — allow microphone permission, or type your question.'};
+ rec.start()};
 </script>
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
