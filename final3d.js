@@ -353,3 +353,112 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 // Simple big buttons: one clear action first (2026-12-29)
 (function(){var p=location.pathname;if(p.indexOf('/admin-portal')===0||p.indexOf('/agent-dashboard')===0)return;if(document.querySelector('.lg-quick'))return;var q=document.createElement('nav');q.className='lg-quick';q.setAttribute('aria-label','Quick actions');q.innerHTML='<a class="green" href="/player-portal/deposit/">💰 Deposit</a><a href="/player-portal/cashout/">🏧 Cashout</a><a href="/player-portal/claim/">🎁 Claim $3</a><a class="dark" href="/games/">🎮 Games</a><a class="dark" href="/player-portal/help/">🎧 Support</a>';var h=document.querySelector('h1');if(h&&h.parentNode)h.parentNode.insertBefore(q,h.nextSibling);else document.body.insertBefore(q,document.body.firstChild)})();
+
+// Sidebar route fix: anchor links -> real pages (2026-12-29)
+(function(){var m={'#adash2':'/agent-dashboard/dashboard/','#asignup':'/agent-dashboard/signup/','#ateam':'/agent-dashboard/team/','#aplayers':'/agent-dashboard/players/','#adaily':'/agent-dashboard/transactions/','#areport':'/agent-dashboard/report/','#aads':'/agent-dashboard/ads/','#awithdraw':'/agent-dashboard/withdraw/','#apassw':'/agent-dashboard/password/','#adist':'/agent-dashboard/distributor/','#pdash':'/player-portal/dashboard/','#account':'/player-portal/account/','#claim':'/player-portal/claim/','#deposit':'/player-portal/deposit/','#cashout':'/player-portal/cashout/','#pgames':'/player-portal/games/','#preff':'/player-portal/referral/','#phist':'/player-portal/history/','#ovw':'/admin-portal/dashboard/','#queue':'/admin-portal/queue/','#aplr':'/admin-portal/players/','#cash':'/admin-portal/cash/','#profit':'/admin-portal/profit/','#agents':'/admin-portal/agents/','#settings':'/admin-portal/settings/'};
+document.querySelectorAll('.lg-side nav a,.lg-mnav a').forEach(function(a){var h=a.getAttribute('href');if(m[h])a.setAttribute('href',m[h]);a.style.pointerEvents='auto';a.addEventListener('click',function(){var s=document.getElementById('lgSide');if(s)s.classList.remove('open')})})})();
+
+// One page = one section only (2026-12-29 Lucas)
+(function(){var p=location.pathname;
+var route={
+'/agent-dashboard/':'adash2','/agent-dashboard/dashboard/':'adash2','/agent-dashboard/signup/':'asignup','/agent-dashboard/team/':'ateam','/agent-dashboard/players/':'aplayers','/agent-dashboard/transactions/':'adaily','/agent-dashboard/report/':'areport','/agent-dashboard/ads/':'aads','/agent-dashboard/withdraw/':'awithdraw','/agent-dashboard/password/':'apassw','/agent-dashboard/distributor/':'adist','/agent-dashboard/login/':'asignup',
+'/player-portal/':'pdash','/player-portal/dashboard/':'pdash','/player-portal/account/':'account','/player-portal/claim/':'claim','/player-portal/deposit/':'deposit','/player-portal/cashout/':'cashout','/player-portal/games/':'pgames','/player-portal/referral/':'preff','/player-portal/history/':'phist',
+'/admin-portal/':'ovw','/admin-portal/dashboard/':'ovw','/admin-portal/queue/':'queue','/admin-portal/players/':'aplr','/admin-portal/cash/':'cash','/admin-portal/profit/':'profit','/admin-portal/agents/':'agents','/admin-portal/settings/':'settings'};
+var want=route[p];if(!want)return;
+var dash=document.getElementById('dash');if(dash)dash.classList.remove('hidden');
+document.querySelectorAll('section[id]').forEach(function(s){
+ if(['lock','alock'].includes(s.id))return;
+ if(s.id===want){s.style.display=''}else if(s.classList.contains('lg-sec')||s.classList.contains('card')){s.style.display='none'}
+});
+// Agent Players: own players full detail table (name/phone/Gmail/Facebook/game/deposit/cashout/commission)
+if(p==='/agent-dashboard/players/'||p==='/agent-dashboard/transactions/'){
+ var sec=document.getElementById(p.includes('players')?'aplayers':'adaily');
+ if(sec&&!document.getElementById('lgAgentPlayersFull')){
+  var rows=[];try{rows=JSON.parse(localStorage.getItem('lg_agent_players')||'[]')}catch(e){}
+  var html='<div id="lgAgentPlayersFull"><h3>My Players — Deposit Details</h3><p class="note">Only your own players are shown here.</p><div class="lg-tblwrap" style="overflow:auto"><table class="lg-tbl"><tr><th>Name</th><th>Phone</th><th>Gmail</th><th>Facebook</th><th>Game / Username</th><th>Player Code</th><th>Signup Date</th><th>Deposit</th><th>Deposit Date</th><th>Reference</th><th>Status</th><th>Cashout</th><th>Commission</th></tr>';
+  if(!rows.length)html+='<tr><td colspan="13">No player yet — your players will appear here after signup and deposit.</td></tr>';
+  rows.forEach(function(r){html+='<tr><td>'+(r.name||'-')+'</td><td>'+(r.phone||'-')+'</td><td>'+(r.gmail||r.email||'-')+'</td><td>'+(r.facebook||'-')+'</td><td>'+(r.game||'-')+' / '+(r.username||'-')+'</td><td>'+(r.code||'-')+'</td><td>'+(r.signup_date||'-')+'</td><td>'+(r.deposit||'-')+'</td><td>'+(r.deposit_date||'-')+'</td><td>'+(r.reference||'-')+'</td><td>'+(r.status||'-')+'</td><td>'+(r.cashout||'-')+'</td><td>'+(r.commission||'-')+'</td></tr>'});
+  html+='</table></div></div>';sec.insertAdjacentHTML('beforeend',html);
+ }
+}
+})();
+
+// Centered login card style (agent + player)
+(function(){var p=location.pathname;if(!/\/(agent-dashboard|player-portal)\/(login|signup)\//.test(p)&&p!=='/login/')return;
+var form=document.querySelector('form');var sec=document.querySelector('section[id="asignup"],section[id="lock"],main .card,main section');
+var host=form?form.parentElement:sec;if(!host||document.querySelector('.lg-login-card'))return;
+host.classList.add('lg-login-card');
+var isAgent=p.includes('agent');
+host.insertAdjacentHTML('afterbegin','<img src="/logo.png" alt="Lagertha Gaming"><div class="lg-login-badge">LAGERTHA GAMING NETWORK</div><h2>'+(isAgent?'Agent Login':'Player Login')+'</h2>');
+var btn=host.querySelector('button[type=submit],button.btn,button');if(btn){btn.classList.add('lg-login-btn');if(/login|sign in/i.test(btn.textContent))btn.textContent='LOGIN'}
+host.insertAdjacentHTML('beforeend','<div class="lg-or">OR</div><button type="button" class="lg-google-btn" id="lgGoogleBtn">G&nbsp; Login / Register with Google</button><p class="note" style="margin-top:14px">New Google account? We will ask you to confirm before your account is created.</p>');
+var g=document.getElementById('lgGoogleBtn');if(g)g.onclick=function(){alert('Google login is being connected. Please use email login for now.')};
+})();
+
+// Agent dashboard style (Lucas screenshot, Lagertha data, no fake numbers)
+(function(){var p=location.pathname;if(p!=='/agent-dashboard/'&&p!=='/agent-dashboard/dashboard/')return;
+var sec=document.getElementById('adash2');if(!sec||document.getElementById('lgAgentHome'))return;
+var name=localStorage.getItem('lg_agent_name')||'Agent';var code=localStorage.getItem('lg_agent_code')||'';
+var link=code?('https://lagerthagaming.cv/player-portal/signup/?agent='+encodeURIComponent(code)):'Your invite link will appear after approval.';
+sec.insertAdjacentHTML('afterbegin','<div id="lgAgentHome"><h2>Welcome back, '+name+'</h2><p>Commission rate: <b>30%</b> · Available balance: <b>$0</b></p><div class="lg-quick" style="padding:0;margin:14px 0"><a class="green" href="/agent-dashboard/withdraw/">Withdraw</a><a href="/agent-dashboard/transactions/">Daily Transactions</a><a href="/agent-dashboard/team/">Team</a><a class="dark" href="/agent-dashboard/login/">Logout</a></div><div class="card" style="padding:18px;margin:14px 0"><h3>Invite Link</h3><p style="word-break:break-all">'+link+'</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+link+'\');this.textContent=\'Copied\'">Copy Link</button><p>Direct players: <b>0</b> · Referral players: <b>0</b></p></div><div class="lg-stats"><div class="lg-stat"><div class="k">Total Players</div><div class="v">0</div></div><div class="lg-stat"><div class="k">Verified Players</div><div class="v">0</div></div><div class="lg-stat"><div class="k">Unverified Players</div><div class="v">0</div></div><div class="lg-stat"><div class="k">Depositing Players</div><div class="v">0</div></div><div class="lg-stat"><div class="k">Total Deposit</div><div class="v">$0</div></div><div class="lg-stat"><div class="k">Total Cashout</div><div class="v">$0</div></div><div class="lg-stat"><div class="k">Net Profit</div><div class="v">$0</div></div><div class="lg-stat"><div class="k">Coins Used</div><div class="v">0</div></div></div></div>');
+})();
+
+// Agent Team + Players search/export/view (own data only, no fake rows)
+(function(){var p=location.pathname;
+function rows(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+if(p==='/agent-dashboard/team/'){var sec=document.getElementById('ateam');if(sec&&!document.getElementById('lgTeamFull')){
+ var code=localStorage.getItem('lg_agent_code')||'';var link=code?'https://lagerthagaming.cv/agent-dashboard/signup/?agent='+encodeURIComponent(code):'Your referral link will appear after approval.';
+ var team=rows('lg_agent_team');
+ var h='<div id="lgTeamFull"><h3>My Referral Link</h3><p style="word-break:break-all">'+link+'</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+link+'\');this.textContent=\'Copied\'">Copy</button> <a class="btn" href="/agent-dashboard/signup/">Create Account</a><h3 style="margin-top:22px">My Team</h3><div style="overflow:auto"><table class="lg-tbl"><tr><th>Name</th><th>Email</th><th>Code</th><th>Role</th><th>Status</th><th>Commission</th><th>Referral Link</th><th>Copy</th><th>View Players</th><th>Created</th></tr>';
+ if(!team.length)h+='<tr><td colspan="10">No team members yet.</td></tr>';
+ team.forEach(function(r){h+='<tr><td>'+(r.name||'-')+'</td><td>'+(r.email||'-')+'</td><td>'+(r.code||'-')+'</td><td>'+(r.role||'Agent')+'</td><td>'+(r.status||'-')+'</td><td>'+(r.commission||'-')+'</td><td>'+(r.link||'-')+'</td><td><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+(r.link||'')+'\')">Copy</button></td><td><a href="/agent-dashboard/players/">View Players</a></td><td>'+(r.created||'-')+'</td></tr>'});
+ h+='</table></div><h3 style="margin-top:22px">Add Team Member</h3><label>Name<input id="lgTeamName" style="width:100%"></label><label>Email<input id="lgTeamEmail" type="email" style="width:100%"></label><label>Role<select id="lgTeamRole" style="width:100%"><option>Agent</option><option>Assistant</option><option>Support</option></select></label><button class="btn" id="lgTeamAdd">Create Account</button><p class="note" id="lgTeamMsg"></p></div>';
+ sec.insertAdjacentHTML('beforeend',h);
+ document.getElementById('lgTeamAdd').onclick=function(){var n=document.getElementById('lgTeamName').value.trim(),e=document.getElementById('lgTeamEmail').value.trim();if(!n||!e){document.getElementById('lgTeamMsg').textContent='Please write name and email.';return}var t=rows('lg_agent_team');t.push({name:n,email:e,code:'',role:document.getElementById('lgTeamRole').value,status:'Pending approval',commission:'30%',link:'',created:new Date().toISOString().slice(0,10)});localStorage.setItem('lg_agent_team',JSON.stringify(t));location.reload()};
+}}
+if(p==='/agent-dashboard/players/'){var sec2=document.getElementById('aplayers');if(sec2&&!document.getElementById('lgPlayersSearch')){
+ sec2.insertAdjacentHTML('afterbegin','<div id="lgPlayersSearch"><label>Search name, ID or email<input id="lgPSearch" style="width:100%" placeholder="Search..."></label><div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button class="btn" id="lgPSearchBtn">Search</button><button class="btn" id="lgPClear">Clear</button><button class="btn" id="lgPExport">Export CSV</button></div><div id="lgPDetail"></div></div>');
+ var filt=function(){var q=document.getElementById('lgPSearch').value.toLowerCase();document.querySelectorAll('#lgAgentPlayersFull table tr').forEach(function(r,i){if(i)r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
+ document.getElementById('lgPSearchBtn').onclick=filt;document.getElementById('lgPSearch').oninput=filt;
+ document.getElementById('lgPClear').onclick=function(){document.getElementById('lgPSearch').value='';filt()};
+ document.getElementById('lgPExport').onclick=function(){var data=rows('lg_agent_players');var csv=[['ID','Name','Email','Phone','Facebook','Game','Username','Status','Joined','Deposit','Reference','Cashout','Commission']].concat(data.map(function(r){return [r.id||r.code||'',r.name||'',r.gmail||r.email||'',r.phone||'',r.facebook||'',r.game||'',r.username||'',r.status||'',r.signup_date||'',r.deposit||'',r.reference||'',r.cashout||'',r.commission||'']})).map(function(r){return r.map(function(c){return JSON.stringify(String(c))}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='my-players.csv';a.click()};
+ document.querySelectorAll('#lgAgentPlayersFull table tr').forEach(function(r,i){if(!i)return;var td=document.createElement('td');td.innerHTML='<button class="btn">View Details</button>';td.querySelector('button').onclick=function(){document.getElementById('lgPDetail').innerHTML='<div class="card" style="padding:16px;margin:12px 0"><h3>Player Details</h3><p>'+r.textContent+'</p></div>'};r.appendChild(td)});
+ var hr=document.querySelector('#lgAgentPlayersFull table tr');if(hr){var th=document.createElement('th');th.textContent='Action';hr.appendChild(th)}
+}}
+})();
+
+// Agent Daily Transactions (own/team only)
+(function(){if(location.pathname!=='/agent-dashboard/transactions/')return;var sec=document.getElementById('adaily');if(!sec||document.getElementById('lgDailyFull'))return;
+var rows=[];try{rows=JSON.parse(localStorage.getItem('lg_agent_daily')||'[]')}catch(e){}
+var h='<div id="lgDailyFull"><label>Date<input type="date" id="lgDailyDate" style="width:100%"></label><div style="display:flex;gap:10px;margin:10px 0"><button class="btn" id="lgDailyFilter">Search</button><button class="btn" id="lgDailyClear">Clear</button></div><p class="note">Gaming day: 12:00 AM to 11:59 PM</p><div style="overflow:auto"><table class="lg-tbl" id="lgDailyTable"><tr><th>Owner</th><th>Type</th><th>Total Deposit</th><th>Total Cashout</th><th>Net Profit</th><th>Coins Used</th><th>Signup</th><th>Verified</th><th>First Deposit</th><th>Action</th></tr>';
+if(!rows.length)h+='<tr><td colspan="10">No transaction yet.</td></tr>';
+rows.forEach(function(r){h+='<tr data-date="'+(r.date||'')+'"><td>'+(r.owner||'-')+'</td><td>'+(r.type||'Agent')+'</td><td>'+(r.deposit||'$0')+'</td><td>'+(r.cashout||'$0')+'</td><td>'+(r.net||'$0')+'</td><td>'+(r.coins||0)+'</td><td>'+(r.signup||0)+'</td><td>'+(r.verified||0)+'</td><td>'+(r.first_deposit||0)+'</td><td><a href="/agent-dashboard/players/">View History</a></td></tr>'});
+h+='<tr><th>Grand Total</th><th></th><th>$0</th><th>$0</th><th>$0</th><th>0</th><th>0</th><th>0</th><th>0</th><th></th></tr></table></div></div>';
+sec.insertAdjacentHTML('beforeend',h);
+document.getElementById('lgDailyFilter').onclick=function(){var d=document.getElementById('lgDailyDate').value;document.querySelectorAll('#lgDailyTable tr[data-date]').forEach(function(r){r.style.display=(!d||r.dataset.date===d)?'':'none'})};
+document.getElementById('lgDailyClear').onclick=function(){document.getElementById('lgDailyDate').value='';document.querySelectorAll('#lgDailyTable tr').forEach(function(r){r.style.display=''})};
+})();
+
+// Agent Signup Report + Ads Request
+(function(){var p=location.pathname;function rows(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+if(p==='/agent-dashboard/report/'){var sec=document.getElementById('areport');if(sec&&!document.getElementById('lgReportFull')){
+ var data=rows('lg_agent_players');
+ sec.insertAdjacentHTML('beforeend','<div id="lgReportFull"><label>From date<input type="date" id="lgRepFrom" style="width:100%"></label><label>To date<input type="date" id="lgRepTo" style="width:100%"></label><div style="display:flex;gap:10px;margin:10px 0"><button class="btn" id="lgRepFilter">Search</button><button class="btn" id="lgRepClear">Clear</button><button class="btn" id="lgRepCsv">Download CSV</button></div><div class="lg-stats">'+['Total Signups','Referral Signups','Facebook Signups','Organic Signups','Verified','Deposited','Old Signup Deposited'].map(function(x){return '<div class="lg-stat"><div class="k">'+x+'</div><div class="v">0</div></div>'}).join('')+'</div><h3>Campaign Breakdown</h3><p class="note">No campaign data yet.</p><h3>Players</h3><label>Source<select id="lgRepSource" style="width:100%"><option value="">All</option><option>Referral</option><option>Facebook</option><option>Organic</option></select></label><div style="overflow:auto"><table class="lg-tbl" id="lgRepTable"><tr><th>Name</th><th>Email</th><th>Source</th><th>Status</th><th>Joined</th><th>Deposit</th></tr>'+(data.length?data.map(function(r){return '<tr data-date="'+(r.signup_date||'')+'" data-source="'+(r.source||'')+'"><td>'+(r.name||'-')+'</td><td>'+(r.gmail||r.email||'-')+'</td><td>'+(r.source||'-')+'</td><td>'+(r.status||'-')+'</td><td>'+(r.signup_date||'-')+'</td><td>'+(r.deposit||'-')+'</td></tr>'}).join(''):'<tr><td colspan="6">No player yet.</td></tr>')+'</table></div></div>');
+ document.getElementById('lgRepFilter').onclick=function(){var f=document.getElementById('lgRepFrom').value,t=document.getElementById('lgRepTo').value,s=document.getElementById('lgRepSource').value;document.querySelectorAll('#lgRepTable tr[data-date]').forEach(function(r){r.style.display=((!f||r.dataset.date>=f)&&(!t||r.dataset.date<=t)&&(!s||r.dataset.source===s))?'':'none'})};
+ document.getElementById('lgRepClear').onclick=function(){document.getElementById('lgRepFrom').value='';document.getElementById('lgRepTo').value='';document.getElementById('lgRepSource').value='';document.querySelectorAll('#lgRepTable tr').forEach(function(r){r.style.display=''})};
+ document.getElementById('lgRepCsv').onclick=function(){var csv='Name,Email,Source,Status,Joined,Deposit\n'+data.map(function(r){return [r.name||'',r.gmail||r.email||'',r.source||'',r.status||'',r.signup_date||'',r.deposit||''].map(function(c){return JSON.stringify(String(c))}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='signup-report.csv';a.click()};
+}}
+if(p==='/agent-dashboard/ads/'){var sec2=document.getElementById('aads');if(sec2&&!document.getElementById('lgAdsFull')){
+ var req=rows('lg_ads_requests');var wallet=localStorage.getItem('lg_ads_wallet')||'';
+ sec2.insertAdjacentHTML('beforeend','<div id="lgAdsFull"><h3>Facebook Ads Campaign</h3><label>Budget ($)<input id="lgAdsBudget" type="number" min="1" style="width:100%"></label><label>Campaign name<input id="lgAdsName" style="width:100%"></label><label>Facebook Page link<input id="lgAdsPage" style="width:100%" placeholder="https://facebook.com/..."></label><label>Start date<input id="lgAdsStart" type="date" style="width:100%"></label><label>End date<input id="lgAdsEnd" type="date" style="width:100%"></label><label>Notes<textarea id="lgAdsNotes" style="width:100%"></textarea></label><h3>Payment Details</h3><p class="note">Network: '+(localStorage.getItem('lg_ads_network')||'Support will confirm')+'<br>Remaining balance: $0<br>Wallet: '+(wallet||'Support will confirm wallet before payment.')+'</p>'+(wallet?'<button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+wallet+'\');this.textContent=\'Copied\'">Copy Wallet</button>':'')+'<label>Payment proof upload<input id="lgAdsProof" type="file" accept="image/*" style="width:100%"></label><button class="btn" id="lgAdsSubmit" style="width:100%;margin-top:12px">Submit Request</button><p class="note">No ad will run without Lucas approval.</p><h3>How It Works</h3><p>1. Fill the form. 2. Support confirms payment details. 3. Send payment proof. 4. Lucas approves. 5. Ads start and players are tracked to your account.</p><h3>My Campaign Requests</h3><div style="overflow:auto"><table class="lg-tbl"><tr><th>Campaign</th><th>Budget</th><th>Page</th><th>Start</th><th>End</th><th>Status</th></tr>'+(req.length?req.map(function(r){return '<tr><td>'+r.name+'</td><td>$'+r.budget+'</td><td>'+r.page+'</td><td>'+r.start+'</td><td>'+r.end+'</td><td>'+r.status+'</td></tr>'}).join(''):'<tr><td colspan="6">No campaign request yet.</td></tr>')+'</table></div></div>');
+ document.getElementById('lgAdsSubmit').onclick=function(){var r=rows('lg_ads_requests');r.push({name:document.getElementById('lgAdsName').value,budget:document.getElementById('lgAdsBudget').value,page:document.getElementById('lgAdsPage').value,start:document.getElementById('lgAdsStart').value,end:document.getElementById('lgAdsEnd').value,status:'Pending Lucas approval'});localStorage.setItem('lg_ads_requests',JSON.stringify(r));location.reload()};
+}}
+})();
+
+// Agent sidebar exact order (Lucas final)
+(function(){if(location.pathname.indexOf('/agent-dashboard/')!==0)return;
+var nav=document.querySelector('.lg-side nav');if(!nav)return;
+var items=[['🏠 Dashboard','/agent-dashboard/dashboard/'],['👥 Team','/agent-dashboard/team/'],['🧑 Players','/agent-dashboard/players/'],['📅 Daily Transactions','/agent-dashboard/transactions/'],['📈 Signup Report','/agent-dashboard/report/'],['📣 Ads Request','/agent-dashboard/ads/'],['🔑 Change Password','/agent-dashboard/password/'],['🚪 Logout','/agent-dashboard/login/']];
+nav.innerHTML=items.map(function(x){return '<a href="'+x[1]+'"'+(location.pathname===x[1]?' class="on"':'')+'>'+x[0]+'</a>'}).join('');
+var m=document.querySelector('.lg-mnav');if(m)m.innerHTML=items.slice(0,5).map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join('');
+})();
