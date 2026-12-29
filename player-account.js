@@ -26,12 +26,12 @@ var wrap=document.createElement('div');wrap.className='lg-acct';
 var menu=p
  ?'<div class="lg-acct-big">'+esc(initial)+'</div><h3>'+esc(name||'Player')+'</h3><p>'+esc(email||'')+'</p>'
   +(code?'<span class="lg-acct-code" id="lgAcctCode" title="Tap to copy">Player Code: '+esc(code)+' ⧉</span>':'')
-  +'<a class="pri" href="/player-portal/account/">👤 My Account</a>'
-  +'<a class="dark" href="/player-portal/history/">🧾 My History</a>'
-  +'<button class="out" id="lgAcctLogout">🚪 Logout</button>'
+  +'<a class="pri" href="/player-portal/account/"><img data-icon="account" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;vertical-align:-6px;margin-right:6px">My Account</a>'
+  +'<a class="dark" href="/player-portal/history/"><img data-icon="history" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;vertical-align:-6px;margin-right:6px">My History</a>'
+  +'<button class="out" id="lgAcctLogout"><img data-icon="logout" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;vertical-align:-6px;margin-right:6px">Logout</button>'
  :'<div class="lg-acct-big">👤</div><h3>Welcome!</h3><p>Login to see your account</p>'
-  +'<a class="pri" href="/player-portal/login/">🔑 Player Login</a>'
-  +'<a class="dark" href="/player-portal/signup/">✍️ Player Signup — $3 Free</a>';
+  +'<a class="pri" href="/player-portal/login/"><img data-icon="key" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;vertical-align:-6px;margin-right:6px">Player Login</a>'
+  +'<a class="dark" href="/player-portal/signup/"><img data-icon="signup" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;vertical-align:-6px;margin-right:6px">Player Signup — $3 Free</a>';
 wrap.innerHTML='<button class="lg-acct-btn" id="lgAcctBtn" aria-label="My account"><span class="lg-acct-ava">'+esc(initial)+'</span>'
  +(p?'<span class="lg-acct-name">'+esc(name||'Player')+'<small>'+esc(email||code||'')+'</small></span>':'<span class="lg-acct-name">Login<small>Player account</small></span>')
  +'<span style="color:#94a3b8;font-size:13px">▾</span></button>'

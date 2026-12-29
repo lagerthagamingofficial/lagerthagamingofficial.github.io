@@ -74,7 +74,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
 <h1>Deposit <img class="hic" data-icon="money" alt=""></h1><p class="sub">Minimum deposit $5. First deposit gets 100% signup bonus.</p>
 <div class="steps"><div><b>1️⃣</b>Fill the form below</div><div><b>2️⃣</b>Send to our Chime</div><div><b>3️⃣</b>Write your Reference in the note</div><div><b>4️⃣</b>Send screenshot to Support</div></div>
-<div class="card chime"><h2 style="font-size:22px;margin-bottom:6px">🏦 Send your deposit to this Chime account</h2>
+<div class="card chime"><h2 style="font-size:22px;margin-bottom:6px">Send your deposit to this Chime account</h2>
 <p class="note" style="margin-bottom:16px">Check the name and tag match in Chime before you send. In the payment note, write <b style="color:#f5c542">only your Reference</b> below — nothing else.</p>
 <div class="copyrow"><div><span>First Name</span><b>Holly</b></div><button type="button" class="copybtn" data-copy="Holly">Copy</button></div>
 <div class="copyrow"><div><span>Last Name</span><b>J Krafft</b></div><button type="button" class="copybtn" data-copy="J Krafft">Copy</button></div>
@@ -147,9 +147,9 @@ $('f').onsubmit=async function(e){e.preventDefault();var c=chime('d'),a=parseFlo
  +'<input type="file" id="shot" accept="image/*" style="margin:12px 0">'
  +'<div id="shotPrev"></div>'
  +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'
- +'<a class="btn green" style="min-height:50px" target="_blank" rel="noopener" href="https://m.me/legerthagaming">💬 Send Screenshot — Messenger</a>'
- +'<a class="btn" style="min-height:50px" target="_blank" rel="noopener" href="https://t.me/lagerthagamingofficial">✈️ Telegram</a>'
- +'<a class="btn dark" style="min-height:50px" href="/player-portal/help/">🎧 Support</a></div>'
+ +'<a class="btn green" style="min-height:50px" target="_blank" rel="noopener" href="https://m.me/legerthagaming">Send Screenshot — Messenger</a>'
+ +'<a class="btn" style="min-height:50px" target="_blank" rel="noopener" href="https://t.me/lagerthagamingofficial">Telegram</a>'
+ +'<a class="btn dark" style="min-height:50px" href="/player-portal/help/">Support</a></div>'
  +'<p class="note" style="margin-top:12px">Tell Support your Reference <b>'+r+'</b> with the screenshot. Points load after payment is confirmed received.</p>');
  var shot=$('shot');if(shot)shot.onchange=function(){var file=shot.files&&shot.files[0];if(!file)return;
   var img=document.createElement('img');img.src=URL.createObjectURL(file);
