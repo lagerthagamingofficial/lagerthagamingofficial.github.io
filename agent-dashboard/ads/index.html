@@ -3,129 +3,114 @@
 <title>Ads Request | Lagertha Gaming</title>
 <link rel="canonical" href="https://lagerthagaming.cv/agent-dashboard/">
 <link rel="icon" href="/icon.svg"><link rel="manifest" href="/agent-dashboard/manifest.json">
-<meta name="theme-color" content="#070b18"><style>
+<meta name="theme-color" content="#050b16"><style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#070b18;--card:#11172b;--card2:#161e36;--line:#232c4d;--txt:#eef1ff;--mut:#9aa6c7;--teal:#0e5a66;--grad:linear-gradient(90deg,#22c3ee,#7c6cf5);--gold:#f5b921}
-body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 15% 0%,rgba(20,120,130,.35),transparent 60%),radial-gradient(900px 600px at 90% 10%,rgba(90,60,180,.30),transparent 60%),var(--bg);color:var(--txt);min-height:100vh}
+:root{--bg:#050b16;--card:#0a1220;--line:#1c2a44;--txt:#fff;--mut:#94a3b8;--grad:linear-gradient(90deg,#06b6d4,#8b5cf6)}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--txt);min-height:100vh;
+background:radial-gradient(800px 500px at 0% 0%,rgba(6,182,212,.18),transparent 55%),radial-gradient(900px 600px at 100% 60%,rgba(139,92,246,.20),transparent 55%),linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px),var(--bg);background-size:auto,auto,44px 44px,44px 44px,auto}
 a{color:inherit;text-decoration:none}
-.layout{display:flex;gap:18px;padding:14px;max-width:1600px;margin:0 auto;align-items:flex-start}
-.side{width:205px;flex:0 0 205px;background:linear-gradient(180deg,#0b1122,#0a0f20);border:1px solid var(--line);border-radius:18px;padding:18px 14px;position:sticky;top:14px;min-height:calc(100vh - 28px)}
-.brand{display:flex;gap:10px;align-items:center;padding:2px 4px 18px}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7c6cf5,#22c3ee);display:grid;place-items:center;font-weight:900;color:#fff;flex:0 0 34px}
-.brand b{font-size:12.5px;line-height:1.25;display:block}
-.brand span{font-size:10.5px;color:var(--mut)}
-.nav{display:flex;flex-direction:column;gap:4px}
-.nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;font-size:13px;font-weight:600;white-space:nowrap;color:#cdd6f4;border:1px solid transparent}
-.nav a:hover{background:#151d38}
-.nav a.on{background:linear-gradient(90deg,#1c2650,#141c3a);border-color:#33407a;color:#fff}
-.nav .ic{width:18px;text-align:center;font-size:14px}
-.main{flex:1;min-width:0;padding:6px 2px 70px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;border-radius:11px;padding:11px 18px;font-weight:800;font-size:13.5px;color:#fff;background:var(--grad)}
-.btn.dark{background:#232c4d}.btn.red{background:#f2545b}.btn.gold{background:linear-gradient(90deg,#f7c948,#f59e0b);color:#1a1200}
-.btn.sm{padding:8px 14px;font-size:12.5px}
-input,select,textarea{width:100%;background:#0a0f22;border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:12px 14px;font-size:13.5px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#4f63c9}
-label{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;display:block;margin:0 0 7px}
-.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-.stat{background:linear-gradient(180deg,#171f3a,#11172b);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stat .chip{width:30px;height:30px;border-radius:9px;background:#232c4d;display:grid;place-items:center;font-size:14px;margin-bottom:12px}
-.stat .lab{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
-.stat .val{font-size:23px;font-weight:900;margin-top:5px}
-.stat .sub{font-size:11px;color:var(--mut);margin-top:3px}
-.green{color:#2ee66b}.red-t{color:#ff5b6a}.cyan{color:#38d6f5}.orange{color:#ffa726}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:10.5px;letter-spacing:.07em;color:var(--mut);text-transform:uppercase;padding:12px 14px;border-bottom:1px solid var(--line)}
-td{padding:13px 14px;border-bottom:1px solid #1b2342;color:#dbe2fb}
-.empty{text-align:center;color:var(--mut);padding:26px;font-size:13px}
-.hrow{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
-.hrow .hic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#7c6cf5,#22c3ee);display:grid;place-items:center;font-size:19px}
-.hrow h1{font-size:25px;font-weight:900}
-.hrow p{color:var(--mut);font-size:12.5px;margin-top:2px}
-.hrow .sp{flex:1}
-.bluebar{background:linear-gradient(90deg,#3b6fe0,#22b8ee);border-radius:13px 13px 0 0;padding:14px 18px;font-weight:900;font-size:15px;display:flex;justify-content:space-between}
-.support{position:fixed;right:22px;bottom:20px;z-index:60;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(168,85,247,.45)}
-.chatbox{position:fixed;right:22px;bottom:76px;z-index:61;width:330px;max-width:calc(100vw - 32px);background:#10172e;border:1px solid var(--line);border-radius:18px;padding:16px;display:none}
-.chatbox.open{display:block}
-.chatbox h3{font-size:15px;margin-bottom:8px}
-.chatlog{max-height:220px;overflow:auto;font-size:13px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.msg{background:#1a2344;border-radius:12px;padding:9px 12px}.msg.me{background:#274b8f;align-self:flex-end}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#232c4d;font-size:11px;font-weight:800}
+.layout{display:flex;gap:26px;padding:16px;max-width:1720px;margin:0 auto;align-items:flex-start}
+.side{width:300px;flex:0 0 300px;background:linear-gradient(180deg,rgba(8,47,73,.85),rgba(10,18,32,.96) 45%,rgba(46,16,101,.75));border:1px solid rgba(56,189,248,.35);border-radius:24px;padding:24px 18px;position:sticky;top:16px;min-height:calc(100vh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.brand{display:flex;gap:13px;align-items:center;padding:2px 6px 26px}
+.logo{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#8b5cf6,#ec4899);display:grid;place-items:center;font-size:22px;flex:0 0 46px}
+.brand b{font-size:16px;line-height:1.3;display:block}
+.brand span{font-size:12px;color:var(--mut)}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;font-size:15px;font-weight:700;color:#e2e8f0;border:1px solid transparent}
+.nav a:hover{background:rgba(56,189,248,.08)}
+.nav a.on{background:linear-gradient(90deg,rgba(6,182,212,.28),rgba(139,92,246,.28));border-color:rgba(56,189,248,.65);color:#fff;box-shadow:0 0 18px rgba(56,189,248,.25)}
+.nav .ic{width:34px;height:34px;border-radius:10px;background:rgba(15,23,42,.85);display:grid;place-items:center;font-size:16px;flex:0 0 34px}
+.main{flex:1;min-width:0;padding:14px 4px 90px}
+h1{font-size:38px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:23px;font-weight:900;margin:30px 0 14px}
+.sub{color:var(--mut);font-size:15px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;border-radius:12px;padding:13px 22px;font-weight:800;font-size:14.5px;color:#fff;background:var(--grad)}
+.btn.dark{background:#1e293b}.btn.pill{border-radius:999px;padding:10px 20px}
+input,select,textarea{width:100%;background:#050b16;border:1px solid #263650;border-radius:12px;color:var(--txt);padding:14px 16px;font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#38bdf8}
+label{font-size:14px;font-weight:700;color:#cbd5e1;display:block;margin:0 0 9px}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.stat .lab{font-size:14px;color:var(--mut);font-weight:600}
+.stat .val{font-size:34px;font-weight:900;margin-top:10px}
+.green{color:#22c55e}.red-t{color:#ef4444}.cyan{color:#22d3ee}.amber{color:#f59e0b}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;padding:14px 16px}
+td{padding:16px;border-top:1px solid #16233c;color:#e2e8f0}
+.empty{text-align:center;color:var(--mut);padding:30px;font-size:14.5px}
+.pilltag{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(245,158,11,.18);color:#fbbf24;font-size:12px;font-weight:800}
+.pilltag.green-p{background:rgba(34,197,94,.18);color:#4ade80}
+.support{position:fixed;right:24px;bottom:22px;z-index:60;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;border-radius:999px;padding:15px 24px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 12px 34px rgba(217,70,239,.5)}
+.chatbox{position:fixed;right:24px;bottom:84px;z-index:61;width:340px;max-width:calc(100vw - 32px);background:#0a1220;border:1px solid var(--line);border-radius:18px;padding:18px;display:none}
+.chatbox.open{display:block}.chatlog{max-height:220px;overflow:auto;font-size:13.5px;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.msg{background:#16233c;border-radius:12px;padding:10px 13px}.msg.me{background:#155e75;align-self:flex-end}
 .burger{display:none}
-@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}
-.side{position:fixed;left:10px;top:10px;z-index:70;transform:translateX(-115%);transition:.25s;min-height:calc(100vh - 20px)}
-.side.open{transform:none}.burger{display:inline-flex;margin-bottom:12px}.main{padding-top:0}
+@media(max-width:1000px){.g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}h1{font-size:30px}
+.side{position:fixed;left:12px;top:12px;z-index:70;width:280px;flex-basis:280px;transform:translateX(-112%);transition:.25s}
+.side.open{transform:none}.burger{display:inline-flex;margin-bottom:14px}
 table{display:block;overflow-x:auto;white-space:nowrap}}
 </style></head><body>
 <div class="layout">
-<aside class="side"><div class="brand"><div class="logo">L</div><div><b>Lagertha Agent &amp; Distributor Network</b><span>Performance Control Room</span></div></div>
-<nav class="nav"><a class="" href="/agent-dashboard/"><span class="ic">▦</span>Dashboard</a><a class="" href="/agent-dashboard/team/"><span class="ic">👥</span>Team</a><a class="" href="/agent-dashboard/players/"><span class="ic">🎮</span>Players</a><a class="" href="/agent-dashboard/transactions/"><span class="ic">⚡</span>Daily Transactions</a><a class="" href="/agent-dashboard/report/"><span class="ic">📋</span>Signup Report</a><a class="on" href="/agent-dashboard/ads/"><span class="ic">📣</span>Ads Request</a><a class="" href="/agent-dashboard/password/"><span class="ic">🔐</span>Change Password</a><a href="#" id="logout"><span class="ic">🚪</span>Logout</a></nav></aside>
-<main class="main"><button class="btn dark sm burger" id="burger">☰ Menu</button>
-<div class="hrow"><div class="hic">📘</div><div><h1>Facebook Ads Campaign</h1><p>Create a promotion request and receive your tracking link automatically.</p></div>
-<div class="sp"></div><a class="btn dark sm" href="/agent-dashboard/">← Dashboard</a></div>
-<div class="grid" style="grid-template-columns:1.5fr 1fr;align-items:start" id="adsGrid">
-<div>
-<div class="card" style="margin-bottom:16px">
-<label>Ads Budget ($)</label><input id="aBudget" type="number" min="1" placeholder="$ Enter campaign budget" style="margin-bottom:14px">
-<label>Campaign Name</label><input id="aName" placeholder="Example: Texas Slots Campaign" style="margin-bottom:14px">
-<label>Facebook Page Link</label><input id="aPage" placeholder="https://facebook.com/yourpage" style="margin-bottom:14px">
-<div class="grid g2"><div><label>Start Date &amp; Time</label><input type="datetime-local" id="aStart"></div>
-<div><label>End Date &amp; Time</label><input type="datetime-local" id="aEnd"></div></div>
-<label style="margin-top:14px">Notes (Optional)</label><textarea id="aNotes" rows="3" placeholder="Target audience, states, interests, special instructions..."></textarea></div>
-<div class="card" style="margin-bottom:16px"><h3 style="font-size:15px;margin-bottom:12px">💳 Payment Details</h3>
-<p style="font-size:13px;padding:8px 0;border-bottom:1px solid #1b2342">Network <b style="float:right">Bitcoin (BTC)</b></p>
-<p style="font-size:13px;padding:8px 0;border-bottom:1px solid #1b2342">Remaining Link <b style="float:right" id="aRemain">$0.00</b></p>
-<p style="font-size:12.5px;color:var(--mut);padding:10px 0">Wallet address is confirmed by Support after you submit, for your safety. Never pay any other address.</p>
-<label>Payment Proof</label><input type="file" id="aProof" accept="image/*"></div>
-<button class="btn" style="width:100%;justify-content:center;padding:15px" onclick="submitAds()">🚀 Submit Ads Campaign Request</button>
-<p id="aMsg" style="color:var(--mut);font-size:12px;margin-top:10px;text-align:center"></p></div>
-<div>
-<div class="card" style="margin-bottom:16px"><h3 style="font-size:15px;margin-bottom:8px">💡 How It Works</h3>
-<p style="font-size:12.5px;color:var(--mut);line-height:1.6">Submit your campaign request, send payment to the wallet provided, upload payment proof and our marketing team will start reviewing your campaign.</p></div>
-<div class="card"><h3 style="font-size:15px;margin-bottom:12px">📋 Process</h3>
-<p style="font-size:13px;padding:9px 0;border-bottom:1px solid #1b2342">① Submit campaign details.</p>
-<p style="font-size:13px;padding:9px 0;border-bottom:1px solid #1b2342">② Send payment to the provided wallet.</p>
-<p style="font-size:13px;padding:9px 0;border-bottom:1px solid #1b2342">③ Upload payment proof.</p>
-<p style="font-size:13px;padding:9px 0">④ Our team verifies and launches the campaign.</p></div>
-</div></div>
-<div class="card" style="margin-top:16px"><h3 style="font-size:15px;margin-bottom:8px">My Campaign Requests</h3>
-<table><tr><th>ID</th><th>Campaign</th><th>Budget</th><th>Status</th><th>Tracking Link</th><th>Created</th></tr><tbody id="aRows"></tbody></table>
-<div class="empty" id="aEmpty">No campaign requests found.</div></div>
-<style>@media(max-width:900px){#adsGrid{grid-template-columns:1fr!important}}</style>
+<aside class="side"><div class="brand"><div class="logo">🎰</div><div><b>Agent &amp; Distributor Network</b><span>Performance Control Room</span></div></div>
+<nav class="nav"><a class="" href="/agent-dashboard/"><span class="ic">📊</span>Dashboard</a><a class="" href="/agent-dashboard/team/"><span class="ic">👥</span>Team</a><a class="" href="/agent-dashboard/players/"><span class="ic">🎮</span>Players</a><a class="" href="/agent-dashboard/transactions/"><span class="ic">⚡</span>Daily Transactions</a><a class="" href="/agent-dashboard/report/"><span class="ic">📈</span>Signup Report</a><a class="on" href="/agent-dashboard/ads/"><span class="ic">📣</span>Ads Request</a><a class="" href="/agent-dashboard/password/"><span class="ic">🔐</span>Change Password</a><a href="#" id="logout"><span class="ic">🚪</span>Logout</a></nav></aside>
+<main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
+<h1>Ads Request</h1>
+<div class="grid" style="grid-template-columns:1.6fr 1fr;align-items:start;margin-top:28px" id="adsGrid">
+<div class="card">
+<label>Ad Title</label><input id="aTitle" placeholder="e.g. Facebook Campaign" style="margin-bottom:16px">
+<label>Ad Platform</label><select id="aPlatform" style="margin-bottom:16px"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Google</option><option>Snapchat</option><option>Telegram</option><option>Other</option></select>
+<label>Requested Amount ($)</label><input id="aAmt" type="number" min="1" placeholder="Enter amount" style="margin-bottom:16px">
+<label>Description</label><textarea id="aDesc" rows="4" placeholder="Describe your ad campaign..."></textarea>
+<button class="btn" style="width:100%;margin-top:20px;padding:16px" onclick="submitAds()">Submit Request</button>
+<p id="aMsg" style="color:var(--mut);font-size:13px;margin-top:12px;text-align:center"></p>
+<div style="background:#050b16;border:1px solid #16233c;border-radius:14px;padding:18px;margin-top:20px">
+<h3 style="font-size:15px;margin-bottom:10px">Guidelines</h3>
+<ul style="color:var(--mut);font-size:13.5px;line-height:1.9;padding-left:18px">
+<li>Admin approval is required before payment.</li>
+<li>Proof of ad spend may be required.</li>
+<li>Only approved requests are paid.</li>
+<li>No ad runs before admin approval.</li></ul></div></div>
+<div class="card" style="text-align:center"><h3 style="font-size:17px;margin-bottom:14px">💳 Payment Method</h3>
+<p style="color:var(--mut);font-size:13.5px;line-height:1.6">Send payment to the wallet Support confirms after your request is approved, for your safety.</p>
+<div style="width:170px;height:170px;margin:20px auto;background:#fff;border-radius:16px;display:grid;place-items:center;color:#0a1220;font-weight:900;font-size:15px;padding:16px">QR after<br>approval</div>
+<p style="font-weight:800;margin-bottom:12px">USDT (TRC20) / Bitcoin (BTC)</p>
+<div style="background:#050b16;border:1px solid #16233c;border-radius:12px;padding:14px;font-family:monospace;font-size:13px;color:var(--mut)">Wallet confirmed by Support</div>
+<button class="btn" style="width:100%;margin-top:16px" onclick="location.href='https://t.me/lagerthagamingofficial'">📋 Ask Support for Wallet</button></div>
+</div>
+<h2>My Requests</h2>
+<div class="card" style="padding:8px 10px"><table>
+<tr><th>ID</th><th>Title</th><th>Platform</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+<tbody id="aRows"></tbody></table><div class="empty" id="aEmpty">No requests yet.</div></div>
+<style>@media(max-width:1000px){#adsGrid{grid-template-columns:1fr!important}}</style>
 <script>
 function ads(){try{return JSON.parse(localStorage.getItem('lg_ads_requests')||'[]')}catch(e){return[]}}
 function renderAds(){let a=ads();document.getElementById('aEmpty').style.display=a.length?'none':'block';
-document.getElementById('aRows').innerHTML=a.map(x=>'<tr><td>'+x.id+'</td><td>'+x.name+'</td><td>$'+x.budget+'</td><td><span class="pill">Pending Review</span></td><td>After approval</td><td>'+x.created+'</td></tr>').join('')}
-function submitAds(){let b=document.getElementById('aBudget').value,n=document.getElementById('aName').value.trim(),p=document.getElementById('aPage').value.trim();
-if(!b||!n||!p){document.getElementById('aMsg').textContent='Enter budget, campaign name and Page link.';return}
-let a=ads();a.push({id:'ADS-'+Date.now().toString().slice(-6),name:n,budget:b,created:new Date().toLocaleString()});
-localStorage.setItem('lg_ads_requests',JSON.stringify(a));renderAds();
-document.getElementById('aMsg').textContent='Request submitted ✓ Support will confirm the wallet. No ad runs before admin approval.'}
-document.getElementById('aBudget').oninput=e=>document.getElementById('aRemain').textContent='$'+(e.target.value||'0.00');
+document.getElementById('aRows').innerHTML=a.map(x=>'<tr><td>'+x.id+'</td><td>'+x.name+'</td><td>'+(x.platform||'Facebook')+'</td><td>$'+x.budget+'</td><td><span class="pilltag">Pending</span></td><td>'+x.created+'</td></tr>').join('')}
+function submitAds(){let t=document.getElementById('aTitle').value.trim(),a=document.getElementById('aAmt').value,m=document.getElementById('aMsg');
+if(!t||!a){m.textContent='Enter ad title and amount.';return}
+let r=ads();r.unshift({id:'ADS-'+Date.now().toString().slice(-6),name:t,platform:document.getElementById('aPlatform').value,budget:a,created:new Date().toLocaleString()});
+localStorage.setItem('lg_ads_requests',JSON.stringify(r));renderAds();
+m.textContent='Request submitted ✓ Admin approves before payment.'}
 renderAds();
 </script></main></div>
 <button class="support" id="supportBtn">💬 Support</button>
-<div class="chatbox" id="chatbox"><h3>🎧 Support</h3><div class="chatlog" id="chatlog"><div class="msg">Hi! How can we help?</div></div>
-<div style="display:flex;gap:8px"><input id="chatIn" placeholder="Type message..."><button class="btn sm" id="chatSend">Send</button></div></div>
+<div class="chatbox" id="chatbox"><h3>💬 Support</h3><div class="chatlog" id="chatlog"><div class="msg">Hi! How can we help?</div></div>
+<div style="display:flex;gap:8px"><input id="chatIn" placeholder="Type message..."><button class="btn" id="chatSend">Send</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let agent={};try{agent=JSON.parse(localStorage.getItem('lg_agent')||'{}')}catch(e){}
-const code=agent.code||'LG-AGENT', name=agent.name||'Agent';
-$$('.ag-name').forEach(e=>e.textContent=name);
-$$('.ag-code').forEach(e=>e.textContent=code);
-$$('.invite-link').forEach(e=>{e.value='https://lagerthagaming.cv/player-portal/signup/?agent='+code});
-function copyTxt(t,b){navigator.clipboard&&navigator.clipboard.writeText(t);if(b){let o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1500)}}
-$$('[data-copy]').forEach(b=>b.onclick=()=>{let i=$(b.dataset.copy);copyTxt(i?i.value:'',b)});
+$$('.ag-name').forEach(e=>e.textContent=agent.name||'Agent');
+$$('.ag-code').forEach(e=>e.textContent=agent.code||'LG-AGENT');
+function copyTxt(t,b){if(navigator.clipboard)navigator.clipboard.writeText(t);if(b){let o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1500)}}
 let lo=$('#logout');if(lo)lo.onclick=e=>{e.preventDefault();localStorage.removeItem('lg_agent');location.href='/agent-dashboard/login/'};
 let bg=$('#burger');if(bg)bg.onclick=()=>$('.side').classList.toggle('open');
-let sup=$('#supportBtn'),chat=$('#chatbox');
-if(sup)sup.onclick=()=>chat.classList.toggle('open');
-let cs=$('#chatSend');if(cs)cs.onclick=sendChat;
-let ci=$('#chatIn');if(ci)ci.onkeydown=e=>{if(e.key==='Enter')sendChat()};
+let sup=$('#supportBtn'),chat=$('#chatbox');if(sup)sup.onclick=()=>chat.classList.toggle('open');
+let cs=$('#chatSend'),ci=$('#chatIn');
 function sendChat(){let v=ci.value.trim();if(!v)return;let log=$('#chatlog');
 log.innerHTML+='<div class="msg me">'+v.replace(/</g,'&lt;')+'</div>';ci.value='';
-let r='Thanks! Our team will reply here soon. For urgent help: Telegram @lagerthagamingofficial';
-if(/commission|pay|withdraw/i.test(v))r='Commission is 30%. Withdraw from Dashboard → Withdraw. Admin approves before payment.';
-if(/player|deposit/i.test(v))r='Your players and deposits show in Players and Daily Transactions.';
+let r='Thanks! Our team will reply here soon. Urgent: Telegram @lagerthagamingofficial';
+if(/commission|withdraw|pay/i.test(v))r='Commission is 30%. Request withdrawal on Dashboard. Admin approves before payment.';
 setTimeout(()=>{log.innerHTML+='<div class="msg">'+r+'</div>';log.scrollTop=9999},400)}
+if(cs)cs.onclick=sendChat;if(ci)ci.onkeydown=e=>{if(e.key==='Enter')sendChat()};
 </script></body></html>

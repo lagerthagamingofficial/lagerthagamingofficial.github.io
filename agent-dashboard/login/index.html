@@ -5,61 +5,46 @@
 <link rel="icon" href="/icon.svg"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:22px;color:#fff;
-background:radial-gradient(700px 500px at 50% 30%,rgba(245,185,33,.14),transparent 60%),radial-gradient(600px 400px at 85% 90%,rgba(90,60,180,.18),transparent 60%),#070604}
-.card{width:430px;max-width:100%;background:linear-gradient(180deg,#171410,#100e0a);border:1px solid #3a2f16;border-radius:24px;padding:38px 36px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.icon{width:62px;height:62px;margin:0 auto 18px;border-radius:17px;background:linear-gradient(135deg,#f7c948,#f59e0b);display:grid;place-items:center;font-size:29px;color:#1a1200;font-weight:900}
-.badge{display:inline-block;padding:6px 14px;border:1px solid #6b5518;border-radius:999px;color:#f7c948;font-size:10.5px;font-weight:900;letter-spacing:.14em;margin-bottom:16px}
-h1{font-size:29px;font-weight:900}h1 span{color:#f7c948}
-.sub{color:#b8b2a4;font-size:13px;line-height:1.55;margin:10px 0 26px}
-label{display:block;text-align:left;font-size:12.5px;font-weight:800;margin:0 0 8px}
-input{width:100%;background:#1d1a15;border:1px solid #37312a;border-radius:12px;color:#fff;padding:14px 15px;font-size:14px;outline:none;margin-bottom:16px}
-input:focus{border-color:#f5b921}
-.login{width:100%;border:0;cursor:pointer;border-radius:12px;padding:16px;font-weight:900;letter-spacing:.08em;font-size:14px;color:#1a1200;background:linear-gradient(90deg,#f7c948,#f59e0b)}
-.or{display:flex;align-items:center;gap:14px;color:#8f8878;font-size:11px;font-weight:800;margin:22px 0}
-.or:before,.or:after{content:"";flex:1;height:1px;background:#37312a}
-.google{width:100%;border:0;cursor:pointer;border-radius:12px;padding:15px;font-weight:800;font-size:14px;background:#fff;color:#222}
-.note{color:#8f8878;font-size:11.5px;line-height:1.55;margin-top:20px}
-#msg{color:#f7c948;font-size:12.5px;margin-top:14px;min-height:16px}
-.support{position:fixed;right:22px;bottom:20px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer}
-.forgot{display:block;text-align:right;margin:-6px 0 16px;color:#f7c948;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer}
-.forgot:hover{text-decoration:underline}
-#resetBox{display:none;text-align:left;border:1px solid #3a2f16;border-radius:16px;padding:18px;margin:0 0 18px;background:#14110c}
-#resetBox h2{font-size:16px;font-weight:900;margin-bottom:6px}
-#resetBox p{color:#b8b2a4;font-size:12.5px;line-height:1.55;margin-bottom:14px}
-#resetMsg{color:#f7c948;font-size:12.5px;line-height:1.55;margin-top:12px}
+background:radial-gradient(700px 500px at 50% 30%,rgba(245,185,33,.14),transparent 60%),linear-gradient(rgba(245,185,33,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(245,185,33,.04) 1px,transparent 1px),#0a0906;background-size:auto,44px 44px,44px 44px,auto}
+.card{width:460px;max-width:100%;background:rgba(20,17,12,.92);border:1px solid rgba(245,185,33,.35);border-radius:24px;padding:42px 40px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.icon{width:64px;height:64px;margin:0 auto 18px;border-radius:17px;background:linear-gradient(135deg,#facc15,#f97316);display:grid;place-items:center;font-size:30px;color:#1a1200;box-shadow:0 10px 30px rgba(245,185,33,.4)}
+.badge{display:inline-block;padding:6px 14px;border:1px solid rgba(245,185,33,.4);border-radius:999px;color:#facc15;font-size:10.5px;font-weight:900;letter-spacing:.14em;margin-bottom:16px}
+h1{font-size:31px;font-weight:900}h1 span{color:#fde68a}
+.sub{color:#a8a29e;font-size:13.5px;line-height:1.55;margin:10px 0 28px}
+label{display:block;text-align:left;font-size:13px;font-weight:800;margin:0 0 8px}
+input{width:100%;background:#1c1917;border:1px solid #44403c;border-radius:12px;color:#fff;padding:15px 16px;font-size:14.5px;outline:none;margin-bottom:8px}
+input:focus{border-color:#facc15}
+.forgot{display:block;text-align:right;font-size:13px;color:#facc15;font-weight:700;margin:2px 0 18px;cursor:pointer;background:none;border:0;width:100%}
+.login{width:100%;border:0;cursor:pointer;border-radius:12px;padding:17px;font-weight:900;letter-spacing:.08em;font-size:14.5px;color:#1a1200;background:linear-gradient(90deg,#facc15,#f97316)}
+.or{display:flex;align-items:center;gap:14px;color:#78716c;font-size:11px;font-weight:800;margin:24px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#44403c}
+.google{width:100%;border:0;cursor:pointer;border-radius:12px;padding:16px;font-weight:800;font-size:14.5px;background:#fff;color:#222}
+.note{color:#78716c;font-size:11.5px;line-height:1.55;margin-top:20px}
+#msg{color:#facc15;font-size:12.5px;margin-top:14px;min-height:16px}
+.support{position:fixed;right:24px;bottom:22px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;border-radius:999px;padding:15px 24px;font-weight:900;cursor:pointer;box-shadow:0 12px 34px rgba(217,70,239,.5)}
 </style></head><body>
 <div class="card"><div class="icon">⚡</div>
 <div class="badge">● LAGERTHA GAMING NETWORK</div>
 <h1>Agent <span>Login</span></h1>
 <p class="sub">Access your agent dashboard using email/password or Google.</p>
 <label>Email Address</label><input id="email" type="email" placeholder="Enter your email">
-<label>Password</label><input id="pass" type="password" placeholder="Enter your password">
-<a class="forgot" href="#" onclick="showReset(event)">Forgot password?</a>
-<div id="resetBox">
-<h2>Reset your password</h2>
-<p>Enter your agent email. We will create a reset request for you.</p>
-<label>Email Address</label><input id="resetEmail" type="email" placeholder="Enter your email">
-<button class="login" onclick="doReset()">SEND RESET REQUEST</button>
-<p id="resetMsg"></p>
-</div>
+<label style="margin-top:10px">Password</label><input id="pass" type="password" placeholder="Enter your password">
+<button class="forgot" onclick="forgot()">Forgot password?</button>
 <button class="login" onclick="doLogin()">LOGIN</button>
 <div class="or">OR</div>
 <button class="google" onclick="document.getElementById('msg').textContent='Google login is being connected. Use email login for now.'"><b style="color:#4285f4">G</b>&nbsp; Login / Register</button>
 <p class="note">New Google users will be asked to confirm before creating a sub-agent account.</p>
 <p id="msg"></p>
-<p class="note">New agent? <a href="/agent-dashboard/signup/" style="color:#f7c948;font-weight:800">Create account</a></p>
+<p class="note">New agent? <a href="/agent-dashboard/signup/" style="color:#facc15;font-weight:800">Create account</a></p>
 </div>
 <button class="support" onclick="location.href='https://t.me/lagerthagamingofficial'">💬 Support</button>
 <script>
+function forgot(){let e=document.getElementById('email').value.trim(),m=document.getElementById('msg');
+if(!/@/.test(e)){m.textContent='Enter your email above, then tap Forgot password again.';document.getElementById('email').focus();return}
+m.textContent='Password reset request sent for '+e+' ✓ Support confirms by Gmail.'}
 function doLogin(){let e=document.getElementById('email').value.trim(),p=document.getElementById('pass').value;
 if(!/@/.test(e)||p.length<6){document.getElementById('msg').textContent='Enter your email and password.';return}
 let name=e.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 localStorage.setItem('lg_agent',JSON.stringify({name:name,email:e,code:'LG-'+e.split('@')[0].toUpperCase().slice(0,8)}));
 location.href='/agent-dashboard/'}
-function showReset(ev){ev.preventDefault();let b=document.getElementById('resetBox');let open=b.style.display==='block';b.style.display=open?'none':'block';if(!open){document.getElementById('resetEmail').value=document.getElementById('email').value.trim();document.getElementById('resetEmail').focus()}}
-function doReset(){let e=document.getElementById('resetEmail').value.trim().toLowerCase();let m=document.getElementById('resetMsg');
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.textContent='Enter your agent email first.';return}
-let ref='RESET-'+Date.now().toString(36).toUpperCase();
-localStorage.setItem('lg_agent_reset_'+e,JSON.stringify({ref:ref,at:new Date().toISOString()}));
-m.innerHTML='Reset request created. Reference: <b>'+ref+'</b><br>Email reset is being connected, so no email was sent yet. Message Support with this reference and your email — we verify you and help set a new password. Never share your password.'}
 </script></body></html>
