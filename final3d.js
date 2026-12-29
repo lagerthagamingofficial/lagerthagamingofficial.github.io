@@ -154,3 +154,195 @@ document.addEventListener('click',function(e){
   openInstall(platform||(isIOS?'ios':'android'));
 },true);
 })();
+
+/* ---- Lagertha App Notifications + Web Push (2026-12-29) ----
+   In-app bell/list + phone top-bar push (Web Push).
+   Real server push needs: user taps Enable + Allow, subscription saved,
+   VPS push sender deployed. iOS: Add to Home Screen PWA first. */
+(function(){
+var path=location.pathname;
+var role=path.indexOf('/agent-dashboard/')===0?'agent':path.indexOf('/admin-portal/')===0?'admin':path.indexOf('/player-portal/')===0?'player':null;
+if(!role)return;
+var VAPID_PUBLIC='BCMjyMPDl4rXqE0ZOSe2ytcKqZiaIZH8RJBjgElHvEgkPDY-DYsA-SYGJOsInFDrHTSJEpZU2OoNhxruEzmDLyE';
+var KEY='lg_app_notifications_'+role;
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function list(){return read(KEY,[])}
+function save(l){store(KEY,l.slice(0,100))}
+function apiQueue(item){var q=read('lg_notification_api_queue',[]);q.push(item);store('lg_notification_api_queue',q.slice(-100));
+  try{fetch('https://api.lagerthagaming.cv/notifications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)}).then(function(r){if(r.ok){var q2=read('lg_notification_api_queue',[]).filter(function(x){return x.id!==item.id});store('lg_notification_api_queue',q2)}}).catch(function(){})}catch(e){}}
+function add(type,title,body,meta){
+  meta=meta||{};var id=meta.id||(type+'-'+(meta.reference||meta.invoice_no||'')+'-'+(meta.at||Date.now()));
+  var l=list();if(l.some(function(n){return n.id===id}))return null;
+  var n={id:id,type:type,title:title,body:body,invoice_no:meta.invoice_no||'',reference:meta.reference||'',
+    amount:meta.amount==null?'':meta.amount,url:meta.url||'',at:meta.at||new Date().toISOString(),read:false};
+  l.unshift(n);save(l);apiQueue(Object.assign({role:role},n));render();return n;
+}
+window.lgNotify=function(r,type,title,body,meta){if(r===role)return add(type,title,body,meta)};
+/* Seed welcome + demo example invoice (?demo=invoice) */
+if(!list().length){
+  add('welcome','🔔 Notifications On','Invoice, deposit, cashout and bonus updates will appear here.',{id:'welcome-'+role});
+}
+if(new URLSearchParams(location.search).get('demo')==='invoice'){
+  add('invoice','🧾 Invoice INV-20261229-0001','EXAMPLE: Deposit $20 loaded. Reference LG-EXAMPLE-001. Tap to view history.',
+    {id:'demo-invoice-1',invoice_no:'INV-20261229-0001',reference:'LG-EXAMPLE-001',amount:20,url:'/player-portal/history/'});
+}
+/* Sync existing local records -> notifications (dedupe by id) */
+function sync(){
+  read('lg_pending_requests',[]).forEach(function(r){
+    if(role==='admin')add('request','🔔 New '+r.type+' Request',r.id+' — '+r.status+'. Approve / Disapprove in Admin.',{id:'req-'+r.id+'-'+r.status,reference:r.id,at:r.at});
+    if(role==='player')add(r.type.toLowerCase(),'🧾 '+r.type+' '+r.status,'Reference '+r.id,{id:'req-'+r.id+'-'+r.status,reference:r.id,at:r.at,url:'/player-portal/history/'});
+    if(role==='agent')add('player_deposit','💰 Player '+r.type,r.id+' — '+r.status,{id:'req-'+r.id+'-'+r.status,reference:r.id,at:r.at});
+  });
+  if(role==='agent')read('lg_agent_player_records',[]).forEach(function(r,i){
+    add('signup','👤 New Player Signup',(r.name||'Player')+' joined from your link.',{id:'signup-'+(r.email||i)+'-'+r.at,at:r.at});
+  });
+  read('lg_notification_queue',[]).forEach(function(q,i){
+    if(q.type==='signup_welcome'&&role==='player')add('welcome','👑 Welcome to Lagertha Gaming','Your account is ready. $3 free play claim is open.',{id:'signup-welcome-'+q.at,at:q.at});
+  });
+}
+/* Form events -> invoice/deposit/cashout/bonus/referral/wheel/withdraw */
+document.addEventListener('submit',function(e){
+  var data={};try{new FormData(e.target).forEach(function(v,k){data[k]=String(v)})}catch(err){}
+  var amt=data.amount||data.deposit_amount||data.cashout_amount||'';
+  setTimeout(function(){
+    var reqs=read('lg_pending_requests',[]);var last=reqs[reqs.length-1];
+    if(/deposit/.test(path)&&role==='player')add('deposit','💰 Deposit Request Received','Amount $'+(amt||'-')+' · Reference '+(last?last.id:'-')+' · Final Received verify pachhi load huncha.',{reference:last?last.id:'',amount:amt,url:'/player-portal/history/'});
+    if(/cashout/.test(path)&&role==='player')add('cashout','🏆 Cashout Request Received','Amount $'+(amt||'-')+' · Reference '+(last?last.id:'-')+' · Pending review.',{reference:last?last.id:'',amount:amt,url:'/player-portal/history/'});
+    if(/claim/.test(path)&&role==='player')add('bonus','🎁 $3 Free Play Claim','Claim received. Load bhayepachhi invoice yahi aauchha.',{amount:3,url:'/player-portal/history/'});
+    if(/wheel/.test(path)&&role==='player')add('wheel','🎡 Bonus Wheel','Wheel result record bhayo. History ma hernus.',{url:'/player-portal/history/'});
+    if(/referral/.test(path)&&role==='player')add('referral','🤝 Referral Update','Referral record bhayo. Friend deposit Final Received pachhi 30% credit.',{url:'/player-portal/referral/'});
+    if(/withdraw/.test(path)&&role==='agent')add('withdraw','💸 Withdraw Request','Amount $'+(amt||'-')+' · Pending Lucas Approve.',{amount:amt,url:'/agent-dashboard/withdraw/'});
+    if(/signup/.test(path)&&role==='agent')add('signup','👑 Agent Account Created','Welcome! Your agent link dashboard ma chha.',{url:'/agent-dashboard/'});
+    sync();
+  },600);
+},true);
+/* Bell UI */
+var style=document.createElement('style');
+style.textContent='#lg-bell{position:fixed;right:16px;top:72px;z-index:10001;width:56px;height:56px;border-radius:50%;border:2px solid #d4af37;background:linear-gradient(160deg,#102544,#050a14);color:#ffe9a8;font-size:26px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.5)}'
++'#lg-bell .bdg{position:absolute;top:-4px;right:-4px;background:#e02424;color:#fff;border-radius:99px;min-width:24px;height:24px;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 5px}'
++'#lg-npanel{position:fixed;right:12px;top:136px;z-index:10001;width:min(420px,calc(100vw - 24px));max-height:72vh;overflow:auto;background:#fff;color:#111;border:2px solid #d4af37;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.55);padding:16px;box-sizing:border-box;display:none;font-family:Inter,system-ui,Arial,sans-serif}'
++'#lg-npanel.open{display:block}#lg-npanel h3{margin:0 0 4px;font-size:21px}'
++'.lg-nitem{border:1px solid #e5e0cf;border-left:5px solid #d4af37;border-radius:12px;padding:12px;margin:10px 0;cursor:pointer;background:#fffdf4}'
++'.lg-nitem.read{opacity:.62;border-left-color:#bbb;background:#fff}.lg-nitem b{font-size:16px}.lg-nitem p{margin:4px 0;font-size:14px;color:#333}.lg-nitem small{color:#777}'
++'.lg-nbtn{width:100%;min-height:52px;font-size:17px;font-weight:900;border:0;border-radius:14px;cursor:pointer;margin:6px 0;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff}'
++'.lg-nbtn2{background:#fff;color:#111;border:2px solid #d4af37}';
+document.head.appendChild(style);
+var bell=document.createElement('button');bell.id='lg-bell';bell.setAttribute('aria-label','Notifications');
+bell.innerHTML='🔔<span class="bdg" style="display:none">0</span>';document.body.appendChild(bell);
+var panel=document.createElement('div');panel.id='lg-npanel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Notification center');
+document.body.appendChild(panel);
+bell.onclick=function(){panel.classList.toggle('open');render()};
+function fmt(t){try{return new Date(t).toLocaleString()}catch(e){return t}}
+function render(){
+  if(typeof bell==='undefined'||!bell||!panel)return;
+  var l=list();var unread=l.filter(function(n){return!n.read}).length;
+  var b=bell.querySelector('.bdg');b.textContent=unread>99?'99+':unread;b.style.display=unread?'flex':'none';
+  var perm=('Notification'in window)?Notification.permission:'unsupported';
+  panel.innerHTML='<h3>🔔 Notifications '+(unread?'('+unread+' new)':'')+'</h3>'
+   +'<p style="font-size:14px;color:#555;margin:4px 0">Invoice, deposit, cashout, bonus updates yahi aauchha. Notifications always ON chha — app ma off garne option chhaina.</p>'
+   +(perm==='granted'?'<p style="font-weight:800;color:#067a52">✅ Phone notifications ON — always on</p><button class="lg-nbtn lg-nbtn2" id="lg-test-push">📲 Send Test Notification</button>'
+     :perm==='denied'?'<p style="font-weight:800;color:#b91c1c">Notifications blocked. Browser/app settings bata Allow garnus.</p>'
+     :'<button class="lg-nbtn" id="lg-enable-push">🔔 Allow Phone Notifications (one time)</button>')
+   +'<button class="lg-nbtn lg-nbtn2" id="lg-mark-read">✓ Mark All Read</button>'
+   +(l.length?l.map(function(n){return '<div class="lg-nitem'+(n.read?' read':'')+'" data-id="'+esc(n.id)+'" data-url="'+esc(n.url)+'"><b>'+esc(n.title)+'</b><p>'+esc(n.body)+'</p>'
+     +(n.invoice_no?'<p>Invoice: <b>'+esc(n.invoice_no)+'</b></p>':'')+(n.reference?'<p>Reference: <b>'+esc(n.reference)+'</b></p>':'')
+     +(n.amount!==''&&n.amount!=null?'<p>Amount: <b>$'+esc(n.amount)+'</b></p>':'')
+     +'<small>'+esc(fmt(n.at))+'</small></div>'}).join(''):'<p>No notifications yet.</p>');
+  var en=panel.querySelector('#lg-enable-push');if(en)en.onclick=enablePush;
+  var tp=panel.querySelector('#lg-test-push');if(tp)tp.onclick=function(){showLocal('🧾 Lagertha Gaming','Test notification — invoice updates will appear here like this.')};
+  panel.querySelector('#lg-mark-read').onclick=function(){save(list().map(function(n){n.read=true;return n}));render()};
+  panel.querySelectorAll('.lg-nitem').forEach(function(el){el.onclick=function(){
+    save(list().map(function(n){if(n.id===el.getAttribute('data-id'))n.read=true;return n}));render();
+    var u=el.getAttribute('data-url');if(u)location.href=u;}});
+}
+/* Web Push */
+function urlB64ToUint8(s){var pad='='.repeat((4-s.length%4)%4);var b=(s+pad).replace(/-/g,'+').replace(/_/g,'/');
+  var raw=atob(b);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
+function swUrl(){return role==='agent'?'/agent-dashboard/sw.js':role==='admin'?'/admin-portal/sw.js':'/player-portal/sw.js'}
+function swScope(){return role==='agent'?'/agent-dashboard/':role==='admin'?'/admin-portal/':'/player-portal/'}
+async function registration(){
+  if(!('serviceWorker'in navigator))return null;
+  try{return await navigator.serviceWorker.register(swUrl(),{scope:swScope()})}catch(e){
+    try{return await navigator.serviceWorker.ready}catch(e2){return null}}
+}
+async function showLocal(title,body){
+  var reg=await registration();
+  var opts={body:body,icon:'/icon-192.png',badge:'/icon-192.png',tag:'lagertha-test',data:{url:location.pathname}};
+  if(reg&&reg.showNotification){await reg.showNotification(title,opts);return true}
+  if('Notification'in window&&Notification.permission==='granted'){new Notification(title,opts);return true}
+  return false;
+}
+async function enablePush(){
+  if(!('Notification'in window)){alert('This browser does not support notifications. iPhone ma: Share → Add to Home Screen, ani app bata Enable garnus.');return}
+  var perm=await Notification.requestPermission();
+  if(perm!=='granted'){render();return}
+  var reg=await registration();
+  var sub=null;
+  if(reg&&'PushManager'in window){
+    try{sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(VAPID_PUBLIC)})}catch(e){sub=null}
+  }
+  var rec={id:'push-sub-'+role+'-'+Date.now(),role:role,subscription:sub?sub.toJSON():null,
+    permission:perm,ua:navigator.userAgent,at:new Date().toISOString()};
+  store('lg_push_subscription_'+role,rec);apiQueue(rec);
+  add('push','✅ Push Notifications ON','Phone top bar ma invoice/deposit notification aauchha.',{id:'push-on-'+role});
+  await showLocal('👑 Lagertha Gaming','Push notifications ON. Invoice updates will appear here.');
+  render();
+}
+window.lgEnablePush=enablePush;window.lgShowNotification=showLocal;
+sync();render();
+if(new URLSearchParams(location.search).get('notifications')==='open')panel.classList.add('open');
+setInterval(sync,30000);
+})();
+
+/* Compulsory notification Allow: player signup/deposit + agent signup.
+   No in-app off toggle. OS/browser Allow is one-time and required. */
+(function(){
+var path=location.pathname;
+var gated=(path.indexOf('/player-portal/signup')===0||path.indexOf('/player-portal/deposit')===0||
+           path.indexOf('/agent-dashboard/signup')===0);
+if(!gated)return;
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function granted(){return ('Notification'in window)&&Notification.permission==='granted'}
+function gate(){
+  if(granted()){var o=document.getElementById('lg-notif-gate');if(o)o.remove();return}
+  if(document.getElementById('lg-notif-gate'))return;
+  var denied=('Notification'in window)&&Notification.permission==='denied';
+  var unsupported=!('Notification'in window);
+  var o=document.createElement('div');o.id='lg-notif-gate';
+  o.style.cssText='position:fixed;inset:0;z-index:10003;background:rgba(3,6,16,.92);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif';
+  var body;
+  if(unsupported&&isIOS&&!standalone){
+    body='<p style="font-size:18px;line-height:1.6">On iPhone, first add the app to your Home Screen:</p>'
+      +'<ol style="font-size:18px;line-height:1.7;text-align:left"><li>In Safari, tap the <b>Share</b> button</li>'
+      +'<li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>'
+      +'<li>Open the Lagertha app from your Home Screen and return to this page</li></ol>'
+      +'<button id="lg-gate-retry" style="width:100%;min-height:60px;font-size:19px;font-weight:900;border:0;border-radius:16px;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;cursor:pointer">I Added It — Check Again</button>';
+  }else if(denied){
+    body='<p style="font-size:18px;line-height:1.6">Notifications are <b>blocked</b> in your browser/phone settings. Lagertha invoice and deposit updates must reach your phone, so please turn them on:</p>'
+      +'<ol style="font-size:17px;line-height:1.7;text-align:left"><li>Tap the <b>lock / site settings</b> icon in the address bar (or phone Settings → Apps → Browser → Notifications)</li>'
+      +'<li>Set <b>Notifications → Allow</b> for lagerthagaming.cv</li><li>Come back and tap Check Again</li></ol>'
+      +'<button id="lg-gate-retry" style="width:100%;min-height:60px;font-size:19px;font-weight:900;border:0;border-radius:16px;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;cursor:pointer">Check Again</button>';
+  }else{
+    body='<p style="font-size:18px;line-height:1.6">Invoice, deposit loaded and cashout updates come to your <b>phone top bar</b>, like WhatsApp. Tap below and choose <b>Allow</b> to continue.</p>'
+      +'<button id="lg-gate-allow" style="width:100%;min-height:64px;font-size:20px;font-weight:900;border:0;border-radius:16px;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;cursor:pointer">🔔 Allow Notifications</button>'
+      +'<p style="font-size:14px;opacity:.85">One time only. Notifications stay always on in the app.</p>';
+  }
+  o.innerHTML='<div style="background:linear-gradient(160deg,#102544,#050a14);color:#fff;border:2px solid #d4af37;border-radius:22px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:26px;box-sizing:border-box;text-align:center">'
+    +'<div style="font-size:52px">🔔</div><h2 style="margin:8px 0;font-size:27px;color:#ffe9a8">Turn On Notifications</h2>'+body
+    +'<p style="font-size:13px;opacity:.8">USA 21+ only, where eligible.</p></div>';
+  document.body.appendChild(o);
+  var allow=o.querySelector('#lg-gate-allow');
+  if(allow)allow.onclick=async function(){
+    if(window.lgEnablePush)await window.lgEnablePush();
+    else if('Notification'in window)await Notification.requestPermission();
+    o.remove();gate();
+  };
+  var retry=o.querySelector('#lg-gate-retry');
+  if(retry)retry.onclick=function(){o.remove();gate()};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gate);else gate();
+})();
