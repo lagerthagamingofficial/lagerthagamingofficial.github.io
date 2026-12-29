@@ -79,7 +79,7 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s||'').replace(/[<>&"]/g,'')}
 function ref(p){return p+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}
 function player(){try{return JSON.parse(localStorage.getItem('lg_player')||'null')}catch(e){return null}}
-function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
+function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');var em=((details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';h=h.filter(function(x){if(x.ref===r)return false;if(type==='SIGNUP'&&x.type==='SIGNUP'){var xe=((x.details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';if(!em||!xe||xe.toLowerCase()===em.toLowerCase())return false}return true});h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
 async function sendReq(type,r,details){
  saveReq(type,r,details);
  try{var res=await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details})});if(res.ok)return true}catch(e){}

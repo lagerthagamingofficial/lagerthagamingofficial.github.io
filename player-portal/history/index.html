@@ -64,7 +64,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <nav class="nav"><a class="" href="/player-portal/"><span class="ic"><img data-icon="dashboard" alt=""></span>Dashboard</a><a class="" href="/player-portal/signup/"><span class="ic"><img data-icon="signup" alt=""></span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic"><img data-icon="key" alt=""></span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic"><img data-icon="account" alt=""></span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic"><img data-icon="gift" alt=""></span>Claim $3 Free Play</a><a class="" href="/player-portal/deposit/"><span class="ic"><img data-icon="money" alt=""></span>Deposit</a><a class="" href="/player-portal/cashout/"><span class="ic"><img data-icon="cashout" alt=""></span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic"><img data-icon="games" alt=""></span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic"><img data-icon="referral" alt=""></span>Invite Friends 30%</a><a class="on" href="/player-portal/history/"><span class="ic"><img data-icon="history" alt=""></span>History</a><a class="" href="/player-portal/help/"><span class="ic"><img data-icon="support" alt=""></span>Support</a><a href="#" id="logout"><span class="ic"><img data-icon="logout" alt=""></span>Logout</a></nav></aside>
 <main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
 <h1>History <img class="hic" data-icon="history" alt=""></h1><p class="sub">Your requests — deposit, cashout, claim.</p>
-<div class="card" style="padding:8px 12px"><table><thead><tr><th>Request</th><th>Reference</th><th>Date</th><th>Status</th></tr></thead>
+<div class="card" style="padding:8px 12px"><table><thead><tr><th>Request</th><th>Amount</th><th>Game</th><th>Reference</th><th>Date</th><th>Status</th></tr></thead>
 <tbody id="rows"></tbody></table><div class="empty" id="empty" style="display:none">No requests yet.<br><br><a class="btn green" href="/player-portal/claim/">🎁 Claim $3 Free Play</a></div></div>
 </main></div>
 <script src="/region-gate.js?v=1"></script>
@@ -75,7 +75,7 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s||'').replace(/[<>&"]/g,'')}
 function ref(p){return p+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}
 function player(){try{return JSON.parse(localStorage.getItem('lg_player')||'null')}catch(e){return null}}
-function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
+function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');var em=((details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';h=h.filter(function(x){if(x.ref===r)return false;if(type==='SIGNUP'&&x.type==='SIGNUP'){var xe=((x.details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';if(!em||!xe||xe.toLowerCase()===em.toLowerCase())return false}return true});h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
 async function sendReq(type,r,details){
  saveReq(type,r,details);
  try{var res=await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details})});if(res.ok)return true}catch(e){}
@@ -92,8 +92,12 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 var h=[];try{h=JSON.parse(localStorage.getItem('lg_history')||'[]')}catch(e){}
+// dedupe: same ref once, SIGNUP once per player (keep newest), clean stored copy
+var seen={},su=false;h=h.filter(function(x){if(seen[x.ref])return false;seen[x.ref]=1;if(x.type==='SIGNUP'){if(su)return false;su=true}return true});
+try{localStorage.setItem('lg_history',JSON.stringify(h))}catch(e){}
 if(!h.length)$('empty').style.display='block';
-$('rows').innerHTML=h.map(function(x){return '<tr><td><b>'+esc(x.type)+'</b></td><td>'+esc(x.ref)+'</td><td>'+new Date(x.ts).toLocaleDateString()+'</td><td>'+esc(x.status||'Submitted')+'</td></tr>'}).join('');
+function fld(d,k){var m=String(d||'').match(new RegExp(k+':\\s*([^\\n]+)'));return m?m[1].trim():''}
+$('rows').innerHTML=h.map(function(x){var amt=fld(x.details,'Amount')||fld(x.details,'Deposit Amount')||(x.type==='CLAIM'?'$3':'—');if(amt!=='—'&&amt[0]!=='$')amt='$'+amt.replace(/[^0-9.]/g,'');var game=fld(x.details,'Game')||'—';var st=x.status||'Submitted';var tl=st==='Submitted'?'Submitted → Checking → Done':st;return '<tr><td><b>'+esc(x.type)+'</b></td><td>'+esc(amt)+'</td><td>'+esc(game)+'</td><td>'+esc(x.ref)+'</td><td>'+new Date(x.ts).toLocaleDateString()+'</td><td>'+esc(tl)+'</td></tr>'}).join('');
 </script>
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>

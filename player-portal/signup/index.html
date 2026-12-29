@@ -92,7 +92,7 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s||'').replace(/[<>&"]/g,'')}
 function ref(p){return p+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}
 function player(){try{return JSON.parse(localStorage.getItem('lg_player')||'null')}catch(e){return null}}
-function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
+function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');var em=((details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';h=h.filter(function(x){if(x.ref===r)return false;if(type==='SIGNUP'&&x.type==='SIGNUP'){var xe=((x.details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';if(!em||!xe||xe.toLowerCase()===em.toLowerCase())return false}return true});h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
 async function sendReq(type,r,details){
  saveReq(type,r,details);
  try{var res=await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details})});if(res.ok)return true}catch(e){}
@@ -117,16 +117,16 @@ $('next1').onclick=function(){
  if($('phone').value.replace(/\D/g,'').length<10)return showErr('Please write your phone number.');
  $('err').style.display='none';$('step1').style.display='none';$('step2').style.display='block';dots(2)};
 $('back2').onclick=function(){$('step2').style.display='none';$('step1').style.display='block';dots(1)};
-$('f').onsubmit=async function(e){e.preventDefault();
+$('f').onsubmit=async function(e){e.preventDefault();if(window._lgBusy)return;window._lgBusy=true;var btn=e.target.querySelector('[type=submit]');if(btn){btn.disabled=true;btn.textContent='Please wait...'}
  var name=$('name').value.trim(),gmail=$('gmail').value.trim(),phone=$('phone').value.trim(),pass=$('pass').value,agent=$('agent').value.trim().toUpperCase();
  if(pass.length<8)return showErr('Password must be 8+ characters.');
  if(!$('terms').checked)return showErr('Please confirm you are in the USA and 21 or older.');
- var code=ref('LG');
+ var existing=player();var code=(existing&&existing.email&&existing.email.toLowerCase()===gmail.toLowerCase()&&existing.player_code)?existing.player_code:ref('LG');var already=!!(existing&&existing.email&&existing.email.toLowerCase()===gmail.toLowerCase());
  try{var r=await fetch(API+'/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'player',name:name,gmail:gmail,password:pass,agent_code:agent})});
   var j=await r.json().catch(function(){return{}});if(j.token)localStorage.setItem('lg_token',j.token);if(j.player_code)code=j.player_code}catch(_){}
  localStorage.setItem('lg_player',JSON.stringify({name:name,email:gmail,phone:phone,player_code:code,agent_code:agent}));
  if(agent)localStorage.setItem('lg_agent_code',agent);
- await sendReq('SIGNUP',code,['SIGNUP','Name: '+name,'Player Code: '+code,'Agent Code: '+(agent||'-'),'Email/Gmail: '+gmail,'Phone: '+phone].join('\n'));
+ if(!already)await sendReq('SIGNUP',code,['SIGNUP','Name: '+name,'Player Code: '+code,'Agent Code: '+(agent||'-'),'Email/Gmail: '+gmail,'Phone: '+phone].join('\n'));
  $('step2').style.display='none';dots(3);
  showOk('🎉 <b>Registration complete!</b><br>Your player code: <b>'+esc(code)+'</b><br>Your <b>100% signup bonus</b> and <b>$3 free play</b> are ready.<br><br><a class="btn green" href="/player-portal/claim/">🎁 Claim $3 Free Play</a> <a class="btn gold" href="/player-portal/deposit/">💰 Deposit Now</a>');};
 </script>
