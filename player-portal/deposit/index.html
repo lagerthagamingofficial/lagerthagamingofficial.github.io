@@ -103,6 +103,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 </div></div></div>
 </div>
 <div class="card"><form id="f">
+<div class="f"><label>Your Phone Number * (required for first deposit)</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Example: 555-123-4567"><p class="note" id="phoneNote" style="color:#f5c542;margin-top:8px">Please add your phone number to continue. No phone = no reference ticket.</p></div>
 <div class="f"><label>Deposit Amount ($) *</label><input id="amt" type="number" min="5" step="1" placeholder="10" required></div>
 <p class="note" id="calc" style="margin:-8px 0 18px"></p>
 <div class="f"><label>Choose Your Game *</label><select id="game"><option>Juwa</option><option>Milky Way</option><option>Juwa 2.0</option><option>Game Vault</option><option>Fire Kirin</option><option>Orion Stars</option><option>Panda Master</option><option>River Sweeps</option><option>Vegas Sweeps</option><option>Game Room</option><option>VBLink</option></select></div>
@@ -140,21 +141,29 @@ document.addEventListener('DOMContentLoaded',function(){
  var p=player(),w=$('who');if(w&&p&&p.name)w.textContent=p.name;
 });
 
-var DEP_REF=ref('LG-DEP');$('depRef').textContent=DEP_REF;
+var DEP_REF='';$('depRef').textContent='Add phone first';
+function validPhone(v){return (v||'').replace(/\D/g,'').length>=10}
+function ensureRef(){var ph=$('phone').value.trim();if(!validPhone(ph)){$('depRef').textContent='Add phone first';DEP_REF='';return false}
+ if(!DEP_REF){DEP_REF=ref('LG-DEP');$('depRef').textContent=DEP_REF}
+ var p=player()||{};p.phone=ph;try{localStorage.setItem('lg_player',JSON.stringify(p))}catch(e){}
+ $('phoneNote').textContent='✅ Phone added. Your reference ticket is ready.';return true}
+(function(){var p=player()||{};if(p.phone)$('phone').value=p.phone;ensureRef()})();
+$('phone').addEventListener('input',ensureRef);
 function copyTxt(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=o},1600)}}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else fallback();
  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
 document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){copyTxt(b.getAttribute('data-copy'),b)}});
-$('copyRef').onclick=function(){copyTxt(DEP_REF,this)};
+$('copyRef').onclick=function(){if(!ensureRef())return showErr('Please add your phone number to continue.');copyTxt(DEP_REF,this)};
 $('amt').oninput=function(){var a=parseFloat(this.value)||0;
  $('calc').textContent=a>=5?('You deposit $'+a+' + 100% bonus $'+a+' = play with $'+(a*2)+' (first deposit). Regular bonus 20%.'):''};
 $('f').onsubmit=async function(e){e.preventDefault();var c=chime('d'),a=parseFloat($('amt').value)||0;
+ if(!ensureRef()){showErr('Please add your phone number to continue.');$('phone').focus();return}
  if(a<5)return showErr('Minimum deposit is $5.');
  if(!c.ok)return showErr('Please fill Chime First Name, Last Name and Tag — all three.');
  var p=player()||{},r=DEP_REF;
  var d=['DEPOSIT','Amount: $'+a,'Game: '+$('game').value,'Game Username: '+$('user').value.trim(),
  'Chime First Name: '+c.first,'Chime Last Name: '+c.last,'Chime Tag: '+c.tag,
- 'Player Code: '+(p.player_code||'-'),'Gmail: '+(p.email||'-'),'Phone: '+(p.phone||'-')].join('\n');
+ 'Player Code: '+(p.player_code||'-'),'Gmail: '+(p.email||'-'),'Phone: '+$('phone').value.trim()].join('\n');
  var ok=await sendReq('DEPOSIT',r,d+'\nStatus: PENDING - waiting payment screenshot + Final Received. NO LOAD before Final Received.');
  showOk((ok?'':'⚠️ <b>After payment, send your screenshot + Reference to Support chat</b> so our team can confirm it in Signal.<br><br>')+'✅ <b style="font-size:19px">Deposit request received!</b><br><br>'
  +'1️⃣ Send <b>$'+a+'</b> on Chime to:<br>'
