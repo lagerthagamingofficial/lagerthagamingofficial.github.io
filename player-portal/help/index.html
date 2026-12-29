@@ -1,10 +1,111 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Help — Lagertha Gaming</title><link rel="canonical" href="https://lagerthagaming.cv/player-portal/help/"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/lagertha-ds.css?v=4"><link rel="stylesheet" href="/mobile-fix.css?v=4"><link rel="stylesheet" href="/bw-theme.css?v=1"><link rel="stylesheet" href="/final3d.css?v=8"><script src="/region-gate.js?v=1"></script><link rel="stylesheet" href="/player-clean.css?v=1"></head><body><main class="wrap" style="max-width:900px;margin:auto;padding:20px 16px 100px"><p><a href="/player-portal/dashboard/" style="color:#f2d57e;font-weight:800">← Dashboard</a></p>
-<section class="bw-box"><h2>🆘 Help</h2><p>Sir / Ma'am, how can we help? Search or choose a topic.</p><input id="hq" type="text" placeholder="Search help… deposit, cashout, free play" style="width:100%">
-<div id="hlist">
-<div class="bw-mini" style="margin-top:12px"><b>💰 How do I deposit?</b><p>On the Deposit page, choose your amount (min $5) and game, get your reference, and pay by Chime/BTC writing only the reference in the note. Points load after we check your payment.</p><a href="/player-portal/deposit/">Deposit →</a></div>
-<div class="bw-mini" style="margin-top:12px"><b>🏧 How does cashout work?</b><p>Verified players can request cashout. $5–$50: wager 5x max $500 · $51+: wager 3x max $1,000. First mistake: we inform you and give 1 correction chance.</p><a href="/player-portal/cashout/">Cashout →</a></div>
-<div class="bw-mini" style="margin-top:12px"><b>🎁 How do I get $3 free play?</b><p>Fill in your details on the Claim page, follow + comment on Facebook, and your free play loads by reference.</p><a href="/player-portal/claim/">Claim $3 →</a></div>
-<div class="bw-mini" style="margin-top:12px"><b>🔐 How do I keep my account secure?</b><p>Never share your password. See 2FA, login alerts and active sessions in the Security Center.</p><a href="/player-portal/security/">Security Center →</a></div>
-<div class="bw-mini" style="margin-top:12px"><b>💬 Support</b><p>Facebook: <a href="https://facebook.com/legerthagaming">legerthagaming</a> · Email: support@lagerthagaming.cv · Telegram support from your dashboard.</p></div>
-</div></section><script>document.getElementById("hq").addEventListener("input",function(){{var q=this.value.toLowerCase();document.querySelectorAll("#hlist .bw-mini").forEach(function(n){{n.style.display=n.textContent.toLowerCase().indexOf(q)>=0?"":"none"}})}})</script>
-</main><script src="/bw-features.js?v=3"></script><script src="/final3d.js?v=8" defer></script><script src="/meta-features.js?v=2" defer></script><script src="/player-clean.js?v=1" defer></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support | Lagertha Gaming</title>
+<link rel="canonical" href="https://lagerthagaming.cv/player-portal/help/">
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/player-portal/manifest.json">
+<meta name="theme-color" content="#050b16"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050b16;--card:#0a1220;--line:#1c2a44;--txt:#fff;--mut:#94a3b8;--gold:#f5c542;--grad:linear-gradient(90deg,#06b6d4,#8b5cf6)}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--txt);min-height:100vh;background:radial-gradient(800px 500px at 0% 0%,rgba(6,182,212,.16),transparent 55%),radial-gradient(900px 600px at 100% 60%,rgba(139,92,246,.18),transparent 55%),linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px),var(--bg);background-size:auto,auto,44px 44px,44px 44px,auto}
+a{color:inherit;text-decoration:none}
+.layout{display:flex;gap:26px;padding:16px;max-width:1500px;margin:0 auto;align-items:flex-start}
+.side{width:300px;flex:0 0 300px;background:linear-gradient(180deg,rgba(8,47,73,.88),rgba(10,18,32,.97) 45%,rgba(46,16,101,.78));border:1px solid rgba(56,189,248,.35);border-radius:24px;padding:24px 18px;position:sticky;top:16px;min-height:calc(100vh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.brand{display:flex;gap:13px;align-items:center;padding:2px 6px 24px}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f5c542,#059669);display:grid;place-items:center;font-size:24px;font-weight:900;color:#111;flex:0 0 48px}
+.brand b{font-size:16px;line-height:1.3;display:block}.brand span{font-size:12px;color:var(--mut)}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav a{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;font-size:15px;font-weight:700;color:#e2e8f0;border:1px solid transparent}
+.nav a:hover{background:rgba(56,189,248,.08)}
+.nav a.on{background:linear-gradient(90deg,rgba(6,182,212,.30),rgba(139,92,246,.30));border-color:rgba(56,189,248,.7);color:#fff;box-shadow:0 0 18px rgba(56,189,248,.25)}
+.nav .ic{width:34px;height:34px;border-radius:10px;background:rgba(15,23,42,.88);display:grid;place-items:center;font-size:16px;flex:0 0 34px}
+.main{flex:1;min-width:0;padding:14px 4px 60px;max-width:860px}
+h1{font-size:36px;font-weight:900;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:15.5px;margin:8px 0 22px;line-height:1.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:12px;padding:15px 24px;font-weight:900;font-size:16px;color:#fff;background:var(--grad);min-height:56px}
+.btn.gold{background:linear-gradient(90deg,#f5c542,#ff9d00);color:#111}
+.btn.green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.btn.dark{background:#1e293b}.btn.wide{width:100%}
+input,select,textarea{width:100%;background:#050b16;border:1px solid #263650;border-radius:12px;color:var(--txt);padding:15px 16px;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#38bdf8}
+label{font-size:14.5px;font-weight:700;color:#cbd5e1;display:block;margin:0 0 9px}
+.f{margin-bottom:18px}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{color:var(--mut);font-size:14px;line-height:1.6}
+.ok{display:none;background:rgba(34,197,94,.14);border:1px solid #22c55e;border-radius:14px;padding:18px;margin-top:18px;line-height:1.6}
+.err{display:none;background:rgba(239,68,68,.14);border:1px solid #ef4444;border-radius:14px;padding:16px;margin-top:18px;line-height:1.6}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.quick a{border-radius:18px;padding:26px 16px;text-align:center;font-weight:900;font-size:18px;border:1px solid var(--line);background:var(--card)}
+.quick a span{display:block;font-size:34px;margin-bottom:10px}
+.quick a.q1{background:linear-gradient(160deg,rgba(22,163,74,.35),#0a1220)}
+.quick a.q2{background:linear-gradient(160deg,rgba(245,197,66,.30),#0a1220)}
+.quick a.q3{background:linear-gradient(160deg,rgba(139,92,246,.35),#0a1220)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.game img{width:84px;height:84px;object-fit:contain;border-radius:14px;background:#000}
+.game b{display:block;margin:10px 0 12px;font-size:15px}
+.game .btn{padding:11px 18px;min-height:44px;font-size:14px;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;padding:12px}
+td{padding:14px 12px;border-top:1px solid #16233c;color:#e2e8f0}
+.empty{text-align:center;color:var(--mut);padding:28px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid #16233c;font-size:15.5px}
+.kv b{color:#fff}.kv span{color:var(--mut)}
+.burger{display:none}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#cbd5e1}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+@media(max-width:1000px){h1{font-size:29px}.side{position:fixed;left:12px;top:12px;z-index:70;width:284px;flex-basis:284px;transform:translateX(-114%);transition:.25s;max-height:calc(100vh - 24px);overflow:auto}
+.side.open{transform:none}.burger{display:inline-flex;margin-bottom:14px}.row{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.quick a{padding:20px}}
+</style></head><body>
+<div class="layout">
+<aside class="side" id="side"><div class="brand"><div class="logo">L</div><div><b>Lagertha Gaming</b><span>Player Portal · USA 21+</span></div></div>
+<nav class="nav"><a class="" href="/player-portal/"><span class="ic">📊</span>Dashboard</a><a class="" href="/player-portal/signup/"><span class="ic">✍️</span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic">🔑</span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic">👤</span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic">🎁</span>Claim $3 Free Play</a><a class="" href="/player-portal/deposit/"><span class="ic">💰</span>Deposit</a><a class="" href="/player-portal/cashout/"><span class="ic">🏧</span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic">🎮</span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic">🤝</span>Invite Friends 30%</a><a class="" href="/player-portal/history/"><span class="ic">🧾</span>History</a><a class="on" href="/player-portal/help/"><span class="ic">🎧</span>Support</a><a href="#" id="logout"><span class="ic">🚪</span>Logout</a></nav></aside>
+<main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
+<h1>Support 🎧</h1><p class="sub">Problem? Message us — we reply fast.</p>
+<div class="card"><div id="log" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px"></div>
+<div class="row" style="grid-template-columns:1fr auto"><input id="msg" placeholder="Type your question...">
+<button class="btn" id="send">Send</button></div></div>
+<div class="quick" style="grid-template-columns:1fr 1fr">
+<a href="https://m.me/legerthagaming" target="_blank" rel="noopener"><span>💬</span>Messenger</a>
+<a href="https://t.me/lagerthagamingofficial" target="_blank" rel="noopener"><span>✈️</span>Telegram</a></div>
+</main></div>
+<script src="/region-gate.js?v=1"></script>
+<script>
+var API='https://api.lagerthagaming.cv';
+var GFORM='https://docs.google.com/forms/d/e/1FAIpQLSd9EvCXkQjArNx8nIAuG0y5fKyYGYwF6Rltw2F6kiE29tOHHQ/formResponse';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s||'').replace(/[<>&"]/g,'')}
+function ref(p){return p+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+function player(){try{return JSON.parse(localStorage.getItem('lg_player')||'null')}catch(e){return null}}
+function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
+async function sendReq(type,r,details){
+ saveReq(type,r,details);
+ try{var res=await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details})});if(res.ok)return true}catch(e){}
+ try{var b=new URLSearchParams();b.append('entry.177036121',type);b.append('entry.2059074653',r);b.append('entry.1470218985',details);
+  await fetch(GFORM,{method:'POST',mode:'no-cors',body:b});return true}catch(e){return false}}
+function showOk(html){var o=$('ok');o.innerHTML=html;o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'})}
+function showErr(t){var o=$('err');o.textContent=t;o.style.display='block'}
+function chime(p){var f=$(p+'First').value.trim(),l=$(p+'Last').value.trim(),t=$(p+'Tag').value.trim().replace(/\s+/g,'');
+ if(t&&t[0]!=='$')t='$'+t;return{first:f,last:l,tag:t,ok:!!(f&&l&&t.length>2)}}
+document.addEventListener('DOMContentLoaded',function(){
+ var b=$('burger');if(b)b.onclick=function(){$('side').classList.toggle('open')};
+ var lo=$('logout');if(lo)lo.onclick=function(e){e.preventDefault();localStorage.removeItem('lg_token');location.href='/player-portal/login/'};
+ var p=player(),w=$('who');if(w&&p&&p.name)w.textContent=p.name;
+});
+
+function add(t,me){var d=document.createElement('div');d.textContent=t;
+ d.style.cssText='padding:12px 16px;border-radius:14px;max-width:85%;line-height:1.55;'+(me?'background:#155e75;align-self:flex-end':'background:#16233c');
+ $('log').appendChild(d)}
+add('Hi! 👋 How can we help? Ask about free play, deposit, cashout or games.');
+function reply(q){q=q.toLowerCase();
+ if(q.includes('free'))return 'Tap Claim $3 Free Play in the menu, fill the short form, and we load $3 to your game.';
+ if(q.includes('deposit'))return 'Minimum deposit is $5. Tap Deposit in the menu — first deposit gets 100% bonus.';
+ if(q.includes('cashout')||q.includes('withdraw'))return 'Tap Cashout in the menu. Fast cashout after verification. Rules: $5–$50 deposit play 5x max $500; $51+ play 3x max $1,000.';
+ if(q.includes('bonus'))return '100% signup bonus on first deposit, 20% regular bonus, plus $3 free play on signup.';
+ if(q.includes('game'))return 'We have Juwa, Milky Way, Juwa 2.0, Game Vault, Fire Kirin, Orion Stars, Panda Master, River Sweeps, Vegas Sweeps, Game Room and VBLink. Tap Game Accounts.';
+ return 'Got it! A support agent will reply here soon. For urgent help, message us on Messenger or Telegram below.'}
+$('send').onclick=async function(){var v=$('msg').value.trim();if(!v)return;add(v,true);$('msg').value='';
+ setTimeout(function(){add(reply(v))},500);
+ var p=player()||{};await sendReq('SUPPORT',ref('LG-SUP'),'Support message\n'+v+'\nGmail: '+(p.email||'-')+'\nPlayer Code: '+(p.player_code||'-'))};
+$('msg').addEventListener('keydown',function(e){if(e.key==='Enter')$('send').click()});
+</script>
+</body></html>
