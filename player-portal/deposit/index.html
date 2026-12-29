@@ -59,6 +59,14 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 .copyrow span{color:var(--mut);font-size:13px;display:block}
 .copyrow b{font-size:18px;word-break:break-all}
 .copybtn{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:900;font-size:14px;cursor:pointer;flex:0 0 auto;min-height:44px}
+.chime-hero{cursor:pointer;user-select:all;-webkit-user-select:all;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(34,197,94,.35),#04140b 70%);border:3px solid #22c55e;border-radius:22px;padding:34px 18px 30px;margin:18px 0 20px;box-shadow:0 0 0 6px rgba(34,197,94,.12),0 24px 60px rgba(0,0,0,.55)}
+.chime-hero .chime-name{display:block;font-size:clamp(42px,7vw,76px);line-height:1.05;font-weight:1000;letter-spacing:.01em;color:#fff;text-shadow:0 4px 0 #14532d,0 10px 34px rgba(34,197,94,.45);word-break:break-word}
+.chime-hero .chime-tag{display:block;font-size:clamp(36px,6vw,66px);line-height:1.1;font-weight:1000;color:#22c55e;text-shadow:0 4px 0 #052e16,0 10px 34px rgba(34,197,94,.5);word-break:break-all;margin-top:8px}
+.chime-hero .tap{display:block;margin-top:16px;font-size:15px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#f5c542}
+.copyrow{padding:22px 20px}
+.copyrow span{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.copyrow b{font-size:clamp(28px,4vw,42px);font-weight:1000;user-select:all;-webkit-user-select:all}
+.copybtn{padding:16px 26px;font-size:17px;min-height:56px;border-radius:14px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;font-size:13.5px;font-weight:700;line-height:1.45}
 .steps b{display:block;font-size:20px;margin-bottom:5px}
@@ -76,6 +84,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <div class="steps"><div><b>1</b>Fill the form below</div><div><b>2</b>Send to our Chime</div><div><b>3</b>Write your Reference in the note</div><div><b>4</b>Send screenshot to Support</div></div>
 <div class="card chime"><h2 style="font-size:22px;margin-bottom:6px">Send your deposit to this Chime account</h2>
 <p class="note" style="margin-bottom:16px">Check the name and tag match in Chime before you send. In the payment note, write <b style="color:#f5c542">only your Reference</b> below — nothing else.</p>
+<div class="chime-hero" data-copy="$Holly-j-Krafft" title="Tap to copy Chime Tag"><span class="chime-name">Holly J Krafft</span><span class="chime-tag">$Holly-j-Krafft</span><span class="tap">Tap to copy Chime Tag</span></div>
 <div class="copyrow"><div><span>First Name</span><b>Holly</b></div><button type="button" class="copybtn" data-copy="Holly">Copy</button></div>
 <div class="copyrow"><div><span>Last Name</span><b>J Krafft</b></div><button type="button" class="copybtn" data-copy="J Krafft">Copy</button></div>
 <div class="copyrow"><div><span>Chime Tag</span><b>$Holly-j-Krafft</b></div><button type="button" class="copybtn" data-copy="$Holly-j-Krafft">Copy</button></div>
@@ -85,7 +94,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <svg width="156" height="156" xmlns="http://www.w3.org/2000/svg" width="222" height="222" class="segno"><g transform="scale(6)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0a1220" d="M2 2.5h7m2 0h1m4 0h1m1 0h1m1 0h6m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h2m1 0h1m5 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m3 0h6m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h5m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m8 0h1m1 0h1m1 0h2m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m-24 1h1m1 0h5m2 0h1m1 0h4m2 0h3m2 0h2m2 0h5m-31 1h2m2 0h1m5 0h1m2 0h1m2 0h5m2 0h1m2 0h2m1 0h4m-30 1h5m4 0h4m1 0h1m2 0h2m3 0h2m1 0h1m1 0h2m-32 1h3m1 0h2m1 0h7m1 0h4m2 0h2m5 0h4m-31 1h2m3 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h3m1 0h2m-32 1h3m1 0h1m4 0h1m4 0h1m1 0h2m3 0h2m2 0h1m3 0h3m-27 1h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h2m2 0h3m3 0h2m-32 1h1m3 0h1m4 0h2m1 0h1m2 0h1m2 0h1m2 0h1m2 0h4m1 0h2m-31 1h3m2 0h2m1 0h2m3 0h3m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-32 1h1m1 0h1m3 0h4m3 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-31 1h2m1 0h5m1 0h2m1 0h2m2 0h1m1 0h3m2 0h4m1 0h1m-26 1h1m1 0h1m2 0h1m2 0h1m1 0h1m4 0h2m1 0h1m1 0h6m1 0h1m-33 1h2m3 0h4m1 0h1m2 0h3m2 0h2m5 0h1m1 0h3m-30 1h2m1 0h2m5 0h1m1 0h2m1 0h2m3 0h2m1 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m4 0h7m1 0h1m3 0h3m1 0h1m3 0h3m1 0h1m1 0h1m-32 1h1m3 0h1m4 0h4m3 0h1m2 0h4m6 0h2m-31 1h1m1 0h3m1 0h1m6 0h1m2 0h2m1 0h1m2 0h1m1 0h6m-22 1h3m5 0h2m1 0h2m3 0h1m3 0h1m1 0h3m-33 1h7m5 0h1m2 0h3m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m2 0h3m1 0h3m2 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m4 0h1m2 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m2 0h1m2 0h1m1 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m1 0h2m-28 1h1m5 0h1m3 0h1m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1m2 0h3m-31 1h7m1 0h2m3 0h3m1 0h2m3 0h3m2 0h1m1 0h1m1 0h1"/></g></svg>
 </div>
 <div style="flex:1;min-width:230px">
-<b style="font-size:18px">Holly J Krafft</b><br><b style="color:#22c55e;font-size:18px">$Holly-j-Krafft</b>
+<b style="font-size:clamp(30px,4vw,44px);font-weight:1000;user-select:all">Holly J Krafft</b><br><b style="color:#22c55e;font-size:clamp(28px,4vw,42px);font-weight:1000;user-select:all">$Holly-j-Krafft</b>
 <p class="note" style="margin:8px 0 14px">Scan QR to open this deposit page. In Chime app tap <b style="color:#fff">Pay</b>, search <b style="color:#fff">$Holly-j-Krafft</b>, check name <b style="color:#fff">Holly J Krafft</b>, write only your Reference in the note.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <a class="btn green" style="min-height:50px" target="_blank" rel="noopener" href="https://www.chime.com/">Open Chime — Send</a>
@@ -173,4 +182,4 @@ $('f').onsubmit=async function(e){e.preventDefault();var c=chime('d'),a=parseFlo
 </script>
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
-</body></html>
+<script>document.querySelectorAll('.chime-hero').forEach(function(el){el.addEventListener('click',function(){var t=el.getAttribute('data-copy');if(navigator.clipboard)navigator.clipboard.writeText(t);var s=el.querySelector('.tap');if(s){s.textContent='Copied: '+t;setTimeout(function(){s.textContent='Tap to copy Chime Tag'},2000)}})});</script></body></html>
