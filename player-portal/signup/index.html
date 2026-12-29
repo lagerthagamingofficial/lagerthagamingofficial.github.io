@@ -107,6 +107,93 @@ input.bad{border-color:#F6465D;background:#2a1416}
 </section>
 <p class="age">USA 21+ only, where eligible. Terms apply.</p>
 </main>
+
+<!-- Signup bonus popup: first time after account creation -->
+<style>
+#lgBonusPop{position:fixed;inset:0;z-index:10010;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,2,12,.82);backdrop-filter:blur(3px)}
+#lgBonusPop.open{display:flex}
+#lgBonusPop .lg3d-badge{display:none!important}
+.lg-bp-card{position:relative;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:26px;padding:24px 28px 20px;text-align:center;color:#fff;
+ background:radial-gradient(120% 90% at 50% 0%,#4a2b12 0%,#2b1638 45%,#160b26 100%);border:1px solid rgba(240,185,11,.35);
+ box-shadow:0 24px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);font-family:Inter,Arial,sans-serif}
+.lg-bp-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+ background:rgba(0,0,0,.35)!important;color:#fff!important;font-size:20px;box-shadow:none!important;line-height:1;cursor:pointer}
+.lg-bp-pill{display:inline-block;background:rgba(14,203,129,.16);border:1px solid rgba(14,203,129,.55);color:#3ddc97;
+ font-size:12px;font-weight:900;letter-spacing:.14em;padding:7px 16px;border-radius:999px}
+.lg-bp-gift{width:64px;height:64px;margin:14px auto 4px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:38px;
+ background:linear-gradient(145deg,#ffb03a,#ff7a1a 55%,#e8540f);box-shadow:0 12px 30px rgba(255,122,26,.45)}
+.lg-bp-card h2{margin:8px 0 6px;font-size:30px;line-height:1.18;font-weight:900;letter-spacing:.01em;text-transform:uppercase}
+.lg-bp-card h2 .gold{color:#ffc61a}
+.lg-bp-email{color:#cfc6dd;font-size:14px;margin:0 0 16px;word-break:break-all}
+.lg-bp-email b{color:#fff}
+.lg-bp-box{background:rgba(20,10,4,.55);border:1px solid rgba(240,185,11,.4);border-radius:18px;padding:16px 18px 14px;text-align:left}
+.lg-bp-box h3::before{content:none!important}.lg-bp-card h2::before{content:none!important}
+.lg-bp-box h3{margin:0 0 6px;font-size:21px;font-weight:900;text-transform:uppercase;line-height:1.25}
+.lg-bp-box p{margin:0 0 14px;color:#d8cfe6;font-size:15px;line-height:1.45}
+.lg-bp-btn{display:block;width:100%;border:0;border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;text-decoration:none;
+ background:linear-gradient(180deg,#3ee06f,#14b84a);color:#04150a;font-size:19px;font-weight:900;letter-spacing:.03em;
+ box-shadow:0 10px 26px rgba(20,184,74,.4)}
+.lg-bp-btn:active{transform:translateY(1px)}
+.lg-bp-math{display:flex;align-items:stretch;gap:8px;margin:13px 0 10px}
+.lg-bp-math .cell{flex:1;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 4px;text-align:center}
+.lg-bp-math .cell.play{border-color:rgba(62,224,111,.6);background:rgba(14,80,40,.35)}
+.lg-bp-math small{display:block;color:#b9aed0;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.lg-bp-math b{font-size:24px}
+.lg-bp-math .play b{color:#3ee06f}
+.lg-bp-math .op{align-self:center;font-size:20px;font-weight:900;color:#ffc61a}
+.lg-bp-free{display:block;text-align:center;background:rgba(120,10,30,.35);border:1px solid rgba(246,70,93,.5);color:#ff8fa0;
+ border-radius:10px;padding:8px;font-size:14px;font-weight:800;text-decoration:none}
+.lg-bp-big{margin-top:16px;padding:17px 10px;font-size:21px}
+.lg-bp-chips{display:flex;gap:10px;margin-top:13px}
+.lg-bp-chips span{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;
+ padding:11px 4px;font-size:13px;font-weight:800;color:#e8e2f2}
+.lg-bp-terms{margin:13px 0 0;color:#a99cc0;font-size:12.5px;line-height:1.5}
+@media(max-width:480px){.lg-bp-card{padding:24px 18px 20px}.lg-bp-card h2{font-size:27px}.lg-bp-math b{font-size:20px}}
+</style>
+<div id="lgBonusPop" role="dialog" aria-modal="true" aria-labelledby="lgBpTitle">
+ <div class="lg-bp-card">
+  <button type="button" class="lg-bp-x" id="lgBpClose" aria-label="Close">✕</button>
+  <span class="lg-bp-pill">✓ REGISTRATION COMPLETE</span>
+  <div class="lg-bp-gift" aria-hidden="true">🎁</div>
+  <h2 id="lgBpTitle">Congrats! Your<br><span class="gold">100% Signup Bonus</span><br>Is Unlocked</h2>
+  <p class="lg-bp-email" id="lgBpEmail">Your account is ready.</p>
+  <div class="lg-bp-box">
+   <h3>🎁 Deposit Now To Claim Your Bonus</h3>
+   <p>Make your first deposit and we add a <b>100% bonus</b> on top — double your play money.</p>
+   <a class="lg-bp-btn" href="/player-portal/deposit/">🚀 DEPOSIT NOW →</a>
+   <div class="lg-bp-math" aria-label="Example: deposit 10 dollars, get 10 dollars bonus, play with 20 dollars">
+    <div class="cell"><small>Your Deposit</small><b>$10</b></div><span class="op">+</span>
+    <div class="cell"><small>Bonus</small><b>$10</b></div><span class="op">=</span>
+    <div class="cell play"><small>You Play With</small><b>$20</b></div>
+   </div>
+   <a class="lg-bp-free" href="/player-portal/claim/">🎁 $3 Free Play is available after registration — tap to claim</a>
+  </div>
+  <a class="lg-bp-btn lg-bp-big" href="/player-portal/deposit/">🚀 DEPOSIT NOW →</a>
+  <div class="lg-bp-chips"><span>⚡ Fast Load</span><span>🔒 Secure Deposit</span><span>🎧 24/7 Support</span></div>
+  <p class="lg-bp-terms">Choose your favorite game, make your first deposit, and activate your signup bonus.<br>USA 21+ only, where eligible. Bonus terms &amp; wagering rules apply.</p>
+ </div>
+</div>
+<script>
+window.lgShowSignupBonus=function(email,verified){
+ try{
+  var key="lg_signup_bonus_popup_seen_"+String(email||"").toLowerCase();
+  if(localStorage.getItem(key))return false;
+  localStorage.setItem(key,"1");
+ }catch(e){}
+ var pop=document.getElementById("lgBonusPop");if(!pop)return false;
+ var em=document.getElementById("lgBpEmail");
+ if(email)em.innerHTML=(verified?"Your email has been verified: ":"Your account email: ")+"<b></b>";
+ if(email)em.querySelector("b").textContent=email;
+ pop.classList.add("open");
+ document.body.style.overflow="hidden";
+ function close(){pop.classList.remove("open");document.body.style.overflow=""}
+ document.getElementById("lgBpClose").onclick=close;
+ pop.addEventListener("click",function(ev){if(ev.target===pop)close()});
+ document.addEventListener("keydown",function esc(ev){if(ev.key==="Escape"){close();document.removeEventListener("keydown",esc)}});
+ var x=document.getElementById("lgBpClose");if(x)x.focus();
+ return true;
+};
+</script>
 <script>
 (function(){
 "use strict";
@@ -205,7 +292,8 @@ async function createAccount(verified){
      {method:"POST",mode:"no-cors",body:b}).catch(function(){})}catch(_){}}
  $("readyText").innerHTML="Welcome, <b>"+D.name.replace(/[<>&"]/g,"")+"</b>!<br>Your player code:";
  $("readyCode").textContent=code;show(3);
- setTimeout(function(){location.href="/player-portal/dashboard/"},6000);
+ var bonusShown=window.lgShowSignupBonus&&window.lgShowSignupBonus(D.email,verified);
+ if(!bonusShown)setTimeout(function(){location.href="/player-portal/dashboard/"},6000);
 }
 $("next2").onclick=async function(){
  var btn=this;btn.disabled=true;btn.textContent="Creating your account…";
