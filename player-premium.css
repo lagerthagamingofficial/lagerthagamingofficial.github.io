@@ -49,3 +49,17 @@ label{font-size:15px;letter-spacing:.01em}
 .game .btn{min-height:52px;font-size:15.5px}
 @media(max-width:1000px){.side{width:308px;flex-basis:308px}.nav .ic{width:60px;height:60px;flex-basis:60px}.ic img{width:56px;height:56px}.brand .logo{width:62px;height:62px;flex-basis:62px;font-size:31px}h1{font-size:31px}.card{padding:22px}}
 @media(prefers-reduced-motion:reduce){.btn.gold::after{animation:none}}
+
+/* FULL SCREEN — no empty gap, sidebar+content fill screen (Lucas 2026-12-29) */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.layout{width:100%;max-width:none;margin:0;padding:0;gap:0;min-height:100vh;align-items:stretch}
+.side{border-radius:0;border-left:0;border-top:0;border-bottom:0;top:0;min-height:100vh;height:100vh;overflow-y:auto;scrollbar-width:thin}
+.main{flex:1 1 auto;min-width:0;width:auto;max-width:none;padding:30px 38px 64px;min-height:100vh}
+.main .card,.main .steps,.main .quick,.main .games,.main table{width:100%}
+.games{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media(max-width:1000px){
+ .layout{display:block;width:100%;padding:0}
+ .main{width:100%;max-width:none;padding:20px 16px 56px;min-height:100dvh}
+ .side{position:fixed;left:0;top:0;z-index:70;width:min(88vw,340px);flex-basis:auto;height:100dvh;min-height:100dvh;max-height:100dvh;border-radius:0 24px 24px 0}
+ .games{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
