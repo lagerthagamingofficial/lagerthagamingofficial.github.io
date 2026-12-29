@@ -60,15 +60,24 @@ td{padding:14px 12px;border-top:1px solid #16233c;color:#e2e8f0}
 <aside class="side" id="side"><div class="brand"><div class="logo">L</div><div><b>Lagertha Gaming</b><span>Player Portal · USA 21+</span></div></div>
 <nav class="nav"><a class="" href="/player-portal/"><span class="ic">📊</span>Dashboard</a><a class="on" href="/player-portal/signup/"><span class="ic">✍️</span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic">🔑</span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic">👤</span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic">🎁</span>Claim $3 Free Play</a><a class="" href="/player-portal/deposit/"><span class="ic">💰</span>Deposit</a><a class="" href="/player-portal/cashout/"><span class="ic">🏧</span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic">🎮</span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic">🤝</span>Invite Friends 30%</a><a class="" href="/player-portal/history/"><span class="ic">🧾</span>History</a><a class="" href="/player-portal/help/"><span class="ic">🎧</span>Support</a><a href="#" id="logout"><span class="ic">🚪</span>Logout</a></nav></aside>
 <main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
-<h1>Player Signup</h1><p class="sub">Make your free account. USA players 21+ only.</p>
-<div class="card"><form id="f">
-<div class="f"><label>Your Name *</label><input id="name" autocomplete="name" placeholder="John Smith" required></div>
-<div class="f"><label>Gmail *</label><input id="gmail" type="email" autocomplete="email" placeholder="you@gmail.com" required></div>
-<div class="f"><label>Phone Number *</label><input id="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required></div>
-<div class="f"><label>Password *</label><input id="pass" type="password" autocomplete="new-password" placeholder="8+ characters" required></div>
+<h1>Player Signup</h1><p class="sub">Make your free account in 3 simple steps. USA players 21+ only.</p>
+<div class="card">
+<div style="display:flex;gap:8px;margin-bottom:24px" id="dots">
+<span style="flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:900;font-size:14px;background:linear-gradient(90deg,rgba(6,182,212,.35),rgba(139,92,246,.35));border:1px solid #38bdf8">1 · Your Details</span>
+<span style="flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:900;font-size:14px;background:#16233c;color:#94a3b8">2 · Password</span>
+<span style="flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:900;font-size:14px;background:#16233c;color:#94a3b8">3 · Done 🎁</span></div>
+<form id="f">
+<div id="step1">
+<div class="f"><label>Your Name *</label><input id="name" autocomplete="name" placeholder="John Smith"></div>
+<div class="f"><label>Gmail *</label><input id="gmail" type="email" autocomplete="email" placeholder="you@gmail.com"></div>
+<div class="f"><label>Phone Number *</label><input id="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></div>
+<button class="btn gold wide" type="button" id="next1">Next →</button></div>
+<div id="step2" style="display:none">
+<div class="f"><label>Create Password *</label><input id="pass" type="password" autocomplete="new-password" placeholder="8+ characters"></div>
 <div class="f"><label>Agent Code (if you have one)</label><input id="agent" placeholder="LG-A-XXXXXX" style="text-transform:uppercase"></div>
-<div class="f"><label class="check"><input type="checkbox" id="terms" required><span>I am in the USA, I am 21 or older, and I agree to the <a href="/terms/" style="color:var(--gold)">Terms</a>.</span></label></div>
+<div class="f"><label class="check"><input type="checkbox" id="terms"><span>I am in the USA, I am 21 or older, and I agree to the <a href="/terms/" style="color:var(--gold)">Terms</a>.</span></label></div>
 <button class="btn gold wide" type="submit">Create My Account</button>
+<button class="btn dark wide" type="button" id="back2" style="margin-top:12px">← Back</button></div>
 <div class="ok" id="ok"></div><div class="err" id="err"></div></form></div>
 <p class="note">Already have an account? <a href="/player-portal/login/" style="color:var(--gold);font-weight:800">Player Login</a></p>
 </main></div>
@@ -96,15 +105,26 @@ document.addEventListener('DOMContentLoaded',function(){
  var p=player(),w=$('who');if(w&&p&&p.name)w.textContent=p.name;
 });
 
+function dots(n){[...$('dots').children].forEach(function(d,i){
+ d.style.background=i<n?'linear-gradient(90deg,rgba(6,182,212,.35),rgba(139,92,246,.35))':'#16233c';
+ d.style.border=i<n?'1px solid #38bdf8':'1px solid transparent';d.style.color=i<n?'#fff':'#94a3b8'})}
+$('next1').onclick=function(){
+ if(!$('name').value.trim())return showErr('Please write your name.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('gmail').value.trim()))return showErr('Please write a correct Gmail.');
+ if($('phone').value.replace(/\D/g,'').length<10)return showErr('Please write your phone number.');
+ $('err').style.display='none';$('step1').style.display='none';$('step2').style.display='block';dots(2)};
+$('back2').onclick=function(){$('step2').style.display='none';$('step1').style.display='block';dots(1)};
 $('f').onsubmit=async function(e){e.preventDefault();
  var name=$('name').value.trim(),gmail=$('gmail').value.trim(),phone=$('phone').value.trim(),pass=$('pass').value,agent=$('agent').value.trim().toUpperCase();
  if(pass.length<8)return showErr('Password must be 8+ characters.');
+ if(!$('terms').checked)return showErr('Please confirm you are in the USA and 21 or older.');
  var code=ref('LG');
  try{var r=await fetch(API+'/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'player',name:name,gmail:gmail,password:pass,agent_code:agent})});
   var j=await r.json().catch(function(){return{}});if(j.token)localStorage.setItem('lg_token',j.token);if(j.player_code)code=j.player_code}catch(_){}
  localStorage.setItem('lg_player',JSON.stringify({name:name,email:gmail,phone:phone,player_code:code,agent_code:agent}));
  if(agent)localStorage.setItem('lg_agent_code',agent);
  await sendReq('SIGNUP',code,['SIGNUP','Name: '+name,'Player Code: '+code,'Agent Code: '+(agent||'-'),'Email/Gmail: '+gmail,'Phone: '+phone].join('\n'));
+ $('step2').style.display='none';dots(3);
  showOk('🎉 <b>Registration complete!</b><br>Your player code: <b>'+esc(code)+'</b><br>Your <b>100% signup bonus</b> and <b>$3 free play</b> are ready.<br><br><a class="btn green" href="/player-portal/claim/">🎁 Claim $3 Free Play</a> <a class="btn gold" href="/player-portal/deposit/">💰 Deposit Now</a>');};
 </script>
 </body></html>
