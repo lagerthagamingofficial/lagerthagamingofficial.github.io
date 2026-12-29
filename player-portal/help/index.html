@@ -102,7 +102,7 @@ function add(t,me){var d=document.createElement('div');d.textContent=t;
  d.style.cssText='padding:12px 16px;border-radius:14px;max-width:85%;line-height:1.55;white-space:pre-wrap;'+(me?'background:#155e75;align-self:flex-end':'background:#16233c');
  $('log').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'})}
 var firstName=((player()||{}).name||'').split(' ')[0];
-add('Hi'+(firstName?' '+firstName:'')+'! 👋 I am Lagertha Support. Ask me about $3 free play, deposit, cashout or games — or tap Talk to Agent for a human.');
+add('Hi'+(firstName?' '+firstName:'')+'! 👋 I am Lagertha Support. First, how do you want to play — 1) Website, 2) Mobile App (daily bonus, jackpot alerts, free play on your phone), or 3) Chat only right here? Pick a card above or just tell me.');
 var GAMES='Juwa, Milky Way, Juwa 2.0, Game Vault, Fire Kirin, Orion Stars, Panda Master, River Sweeps, Vegas Sweeps, Game Room and VBLink';
 function reply(q){var t=' '+q.toLowerCase().trim()+' ';
  if(/^\s*(hi|hello|hey|yo|hii+|namaste)[!. ]*$/.test(q.toLowerCase().trim()))
@@ -126,8 +126,12 @@ function reply(q){var t=' '+q.toLowerCase().trim()+' ';
   return 'Invite Friends 30%: share your link from Invite Friends 30% in the menu. When your friend deposits and is verified, you get 30% credit.';
  if(/(wheel|spin|daily|reward|points)/.test(t))
   return 'Free Spin wheel and daily rewards are in your dashboard — 50 points = $10. Tap Dashboard to check.';
- if(/(download|app|android|iphone|ios)/.test(t))
-  return 'Tap Game Accounts for game downloads, or add this site to your home screen to use it like an app.';
+ if(/(chat only|in chat|messenger|no app|without app|just chat)/.test(t))
+  return 'Perfect — we can do everything right here in chat. Send me: 1) Game name 2) Your game username (or I create one) 3) Amount (minimum $5, first deposit 100% bonus). I will send our Chime details + your reference, you send screenshot, we load + invoice here.';
+ if(/(download|app|android|iphone|ios|install)/.test(t))
+  return 'Great choice ⭐ With the Lagertha app you get: daily bonus + free spin wheel, jackpot & bonus alerts, $3 free play reminders, fast deposit/cashout with invoice on your phone, voice support, points & history anytime. Tap Get the App card above (or open lagerthagaming.cv/download) — Android/iPhone steps are there. Need help installing? Tell me your phone type.';
+ if(/(website|browser|on site|web)/.test(t))
+  return 'Perfect — play right here on the website, nothing to download. Tap Claim $3 Free Play for free play, or Deposit (minimum $5, 100% first-deposit bonus). Which game do you want?';
  if(/(thank|thanks|ok|okay|good|great|nice)/.test(t))
   return 'You are welcome! 😊 Anything else — free play, deposit, or cashout?';
  if(/(bye|goodbye)/.test(t))return 'Bye for now! Message us anytime — support is 24/7. 👋';
@@ -149,7 +153,7 @@ async function ask(v){if(!v)return;add(v,true);$('msg').value='';
  },450)}
 $('send').onclick=function(){ask($('msg').value.trim())};
 $('msg').addEventListener('keydown',function(e){if(e.key==='Enter')$('send').click()});
-['Claim $3 Free Play','How to deposit?','Cashout rules','Our games','Talk to Agent'].forEach(function(c){
+['I want the App','Play in Chat','Play on Website','Claim $3 Free Play','How to deposit?','Talk to Agent'].forEach(function(c){
  var b=document.createElement('button');b.className='btn dark';b.style.cssText='padding:10px 16px;min-height:44px;font-size:14.5px';
  b.textContent=c;b.onclick=function(){ask(c==='Talk to Agent'?'I need a human agent please':c)};$('chips').appendChild(b)});
 // Voice mic: speech -> text -> send; reply spoken if voice used
@@ -161,5 +165,6 @@ $('mic').onclick=function(){if(!SR){$('micnote').textContent='Voice is not suppo
  rec.start()};
 </script>
 <script src="/player-account.js?v=1"></script>
+<script src="/play-method.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
 </body></html>
