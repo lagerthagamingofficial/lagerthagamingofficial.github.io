@@ -158,7 +158,106 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 <body class="lg-app-player"><div class="ticker">🎁 $3 FREE PLAY • 100% SIGNUP BONUS • REGULAR BONUS 20% • 21+</div>
 <header><div class="nav"><a class="brand" href="/">LAGERTHA <span class="gold">GAMING</span></a>
 <nav class="links"><a href="/">Home</a><a href="/player-portal/">Player Portal</a><a href="https://t.me/lagerthagamingofficial">Support</a></nav></div></header>
-<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/player-portal/">🎮 Player</a><a href="https://t.me/lagerthagamingofficial">💬 Support (optional)</a></nav><main class="wrap"><aside class="lg-side" id="lgSide"><div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Player Portal</div><nav><a class="on" href="/player-portal/dashboard/">🏠 Dashboard</a><a class="" href="/player-portal/account/">👤 My Account</a><a class="" href="/player-portal/claim/">🎁 Claim $3</a><a class="" href="/player-portal/deposit/">💰 Deposit</a><a class="" href="/player-portal/cashout/">🏧 Cash Out</a><a class="" href="/player-portal/games/">🎰 Game Accounts</a><a class="" href="/player-portal/referral/">🤝 Invite Friends — Earn 30%</a><a class="" href="/player-portal/history/">🧾 History</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><div class="lg-age">USA 21+ ONLY</div></aside><div class="lg-top"><button class="lg-burger" onclick="document.getElementById('lgSide').classList.toggle('open')">☰</button><b>Player Dashboard</b><span class="lg-clock" id="lgClock"></span></div><nav class="lg-mnav"><a class="on" href="/player-portal/dashboard/">🏠 Home</a><a class="" href="/player-portal/claim/">🎁 Claim</a><a class="" href="/player-portal/deposit/">💰 Deposit</a><a class="" href="/player-portal/cashout/">🏧 Cashout</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><script>setInterval(()=>{var e=document.getElementById("lgClock");if(e)e.textContent=new Date().toLocaleString([],{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"})},30000);document.querySelectorAll(".lg-side nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".lg-side nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");document.getElementById("lgSide").classList.remove("open")})</script><section class="lg-sec" id="pdash"><h2>📊 My Dashboard</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Total Balance</div><div class="v" id="lgBalV">$0</div><div class="s">Claim $3 free play to start</div></div><div class="lg-stat"><div class="k">Current Deposit</div><div class="v" id="lgDepV">No deposit yet</div><div class="s">Your reference shows here after deposit</div></div><div class="lg-stat"><div class="k">Load Status</div><div class="v"><span class="lg-pill lg-pend" id="lgLoadV">No request yet</span></div><div class="s">Loaded / Not Loaded / Pending shows here</div></div><div class="lg-stat"><div class="k">$3 Free Play</div><div class="v"><span id="fpTimer">Ready</span></div><div class="s">Once per 24 hours</div></div></div><p class="lg-note">After depositing, your amount, reference number, and Loaded/Pending status appear here — no need to message.</p></section><section class="lg-sec" id="pgames"><h2>🎰 My Game Accounts (11)</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Game</th><th>Username</th><th>Status</th><th>Action</th></tr><tr><td>Juwa</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Milky Way</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Juwa 2.0</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Game Vault</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Fire Kirin</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Orion Stars</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Panda Master</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>River Sweeps</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Vegas Sweeps</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Game Room</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>VBLink</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr></table></div></section><section class="card lg-sec" id="preff"><h2>🤝 Referral — 30%</h2><p class="note">Invite friends and earn 30% referral credit after their deposit is checked + your identity URL verified + your own Chime tag. Request load to any game — we verify, then load. No extra bonus stacks on referral credit. Cashout: wager 3x the bonus, max cashout 5x the bonus (example $30 → wager $90 → max $150). Duplicate/self-referral blocked.</p><div class="row"><input id="prefLink" readonly value="https://lagerthagaming.cv/player-portal/?ref="><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('prefLink').value);lgToast('Referral link copied')">📋 Copy Link</button></div></section><section class="lg-sec" id="phist"><h2>🧾 My History</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Date</th><th>Type</th><th>Game</th><th>Amount</th><th>Reference</th><th>Status</th></tr><tr><td>—</td><td>Deposit / Cashout / Free Play</td><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">No request yet</span></td></tr></table></div><p class="lg-note">Your own login = your own history only.</p></section><script>(function(){var k="lg_fp_last",last=+localStorage.getItem(k)||0;function t(){var e=document.getElementById("fpTimer");if(!e)return;var left=86400000-(Date.now()-last);e.textContent=(!last||left<=0)?"Ready 🎁":Math.floor(left/3600000)+"h "+Math.floor(left%3600000/60000)+"m left"}t();setInterval(t,60000)})()</script>
+<nav class="bottomnav"><a href="/">🏠 Home</a><a class="on" href="/player-portal/">🎮 Player</a><a href="https://t.me/lagerthagamingofficial">💬 Support (optional)</a></nav><main class="wrap"><aside class="lg-side" id="lgSide"><div class="lg-logo">LAGERTHA <b>GAMING</b></div><div class="lg-tag">Player Portal</div><nav><a class="on" href="/player-portal/dashboard/">🏠 Dashboard</a><a class="" href="/player-portal/account/">👤 My Account</a><a class="" href="/player-portal/claim/">🎁 Claim $3</a><a class="" href="/player-portal/deposit/">💰 Deposit</a><a class="" href="/player-portal/cashout/">🏧 Cash Out</a><a class="" href="/player-portal/games/">🎰 Game Accounts</a><a class="" href="/player-portal/referral/">🤝 Invite Friends — Earn 30%</a><a class="" href="/player-portal/history/">🧾 History</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><div class="lg-age">USA 21+ ONLY</div></aside><div class="lg-top"><button class="lg-burger" onclick="document.getElementById('lgSide').classList.toggle('open')">☰</button><b>Player Dashboard</b><span class="lg-clock" id="lgClock"></span></div><nav class="lg-mnav"><a class="on" href="/player-portal/dashboard/">🏠 Home</a><a class="" href="/player-portal/claim/">🎁 Claim</a><a class="" href="/player-portal/deposit/">💰 Deposit</a><a class="" href="/player-portal/cashout/">🏧 Cashout</a><a class="" href="https://t.me/lagerthagamingofficial">💬 Support</a></nav><script>setInterval(()=>{var e=document.getElementById("lgClock");if(e)e.textContent=new Date().toLocaleString([],{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"})},30000);document.querySelectorAll(".lg-side nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".lg-side nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");document.getElementById("lgSide").classList.remove("open")})</script>
+<!-- Player home hero (screenshot style, Lagertha rules) -->
+<style>
+#lg-home{font-family:Inter,system-ui,Arial,sans-serif}
+#lg-home .lg3d-badge{display:none!important}
+.lgh-hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 30px;margin:6px 0 18px;color:#fff;
+ background:radial-gradient(700px 340px at 88% -20%,rgba(255,176,26,.5),transparent 60%),radial-gradient(600px 320px at 0% 110%,rgba(46,230,168,.35),transparent 60%),linear-gradient(135deg,#1b1050,#0c1230 55%,#23104d);
+ border:1px solid rgba(245,197,66,.55);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.lgh-pill{display:inline-block;background:rgba(245,197,66,.16);border:1px solid rgba(245,197,66,.6);color:#ffd970;
+ font-size:12px;font-weight:900;letter-spacing:.14em;padding:7px 14px;border-radius:999px}
+.lgh-hero h2{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:16px 0 10px;font-weight:900;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff}
+.lgh-hero h2 .gold{color:#ffc61a!important;-webkit-text-fill-color:#ffc61a}
+.lgh-hero p{color:#d9d2f2;font-size:17px;line-height:1.55;max-width:560px;margin:0 0 20px}
+.lgh-art{position:absolute;right:26px;top:50%;transform:translateY(-50%);text-align:center;font-size:96px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+.lgh-art small{display:block;font-size:15px;font-weight:900;letter-spacing:.18em;color:#ffd970;margin-top:2px}
+@media(max-width:760px){.lgh-art{display:none}}
+.lgh-dep{display:inline-block;background:linear-gradient(180deg,#ffe27a,#f5b921);color:#1c1200!important;font-size:19px;font-weight:900;
+ padding:16px 34px;border-radius:14px;text-decoration:none;box-shadow:0 12px 28px rgba(245,185,33,.4)}
+.lgh-claim{display:inline-block;margin-left:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff!important;
+ font-size:17px;font-weight:800;padding:15px 24px;border-radius:14px;text-decoration:none}
+.lgh-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.lgh-badges span{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;color:#f2ecff}
+.lgh-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.lgh-strip div{background:linear-gradient(160deg,#161e42,#0d1338);border:1px solid #26306b;border-radius:16px;padding:16px 10px;text-align:center;color:#eef1ff}
+.lgh-strip b{display:block;font-size:19px;color:#ffd970;margin-bottom:3px}
+.lgh-strip span{font-size:13px;color:#9aa7d8;font-weight:700}
+@media(max-width:760px){.lgh-strip{grid-template-columns:repeat(2,1fr)}.lgh-claim{margin:10px 0 0}}
+.lgh-card{background:linear-gradient(160deg,#161e42,#0d1338);border:1px solid #26306b;border-radius:20px;padding:22px;margin:0 0 18px;color:#eef1ff}
+.lgh-card h3{margin:0 0 8px;font-size:22px;color:#fff!important}
+.lgh-card p{color:#9aa7d8;line-height:1.55;margin:0 0 14px}
+.lgh-share{display:inline-block;background:linear-gradient(90deg,#4f7cff,#8b5cff);color:#fff!important;font-weight:900;
+ padding:14px 28px;border-radius:12px;border:0;font-size:16px;cursor:pointer;text-decoration:none}
+.lgh-ticker{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lgh-track{display:flex;gap:14px;width:max-content;animation:lghscroll 22s linear infinite}
+.lgh-ticker:hover .lgh-track{animation-play-state:paused}
+@keyframes lghscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lgh-wd{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.35);border:1px solid #26306b;border-radius:999px;padding:11px 20px;white-space:nowrap;color:#d9d2f2;font-weight:700}
+.lgh-wd b{color:#2ee6a8}
+.lgh-empty{border:1px dashed #3a4680;border-radius:14px;padding:20px;text-align:center;color:#9aa7d8}
+.lgh-topbtn{margin-left:8px;background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.55);color:#ffd970!important;
+ font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;text-decoration:none;cursor:pointer}
+</style>
+<section class="lg-sec" id="lg-home">
+ <div class="lgh-hero">
+  <span class="lgh-pill">🎁 WELCOME BONUS</span>
+  <h2>Get <span class="gold">100% Signup Bonus</span><br>on Your First Deposit</h2>
+  <p>Deposit $10, play with $20. Plus <b>$3 Free Play</b> after registration — play, win, and cash out fast after verification. USA 21+ only, where eligible.</p>
+  <a class="lgh-dep" href="/player-portal/deposit/">💰 DEPOSIT NOW</a>
+  <a class="lgh-claim" href="/player-portal/claim/">🎁 Claim $3 Free</a>
+  <div class="lgh-badges"><span>⚡ Fast Load</span><span>🔒 Secure</span><span>🛡️ Trusted Support</span></div>
+  <div class="lgh-art" aria-hidden="true">🎁<small>$3 FREEPLAY<br>PLAY · WIN · CASHOUT</small></div>
+ </div>
+ <div class="lgh-strip">
+  <div><b>$3</b><span>Free Play</span></div>
+  <div><b>Fast</b><span>Payouts After Check</span></div>
+  <div><b>$5</b><span>Low Minimum Deposit</span></div>
+  <div><b>24/7</b><span>Support</span></div>
+ </div>
+ <div class="lgh-card">
+  <h3>🏧 Recent Withdrawals</h3>
+  <div id="lghWithdrawals"><div class="lgh-empty">No withdrawals yet — your real cashouts will show here after they are paid.</div></div>
+ </div>
+ <div class="lgh-card">
+  <h3>🤝 Share with Friends — Earn 30%</h3>
+  <p>Invite friends and earn 30% referral credit after their deposit is checked and verified. Terms apply.</p>
+  <button type="button" class="lgh-share" id="lghShare">📤 Share Now</button>
+  <a class="lgh-share" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3)" href="/player-portal/referral/">Refer &amp; Earn →</a>
+ </div>
+</section>
+<script>
+(function(){
+ var top=document.querySelector(".lg-top");
+ if(top&&!document.getElementById("lghRefer")){
+  var clock=document.getElementById("lgClock");if(clock)clock.style.marginLeft="auto";
+  var r=document.createElement("a");r.id="lghRefer";r.className="lgh-topbtn";r.href="/player-portal/referral/";r.textContent="🤝 Refer & Earn";
+  var lo=document.createElement("button");lo.className="lgh-topbtn";lo.textContent="Logout";
+  lo.onclick=function(){localStorage.removeItem("lg_player");location.href="/player-portal/login/"};
+  top.appendChild(r);top.appendChild(lo);
+ }
+ try{
+  var s=JSON.parse(localStorage.getItem("lg_player")||"null");
+  if(s&&s.email){
+   var hist=JSON.parse(localStorage.getItem("lg_history_"+s.email)||"[]")
+     .filter(function(h){return /cash|withdraw/i.test(h.type||"")});
+   if(hist.length){var items=hist.slice(0,10).map(function(h){
+     return '<span class="lgh-wd">🏧 '+String(h.at||"").slice(0,10)+' · '+String(h.game||"Cashout")+' <b>$'+String(h.amount||"")+'</b></span>'}).join("");
+     document.getElementById("lghWithdrawals").innerHTML='<div class="lgh-ticker"><div class="lgh-track">'+items+items+'</div></div>';}
+  }
+ }catch(e){}
+ var sh=document.getElementById("lghShare");
+ if(sh)sh.onclick=function(){
+  var s=null;try{s=JSON.parse(localStorage.getItem("lg_player")||"null")}catch(e){}
+  var link=location.origin+"/player-portal/signup/"+(s&&s.player_code?"?ref="+encodeURIComponent(s.player_code):"");
+  var text="Join Lagertha Gaming — $3 free play + 100% signup bonus. USA 21+ only.";
+  if(navigator.share){navigator.share({title:"Lagertha Gaming",text:text,url:link}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+link);sh.textContent="✅ Link Copied!"}
+ };
+})();
+</script>
+<section class="lg-sec" id="pdash"><h2>📊 My Dashboard</h2><div class="lg-stats"><div class="lg-stat"><div class="k">Total Balance</div><div class="v" id="lgBalV">$0</div><div class="s">Claim $3 free play to start</div></div><div class="lg-stat"><div class="k">Current Deposit</div><div class="v" id="lgDepV">No deposit yet</div><div class="s">Your reference shows here after deposit</div></div><div class="lg-stat"><div class="k">Load Status</div><div class="v"><span class="lg-pill lg-pend" id="lgLoadV">No request yet</span></div><div class="s">Loaded / Not Loaded / Pending shows here</div></div><div class="lg-stat"><div class="k">$3 Free Play</div><div class="v"><span id="fpTimer">Ready</span></div><div class="s">Once per 24 hours</div></div></div><p class="lg-note">After depositing, your amount, reference number, and Loaded/Pending status appear here — no need to message.</p></section><section class="lg-sec" id="pgames"><h2>🎰 My Game Accounts (11)</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Game</th><th>Username</th><th>Status</th><th>Action</th></tr><tr><td>Juwa</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Milky Way</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Juwa 2.0</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Game Vault</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Fire Kirin</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Orion Stars</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Panda Master</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>River Sweeps</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Vegas Sweeps</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>Game Room</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr><tr><td>VBLink</td><td>—</td><td><span class="lg-pill lg-pend">Claim / Deposit</span></td><td><a href="#claim">Get account →</a></td></tr></table></div></section><section class="card lg-sec" id="preff"><h2>🤝 Referral — 30%</h2><p class="note">Invite friends and earn 30% referral credit after their deposit is checked + your identity URL verified + your own Chime tag. Request load to any game — we verify, then load. No extra bonus stacks on referral credit. Cashout: wager 3x the bonus, max cashout 5x the bonus (example $30 → wager $90 → max $150). Duplicate/self-referral blocked.</p><div class="row"><input id="prefLink" readonly value="https://lagerthagaming.cv/player-portal/?ref="><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('prefLink').value);lgToast('Referral link copied')">📋 Copy Link</button></div></section><section class="lg-sec" id="phist"><h2>🧾 My History</h2><div class="lg-tblwrap"><table class="lg-tbl"><tr><th>Date</th><th>Type</th><th>Game</th><th>Amount</th><th>Reference</th><th>Status</th></tr><tr><td>—</td><td>Deposit / Cashout / Free Play</td><td>—</td><td>—</td><td>—</td><td><span class="lg-pill lg-pend">No request yet</span></td></tr></table></div><p class="lg-note">Your own login = your own history only.</p></section><script>(function(){var k="lg_fp_last",last=+localStorage.getItem(k)||0;function t(){var e=document.getElementById("fpTimer");if(!e)return;var left=86400000-(Date.now()-last);e.textContent=(!last||left<=0)?"Ready 🎁":Math.floor(left/3600000)+"h "+Math.floor(left%3600000/60000)+"m left"}t();setInterval(t,60000)})()</script>
 <h1>🎮 Player <span class="gold">Portal</span></h1><p class="sub">Claim free play, deposit, cash out and track your request. USA 21+ only, where eligible.</p>
 
 <section class="card" id="account"><h2>👤 Your Lagertha Account</h2>
@@ -210,7 +309,7 @@ async function plogin(){const e=lemail.value.trim().toLowerCase(),p=lpass.value;
  if(!validGmail(e))return lgToast('Enter your Gmail');if(!p)return lgToast('Enter your password');
  const a=lgAccounts()[e];if(!a)return lgToast('No account for this Gmail on this device yet. Create your account above.');
  const h=await pwHash(p,a.salt);if(h.hash!==a.hash)return lgToast('Wrong password for this Gmail');
- localStorage.setItem('lg_player',JSON.stringify({email:e}));lgToast('✅ Welcome back!');renderAccount()}
+ localStorage.setItem('lg_player',JSON.stringify({email:e,phone:a.phone||'',name:a.name||''}));lgToast('✅ Welcome back!');renderAccount()}
 function plogout(){localStorage.removeItem('lg_player');location.reload()}
 function pforgot(){const e=(lemail.value||sgmail.value).trim().toLowerCase();
  if(!validGmail(e))return lgToast('Enter your Gmail first, then tap Forgot password');
@@ -615,7 +714,7 @@ if(!document.getElementById('lgHelp')){var a=document.createElement('a');a.id='l
 
 <script id="lg-separate-page">
 (function(){
-var CFG={"title": "Player Dashboard", "show": ["pdash", "lg-myaccount"], "map": {"#pdash": "/player-portal/dashboard/", "#account": "/player-portal/login/", "#claim": "/player-portal/claim/", "#deposit": "/player-portal/deposit/", "#cashout": "/player-portal/cashout/", "#pgames": "/player-portal/games/", "#preff": "/player-portal/referral/", "#phist": "/player-portal/history/"}};
+var CFG={"title": "Player Dashboard", "show": ["lg-home", "pdash", "lg-myaccount"], "map": {"#pdash": "/player-portal/dashboard/", "#account": "/player-portal/login/", "#claim": "/player-portal/claim/", "#deposit": "/player-portal/deposit/", "#cashout": "/player-portal/cashout/", "#pgames": "/player-portal/games/", "#preff": "/player-portal/referral/", "#phist": "/player-portal/history/"}};
 document.title=CFG.title+' | Lagertha Gaming';
 var map=CFG.map||{};
 document.querySelectorAll('a[href]').forEach(function(a){
@@ -670,4 +769,83 @@ if(CFG.redirect){
 window.scrollTo(0,0);
 })();
 </script>
-<script src="../../advanced.js?v=6" defer></script><script src="../../rewards.js?v=2" defer></script><script src="../../security.js?v=3" defer></script><script src="/mobile-fix.js?v=2"></script><script src="/bw-features.js?v=3"></script><script src="/final3d.js?v=8" defer></script><script src="/meta-features.js?v=1" defer></script></body></html>
+<script src="../../advanced.js?v=6" defer></script><script src="../../rewards.js?v=2" defer></script><script src="../../security.js?v=3" defer></script><script src="/mobile-fix.js?v=2"></script><script src="/bw-features.js?v=3"></script><script src="/final3d.js?v=8" defer></script><script src="/meta-features.js?v=1" defer></script>
+<!-- Add phone popup: only if phone missing (signup already asks phone) -->
+<style>
+#lgPhonePop{position:fixed;inset:0;z-index:10009;display:none;align-items:center;justify-content:center;padding:18px;
+ background:rgba(5,8,26,.55);backdrop-filter:blur(7px);font-family:Inter,system-ui,Arial,sans-serif}
+#lgPhonePop.open{display:flex}
+#lgPhonePop .lg3d-badge{display:none!important}
+.lgp-card{position:relative;width:100%;max-width:460px;border-radius:24px;padding:32px 28px 26px;text-align:center;color:#fff;
+ background:linear-gradient(165deg,#1c1450,#0d1338 60%,#160b33);border:1px solid rgba(139,92,255,.6);box-shadow:0 24px 64px rgba(0,0,0,.6)}
+.lgp-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+ background:rgba(0,0,0,.35)!important;color:#fff!important;font-size:19px;cursor:pointer;box-shadow:none!important}
+.lgp-icon{width:70px;height:70px;margin:0 auto 8px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;
+ background:linear-gradient(145deg,#4f7cff,#8b5cff);box-shadow:0 12px 28px rgba(99,90,255,.45)}
+.lgp-card h2{margin:10px 0 8px;font-size:28px;font-weight:900;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff}
+.lgp-card p{color:#c9c2e8;line-height:1.55;margin:0 0 18px;font-size:15.5px}
+.lgp-card input{width:100%;height:60px;padding:0 16px;font-size:19px;color:#fff;background:rgba(0,0,0,.4);
+ border:2px solid #3a4680;border-radius:13px;outline:none;text-align:center}
+.lgp-card input:focus{border-color:#8b5cff}
+.lgp-err{display:none;color:#ff8fa0;font-weight:700;margin-top:8px}
+.lgp-save{width:100%;margin-top:16px;border:0;border-radius:13px;padding:17px;font-size:18px;font-weight:900;cursor:pointer;
+ background:linear-gradient(180deg,#ffe27a,#f5b921)!important;color:#1c1200!important;box-shadow:0 12px 28px rgba(245,185,33,.35)}
+.lgp-later{display:block;margin:14px auto 0;background:none!important;border:0;color:#9aa7d8!important;font-size:15px;font-weight:700;cursor:pointer;box-shadow:none!important}
+.lgp-note{margin-top:14px;font-size:12.5px;color:#8d84b8}
+</style>
+<div id="lgPhonePop" role="dialog" aria-modal="true" aria-labelledby="lgpTitle">
+ <div class="lgp-card">
+  <button type="button" class="lgp-x" id="lgpClose" aria-label="Close">✕</button>
+  <div class="lgp-icon" aria-hidden="true">📱</div>
+  <h2 id="lgpTitle">Add Your Phone Number</h2>
+  <p>Get deposit, bonus and cashout updates on your phone. <b>Optional</b> — you can skip and add it later in My Account.</p>
+  <input id="lgpPhone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567">
+  <div class="lgp-err" id="lgpErr"></div>
+  <button type="button" class="lgp-save" id="lgpSave">Save Phone Number</button>
+  <button type="button" class="lgp-later" id="lgpLater">Maybe later</button>
+  <p class="lgp-note">🎁 100% signup bonus on first deposit + $3 free play · USA 21+ only</p>
+ </div>
+</div>
+<script>
+(function(){
+ function sess(){try{return JSON.parse(localStorage.getItem("lg_player")||"null")}catch(e){return null}}
+ function acct(email){try{return (JSON.parse(localStorage.getItem("lg_accounts")||"{}"))[email]||{}}catch(e){return{}}}
+ var shown=false;
+ function maybeShow(){
+  if(shown)return;
+  var s=sess();if(!s||!s.email)return;
+  var phone=s.phone||acct(s.email).phone;
+  if(phone)return;
+  try{if(sessionStorage.getItem("lg_phone_popup_dismissed_"+s.email))return}catch(e){}
+  shown=true;
+  var pop=document.getElementById("lgPhonePop");pop.classList.add("open");
+  function close(){pop.classList.remove("open");
+    try{sessionStorage.setItem("lg_phone_popup_dismissed_"+s.email,"1")}catch(e){}}
+  document.getElementById("lgpClose").onclick=close;
+  document.getElementById("lgpLater").onclick=close;
+  pop.addEventListener("click",function(ev){if(ev.target===pop)close()});
+  document.getElementById("lgpSave").onclick=function(){
+   var v=document.getElementById("lgpPhone").value.trim(),digits=v.replace(/\D/g,""),err=document.getElementById("lgpErr");
+   if(digits.length<10||digits.length>15){err.textContent="⚠️ Please enter a valid phone number with country code, e.g. +1 555 123 4567.";err.style.display="block";return}
+   s.phone=v;localStorage.setItem("lg_player",JSON.stringify(s));
+   try{var a=JSON.parse(localStorage.getItem("lg_accounts")||"{}");
+    if(a[s.email]){a[s.email].phone=v;localStorage.setItem("lg_accounts",JSON.stringify(a))}}catch(e){}
+   try{fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({type:"PHONE_UPDATE",ref:s.player_code||s.email,
+     details:"PHONE_UPDATE\nEmail/Gmail: "+s.email+"\nPhone: "+v})}).catch(function(){})}catch(e){}
+   close();
+   var t=document.createElement("div");t.textContent="✅ Phone number saved!";
+   t.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:10011;background:#0b6e4f;color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45)";
+   document.body.appendChild(t);setTimeout(function(){t.remove()},3500);
+  };
+ }
+ setTimeout(maybeShow,900);
+ setInterval(maybeShow,4000);
+})();
+</script>
+<script>/* one page = own sections only (advanced.js unhide override) */
+setInterval(function(){try{var SHOW=["lg-home","pdash","lg-myaccount"];
+ document.querySelectorAll("main section[id]").forEach(function(sec){
+  if(SHOW.indexOf(sec.id)<0)sec.style.display="none";});}catch(e){}},600);
+</script>
+</body></html>

@@ -210,7 +210,7 @@ async function plogin(){const e=lemail.value.trim().toLowerCase(),p=lpass.value;
  if(!validGmail(e))return lgToast('Enter your Gmail');if(!p)return lgToast('Enter your password');
  const a=lgAccounts()[e];if(!a)return lgToast('No account for this Gmail on this device yet. Create your account above.');
  const h=await pwHash(p,a.salt);if(h.hash!==a.hash)return lgToast('Wrong password for this Gmail');
- localStorage.setItem('lg_player',JSON.stringify({email:e}));lgToast('✅ Welcome back!');renderAccount()}
+ localStorage.setItem('lg_player',JSON.stringify({email:e,phone:a.phone||'',name:a.name||''}));lgToast('✅ Welcome back!');renderAccount()}
 function plogout(){localStorage.removeItem('lg_player');location.reload()}
 function pforgot(){const e=(lemail.value||sgmail.value).trim().toLowerCase();
  if(!validGmail(e))return lgToast('Enter your Gmail first, then tap Forgot password');
@@ -744,4 +744,78 @@ setTimeout(mount,600);
 })();
 </script>
 <!-- /LG-FB-LINK -->
-<script src="../advanced.js?v=6" defer></script><script src="../rewards.js?v=2" defer></script><script src="/mobile-fix.js?v=2"></script><script src="/bw-features.js?v=3"></script><script src="/final3d.js?v=8" defer></script><script src="/meta-features.js?v=1" defer></script></body></html>
+<script src="../advanced.js?v=6" defer></script><script src="../rewards.js?v=2" defer></script><script src="/mobile-fix.js?v=2"></script><script src="/bw-features.js?v=3"></script><script src="/final3d.js?v=8" defer></script><script src="/meta-features.js?v=1" defer></script>
+<!-- Add phone popup: only if phone missing (signup already asks phone) -->
+<style>
+#lgPhonePop{position:fixed;inset:0;z-index:10009;display:none;align-items:center;justify-content:center;padding:18px;
+ background:rgba(5,8,26,.55);backdrop-filter:blur(7px);font-family:Inter,system-ui,Arial,sans-serif}
+#lgPhonePop.open{display:flex}
+#lgPhonePop .lg3d-badge{display:none!important}
+.lgp-card{position:relative;width:100%;max-width:460px;border-radius:24px;padding:32px 28px 26px;text-align:center;color:#fff;
+ background:linear-gradient(165deg,#1c1450,#0d1338 60%,#160b33);border:1px solid rgba(139,92,255,.6);box-shadow:0 24px 64px rgba(0,0,0,.6)}
+.lgp-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+ background:rgba(0,0,0,.35)!important;color:#fff!important;font-size:19px;cursor:pointer;box-shadow:none!important}
+.lgp-icon{width:70px;height:70px;margin:0 auto 8px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;
+ background:linear-gradient(145deg,#4f7cff,#8b5cff);box-shadow:0 12px 28px rgba(99,90,255,.45)}
+.lgp-card h2{margin:10px 0 8px;font-size:28px;font-weight:900;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff}
+.lgp-card p{color:#c9c2e8;line-height:1.55;margin:0 0 18px;font-size:15.5px}
+.lgp-card input{width:100%;height:60px;padding:0 16px;font-size:19px;color:#fff;background:rgba(0,0,0,.4);
+ border:2px solid #3a4680;border-radius:13px;outline:none;text-align:center}
+.lgp-card input:focus{border-color:#8b5cff}
+.lgp-err{display:none;color:#ff8fa0;font-weight:700;margin-top:8px}
+.lgp-save{width:100%;margin-top:16px;border:0;border-radius:13px;padding:17px;font-size:18px;font-weight:900;cursor:pointer;
+ background:linear-gradient(180deg,#ffe27a,#f5b921)!important;color:#1c1200!important;box-shadow:0 12px 28px rgba(245,185,33,.35)}
+.lgp-later{display:block;margin:14px auto 0;background:none!important;border:0;color:#9aa7d8!important;font-size:15px;font-weight:700;cursor:pointer;box-shadow:none!important}
+.lgp-note{margin-top:14px;font-size:12.5px;color:#8d84b8}
+</style>
+<div id="lgPhonePop" role="dialog" aria-modal="true" aria-labelledby="lgpTitle">
+ <div class="lgp-card">
+  <button type="button" class="lgp-x" id="lgpClose" aria-label="Close">✕</button>
+  <div class="lgp-icon" aria-hidden="true">📱</div>
+  <h2 id="lgpTitle">Add Your Phone Number</h2>
+  <p>Get deposit, bonus and cashout updates on your phone. <b>Optional</b> — you can skip and add it later in My Account.</p>
+  <input id="lgpPhone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567">
+  <div class="lgp-err" id="lgpErr"></div>
+  <button type="button" class="lgp-save" id="lgpSave">Save Phone Number</button>
+  <button type="button" class="lgp-later" id="lgpLater">Maybe later</button>
+  <p class="lgp-note">🎁 100% signup bonus on first deposit + $3 free play · USA 21+ only</p>
+ </div>
+</div>
+<script>
+(function(){
+ function sess(){try{return JSON.parse(localStorage.getItem("lg_player")||"null")}catch(e){return null}}
+ function acct(email){try{return (JSON.parse(localStorage.getItem("lg_accounts")||"{}"))[email]||{}}catch(e){return{}}}
+ var shown=false;
+ function maybeShow(){
+  if(shown)return;
+  var s=sess();if(!s||!s.email)return;
+  var phone=s.phone||acct(s.email).phone;
+  if(phone)return;
+  try{if(sessionStorage.getItem("lg_phone_popup_dismissed_"+s.email))return}catch(e){}
+  shown=true;
+  var pop=document.getElementById("lgPhonePop");pop.classList.add("open");
+  function close(){pop.classList.remove("open");
+    try{sessionStorage.setItem("lg_phone_popup_dismissed_"+s.email,"1")}catch(e){}}
+  document.getElementById("lgpClose").onclick=close;
+  document.getElementById("lgpLater").onclick=close;
+  pop.addEventListener("click",function(ev){if(ev.target===pop)close()});
+  document.getElementById("lgpSave").onclick=function(){
+   var v=document.getElementById("lgpPhone").value.trim(),digits=v.replace(/\D/g,""),err=document.getElementById("lgpErr");
+   if(digits.length<10||digits.length>15){err.textContent="⚠️ Please enter a valid phone number with country code, e.g. +1 555 123 4567.";err.style.display="block";return}
+   s.phone=v;localStorage.setItem("lg_player",JSON.stringify(s));
+   try{var a=JSON.parse(localStorage.getItem("lg_accounts")||"{}");
+    if(a[s.email]){a[s.email].phone=v;localStorage.setItem("lg_accounts",JSON.stringify(a))}}catch(e){}
+   try{fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({type:"PHONE_UPDATE",ref:s.player_code||s.email,
+     details:"PHONE_UPDATE\nEmail/Gmail: "+s.email+"\nPhone: "+v})}).catch(function(){})}catch(e){}
+   close();
+   var t=document.createElement("div");t.textContent="✅ Phone number saved!";
+   t.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:10011;background:#0b6e4f;color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45)";
+   document.body.appendChild(t);setTimeout(function(){t.remove()},3500);
+  };
+ }
+ setTimeout(maybeShow,900);
+ setInterval(maybeShow,4000);
+})();
+</script>
+</body></html>
