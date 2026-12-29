@@ -108,4 +108,5 @@ $('send').onclick=async function(){var v=$('msg').value.trim();if(!v)return;add(
  var p=player()||{};await sendReq('SUPPORT',ref('LG-SUP'),'Support message\n'+v+'\nGmail: '+(p.email||'-')+'\nPlayer Code: '+(p.player_code||'-'))};
 $('msg').addEventListener('keydown',function(e){if(e.key==='Enter')$('send').click()});
 </script>
+<script src="/player-account.js?v=1"></script>
 </body></html>

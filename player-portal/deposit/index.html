@@ -51,6 +51,15 @@ td{padding:14px 12px;border-top:1px solid #16233c;color:#e2e8f0}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid #16233c;font-size:15.5px}
 .kv b{color:#fff}.kv span{color:var(--mut)}
 .burger{display:none}
+.chime{background:linear-gradient(160deg,rgba(22,163,74,.28),#0a1220);border:1px solid #22c55e}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#050b16;border:1px solid #263650;border-radius:12px;padding:13px 16px;margin-bottom:10px}
+.copyrow span{color:var(--mut);font-size:13px;display:block}
+.copyrow b{font-size:18px;word-break:break-all}
+.copybtn{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:900;font-size:14px;cursor:pointer;flex:0 0 auto;min-height:44px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;font-size:13.5px;font-weight:700;line-height:1.45}
+.steps b{display:block;font-size:20px;margin-bottom:5px}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#cbd5e1}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
 @media(max-width:1000px){h1{font-size:29px}.side{position:fixed;left:12px;top:12px;z-index:70;width:284px;flex-basis:284px;transform:translateX(-114%);transition:.25s;max-height:calc(100vh - 24px);overflow:auto}
@@ -61,17 +70,25 @@ td{padding:14px 12px;border-top:1px solid #16233c;color:#e2e8f0}
 <nav class="nav"><a class="" href="/player-portal/"><span class="ic">📊</span>Dashboard</a><a class="" href="/player-portal/signup/"><span class="ic">✍️</span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic">🔑</span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic">👤</span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic">🎁</span>Claim $3 Free Play</a><a class="on" href="/player-portal/deposit/"><span class="ic">💰</span>Deposit</a><a class="" href="/player-portal/cashout/"><span class="ic">🏧</span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic">🎮</span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic">🤝</span>Invite Friends 30%</a><a class="" href="/player-portal/history/"><span class="ic">🧾</span>History</a><a class="" href="/player-portal/help/"><span class="ic">🎧</span>Support</a><a href="#" id="logout"><span class="ic">🚪</span>Logout</a></nav></aside>
 <main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
 <h1>Deposit 💰</h1><p class="sub">Minimum deposit $5. First deposit gets 100% signup bonus.</p>
+<div class="steps"><div><b>1️⃣</b>Fill the form below</div><div><b>2️⃣</b>Send to our Chime</div><div><b>3️⃣</b>Write your Reference in the note</div><div><b>4️⃣</b>Send screenshot to Support</div></div>
+<div class="card chime"><h2 style="font-size:22px;margin-bottom:6px">🏦 Send your deposit to this Chime account</h2>
+<p class="note" style="margin-bottom:16px">Check the name and tag match in Chime before you send. In the payment note, write <b style="color:#f5c542">only your Reference</b> below — nothing else.</p>
+<div class="copyrow"><div><span>First Name</span><b>Holly</b></div><button type="button" class="copybtn" data-copy="Holly">Copy</button></div>
+<div class="copyrow"><div><span>Last Name</span><b>J Krafft</b></div><button type="button" class="copybtn" data-copy="J Krafft">Copy</button></div>
+<div class="copyrow"><div><span>Chime Tag</span><b>$Holly-j-Krafft</b></div><button type="button" class="copybtn" data-copy="$Holly-j-Krafft">Copy</button></div>
+<div class="copyrow" style="border-color:#f5c542"><div><span>Your Reference — write this in the payment note *</span><b id="depRef" style="color:#f5c542">…</b></div><button type="button" class="copybtn" id="copyRef" style="background:#f5c542;color:#111">Copy</button></div>
+</div>
 <div class="card"><form id="f">
 <div class="f"><label>Deposit Amount ($) *</label><input id="amt" type="number" min="5" step="1" placeholder="10" required></div>
 <p class="note" id="calc" style="margin:-8px 0 18px"></p>
 <div class="f"><label>Choose Your Game *</label><select id="game"><option>Juwa</option><option>Milky Way</option><option>Juwa 2.0</option><option>Game Vault</option><option>Fire Kirin</option><option>Orion Stars</option><option>Panda Master</option><option>River Sweeps</option><option>Vegas Sweeps</option><option>Game Room</option><option>VBLink</option></select></div>
 <div class="f"><label>Your Game Username *</label><input id="user" placeholder="Your username in the game" required></div>
-<div class="row"><div class="f"><label>Chime First Name *</label><input id="dFirst" placeholder="John"></div>
-<div class="f"><label>Chime Last Name *</label><input id="dLast" placeholder="Smith"></div></div>
-<div class="f"><label>Chime Tag *</label><input id="dTag" placeholder="$John-Smith-123"></div>
+<div class="row"><div class="f"><label>Your Chime First Name (sending from) *</label><input id="dFirst" placeholder="John"></div>
+<div class="f"><label>Your Chime Last Name *</label><input id="dLast" placeholder="Smith"></div></div>
+<div class="f"><label>Your Chime Tag *</label><input id="dTag" placeholder="$John-Smith-123"></div>
 <button class="btn gold wide" type="submit">💰 Deposit Now</button>
 <div class="ok" id="ok"></div><div class="err" id="err"></div></form></div>
-<p class="note">After you submit, Support will confirm the Chime payment details with you. Send payment only after Support confirms. Points load after payment is checked.</p>
+<p class="note">Points load after your payment is checked and confirmed received. Fast load after verification — usually a few minutes. Problem? Tap Support in the menu.</p>
 </main></div>
 <script src="/region-gate.js?v=1"></script>
 <script>
@@ -97,16 +114,45 @@ document.addEventListener('DOMContentLoaded',function(){
  var p=player(),w=$('who');if(w&&p&&p.name)w.textContent=p.name;
 });
 
+var DEP_REF=ref('LG-DEP');$('depRef').textContent=DEP_REF;
+function copyTxt(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=o},1600)}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){copyTxt(b.getAttribute('data-copy'),b)}});
+$('copyRef').onclick=function(){copyTxt(DEP_REF,this)};
 $('amt').oninput=function(){var a=parseFloat(this.value)||0;
  $('calc').textContent=a>=5?('You deposit $'+a+' + 100% bonus $'+a+' = play with $'+(a*2)+' (first deposit). Regular bonus 20%.'):''};
 $('f').onsubmit=async function(e){e.preventDefault();var c=chime('d'),a=parseFloat($('amt').value)||0;
  if(a<5)return showErr('Minimum deposit is $5.');
  if(!c.ok)return showErr('Please fill Chime First Name, Last Name and Tag — all three.');
- var p=player()||{},r=ref('LG-DEP');
+ var p=player()||{},r=DEP_REF;
  var d=['DEPOSIT','Amount: $'+a,'Game: '+$('game').value,'Username: '+$('user').value.trim(),
  'Chime First Name: '+c.first,'Chime Last Name: '+c.last,'Chime Tag: '+c.tag,
  'Player Code: '+(p.player_code||'-'),'Gmail: '+(p.email||'-'),'Phone: '+(p.phone||'-')].join('\n');
- await sendReq('DEPOSIT',r,d);
- showOk('✅ <b>Deposit request received!</b><br>Reference: <b>'+r+'</b><br>Support will message you the Chime payment details. Put only this reference in the payment note.');};
+ saveReq('DEPOSIT',r,d);
+ try{await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'DEPOSIT',ref:r,details:d})})}catch(e){}
+ try{var b=new URLSearchParams();b.append('entry.177036121','DEPOSIT');b.append('entry.2059074653',r);b.append('entry.1470218985',d+'\nStatus: PENDING - waiting payment screenshot + Final Received. NO LOAD before Final Received.');
+  await fetch(GFORM,{method:'POST',mode:'no-cors',body:b})}catch(e){}
+ showOk('✅ <b style="font-size:19px">Deposit request received!</b><br><br>'
+ +'1️⃣ Send <b>$'+a+'</b> on Chime to:<br>'
+ +'&nbsp;&nbsp;First Name: <b>Holly</b> &nbsp; Last Name: <b>J Krafft</b><br>'
+ +'&nbsp;&nbsp;Chime Tag: <b>$Holly-j-Krafft</b><br><br>'
+ +'2️⃣ In the payment note write <b>only</b> this Reference:<br>'
+ +'<b style="color:#f5c542;font-size:20px">'+r+'</b> '
+ +'<button type="button" class="copybtn" onclick="copyTxt(\''+r+'\',this)">Copy Reference</button><br><br>'
+ +'3️⃣ After sending, upload your payment screenshot here, then send it to Support:<br>'
+ +'<input type="file" id="shot" accept="image/*" style="margin:12px 0">'
+ +'<div id="shotPrev"></div>'
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'
+ +'<a class="btn green" style="min-height:50px" target="_blank" rel="noopener" href="https://m.me/legerthagaming">💬 Send Screenshot — Messenger</a>'
+ +'<a class="btn" style="min-height:50px" target="_blank" rel="noopener" href="https://t.me/lagerthagamingofficial">✈️ Telegram</a>'
+ +'<a class="btn dark" style="min-height:50px" href="/player-portal/help/">🎧 Support</a></div>'
+ +'<p class="note" style="margin-top:12px">Tell Support your Reference <b>'+r+'</b> with the screenshot. Points load after payment is confirmed received.</p>');
+ var shot=$('shot');if(shot)shot.onchange=function(){var file=shot.files&&shot.files[0];if(!file)return;
+  var img=document.createElement('img');img.src=URL.createObjectURL(file);
+  img.style.cssText='max-width:100%;border-radius:14px;border:1px solid #22c55e;margin:6px 0';
+  $('shotPrev').innerHTML='<p class="note">✅ Screenshot ready: <b>'+esc(file.name)+'</b> — now tap Messenger/Telegram above and attach this screenshot with Reference <b>'+r+'</b>.</p>';
+  $('shotPrev').appendChild(img)};};
 </script>
+<script src="/player-account.js?v=1"></script>
 </body></html>

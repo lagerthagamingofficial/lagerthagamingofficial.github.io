@@ -92,4 +92,5 @@ var h=[];try{h=JSON.parse(localStorage.getItem('lg_history')||'[]')}catch(e){}
 if(!h.length)$('empty').style.display='block';
 $('rows').innerHTML=h.map(function(x){return '<tr><td><b>'+esc(x.type)+'</b></td><td>'+esc(x.ref)+'</td><td>'+new Date(x.ts).toLocaleDateString()+'</td><td>'+esc(x.status||'Submitted')+'</td></tr>'}).join('');
 </script>
+<script src="/player-account.js?v=1"></script>
 </body></html>
