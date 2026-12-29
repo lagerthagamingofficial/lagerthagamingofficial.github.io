@@ -174,7 +174,8 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 <h3 style="margin-top:22px">Already have an account? Login</h3>
 <label>Your Gmail</label><input id="lemail" type="email" autocomplete="email" placeholder="you@gmail.com">
 <label>Your password</label><div class="row"><input id="lpass" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="btn btn2" onclick="togglePw('lpass',this)">Show</button></div>
-<div class="row"><button class="btn" onclick="plogin()">Login</button><button class="btn btn2" onclick="pforgot()">Forgot password?</button></div>
+<a href="#" onclick="pforgot();return false" style="display:block;text-align:right;margin:6px 0 12px;color:#f7c948;font-size:13px;font-weight:800;text-decoration:none">Forgot password?</a>
+<div class="row"><button class="btn" onclick="plogin()">Login</button></div>
 <p class="note" id="resetMsg"></p>
 </div>
 <div id="accountBox" style="display:none">
@@ -216,7 +217,7 @@ function pforgot(){const e=(lemail.value||sgmail.value).trim().toLowerCase();
  if(!validGmail(e))return lgToast('Enter your Gmail first, then tap Forgot password');
  const ref='RESET-'+Date.now().toString(36).toUpperCase();
  localStorage.setItem('lg_reset_'+e,JSON.stringify({ref,at:new Date().toISOString()}));
- resetMsg.innerHTML='🔐 Password reset request created for <b>'+e+'</b>. Reference: <b>'+ref+'</b><br>Message support with this reference — we verify your Gmail and help you set a new password. Never share your password with anyone.'}
+ resetMsg.innerHTML='🔐 Password reset request created for <b>'+e+'</b>. Reference: <b>'+ref+'</b><br>Email reset is being connected, so no email was sent yet. Message support with this reference — we verify your Gmail and help you set a new password. Never share your password with anyone.'}
 function renderAccount(){const s=lgSession();
  if(s&&s.email){authForms.style.display='none';accountBox.style.display='block';
   lmsg.innerText='✅ Logged in as '+s.email+' — this is your account for free play, deposit, cashout and games.';
