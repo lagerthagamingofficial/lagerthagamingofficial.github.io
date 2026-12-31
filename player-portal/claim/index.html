@@ -82,12 +82,13 @@ function esc(s){return String(s||'').replace(/[<>&"]/g,'')}
 function ref(p){return p+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}
 function player(){try{return JSON.parse(localStorage.getItem('lg_player')||'null')}catch(e){return null}}
 function saveReq(type,r,details){try{var h=JSON.parse(localStorage.getItem('lg_history')||'[]');var em=((details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';h=h.filter(function(x){if(x.ref===r)return false;if(type==='SIGNUP'&&x.type==='SIGNUP'){var xe=((x.details||'').match(/Email\/Gmail:\s*(\S+)/)||[])[1]||'';if(!em||!xe||xe.toLowerCase()===em.toLowerCase())return false}return true});h.unshift({type:type,ref:r,details:details,ts:new Date().toISOString(),status:'Submitted'});localStorage.setItem('lg_history',JSON.stringify(h.slice(0,100)))}catch(e){}}
+async function sha256(t){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(t)));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){return ''}}
 async function sendReq(type,r,details){
  saveReq(type,r,details);
  var sent=[];try{sent=JSON.parse(localStorage.getItem('lg_sent_refs')||'[]')}catch(e){}
  if(sent.indexOf(r)>=0)return true;
  if(details.indexOf('Reference:')<0)details=details+'\nReference: '+r;
- try{var x=await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details})});
+ try{var x=await fetch(API+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,ref:r,details:details,device_hash:await sha256(localStorage.getItem('lg_device_fp')||localStorage.getItem('lg_device_id')||''),anti_abuse_mode:'flag_only'})});
   if(x.ok){sent.push(r);try{localStorage.setItem('lg_sent_refs',JSON.stringify(sent.slice(-200)))}catch(e){}return true}}catch(e){}
  return false}
 function showOk(html){var o=$('ok');o.innerHTML=html;o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'})}

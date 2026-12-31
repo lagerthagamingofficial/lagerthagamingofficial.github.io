@@ -132,6 +132,7 @@ function bad(id,msg){var e=$(id),er=$("err-"+id);if(e)e.classList.add("bad");
 ["sname","sgmail","sphone","spass","sterms","scode"].forEach(function(id){var e=$(id);if(!e)return;
  e.addEventListener("input",function(){e.classList.remove("bad");var er=$("err-"+id);if(er)er.style.display="none"})});
 $("scode").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,6)});
+async function sha256(t){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(t)));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}catch(e){return ""}}
 async function api(path,body){var r=await fetch(API+path,{method:"POST",
  headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
  return r.json()}
@@ -193,12 +194,12 @@ async function createAccount(verified){
  players.unshift(rec);store("lg_players",players.slice(0,100));
  var details=["SIGNUP","Name: "+D.name,"Player Code: "+code,"Agent Code: "+(D.agentCode||"-"),
   "Email/Gmail: "+D.email,"Phone: "+D.phone,"Code verified: "+(verified?"YES ("+channel+")":"PENDING"),
-  "Device: "+rec.device_id,"Source: "+(localStorage.getItem("lg_source")||"Organic")].join("\n");
+  "Device Hash: "+(await sha256(rec.device_id)),"Source: "+(localStorage.getItem("lg_source")||"Organic")].join("\n");
  /* Backend register + popup-free intake. Password only to /register (hashed server-side), never in details. */
  try{var j=await api("/register",{role:"player",name:D.name,gmail:D.email,password:D.pw,
-   device_fp:deviceId(),agent_code:D.agentCode});
+   device_hash:await sha256(deviceId()),agent_code:D.agentCode});
   if(j&&j.token)localStorage.setItem("lg_token",j.token)}catch(e){}
- try{await api("/requests",{type:"SIGNUP",ref:code,details:details})}catch(e){
+ try{await api("/requests",{type:"SIGNUP",ref:code,details:details,device_hash:await sha256(deviceId()),claim_type:"FREEPLAY",amount:3,anti_abuse_mode:"flag_only"})}catch(e){
   try{var b=new URLSearchParams();b.append("entry.177036121","SIGNUP");
    b.append("entry.2059074653",code);b.append("entry.1470218985",details);
    fetch("https://api.lagerthagaming.cv/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:b.get("entry.177036121")||"",ref:b.get("entry.2059074653")||"",details:b.get("entry.1470218985")||""})}).catch(function(){})}catch(_){}}
