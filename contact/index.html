@@ -3,13 +3,54 @@
 <meta name="description" content="Contact Lagertha Gaming. USA 21+ only, where eligible. Support: support@lagerthagaming.cv">
 <meta property="og:type" content="website"><meta property="og:title" content="Contact — Lagertha Gaming"><meta property="og:image" content="https://lagerthagaming.cv/og-image.png">
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/lagertha-ds.css?v=4"><link rel="stylesheet" href="/final3d.css?v=8">
-<style>body{margin:0}.wrap{max-width:860px;margin:auto;padding:20px 18px 60px;font-size:17px}h1{font-size:34px}p,li{color:#C9D1D9;line-height:1.65}a{color:#F0B90B}.nav{display:flex;gap:14px;flex-wrap:wrap;padding:14px 0}.nav a{color:#EAECEF;font-weight:700}</style></head>
+<style>body{margin:0}.wrap{max-width:860px;margin:auto;padding:20px 18px 60px;font-size:17px}h1{font-size:34px}p,li{color:#C9D1D9;line-height:1.65}a{color:#F0B90B}.nav{display:flex;gap:14px;flex-wrap:wrap;padding:14px 0}.nav a{color:#EAECEF;font-weight:700}
+#incoming-request-form{display:grid;gap:14px;margin:28px 0;padding:22px;border:1px solid #30363D;border-radius:14px;background:rgba(13,17,23,.72)}
+#incoming-request-form label{display:grid;gap:6px;color:#EAECEF;font-weight:700}
+#incoming-request-form input,#incoming-request-form select,#incoming-request-form textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #30363D;border-radius:10px;background:#0D1117;color:#EAECEF;font:inherit}
+#incoming-request-form button{padding:13px 18px;border:0;border-radius:10px;background:#F0B90B;color:#111;font:inherit;font-weight:800;cursor:pointer}
+#incoming-request-result{min-height:1.5em;margin:0}</style></head>
 <body><main class="wrap"><nav class="nav"><a href="/">◆ LAGERTHA GAMING</a><a href="/games/">Games</a><a href="/bonuses/">Bonuses</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/login/">Login</a></nav>
 <h1>Contact</h1><p>Fastest support is inside your Player Portal. You can also reach us here:</p>
 <ul><li>Email: <a href="mailto:support@lagerthagaming.cv">support@lagerthagaming.cv</a></li>
 <li>Telegram: <a href="https://t.me/lagerthagamingofficial">t.me/lagerthagamingofficial</a></li>
 <li>Facebook: <a href="https://www.facebook.com/lagerthagamingofficial">facebook.com/lagerthagamingofficial</a></li>
 <li>Instagram: <a href="https://www.instagram.com/lagerthagamingofficial">instagram.com/lagerthagamingofficial</a></li></ul>
+<h2>Send a request</h2>
+<form id="incoming-request-form">
+  <label>Name <input name="name" required autocomplete="name"></label>
+  <label>Email <input name="email" type="email" required autocomplete="email"></label>
+  <label>Request type
+    <select name="requestType">
+      <option>General</option><option>Support</option>
+      <option>Sales</option><option>Billing</option><option>Other</option>
+    </select>
+  </label>
+  <label>Details <textarea name="details" required rows="5"></textarea></label>
+  <button type="submit">Send request</button>
+  <p id="incoming-request-result" role="status"></p>
+</form>
+<script>
+(function () {
+  var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw-2j5H0m2ybrLzbM0MnBk8ha4ebZ4OnBsn-IHT8BHmPe-Q6gZag_mjY190yNCoRQ426w/exec';
+  var form = document.getElementById('incoming-request-form');
+  var result = document.getElementById('incoming-request-result');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    result.textContent = 'Sending...';
+    fetch(WEB_APP_URL, { method: 'POST', body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        result.textContent = data.ok
+          ? 'Received. Your reference ID is ' + data.referenceId + '. A confirmation email is on its way.'
+          : (data.message || 'That request could not be accepted.');
+        if (data.ok) form.reset();
+      })
+      .catch(function () {
+        result.textContent = 'Sending failed. Please try again or email support@lagerthagaming.cv.';
+      });
+  });
+})();
+</script>
 <p>Please include your reference number (LG-…) so we can find your request quickly. Support never asks for your password.</p>
 <footer><p>USA 21+ only, where eligible. Play responsibly. Help: call or text 1-800-GAMBLER (USA).</p></footer></main>
 <script src="/final3d.js?v=8" defer></script><script src="/meta-features.js?v=1" defer></script></body></html>
