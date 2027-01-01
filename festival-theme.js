@@ -37,6 +37,9 @@ function start(){
  banner.querySelector('b').textContent=T.label;
  banner.querySelector('.lg-offer').textContent=T.sub;
  document.body.insertBefore(banner,bg.nextSibling);
+ var nav=document.createElement('nav');nav.id='lg-bottomnav';
+ nav.innerHTML='<a href="/player-portal/">🏠<span>Home</span></a><a href="/player-portal/claim/">🎁<span>Claim $3</span></a><a href="/player-portal/deposit/">💰<span>Deposit</span></a><a href="/player-portal/cashout/">🏧<span>Cashout</span></a><a href="/player-portal/help/">🎧<span>Support</span></a>';
+ document.body.appendChild(nav);
  var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  if(reduced)return;
  var cv=document.createElement('canvas');cv.id='lg-festival-canvas';document.body.appendChild(cv);
