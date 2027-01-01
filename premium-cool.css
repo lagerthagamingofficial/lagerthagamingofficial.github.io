@@ -333,3 +333,12 @@ section,.card{margin:8px 0!important;padding:14px!important}
 /* JackpotEntry split poster theme */
 @media(min-width:900px){body{background:linear-gradient(90deg,#070607 0 50%,#fff8ec 50% 100%)!important}}
 .btn,button{clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+/* JackpotEntry colors emerald gold red */
+body{background:#06251c!important;color:#fff!important}
+body div,body section,body main,body aside,body nav{background:#0a3527!important;color:#fff!important}
+body p,body span,body li,body label{color:#fff!important}
+h1,h2,h3{color:#f8d46c!important}
+.card,section{background:#0d4231!important;border:1px solid #d6a43e!important}
+.side nav a{background:linear-gradient(180deg,#f8d46c,#d6a43e)!important;color:#111!important}
+.btn,button{background:linear-gradient(180deg,#ef2323,#980d0d)!important;color:#fff!important}
+input{background:#06251c!important;color:#fff!important;border:1px solid #d6a43e!important}
