@@ -199,3 +199,8 @@ input,select,textarea{background:#111111!important;color:#ffffff!important;borde
 .lg-brands .brand{background:#ffffff!important}
 .lg-age{background:#000000!important;color:#ffd60a!important;border:2px solid #b08d3e!important}
 section{margin-top:14px!important;margin-bottom:14px!important}
+#lg-festival-bg{background:#000000!important}
+.lg-topbar,.lg-offer,#lg-quick,#lg-quick a{background:#000000!important;color:#ffffff!important}
+#lg-quick a{border:2px solid #b08d3e!important}
+#lg-quick a:first-child{background:#b21820!important}
+.lg-topbar b,.lg-topbar span{color:#ffffff!important;background:transparent!important}
