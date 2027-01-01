@@ -26,3 +26,6 @@ body{background:#070b1f!important}.side{background:#0a1030!important}.side nav a
 /* No white hidden content */
 body div,body section,body main,body article{background-color:#0d1538!important;color:#fff!important;opacity:1!important;visibility:visible!important}
 body p,body span,body li,body label,body td,body th{color:#e0e7ff!important;opacity:1!important}
+/* No blank space fit content */
+.main{padding:8px!important}.card,section{margin:6px 0!important;padding:12px!important}
+h1,h2,h3{margin:6px 0!important}p{margin:6px 0!important}
