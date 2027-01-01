@@ -32,7 +32,7 @@ body{padding-left:252px!important}
 html body{padding-left:252px!important}
 html .lg-top,html .lg-mnav{display:none!important}
 body,main{background:#070b1f!important;color:#fff!important}
-html body div,html body section{background-color:#070b1f!important;color:#fff!important}
+
 #lg-festival-canvas{display:none!important}
 #lg-music-box{display:none!important}
 .side{margin-left:0!important}
@@ -88,3 +88,5 @@ html body .bw-box,html body .lg-meta{display:block!important;opacity:1!important
 html body h2{font-family:Inter,system-ui,sans-serif!important;font-size:30px!important;font-weight:900!important}
 html body footer{display:block!important}
 html body #installHelp{position:static!important;display:block!important;background:none!important}
+
+#lg-festival-bg{display:none!important}html body main{position:relative!important;z-index:1!important}html body #installHelp{display:none!important}html body main>#bonuses,html body main>#rules,html body main>#faq{display:block!important}
