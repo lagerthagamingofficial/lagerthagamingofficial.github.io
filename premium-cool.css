@@ -167,3 +167,13 @@ body{padding-bottom:76px}
 #lg-topstrip a{color:#ffffff!important;font-weight:900;text-decoration:none;font-size:15px}
 #lg-topstrip a{background:transparent!important;color:#ffffff!important}
 #lg-topstrip div,#lg-topstrip span{background:transparent!important}
+/* Sidebar menu order: white panel, flat red buttons, clear icons */
+.side,.lg-side{background:#ffffff!important;color:#000000!important}
+.lg-tag,.side .tag,.brand-sub{background:#ffffff!important;color:#000000!important}
+.side nav a,.lg-side nav a,.side .nav a{background:#b21820!important;color:#ffffff!important;border:0!important;box-shadow:none!important;border-radius:12px!important;font-weight:900!important}
+.side nav a *,.lg-side nav a *{color:#ffffff!important;background:transparent!important}
+.side nav a img,.lg-side nav a img,.nav a img{width:34px!important;height:34px!important;border-radius:9px!important;object-fit:cover!important;background:#ffffff!important}
+.lg-age{background:#ffffff!important;color:#000000!important;border:2px solid #b08d3e!important;border-radius:999px!important;padding:8px 14px!important;font-weight:1000!important;text-align:center!important}
+#lg-music-box{transform:scale(.82);transform-origin:bottom left;padding:5px 9px!important}
+section{margin-top:14px!important;margin-bottom:14px!important;padding-top:18px!important;padding-bottom:18px!important}
+.main>*{margin-top:12px!important}
