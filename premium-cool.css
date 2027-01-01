@@ -23,3 +23,6 @@ input,select,textarea{background:#041a13;color:#fff;border:1px solid #d6a43e;bor
 body{background:#070b1f!important}.side{background:#0a1030!important}.side nav a{background:transparent!important;border:0!important;color:#c7d2fe!important}
 .btn,button,#lg-quick a{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important;border-radius:999px!important}
 .card,section,#lg-festival-banner{background:#0d1538!important;border-color:#7c3aed!important}
+/* No white hidden content */
+body div,body section,body main,body article{background-color:#0d1538!important;color:#fff!important;opacity:1!important;visibility:visible!important}
+body p,body span,body li,body label,body td,body th{color:#e0e7ff!important;opacity:1!important}
