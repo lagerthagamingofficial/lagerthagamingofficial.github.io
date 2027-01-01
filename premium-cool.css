@@ -68,3 +68,4 @@ main,section,.hero{position:relative!important;z-index:2!important}
 *{animation:none!important;transition:none!important}
 body{padding-left:252px!important}
 @media(max-width:860px){body{padding-left:0!important}}
+body{padding-left:300px!important;box-sizing:border-box!important}
