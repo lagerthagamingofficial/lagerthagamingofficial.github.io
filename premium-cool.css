@@ -40,3 +40,5 @@ h1,h2,h3{color:#f8d46c!important}
 a{color:#93c5fd!important}
 main,.wrap,.lg-wrap{max-width:none!important;width:100%!important}
 .lgfan{display:none!important}
+.layout{display:flex!important;width:100vw!important}.side{flex:0 0 300px}.main{flex:1 1 auto!important;width:auto!important}
+section,.card{width:100%!important}
