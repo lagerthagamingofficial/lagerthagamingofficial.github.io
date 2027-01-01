@@ -115,3 +115,6 @@ h1,h2,h3,.brand b{font-family:Georgia,'Times New Roman',serif!important}
 .lgpc.c4{transform:translateX(-48%) rotate(9deg)}
 .lgpc.c5{transform:translateX(-14%) rotate(17deg)}
 .lgpc.ace em{font-size:56px}
+.lgfan{height:185px;margin-bottom:14px}
+#lg-festival-banner>span{position:relative;z-index:6;background:#ffffff!important;padding:6px 4px}
+.lg-brands{position:relative;z-index:6}
