@@ -166,7 +166,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 ::selection{background:rgba(139,92,255,.5)}
 @media(max-width:860px){.lg-stat .v{font-size:24px}.card{border-radius:16px!important}}
 /*LG-FIGMA-V3-END*/
-</style><link rel="stylesheet" href="/lagertha-ds.css?v=4"><link rel="stylesheet" href="/mobile-fix.css?v=4"><link rel="stylesheet" href="/bw-theme.css?v=1"><link rel="stylesheet" href="/final3d.css?v=8"><link rel="stylesheet" href="/premium-cool.css?v=96"></head><body class="lg-app-main">
+</style><link rel="stylesheet" href="/lagertha-ds.css?v=4"><link rel="stylesheet" href="/mobile-fix.css?v=4"><link rel="stylesheet" href="/bw-theme.css?v=1"><link rel="stylesheet" href="/final3d.css?v=8"><link rel="stylesheet" href="/premium-cool.css?v=97"></head><body class="lg-app-main">
 <div id="gate"><div class="gatebox"><img class="logo-img" src="/icon.svg" width="100" alt="Lagertha Gaming"><h2>Are you 21+?</h2><p>Lagertha Gaming is for USA adults 21+ only, where eligible. Terms apply.</p><button class="btn" onclick="try{sessionStorage.setItem('lagertha_age_verified','true');localStorage.setItem('lagertha_age_verified_until',String(Date.now()+2592000000))}catch(e){}document.getElementById('gate').remove()">Yes, I am 21+</button></div></div><script>/*lg-age-persist*/(function(){try{var e=+localStorage.getItem('lagertha_age_verified_until')||0;if(sessionStorage.getItem('lagertha_age_verified')==='true'||e>Date.now()){sessionStorage.setItem('lagertha_age_verified','true');var g=document.getElementById('gate');if(g)g.remove();}}catch(x){}})();</script>
 <div class="ticker"><span>🎁 $3 FREE PLAY • 100% SIGNUP BONUS • 20% REGULAR BONUS • 11 GAMES • lagerthagaming.cv • USA 21+ • 🎁 $3 FREE PLAY • 100% SIGNUP BONUS • 20% REGULAR BONUS • 11 GAMES • lagerthagaming.cv • USA 21+ •&nbsp;</span></div>
 <header><div class="wrap nav"><a class="brand" href="/"><img class="logo-img" src="/icon.svg" alt="">LAGERTHA <span class="gold">GAMING</span></a>
@@ -230,15 +230,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 <a class="btn btn2" href="https://t.me/lagerthagamingofficial">✈️ Telegram (optional)</a>
 </div></section>
 
-<section id="live-extras"><div class="wrap">
-<div class="card" style="overflow:hidden"><b class="gold">🔴 LIVE ANNOUNCEMENTS</b>
-<marquee behavior="scroll" direction="left" scrollamount="6">🎁 $3 Free Play available • 100% Signup Bonus • 20% Regular Bonus • 11 Games Live • Sample winner announcements will appear here after verification • USA 21+</marquee>
-<p class="note">Winner posts are published only after verification. No guaranteed win/cashout claim.</p></div>
-<div class="portalgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px">
-<div class="card promo"><b>📱 Scan & Play</b><p><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A//lagerthagaming.cv/" width="180" height="180" alt="QR lagerthagaming.cv"></p><p>lagerthagaming.cv</p></div>
-<div class="card promo"><b>🎡 Daily Jackpot Spin</b><p id="wheelResult">Free-play chance 20% total (about 2 in 10). Official spin in Player Portal — no prize is guaranteed.</p><button class="btn" type="button" onclick="spinWheel()">SPIN</button></div>
-<div class="card promo"><b>💬 Support Chat</b><p>Fast help, official email.</p><a class="btn" href="mailto:support@lagerthagaming.cv">support@lagerthagaming.cv</a><p><a class="btn btn2" href="/player-portal/"><img data-icon="phone" alt="" style="width:26px;height:26px;border-radius:7px;object-fit:cover;vertical-align:-7px;margin-right:6px">Get the App / Player Portal</a></p></div>
-</div></div></section>
+
 <script>
 function spinWheel(){var p=[['Try Again',41],['5 Points',25],['$1 Free Play',14],['10% Bonus',12],['$2 Free Play',5],['20% Bonus',2],['$3 Free Play',1]];var x=Math.random()*100,r=p[0][0];for(var i=0;i<p.length;i++){x-=p[i][1];if(x<0){r=p[i][0];break}}document.getElementById('wheelResult').innerHTML='🎡 Preview: '+r+' — official Daily Jackpot Spin is in Player Portal (free-play chance 20% total, about 2 in 10). <a href="/player-portal/wheel/">Spin for real →</a>';}
 </script>
