@@ -80,3 +80,6 @@ html body .grid>*,html body .games>*{min-height:0!important;min-width:0!importan
 @media(min-width:901px){html body main{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-items:start!important}html body main>.hero,html body main>#games,html body main>#lg-accounts{grid-column:1/-1!important}html body main>section{margin:0!important}}
 @media(min-width:901px){html body main{display:block!important}}
 html body main>section:nth-of-type(1),html body main>#bonuses,html body main>section:nth-of-type(5),html body main>#faq{display:none!important}
+html body h1,html body h2,html body h3{color:#f8d46c!important;opacity:1!important;visibility:visible!important}
+html body p,html body li,html body td,html body th,html body label{color:#fff!important;opacity:1!important;visibility:visible!important}
+html body main>section{display:block!important}
