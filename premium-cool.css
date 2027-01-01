@@ -64,3 +64,4 @@ main{display:block!important}.lg-side{position:fixed!important}
 #lg-festival-canvas{display:none!important}
 main,section,.hero{position:relative!important;z-index:2!important}
 .hero h1{margin-top:0!important}.hero{display:flow-root!important}
+#live-extras .wrap{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
