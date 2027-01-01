@@ -104,3 +104,4 @@ main,.main{margin-left:0!important;width:100%!important}
 table{display:block!important;overflow-x:auto!important}
 .layout{width:calc(100vw - 300px)!important;overflow:hidden!important}
 .grid,.portalgrid,.steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
+.layout,main,.main{width:auto!important;max-width:none!important}
