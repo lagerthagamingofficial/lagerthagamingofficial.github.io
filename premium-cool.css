@@ -312,3 +312,5 @@ body{padding:0!important}
 section,.card{margin:10px 0!important}
 #lg-festival-banner{margin:6px 0!important;padding:12px!important}
 .lgfan{display:none!important}
+/* Desktop layout fix sidebar main side by side */
+@media(min-width:900px){.layout{display:flex!important;align-items:flex-start!important}.side{display:block!important;width:300px!important;flex:0 0 300px!important;position:sticky!important;top:0!important;height:100vh!important;overflow:auto!important}.main{flex:1!important;min-width:0!important;margin:0!important;max-width:none!important}}
