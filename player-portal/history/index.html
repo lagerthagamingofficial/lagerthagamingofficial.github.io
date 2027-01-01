@@ -97,7 +97,7 @@ if(!h.length)$('empty').style.display='block';
 function fld(d,k){var m=String(d||'').match(new RegExp(k+':\\s*([^\\n]+)'));return m?m[1].trim():''}
 $('rows').innerHTML=h.map(function(x){var amt=fld(x.details,'Amount')||fld(x.details,'Deposit Amount')||(x.type==='CLAIM'?'$3':'—');if(amt!=='—'&&amt[0]!=='$')amt='$'+amt.replace(/[^0-9.]/g,'');var game=fld(x.details,'Game')||'—';var st=x.status||'Submitted';var tl=st==='Submitted'?'Submitted → Checking → Done':st;return '<tr><td><b>'+esc(x.type)+'</b></td><td>'+esc(amt)+'</td><td>'+esc(game)+'</td><td>'+esc(x.ref)+'</td><td>'+new Date(x.ts).toLocaleDateString()+'</td><td>'+esc(tl)+'</td></tr>'}).join('');
 </script>
-<script src="/player-account.js?v=1"></script>
+<script src="/player-account.js?v=2"></script>
 <script src="/icons-3d.js?v=1"></script>
 <script src="/player-menu.js?v=1"></script>
 <script src="/festival-theme.js?v=20" defer></script></body></html>

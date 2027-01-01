@@ -105,7 +105,7 @@ $('save').onclick=async function(){var p=player()||{};p.phone=$('phone').value.t
  await sendReq('PHONE_UPDATE',ref('LG-PHONE'),'Phone update\nGmail: '+(p.email||'-')+'\nPhone: '+p.phone);
  showOk('✅ Phone number saved.');setTimeout(function(){location.reload()},900)};
 </script>
-<script src="/player-account.js?v=1"></script>
+<script src="/player-account.js?v=2"></script>
 <script src="/icons-3d.js?v=1"></script>
 <script src="/player-menu.js?v=1"></script>
 <script src="/festival-theme.js?v=20" defer></script></body></html>
