@@ -211,3 +211,8 @@ section{margin-top:14px!important;margin-bottom:14px!important}
 .lg-brandtext small{display:block;font-size:clamp(11px,1.6vw,15px)!important;letter-spacing:.42em;font-weight:900;color:#ffffff!important;background:transparent!important;margin-top:2px}
 .lg-topbar img{width:64px!important;height:64px!important;border-radius:50%!important}
 .lg-acct-btn{background:#000000!important;color:#ffffff!important}.lg-acct-name{color:#ffffff!important;background:transparent!important}.lg-acct-name small{color:#ffd60a!important;background:transparent!important}
+.side .brand,.lg-side .lg-logo,.lg-side .lg-tag{display:none!important}
+.side,.lg-side{padding-top:10px!important;margin-top:0!important}
+.layout{align-items:flex-start!important;margin-top:0!important;padding-top:0!important}
+.main{padding-top:10px!important}
+#lg-festival-banner{margin-top:6px!important}
