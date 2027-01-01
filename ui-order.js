@@ -148,7 +148,7 @@ function sectionByHeading(re){
  });
  return found;
 }
-function homepageOrder(){
+function homepageOrder(){return;
  if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
  var main=document.querySelector('main');if(!main)return;
  var hero=main.querySelector('.hero');
