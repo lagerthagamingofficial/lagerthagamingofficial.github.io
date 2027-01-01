@@ -22,7 +22,7 @@ function themeFor(d){
 var T=themeFor(new Date());
 try{window.LG_FESTIVAL_THEME=T;document.documentElement.setAttribute('data-lg-theme',T.id);}catch(e){}
 function start(){
- if(!document.body||document.getElementById('lg-festival-banner'))return;
+ if(location.pathname.includes('player-portal')||location.pathname.includes('agent-dashboard')||location.pathname.includes('admin-portal')||location.pathname.includes('login'))return;if(!document.body||document.getElementById('lg-festival-banner'))return;
  var style=document.createElement('style');
  style.textContent='#lg-festival-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:'+T.bg+'}'
   +'#lg-festival-canvas{position:fixed;inset:0;z-index:1;pointer-events:none}'
@@ -162,7 +162,7 @@ function updateBtn(){
  if(slider)slider.value=Math.round(vol*100);
 }
 function buildUI(){
- if(!document.body||document.getElementById('lg-music-box'))return;
+ if(location.pathname.includes('player-portal')||location.pathname.includes('agent-dashboard')||location.pathname.includes('admin-portal')||location.pathname.includes('login'))return;if(!document.body||document.getElementById('lg-music-box'))return;
  var box=document.createElement('div');box.id='lg-music-box';
  box.style.cssText='position:static;margin:12px;z-index:1;display:flex;align-items:center;gap:8px;background:#ffffff;border:2px solid #b08d3e;border-radius:999px;padding:8px 12px;color:#000000;font-family:Inter,Arial,sans-serif;box-shadow:0 10px 28px rgba(90,70,30,.15)';
  btn=document.createElement('button');btn.type='button';
