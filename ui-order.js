@@ -110,7 +110,7 @@ function ensureSpinLink(nav){
  var has=false;
  nav.querySelectorAll('a').forEach(function(a){if(/wheel/.test(a.getAttribute('href')||''))has=true});
  if(has)return;
- var a=document.createElement('a');a.href='/player-portal/wheel/';a.textContent='🎡 Daily Spin';
+ var a=document.createElement('a');a.href='/player-portal/wheel/';a.innerHTML='<img data-icon="wheel" alt="" style="width:34px;height:34px;border-radius:9px;object-fit:cover;background:#fff;vertical-align:-10px;margin-right:8px">Daily Spin';if(window.LG_ICONS){var im=a.querySelector('img');if(im&&LG_ICONS.wheel)im.src=LG_ICONS.wheel}
  nav.appendChild(a);
 }
 function bottomNav(){
