@@ -70,3 +70,6 @@ div{background-color:#ffffff!important}
 a:not(.btn):not(.btn2):not(.dark){background-color:#ffffff}
 .hub{background:#b21820!important;color:#ffffff!important}
 section{background:#ffffff!important;color:#000000!important}
+/* Clean icons, hide clutter */
+.nav .ic img{border-radius:12px;background:#ffffff}
+#lg-music-box{opacity:.92}
