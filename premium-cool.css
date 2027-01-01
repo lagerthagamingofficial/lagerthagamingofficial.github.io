@@ -18,3 +18,4 @@ input,select,textarea{background:#041a13;color:#fff;border:1px solid #d6a43e;bor
 .lg-topbar img,.lg-brandtext{filter:drop-shadow(0 0 18px #f8d46c)}
 .lg-brandtext strong{font-size:clamp(38px,6vw,72px);background:linear-gradient(#fff,#f8d46c,#d6a43e);-webkit-background-clip:text;color:transparent}
 .lg-brandchip,[class*=game],[class*=Game]{box-shadow:0 0 22px rgba(248,212,108,.55);border:2px solid #f8d46c!important;transform:scale(1.02)}
+.lg-topbar img{display:none!important}
