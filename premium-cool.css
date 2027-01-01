@@ -342,3 +342,7 @@ h1,h2,h3{color:#f8d46c!important}
 .side nav a{background:linear-gradient(180deg,#f8d46c,#d6a43e)!important;color:#111!important}
 .btn,button{background:linear-gradient(180deg,#ef2323,#980d0d)!important;color:#fff!important}
 input{background:#06251c!important;color:#fff!important;border:1px solid #d6a43e!important}
+/* Full screen fill no black bottom */
+html,body{min-height:100vh!important;background:#06251c!important}
+body *:not(img){background-color:transparent}
+.card,section{background:#0d4231!important}
