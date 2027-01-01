@@ -29,3 +29,4 @@ body p,body span,body li,body label,body td,body th{color:#e0e7ff!important;opac
 /* No blank space fit content */
 .main{padding:8px!important}.card,section{margin:6px 0!important;padding:12px!important}
 h1,h2,h3{margin:6px 0!important}p{margin:6px 0!important}
+.lg-topbar img,.brand img{display:none!important}
