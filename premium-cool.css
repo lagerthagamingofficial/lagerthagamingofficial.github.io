@@ -61,3 +61,5 @@ main{display:block!important}.lg-side{position:fixed!important}
 .grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
 .portalgrid,.grid,.steps{display:grid!important;grid-template-columns:repeat(3,1fr)!important}
 .card{opacity:1!important;visibility:visible!important}
+#lg-festival-canvas{display:none!important}
+main,section,.hero{position:relative!important;z-index:2!important}
