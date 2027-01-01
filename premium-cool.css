@@ -100,3 +100,5 @@ body{padding-left:300px!important}
 main,.main{margin-left:0!important;width:100%!important}
 @media(max-width:900px){body{padding-left:0!important}.side,.lg-side{display:none!important}main,.main{width:100%!important}}
 #lg-quick{display:none!important}
+*{box-sizing:border-box!important;max-width:100%!important}
+table{display:block!important;overflow-x:auto!important}
