@@ -94,3 +94,6 @@ html body #installHelp{position:static!important;display:block!important;backgro
 html body main section,html body .lg-adv{text-align:center!important}
 html body main section .row,html body main section .grid,html body main section .portalgrid{justify-content:center!important;justify-items:center!important}
 html body #lg-support-box{text-align:center!important;margin:auto!important}
+html body #lgInstallAdv{display:none!important}
+html body main section:has(>h2){margin-left:auto!important;margin-right:auto!important}
+html body #installHelp,html body .lg-adv{margin-left:auto!important;margin-right:auto!important;width:fit-content!important;max-width:90%!important;text-align:center!important}
