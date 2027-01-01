@@ -48,7 +48,7 @@ function style(){
  +'.btn.float{right:14px!important;bottom:calc(210px + env(safe-area-inset-bottom))!important;z-index:9987!important}'
  +'@media(max-width:760px){#lg-music-box input[type=range]{width:52px!important}}'
  /* bottom nav: equal, readable */
- +'.lg-mnav,.bottomnav{display:flex!important}'
+ +'.lg-mnav,.bottomnav{display:none!important}'
  +'.lg-mnav a,.bottomnav a{flex:1;text-align:center;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:900}'
  /* tables never break layout */
  +'table{max-width:100%}.lg-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}'

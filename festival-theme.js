@@ -214,7 +214,7 @@ window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
 })();
 
 /* UI order layer: proper feature placement everywhere player-facing */
-(function(){if(window.__lgUiOrder)return;var s=document.createElement('script');s.src='/ui-order.js?v=11';s.defer=true;document.head.appendChild(s)})();
+(function(){if(window.__lgUiOrder)return;var s=document.createElement('script');s.src='/ui-order.js?v=12';s.defer=true;document.head.appendChild(s)})();
 
 (function(){if(window.__lgOxyLoad)return;window.__lgOxyLoad=1;var s=document.createElement('script');s.src='/oxygen.js?v=1';s.defer=true;document.head.appendChild(s)})();
 (function(){if(window.__lgPremium)return;window.__lgPremium=1;
