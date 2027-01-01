@@ -107,3 +107,11 @@ h1,h2,h3,.brand b{font-family:Georgia,'Times New Roman',serif!important}
 .lgpc.c5{transform:translateX(-18%) rotate(18deg);z-index:5}
 .lgpc.ace em{display:block;font-style:normal;font-size:74px;line-height:1;text-align:center;color:#111111!important}
 .lgpc.ace small{display:block;text-align:center;font-family:Georgia,serif;font-weight:900;letter-spacing:2px;color:#b21820!important}
+.lgfan{height:168px;max-width:340px;overflow:visible}
+.lgpc{width:96px;height:140px}
+.lgpc.c1{transform:translateX(-138%) rotate(-22deg)}
+.lgpc.c2{transform:translateX(-108%) rotate(-11deg)}
+.lgpc.c3{transform:translateX(-78%) rotate(-1deg)}
+.lgpc.c4{transform:translateX(-48%) rotate(9deg)}
+.lgpc.c5{transform:translateX(-14%) rotate(17deg)}
+.lgpc.ace em{font-size:56px}
