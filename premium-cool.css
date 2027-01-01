@@ -216,3 +216,10 @@ section{margin-top:14px!important;margin-bottom:14px!important}
 .layout{align-items:flex-start!important;margin-top:0!important;padding-top:0!important}
 .main{padding-top:10px!important}
 #lg-festival-banner{margin-top:6px!important}
+.lg-topbar{display:flex!important;align-items:center!important;gap:18px!important;width:100%!important;padding:10px 6px 14px!important;border-bottom:2px solid #b08d3e!important}
+.lg-topbar img{width:84px!important;height:84px!important;flex:0 0 84px!important}
+.lg-brandtext{flex:1!important}
+.lg-brandtext strong{font-size:clamp(34px,6vw,64px)!important;line-height:1!important;white-space:nowrap!important}
+.lg-brandtext small{font-size:clamp(13px,2.2vw,20px)!important;letter-spacing:.55em!important;color:#ffd60a!important}
+.lg-topbtn{background:#b21820!important;color:#ffffff!important;border-radius:999px!important;padding:12px 22px!important;font-weight:900!important}
+@media(max-width:640px){.lg-brandtext strong{font-size:30px!important}.lg-topbar img{width:58px!important;height:58px!important;flex-basis:58px!important}}
