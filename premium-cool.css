@@ -135,3 +135,6 @@ body{padding-bottom:76px}
 .lg-brands .chime{color:#1ec677!important;font-size:17px}.lg-brands .chime i{background:#1ec677!important}
 .lg-brands .cashapp{color:#00a651!important}.lg-brands .cashapp i{background:#00d632!important;border-radius:8px}
 .lg-brands .btc{color:#f7931a!important}.lg-brands .btc i{background:#f7931a!important}
+.lg-brands .brand{width:auto!important;max-width:190px}
+.lg-brands img{display:none!important}
+.lg-brands .brand i{flex:0 0 28px}
