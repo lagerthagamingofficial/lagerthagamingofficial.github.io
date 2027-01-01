@@ -138,3 +138,7 @@ body{padding-bottom:76px}
 .lg-brands .brand{width:auto!important;max-width:190px}
 .lg-brands img{display:none!important}
 .lg-brands .brand i{flex:0 0 28px}
+
+.lg-brands .lg-premium-badge,.lg-brands .brand>span{display:none!important}
+.lg-brands .chime{color:#111111!important;font-weight:700}
+.lg-brands .chime i{background:#1ec677!important;border-radius:8px;font-size:19px}
