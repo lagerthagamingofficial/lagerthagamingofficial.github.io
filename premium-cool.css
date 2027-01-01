@@ -44,3 +44,4 @@ main,.wrap,.lg-wrap{max-width:none!important;width:100%!important}
 section,.card{width:100%!important}
 #lg-festival-banner{max-width:none!important;width:calc(100% - 16px)!important;margin:8px!important}
 body>.layout,body>main,body>.wrap{width:100vw!important}
+.layout,.main,main,section{min-height:auto!important;height:auto!important}
