@@ -259,3 +259,6 @@ body,h1,h2,h3,.side nav a,.lg-brandtext strong{font-family:'Cinzel Decorative','
 .lg-brandtext strong{background:linear-gradient(180deg,#fff,#eae3d8 36%,#b8aea0 68%,#f0e8dc);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .lg-brandtext strong em{background:linear-gradient(180deg,#fff0a8,#f1be48 45%,#a86c16);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .side nav a{background:linear-gradient(180deg,#ef2323,#980d0d)!important;border:1px solid #d6a43e!important}
+/* Poster background whole website */
+body{background:#070607 url('/poster.webp') center top/cover fixed no-repeat!important}
+body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:-1}
