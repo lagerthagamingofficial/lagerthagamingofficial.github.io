@@ -102,3 +102,4 @@ main,.main{margin-left:0!important;width:100%!important}
 #lg-quick{display:none!important}
 *{box-sizing:border-box!important;max-width:100%!important}
 table{display:block!important;overflow-x:auto!important}
+.layout{width:calc(100vw - 300px)!important;overflow:hidden!important}
