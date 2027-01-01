@@ -235,3 +235,9 @@ html,body{width:100%!important;max-width:none!important;margin:0!important}
 #lg-festival-banner{max-width:none!important;width:calc(100% - 24px)!important}
 #lg-quick{max-width:none!important;width:calc(100% - 24px)!important}
 @media(min-width:1000px){.side{width:320px!important;flex-basis:320px!important}.main{padding:16px 28px 50px!important}}
+/* Poster design same on website */
+.lg-brandtext strong{color:#ffffff!important;text-shadow:0 2px 0 #7a5a12,0 0 18px rgba(255,214,10,.35)}
+.lg-brandtext strong em{color:#ffd60a!important}
+.lg-brandtext small{color:#ffffff!important}
+#lg-festival-banner{border:3px solid #b08d3e!important;box-shadow:inset 0 0 0 2px #000,inset 0 0 40px rgba(176,141,62,.25),0 18px 50px rgba(0,0,0,.6)!important}
+#lg-festival-banner>b{color:#ffd60a!important}
