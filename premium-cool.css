@@ -52,3 +52,11 @@ h1,h2,h3,h4,b,strong{color:#000000!important}
 footer{background:#ffffff!important;color:#000000!important;border-top:2px solid #b08d3e!important}
 footer a{color:#b21820!important}
 input[type=checkbox],input[type=radio]{width:24px!important;height:24px!important;accent-color:#b21820}
+/* Sidebar: black text, clear buttons on white */
+.side,.lg-side{background:#ffffff!important}
+.side *,.lg-side *{color:#000000!important}
+.side .nav a,.lg-side .nav a,.nav a{background:#ffffff!important;color:#000000!important;border:2px solid #e6dbc4!important;font-weight:800!important;opacity:1!important}
+.side .nav a.on,.nav a.on{background:#b21820!important;color:#ffffff!important;border-color:#b21820!important}
+.side .nav a.on *,.nav a.on *{color:#ffffff!important}
+.nav .ic{background:#ffffff!important;border:2px solid #e6dbc4!important;box-shadow:none!important}
+.brand b,.brand span{color:#000000!important}
