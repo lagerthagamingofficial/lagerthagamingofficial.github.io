@@ -7,12 +7,24 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B0E11",
-  "theme_color": "#0B0E11",
+  "background_color": "#ffffff",
+  "theme_color": "#b21820",
   "categories": [
     "entertainment"
   ],
   "icons": [
+    {
+      "src": "/logo-brand.jpg",
+      "sizes": "640x640",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-premium.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/icon.svg",
       "sizes": "192x192",

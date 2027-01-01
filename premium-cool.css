@@ -1,0 +1,38 @@
+/* Lagertha Premium Cool — same everywhere: cream, black, red, gold */
+:root{--lg-bg:#ffffff!important;--lg-bg2:#ffffff!important;--lg-card:#ffffff!important;--lg-card2:#fafafa!important;
+--lg-line:#e6dbc4!important;--lg-text:#141414!important;--lg-muted:#141414!important;--lg-yellow:#b08d3e!important;
+--lg-green:#178a4c!important;--lg-red:#b21820!important;--lg-accent:#b21820!important;--lg-on-accent:#fff!important;
+--lg-r:18px!important;--lg-r-sm:12px!important}
+html{background:#ffffff!important}
+body{background:#ffffff!important;color:#141414!important}
+h1,h2,h3,.brand,.lg-logo{font-family:Georgia,'Times New Roman',serif!important;color:#141414!important;letter-spacing:.01em}
+p,.sub,.note,label{color:#141414!important}b,strong{color:#141414}
+a{color:#b21820}a:hover{color:#7d0f16}
+header,.lg-top,.topbar,nav{background:rgba(255,253,248,.96)!important;border-bottom:2px solid #e6dbc4!important;backdrop-filter:blur(8px)}
+.card,.lg-stat,.promo,.game,.panel,.box,section .card{background:#fff!important;border:1px solid #e6dbc4!important;border-radius:18px!important;
+box-shadow:0 10px 30px rgba(90,70,30,.10)!important;color:#141414!important}
+.card:hover,.game:hover{border-color:#b08d3e!important;transform:translateY(-2px);transition:.2s}
+.btn,button[type=submit],.cta{background:linear-gradient(135deg,#c81e26,#8f1119)!important;color:#fff!important;border:0!important;
+border-radius:999px!important;font-weight:800!important;box-shadow:0 8px 22px rgba(178,24,32,.28)!important}
+.btn2{background:#141414!important;color:#fff!important;border-radius:999px!important}
+.pill{background:#fff!important;border:1px solid #e6dbc4!important;color:#141414!important}
+.pill.on{background:#b21820!important;color:#fff!important}
+input,select,textarea{background:#fff!important;color:#141414!important;border:1.5px solid #ddd0b2!important;border-radius:12px!important}
+input:focus,select:focus,textarea:focus{border-color:#b21820!important;outline:3px solid rgba(178,24,32,.15)!important}
+.hero{background:#ffffff!important}
+.lg-side{background:#ffffff!important;border-right:1px solid #e6dbc4!important}
+.lg-mnav,.bottomnav{background:rgba(255,255,255,.97)!important;border-top:2px solid #e6dbc4!important}
+.lg-mnav a,.bottomnav a{color:#141414!important}.lg-mnav a.on,.bottomnav a.on{color:#b21820!important;font-weight:800}
+table th{color:#141414!important}table td{color:#141414!important}
+#lgFestivalCanvas{opacity:.45!important}
+#lgOxy{background:#fff!important;color:#141414!important;border:2px solid #b08d3e!important}
+#lgOxy div{color:#141414!important}
+.lg-premium-badge{display:inline-flex;vertical-align:middle;margin-right:8px}
+footer{background:#141414!important;color:#ffffff!important}footer a{color:#f0d9a0!important}
+
+/* Plain pure white, no watermark */
+html,body{background:#ffffff!important}body::before,body::after{content:none!important;display:none!important}
+
+/* All text black */
+body,p,span,div,li,td,th,label,small,.sub,.note{color:#141414}
+h1,h2,h3,h4,b,strong{color:#000000!important}

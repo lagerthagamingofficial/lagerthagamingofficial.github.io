@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Funnel — Lagertha Owner</title>
+<style>body{background:#080c14;color:#fff;font-family:system-ui;margin:0;padding:20px}h1{color:#f5c542}.card{background:#111827;border:1px solid #334155;border-radius:16px;padding:16px;margin:12px 0}.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1f2937;font-size:17px}.bar{height:12px;background:#f5c542;border-radius:99px;margin-top:4px}button{background:#f5c542;border:0;padding:12px 18px;border-radius:99px;font-weight:800;cursor:pointer}.mut{color:#94a3b8}</style></head>
+<body><h1>📊 Funnel Data</h1><p class="mut" id="meta"></p><div class="card" id="rows"></div>
+<div class="card"><b>Kaha adkiye?</b><p id="drop" class="mut"></p></div>
+<button onclick="exp()">Export JSON</button> <button onclick="if(confirm('Reset this device data?')){localStorage.removeItem('lg_funnel');location.reload()}">Reset</button>
+<p class="mut">Note: yo ahile yo device ko data ho. Sabai player ko total ko lagi API /events aggregation backend ma thapna parcha — event pathaune kaam website le gariraheko chha.</p>
+<script src="/oxygen.js?v=1"></script><script>
+var F=JSON.parse(localStorage.getItem('lg_funnel')||'{"counts":{}}'),c=F.counts||{};
+var steps=[['visit','Aaye (visits)'],['home_view','Home here'],['claim_view','Claim page'],['claim_submit','Claim pathaye'],['spin_click','Spin gare'],['deposit_view','Deposit page'],['deposit_submit','Deposit pathaye'],['cashout_submit','Cashout pathaye'],['telegram_click','Telegram click'],['support_click','Support click']];
+var max=Math.max(1,c.visit||0),html='',prev=null,worst='';
+steps.forEach(function(s){var n=c[s[0]]||0;html+='<div class="row"><span>'+s[1]+'</span><b>'+n+'</b></div><div class="bar" style="width:'+Math.round(n/max*100)+'%"></div>';
+ if(prev&&prev[1]>0){var drop=Math.round((1-n/prev[1])*100);if(drop>0&&(!worst||drop>worst[0]))worst=[drop,prev[2]+' → '+s[1]]}prev=[s[0],n,s[1]]});
+document.getElementById('rows').innerHTML=html;
+document.getElementById('meta').textContent='Source: '+(F.source||'direct')+' • First: '+(F.first?new Date(F.first).toLocaleString():'-')+' • Last: '+(F.last?new Date(F.last).toLocaleString():'-');
+document.getElementById('drop').textContent=worst?('Sabai bhanda thulo drop: '+worst[1]+' ma '+worst[0]+'% adkiye. Pahila tyahi fix garne.'):'Data jamma hudai chha — player aaye pachi drop dekhauchha.';
+function exp(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(F,null,2)],{type:'application/json'}));a.download='lagertha-funnel.json';a.click()}
+</script></body></html>
