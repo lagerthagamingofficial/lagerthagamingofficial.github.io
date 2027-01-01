@@ -165,3 +165,5 @@ body{padding-bottom:76px}
 
 #lg-topstrip{background:#b21820!important;text-align:center;padding:11px 14px;position:relative;z-index:60}
 #lg-topstrip a{color:#ffffff!important;font-weight:900;text-decoration:none;font-size:15px}
+#lg-topstrip a{background:transparent!important;color:#ffffff!important}
+#lg-topstrip div,#lg-topstrip span{background:transparent!important}
