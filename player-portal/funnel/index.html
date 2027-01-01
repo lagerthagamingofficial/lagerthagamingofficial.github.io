@@ -5,7 +5,7 @@
 <div class="card"><b>Kaha adkiye?</b><p id="drop" class="mut"></p></div>
 <button onclick="exp()">Export JSON</button> <button onclick="if(confirm('Reset this device data?')){localStorage.removeItem('lg_funnel');location.reload()}">Reset</button>
 <p class="mut">Note: yo ahile yo device ko data ho. Sabai player ko total ko lagi API /events aggregation backend ma thapna parcha — event pathaune kaam website le gariraheko chha.</p>
-<script src="/oxygen.js?v=1"></script><script>
+<script src="/oxygen.js?v=9"></script><script>
 var F=JSON.parse(localStorage.getItem('lg_funnel')||'{"counts":{}}'),c=F.counts||{};
 var steps=[['visit','Aaye (visits)'],['home_view','Home here'],['claim_view','Claim page'],['claim_submit','Claim pathaye'],['spin_click','Spin gare'],['deposit_view','Deposit page'],['deposit_submit','Deposit pathaye'],['cashout_submit','Cashout pathaye'],['telegram_click','Telegram click'],['support_click','Support click']];
 var max=Math.max(1,c.visit||0),html='',prev=null,worst='';
