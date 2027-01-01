@@ -38,3 +38,5 @@ html,body,.layout,.main{width:100%!important;max-width:none!important}
 body *{color:#fff!important}
 h1,h2,h3{color:#f8d46c!important}
 a{color:#93c5fd!important}
+main,.wrap,.lg-wrap{max-width:none!important;width:100%!important}
+.lgfan{display:none!important}
