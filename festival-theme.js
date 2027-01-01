@@ -10,14 +10,14 @@ if(/\/(admin-portal|agent-dashboard)\//.test(location.pathname))return;
 function themeFor(d){
  var m=d.getMonth()+1, day=d.getDate(), y=d.getFullYear();
  var md=m*100+day;
- if(md>=1226||md<=107) return {id:'newyear',label:'🎆 Happy New Year '+ (md>=1226?y+1:y)+'!',sub:'🎁 New Year Offer: spin for $5 Free Play jackpot (20% total free-play chance) • First deposit DOUBLE 100% + extra 10% New Year bonus up to $5 on verified deposit • Instant cashout',colors:['#f5c542','#22c55e','#38bdf8','#f472b6','#ffffff'],kind:'fireworks',bg:'radial-gradient(ellipse at 50% -10%,rgba(245,197,66,.28),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(56,189,248,.22),transparent 50%),radial-gradient(ellipse at 10% 15%,rgba(244,114,182,.18),transparent 50%)'};
- if(md>=207&&md<=215) return {id:'valentine',label:'💘 Valentine Special',sub:'Bring your lucky one — referral 30% + Daily Jackpot Spin.',colors:['#f472b6','#ef4444','#fda4af','#ffffff'],kind:'hearts',bg:'radial-gradient(ellipse at 50% -10%,rgba(244,114,182,.30),transparent 55%)'};
- if(md>=310&&md<=318) return {id:'patrick',label:'🍀 St. Patrick’s Luck',sub:'Feeling lucky? Daily Jackpot Spin — 20% free-play chance.',colors:['#22c55e','#84cc16','#f5c542','#ffffff'],kind:'clover',bg:'radial-gradient(ellipse at 50% -10%,rgba(34,197,94,.30),transparent 55%)'};
- if(md>=628&&md<=705) return {id:'july4',label:'🎆 Independence Day Special',sub:'Red, white & winning — instant cashout, quick service.',colors:['#ef4444','#ffffff','#3b82f6','#f5c542'],kind:'fireworks',bg:'radial-gradient(ellipse at 50% -10%,rgba(59,130,246,.28),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(239,68,68,.20),transparent 50%)'};
- if(md>=1024&&md<=1031) return {id:'halloween',label:'🎃 Halloween Jackpot',sub:'Scary-good bonuses inside. No tricks — instant cashout.',colors:['#f97316','#a855f7','#22c55e','#ffffff'],kind:'pumpkin',bg:'radial-gradient(ellipse at 50% -10%,rgba(249,115,22,.28),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(168,85,247,.22),transparent 50%)'};
- if(m===11&&day>=22&&day<=30) return {id:'thanks',label:'🦃 Thanksgiving Special',sub:'Thank you, players — referral 30% + Daily Jackpot Spin.',colors:['#f59e0b','#ea580c','#84cc16','#ffffff'],kind:'leaves',bg:'radial-gradient(ellipse at 50% -10%,rgba(245,158,11,.28),transparent 55%)'};
- if(md>=1218&&md<=1225) return {id:'christmas',label:'🎄 Merry Christmas!',sub:'Christmas bonuses are live — Daily Jackpot Spin + instant cashout.',colors:['#ef4444','#22c55e','#f5c542','#ffffff'],kind:'snow',bg:'radial-gradient(ellipse at 50% -10%,rgba(34,197,94,.26),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(239,68,68,.18),transparent 50%)'};
- return {id:'lagertha',label:'👑 Lagertha Gaming',sub:'Quick service • Instant cashout • Daily Jackpot Spin',colors:['#f5c542','#22c55e','#38bdf8'],kind:'sparkle',bg:'radial-gradient(ellipse at 50% -10%,rgba(245,197,66,.20),transparent 55%)'};
+ if(md>=1226||md<=107) return {id:'newyear',label:'🎆 Happy New Year '+ (md>=1226?y+1:y)+'!',sub:'🎁 New Year Offer: spin for $5 Free Play jackpot (20% total free-play chance) • First deposit DOUBLE 100% + extra 10% New Year bonus up to $5 on verified deposit • Instant cashout',colors:['#f5c542','#22c55e','#38bdf8','#f472b6','#ffffff'],kind:'fireworks',bg:'#ffffff'};
+ if(md>=207&&md<=215) return {id:'valentine',label:'💘 Valentine Special',sub:'Bring your lucky one — referral 30% + Daily Jackpot Spin.',colors:['#f472b6','#ef4444','#fda4af','#ffffff'],kind:'hearts',bg:'#ffffff'};
+ if(md>=310&&md<=318) return {id:'patrick',label:'🍀 St. Patrick’s Luck',sub:'Feeling lucky? Daily Jackpot Spin — 20% free-play chance.',colors:['#22c55e','#84cc16','#f5c542','#ffffff'],kind:'clover',bg:'#ffffff'};
+ if(md>=628&&md<=705) return {id:'july4',label:'🎆 Independence Day Special',sub:'Red, white & winning — instant cashout, quick service.',colors:['#ef4444','#ffffff','#3b82f6','#f5c542'],kind:'fireworks',bg:'#ffffff'};
+ if(md>=1024&&md<=1031) return {id:'halloween',label:'🎃 Halloween Jackpot',sub:'Scary-good bonuses inside. No tricks — instant cashout.',colors:['#f97316','#a855f7','#22c55e','#ffffff'],kind:'pumpkin',bg:'#ffffff'};
+ if(m===11&&day>=22&&day<=30) return {id:'thanks',label:'🦃 Thanksgiving Special',sub:'Thank you, players — referral 30% + Daily Jackpot Spin.',colors:['#f59e0b','#ea580c','#84cc16','#ffffff'],kind:'leaves',bg:'#ffffff'};
+ if(md>=1218&&md<=1225) return {id:'christmas',label:'🎄 Merry Christmas!',sub:'Christmas bonuses are live — Daily Jackpot Spin + instant cashout.',colors:['#ef4444','#22c55e','#f5c542','#ffffff'],kind:'snow',bg:'#ffffff'};
+ return {id:'lagertha',label:'👑 Lagertha Gaming',sub:'Quick service • Instant cashout • Daily Jackpot Spin',colors:['#f5c542','#22c55e','#38bdf8'],kind:'sparkle',bg:'#ffffff'};
 }
 var T=themeFor(new Date());
 try{window.LG_FESTIVAL_THEME=T;document.documentElement.setAttribute('data-lg-theme',T.id);}catch(e){}
@@ -26,10 +26,10 @@ function start(){
  var style=document.createElement('style');
  style.textContent='#lg-festival-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:'+T.bg+'}'
   +'#lg-festival-canvas{position:fixed;inset:0;z-index:1;pointer-events:none}'
-  +'#lg-festival-banner{position:relative;z-index:5;margin:10px auto;max-width:980px;width:calc(100% - 24px);box-sizing:border-box;text-align:center;padding:14px 16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,rgba(10,15,26,.88),rgba(10,15,26,.62));border:1px solid rgba(245,197,66,.55);box-shadow:0 12px 34px rgba(0,0,0,.35);font-family:Inter,Arial,sans-serif}'
-  +'#lg-festival-banner b{display:block;font-size:clamp(22px,5vw,38px);letter-spacing:.01em;text-shadow:0 3px 18px rgba(245,197,66,.45)}'
+  +'#lg-festival-banner{position:relative;z-index:5;margin:10px auto;max-width:980px;width:calc(100% - 24px);box-sizing:border-box;text-align:center;padding:14px 16px;border-radius:18px;color:#000000;background:#ffffff;border:2px solid #b08d3e;box-shadow:0 10px 30px rgba(90,70,30,.12);font-family:Inter,Arial,sans-serif}'
+  +'#lg-festival-banner b{display:block;font-size:clamp(22px,5vw,38px);letter-spacing:.01em;color:#000000;font-family:Georgia,serif}'
   +'#lg-festival-banner span{display:block;margin-top:4px;font-size:clamp(13px,3.4vw,16px);opacity:.94;font-weight:700}'
-  +'#lg-festival-banner a{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#d4af37);color:#231a02;font-weight:1000;text-decoration:none}';
+  +'#lg-festival-banner a{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:999px;background:#b21820;color:#ffffff;font-weight:1000;text-decoration:none}';
  document.head.appendChild(style);
  var bg=document.createElement('div');bg.id='lg-festival-bg';document.body.prepend(bg);
  var banner=document.createElement('div');banner.id='lg-festival-banner';
@@ -155,9 +155,9 @@ function updateBtn(){
 function buildUI(){
  if(!document.body||document.getElementById('lg-music-box'))return;
  var box=document.createElement('div');box.id='lg-music-box';
- box.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9998;display:flex;align-items:center;gap:8px;background:rgba(10,15,26,.88);border:1px solid rgba(245,197,66,.55);border-radius:999px;padding:8px 12px;color:#fff;font-family:Inter,Arial,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.4)';
+ box.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9998;display:flex;align-items:center;gap:8px;background:#ffffff;border:2px solid #b08d3e;border-radius:999px;padding:8px 12px;color:#000000;font-family:Inter,Arial,sans-serif;box-shadow:0 10px 28px rgba(90,70,30,.15)';
  btn=document.createElement('button');btn.type='button';
- btn.style.cssText='background:none;border:0;color:#fff;font-weight:900;font-size:13px;cursor:pointer;padding:4px 2px;white-space:nowrap';
+ btn.style.cssText='background:none;border:0;color:#000000;font-weight:900;font-size:13px;cursor:pointer;padding:4px 2px;white-space:nowrap';
  btn.setAttribute('aria-label','Turn festival music on or off');
  btn.onclick=function(ev){
    ev.stopPropagation();
@@ -206,7 +206,7 @@ window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
 
 (function(){if(window.__lgOxyLoad)return;window.__lgOxyLoad=1;var s=document.createElement('script');s.src='/oxygen.js?v=1';s.defer=true;document.head.appendChild(s)})();
 (function(){if(window.__lgPremium)return;window.__lgPremium=1;
-var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=1';document.head.appendChild(l);
+var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=3';document.head.appendChild(l);
 var ic=document.querySelector('link[rel*=icon]')||document.createElement('link');ic.rel='icon';ic.href='/logo-brand.jpg';document.head.appendChild(ic);
 document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('.brand,.logo,.lg-logo').forEach(function(el){

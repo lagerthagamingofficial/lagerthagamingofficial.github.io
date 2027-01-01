@@ -36,3 +36,19 @@ html,body{background:#ffffff!important}body::before,body::after{content:none!imp
 /* All text black */
 body,p,span,div,li,td,th,label,small,.sub,.note{color:#141414}
 h1,h2,h3,h4,b,strong{color:#000000!important}
+
+/* Locked fix: no dark bars/gradients anywhere */
+#dots span{background:#ffffff!important;color:#000000!important;border:2px solid #b08d3e!important}
+#dots span:first-child{background:#b21820!important;color:#ffffff!important;border-color:#b21820!important}
+.side,.lg-side{background:#ffffff!important;color:#000000!important;border-right:2px solid #e6dbc4!important}
+.side a,.nav a{color:#000000!important;background:#ffffff!important}
+.side a.on,.nav a.on{background:#b21820!important;color:#ffffff!important}
+.logo{background:#ffffff url('/logo-brand.jpg') center/cover no-repeat!important;color:transparent!important;border:2px solid #b08d3e!important}
+#lg-festival-bg{background:#ffffff!important}
+#lg-festival-banner{background:#ffffff!important;color:#000000!important;border:2px solid #b08d3e!important;box-shadow:0 10px 30px rgba(90,70,30,.12)!important}
+#lg-festival-banner b,#lg-festival-banner span{color:#000000!important}
+#lg-festival-banner a{background:#b21820!important;color:#ffffff!important}
+.btn.gold,.btn.green,.btn.dark{background:#b21820!important;color:#ffffff!important}
+footer{background:#ffffff!important;color:#000000!important;border-top:2px solid #b08d3e!important}
+footer a{color:#b21820!important}
+input[type=checkbox],input[type=radio]{width:24px!important;height:24px!important;accent-color:#b21820}

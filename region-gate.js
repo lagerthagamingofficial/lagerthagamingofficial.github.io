@@ -6,31 +6,31 @@
   var KEY='lg_region_ok', CACHE='lg_region_country';
   function overlay(html){
     var d=document.createElement('div');d.id='lg-region-gate';
-    d.setAttribute('style','position:fixed;inset:0;z-index:2147483647;background:radial-gradient(ellipse at top,#10233f,#050b16 65%);color:#fff;font-family:Inter,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center');
+    d.setAttribute('style','position:fixed;inset:0;z-index:2147483647;background:#ffffff;color:#000000;font-family:Inter,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center');
     d.innerHTML=html;document.documentElement.appendChild(d);
     document.documentElement.style.overflow='hidden';return d;
   }
   function blocked(country){
-    overlay('<div style="max-width:520px;background:rgba(10,18,32,.92);border:1px solid #f5c542;border-radius:24px;padding:36px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6)">'
+    overlay('<div style="max-width:520px;background:#ffffff;border:2px solid #b08d3e;border-radius:24px;padding:36px 28px;box-shadow:0 10px 30px rgba(90,70,30,.12)">'
     +'<div style="font-size:44px">🇺🇸</div>'
     +'<h1 style="margin:12px 0 8px;font-size:30px">Region Restricted</h1>'
-    +'<p style="color:#cbd5e1;line-height:1.6">Lagertha Gaming is available in the <b style="color:#f5c542">United States only</b>, for players <b>21+</b> where eligible.</p>'
-    +'<p style="color:#94a3b8;line-height:1.6">This service is not available in your country'+(country?' ('+country+')':'')+'. Thank you for your understanding.</p>'
-    +'<a href="/contact/" style="display:inline-block;margin-top:14px;background:linear-gradient(90deg,#f5c542,#ff9d00);color:#111;font-weight:900;padding:14px 28px;border-radius:999px;text-decoration:none">Contact Support</a>'
-    +'<p style="color:#64748b;font-size:13px;margin-top:16px">USA 21+ only. If you are in the USA and see this by mistake, contact support.</p></div>');
+    +'<p style="color:#000000;line-height:1.6">Lagertha Gaming is available in the <b style="color:#b21820">United States only</b>, for players <b>21+</b> where eligible.</p>'
+    +'<p style="color:#000000;line-height:1.6">This service is not available in your country'+(country?' ('+country+')':'')+'. Thank you for your understanding.</p>'
+    +'<a href="/contact/" style="display:inline-block;margin-top:14px;background:#b21820;color:#ffffff;font-weight:900;padding:14px 28px;border-radius:999px;text-decoration:none">Contact Support</a>'
+    +'<p style="color:#000000;font-size:13px;margin-top:16px">USA 21+ only. If you are in the USA and see this by mistake, contact support.</p></div>');
   }
   function stateConfirm(){
     if(sessionStorage.getItem(KEY)) return;
     var states=['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
-    var d=overlay('<div style="max-width:480px;background:rgba(10,18,32,.95);border:1px solid #f5c542;border-radius:24px;padding:32px 26px">'
+    var d=overlay('<div style="max-width:480px;background:#ffffff;border:2px solid #b08d3e;border-radius:24px;padding:32px 26px">'
     +'<div style="font-size:40px">🇺🇸</div><h1 style="margin:10px 0;font-size:26px">USA Players Only</h1>'
-    +'<p style="color:#cbd5e1;line-height:1.6">We could not confirm your location. Please confirm your US state to continue. Players must be <b style="color:#f5c542">21+</b>.</p>'
-    +'<select id="lg-state" style="width:100%;padding:14px;border-radius:12px;background:#0a1220;color:#fff;border:1px solid #475569;font-size:16px;margin:10px 0"><option value="">Select your state</option>'
+    +'<p style="color:#000000;line-height:1.6">We could not confirm your location. Please confirm your US state to continue. Players must be <b style="color:#b21820">21+</b>.</p>'
+    +'<select id="lg-state" style="width:100%;padding:14px;border-radius:12px;background:#ffffff;color:#000000;border:1.5px solid #b08d3e;font-size:16px;margin:10px 0"><option value="">Select your state</option>'
     +states.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select>'
-    +'<label style="display:block;color:#cbd5e1;margin:10px 0;text-align:left"><input type="checkbox" id="lg-age"> I am in the USA and I am 21 or older.</label>'
-    +'<button id="lg-go" style="width:100%;padding:15px;border:0;border-radius:999px;background:linear-gradient(90deg,#f5c542,#ff9d00);color:#111;font-weight:900;font-size:16px;cursor:pointer">Continue</button>'
+    +'<label style="display:block;color:#000000;margin:10px 0;text-align:left"><input type="checkbox" id="lg-age"> I am in the USA and I am 21 or older.</label>'
+    +'<button id="lg-go" style="width:100%;padding:15px;border:0;border-radius:999px;background:#b21820;color:#ffffff;font-weight:900;font-size:16px;cursor:pointer">Continue</button>'
     +'<p id="lg-err" style="color:#f87171;min-height:20px"></p>'
-    +'<a href="/contact/" style="color:#f5c542">Contact Support</a></div>');
+    +'<a href="/contact/" style="color:#b21820">Contact Support</a></div>');
     d.querySelector('#lg-go').onclick=function(){
       var s=d.querySelector('#lg-state').value, a=d.querySelector('#lg-age').checked;
       if(!s||!a){d.querySelector('#lg-err').textContent='Please select your state and confirm you are 21+.';return;}
