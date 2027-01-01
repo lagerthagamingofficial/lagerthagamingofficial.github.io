@@ -267,3 +267,9 @@ body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.72);z-inde
 .card,.panel,.box,section{background:rgba(10,8,10,.88)!important;border:1px solid #d6a43e!important;border-radius:16px!important}
 .btn,button,input[type=submit]{min-height:52px!important;font-size:18px!important;border-radius:14px!important}
 #lg-quick a{min-height:56px!important;font-size:17px!important}
+/* Rating fix clean best */
+body{background:#070607!important}
+body::before{display:none!important}
+#lg-festival-banner img{max-height:340px!important}
+.main{max-width:1100px!important;margin:auto!important}
+.side{background:#0d0a0c!important}
