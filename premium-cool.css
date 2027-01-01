@@ -47,3 +47,9 @@ html body *{animation:none!important;transition:none!important;transform:none!im
 html body .lg-reveal,html body section,html body .card{opacity:1!important;visibility:visible!important}
 html body .grid,html body .games,html body .portalgrid{align-items:start!important}
 html body .card{height:auto!important;min-height:0!important}
+/* v134 compact internal blank */
+html body .hero img{max-height:190px!important;width:auto!important;object-fit:contain!important}
+html body .games{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important;gap:10px!important}
+html body .game img,html body .card.game img{max-height:150px!important;width:100%!important;object-fit:contain!important}
+html body main .wrap{max-width:none!important;width:100%!important;margin:0!important}
+html body main section{width:100%!important;max-width:none!important}
