@@ -19,3 +19,7 @@ input,select,textarea{background:#041a13;color:#fff;border:1px solid #d6a43e;bor
 .lg-brandtext strong{font-size:clamp(38px,6vw,72px);background:linear-gradient(#fff,#f8d46c,#d6a43e);-webkit-background-clip:text;color:transparent}
 .lg-brandchip,[class*=game],[class*=Game]{box-shadow:0 0 22px rgba(248,212,108,.55);border:2px solid #f8d46c!important;transform:scale(1.02)}
 .lg-topbar img{display:none!important}
+/* Screenshot shape navy blue purple */
+body{background:#070b1f!important}.side{background:#0a1030!important}.side nav a{background:transparent!important;border:0!important;color:#c7d2fe!important}
+.btn,button,#lg-quick a{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important;border-radius:999px!important}
+.card,section,#lg-festival-banner{background:#0d1538!important;border-color:#7c3aed!important}
