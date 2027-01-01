@@ -288,3 +288,6 @@ body{background:#fff8ec!important}
 body div,body section,body main,body aside,body header,body footer,body nav{background:#fff8ec!important}
 .card,.panel,.box,section{background:#ffffff!important}
 #lg-festival-banner{background:#ffffff!important}
+/* Stat boxes golden cream */
+.stat,.pmc{background:#ffffff!important;color:#111!important;border:2px solid #d6a43e!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(214,164,62,.25)!important}
+.stat *,.pmc *{color:#111!important;background:transparent!important}
