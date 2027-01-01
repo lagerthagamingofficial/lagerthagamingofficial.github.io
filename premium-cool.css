@@ -262,3 +262,8 @@ body,h1,h2,h3,.side nav a,.lg-brandtext strong{font-family:'Cinzel Decorative','
 /* Poster background whole website */
 body{background:#070607 url('/poster.webp') center top/cover fixed no-repeat!important}
 body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:-1}
+/* Better clear user friendly */
+.lg-topbar{display:none!important}
+.card,.panel,.box,section{background:rgba(10,8,10,.88)!important;border:1px solid #d6a43e!important;border-radius:16px!important}
+.btn,button,input[type=submit]{min-height:52px!important;font-size:18px!important;border-radius:14px!important}
+#lg-quick a{min-height:56px!important;font-size:17px!important}
