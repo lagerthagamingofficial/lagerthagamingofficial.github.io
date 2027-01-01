@@ -42,3 +42,5 @@ main,.wrap,.lg-wrap{max-width:none!important;width:100%!important}
 .lgfan{display:none!important}
 .layout{display:flex!important;width:100vw!important}.side{flex:0 0 300px}.main{flex:1 1 auto!important;width:auto!important}
 section,.card{width:100%!important}
+#lg-festival-banner{max-width:none!important;width:calc(100% - 16px)!important;margin:8px!important}
+body>.layout,body>main,body>.wrap{width:100vw!important}

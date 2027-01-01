@@ -26,7 +26,7 @@ function start(){
  var style=document.createElement('style');
  style.textContent='#lg-festival-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:'+T.bg+'}'
   +'#lg-festival-canvas{position:fixed;inset:0;z-index:1;pointer-events:none}'
-  +'#lg-festival-banner{position:relative;z-index:5;margin:10px auto;max-width:980px;width:calc(100% - 24px);box-sizing:border-box;text-align:center;padding:14px 16px;border-radius:18px;color:#000000;background:#ffffff;border:2px solid #b08d3e;box-shadow:0 10px 30px rgba(90,70,30,.12);font-family:Inter,Arial,sans-serif}'
+  +'#lg-festival-banner{position:relative;z-index:5;margin:10px auto;max-width:none;width:calc(100% - 24px);box-sizing:border-box;text-align:center;padding:14px 16px;border-radius:18px;color:#000000;background:#ffffff;border:2px solid #b08d3e;box-shadow:0 10px 30px rgba(90,70,30,.12);font-family:Inter,Arial,sans-serif}'
   +'#lg-festival-banner b{display:block;font-size:clamp(22px,5vw,38px);letter-spacing:.01em;color:#000000;font-family:Georgia,serif}'
   +'#lg-festival-banner span{display:block;margin-top:4px;font-size:clamp(13px,3.4vw,16px);opacity:.94;font-weight:700}'
   +'#lg-festival-banner a{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:999px;background:#b21820;color:#ffffff;font-weight:1000;text-decoration:none}';
