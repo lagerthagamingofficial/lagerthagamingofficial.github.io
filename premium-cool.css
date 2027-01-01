@@ -66,3 +66,12 @@ html body .hero img{max-height:130px!important}
 html body .hero>*{margin-top:6px!important;margin-bottom:6px!important}
 html body main section .wrap,html body main section table,html body main section .grid{width:100%!important;max-width:none!important}
 html body main{padding-top:4px!important}
+/* v139 compact page */
+html body main section{padding:10px!important}
+html body .card{padding:10px!important}
+html body .btn,html body button{padding:9px 14px!important;min-height:40px!important}
+html body .games{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important}
+html body .game img{max-height:105px!important}
+html body h1{font-size:38px!important}html body h2{font-size:26px!important;margin:6px 0!important}
+html body #lg-accounts form{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+@media(max-width:900px){html body #lg-accounts form{grid-template-columns:1fr!important}}
