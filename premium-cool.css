@@ -60,3 +60,13 @@ input[type=checkbox],input[type=radio]{width:24px!important;height:24px!importan
 .side .nav a.on *,.nav a.on *{color:#ffffff!important}
 .nav .ic{background:#ffffff!important;border:2px solid #e6dbc4!important;box-shadow:none!important}
 .brand b,.brand span{color:#000000!important}
+/* Re-edit fix: no navy/dark blocks anywhere */
+section,div,details,table,.stat,.pmc,.card,.panel,.box{background-color:#ffffff}
+.dark,a.dark,.bw-cash,label.check,details,.lg-tbl,.stat,.pmc{background:#ffffff!important;color:#000000!important;border:2px solid #b08d3e!important}
+.dark *,a.dark *,.bw-cash *,details *,.lg-tbl *,.stat *,.pmc *{color:#000000!important}
+.btn2{background:#141414!important;color:#ffffff!important}
+.btn2 *{color:#ffffff!important}
+div{background-color:#ffffff!important}
+a:not(.btn):not(.btn2):not(.dark){background-color:#ffffff}
+.hub{background:#b21820!important;color:#ffffff!important}
+section{background:#ffffff!important;color:#000000!important}
