@@ -321,3 +321,8 @@ h1,h2,h3,.side nav a{font-family:'Cinzel Decorative','Cinzel',serif!important;le
 h1{font-size:42px!important;color:#8f0f18!important;text-shadow:0 2px 0 #f8d46c}
 .card,section{border:2px solid #d6a43e!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(143,15,24,.12)!important}
 .btn,button{background:linear-gradient(180deg,#ef2323,#980d0d)!important;color:#fff!important;border:1px solid #f8d46c!important}
+/* No white gaps no scroll hunt */
+#lg-festival-banner{display:none!important}
+html,body{min-height:auto!important}
+.layout,.main{min-height:auto!important;height:auto!important}
+section,.card{margin:8px 0!important;padding:14px!important}
