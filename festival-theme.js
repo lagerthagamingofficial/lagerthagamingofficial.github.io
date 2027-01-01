@@ -162,7 +162,7 @@ function updateBtn(){
 function buildUI(){
  if(!document.body||document.getElementById('lg-music-box'))return;
  var box=document.createElement('div');box.id='lg-music-box';
- box.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9998;display:flex;align-items:center;gap:8px;background:#ffffff;border:2px solid #b08d3e;border-radius:999px;padding:8px 12px;color:#000000;font-family:Inter,Arial,sans-serif;box-shadow:0 10px 28px rgba(90,70,30,.15)';
+ box.style.cssText='position:static;margin:12px;z-index:1;display:flex;align-items:center;gap:8px;background:#ffffff;border:2px solid #b08d3e;border-radius:999px;padding:8px 12px;color:#000000;font-family:Inter,Arial,sans-serif;box-shadow:0 10px 28px rgba(90,70,30,.15)';
  btn=document.createElement('button');btn.type='button';
  btn.style.cssText='background:none;border:0;color:#000000;font-weight:900;font-size:13px;cursor:pointer;padding:4px 2px;white-space:nowrap';
  btn.setAttribute('aria-label','Turn festival music on or off');
@@ -185,7 +185,7 @@ function buildUI(){
  };
  var lab=document.createElement('span');lab.textContent='🔊';lab.style.fontSize='13px';
  box.appendChild(btn);box.appendChild(lab);box.appendChild(slider);
- document.body.appendChild(box);updateBtn();
+ var host=document.querySelector('.side nav,.lg-side nav,.side,.lg-side')||document.querySelector('.main')||document.body;host.appendChild(box);updateBtn();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buildUI);else buildUI();
 /* Default ON: try autoplay, resume on any interaction (browser rule) */
