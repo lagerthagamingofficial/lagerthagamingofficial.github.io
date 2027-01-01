@@ -33,7 +33,7 @@ function start(){
  document.head.appendChild(style);
  var bg=document.createElement('div');bg.id='lg-festival-bg';document.body.prepend(bg);
  var banner=document.createElement('div');banner.id='lg-festival-banner';
- banner.innerHTML='<b></b><span></span><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
+ banner.innerHTML='<b></b><div class="lg777"><div class="lg777-card black"><i>7</i><small>LUCKY</small></div><div class="lg777-card red"><i>7</i><small>JACKPOT</small></div><div class="lg777-card black"><i>7</i><small>WINNER</small></div></div><span></span><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
  banner.querySelector('b').textContent=T.label;
  banner.querySelector('span').textContent=T.sub;
  document.body.insertBefore(banner,bg.nextSibling);

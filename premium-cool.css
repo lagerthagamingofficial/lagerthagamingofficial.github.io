@@ -73,3 +73,12 @@ section{background:#ffffff!important;color:#000000!important}
 /* Clean icons, hide clutter */
 .nav .ic img{border-radius:12px;background:#ffffff}
 #lg-music-box{opacity:.92}
+
+/* Real 777 black/red cards */
+.lg777{display:flex!important;justify-content:center;gap:14px;margin:16px 0;background:transparent!important}
+.lg777-card{width:92px;height:126px;border-radius:16px;border:4px solid #b08d3e!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 28px rgba(0,0,0,.25)}
+.lg777-card.black{background:#111111!important;color:#ffffff!important;transform:rotate(-4deg)}
+.lg777-card.red{background:#b21820!important;color:#ffffff!important;transform:translateY(-10px) scale(1.07)}
+.lg777-card:last-child{transform:rotate(4deg)}
+.lg777-card i{font-style:normal;font-family:Georgia,serif;font-size:64px;font-weight:900;line-height:1;color:#ffffff!important;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.lg777-card small{font-family:Arial;font-weight:900;letter-spacing:2px;color:#f0d9a0!important}
