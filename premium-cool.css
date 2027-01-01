@@ -162,3 +162,6 @@ body{padding-bottom:76px}
  #lg-music-box{bottom:16px!important;left:16px!important}
  .burger{display:none!important}
 }
+
+#lg-topstrip{background:#b21820!important;text-align:center;padding:11px 14px;position:relative;z-index:60}
+#lg-topstrip a{color:#ffffff!important;font-weight:900;text-decoration:none;font-size:15px}
