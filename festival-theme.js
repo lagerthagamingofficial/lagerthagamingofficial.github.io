@@ -38,7 +38,7 @@ function start(){
  banner.querySelector('.lg-offer').textContent=T.sub;
  var host=document.querySelector('.main')||document.body;if(host===document.body)document.body.insertBefore(banner,bg.nextSibling);else host.insertBefore(banner,host.firstChild);
  var nav=document.createElement('nav');nav.id='lg-bottomnav';
- nav.innerHTML='<a href="/player-portal/">🏠<span>Home</span></a><a href="/player-portal/claim/">🎁<span>Claim $3</span></a><a href="/player-portal/deposit/">💰<span>Deposit</span></a><a href="/player-portal/cashout/">🏧<span>Cashout</span></a><a href="/player-portal/help/">🎧<span>Support</span></a>';
+ nav.innerHTML='<a href="/player-portal/">🏠<span>Home</span></a><a href="/player-portal/claim/">🎁<span>Claim $3</span></a><a href="/player-portal/deposit/">💰<span>Deposit</span></a><a href="/player-portal/cashout/">🏧<span>Cashout</span></a><a href="/player-portal/new-year/">🎆<span>New Year</span></a><a href="/player-portal/help/">🎧<span>Support</span></a>';
  document.body.appendChild(nav);
  var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  if(reduced)return;
