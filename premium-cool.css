@@ -56,3 +56,4 @@ section,.card,details{opacity:1!important;visibility:visible!important;transform
 .lg-sec,section.card{animation:none!important;opacity:1!important}
 #top{display:none!important}
 #lg-festival-banner{display:none!important}
+main{display:block!important}.lg-side{position:fixed!important}
