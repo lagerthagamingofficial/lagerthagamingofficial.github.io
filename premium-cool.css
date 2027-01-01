@@ -93,3 +93,5 @@ body{padding-left:0!important;margin-left:0!important}
 .layout{margin-left:0!important;width:100%!important}
 .side,.lg-side{left:0!important}
 main,.main{margin-left:200px!important;width:calc(100% - 200px)!important}
+html,body{overflow-x:hidden!important}
+main,.main{margin-left:252px!important;width:calc(100% - 252px)!important}
