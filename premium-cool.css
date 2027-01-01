@@ -109,3 +109,6 @@ table{display:block!important;overflow-x:auto!important}
 @media(min-width:901px){.lg-bottomnav,#lg-bottomnav{display:none!important}}
 .layout,main,.main{margin-top:0!important;padding-top:8px!important}
 .layout{display:flex!important;gap:12px!important;padding:8px!important;max-width:none!important;margin:0!important}
+body{padding-left:0!important}
+.side{position:sticky!important;width:260px!important;flex:0 0 260px!important}
+.main{flex:1!important;min-width:0!important;max-width:none!important}
