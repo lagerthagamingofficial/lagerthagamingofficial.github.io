@@ -37,3 +37,13 @@ html body div,html body section{background-color:#070b1f!important;color:#fff!im
 html body *{background-color:#070b1f!important}
 #lg-music-box{display:none!important}
 .side{margin-left:0!important}
+/* v133 blank-gap compact */
+html body main section,html body .main section{padding:14px!important;margin:8px 0!important;min-height:0!important}
+html body .hero{padding:18px 12px!important;min-height:0!important;margin:8px 0!important}
+html body .wrap{padding-top:0!important;padding-bottom:0!important}
+#soundToggle,#lg-music-box{display:none!important}
+html body main>div:empty,html body main>section:empty{display:none!important}
+html body *{animation:none!important;transition:none!important;transform:none!important}
+html body .lg-reveal,html body section,html body .card{opacity:1!important;visibility:visible!important}
+html body .grid,html body .games,html body .portalgrid{align-items:start!important}
+html body .card{height:auto!important;min-height:0!important}
