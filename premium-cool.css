@@ -93,3 +93,17 @@ h1,h2,h3,.brand b{font-family:Georgia,'Times New Roman',serif!important}
 .lg-topbar .lg-topbtn{margin-left:auto!important;background:#b21820!important;color:#ffffff!important;padding:11px 16px!important;border-radius:999px;font-weight:900;text-decoration:none}
 .lg-brands{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px;background:transparent!important}
 .lg-brands span{background:#ffffff!important;color:#000000!important;border:2px solid #b08d3e;border-radius:999px;padding:8px 13px;font-weight:900;font-size:14px}
+
+/* Real playing cards fan like photo */
+.lgfan{position:relative;height:190px;background:transparent!important;margin:10px auto 4px;max-width:420px}
+.lgpc{position:absolute;left:50%;top:8px;width:118px;height:168px;background:#ffffff!important;border:2px solid #d8d2c4!important;border-radius:14px;box-shadow:0 14px 28px rgba(0,0,0,.22);color:#111111!important;text-align:left;padding:10px 12px;transform-origin:50% 110%}
+.lgpc b{font-family:Georgia,serif;font-size:30px;color:#111111!important;display:block;line-height:1}
+.lgpc span{font-size:24px;color:#111111!important}
+.lgpc.red b,.lgpc.red span{color:#b21820!important}
+.lgpc.c1{transform:translateX(-150%) rotate(-24deg)}
+.lgpc.c2{transform:translateX(-118%) rotate(-12deg)}
+.lgpc.c3{transform:translateX(-86%) rotate(-2deg)}
+.lgpc.c4{transform:translateX(-54%) rotate(9deg)}
+.lgpc.c5{transform:translateX(-18%) rotate(18deg);z-index:5}
+.lgpc.ace em{display:block;font-style:normal;font-size:74px;line-height:1;text-align:center;color:#111111!important}
+.lgpc.ace small{display:block;text-align:center;font-family:Georgia,serif;font-weight:900;letter-spacing:2px;color:#b21820!important}

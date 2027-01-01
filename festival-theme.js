@@ -33,7 +33,7 @@ function start(){
  document.head.appendChild(style);
  var bg=document.createElement('div');bg.id='lg-festival-bg';document.body.prepend(bg);
  var banner=document.createElement('div');banner.id='lg-festival-banner';
- banner.innerHTML='<b></b><span></span><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
+ banner.innerHTML='<div class="lg-topbar"><img src="/logo-brand.jpg" alt="Lagertha Gaming"><div><strong>Lagertha Gaming</strong><small>Play. Win. Reign. · USA 21+</small></div><a class="lg-topbtn" href="/player-portal/help/">🎧 Support</a></div><b></b><div class="lgfan"><div class="lgpc c1"><b>10</b><span>♠</span></div><div class="lgpc c2"><b>J</b><span>♠</span></div><div class="lgpc c3 red"><b>Q</b><span>♥</span></div><div class="lgpc c4"><b>K</b><span>♠</span></div><div class="lgpc c5 ace"><b>A</b><span>♠</span><em>♠</em><small>LAGERTHA</small></div></div><span></span><div class="lg-brands"><span>🎰 Juwa</span><span>🔥 FireKirin</span><span>⭐ Orion Stars</span><span>💚 Chime</span><span>💵 Cash App</span><span>₿ BTC</span></div><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
  banner.querySelector('b').textContent=T.label;
  banner.querySelector('span').textContent=T.sub;
  document.body.insertBefore(banner,bg.nextSibling);
@@ -117,13 +117,14 @@ function tone(freq,dur,type,gain,when,slideTo){
  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
 }
+var CHORDS=[[220,261.6,329.6,392],[146.8,220,293.7,349.2],[196,246.9,293.7,349.2],[261.6,329.6,392,493.9]];
 function playStep(){
  if(!ctx||!enabled||document.hidden)return;
- var n=notes[step%notes.length];
- tone(n,0.42,'triangle',0.14);
- tone(n*2,0.25,'sine',0.035); /* sparkle / bubble top */
- if(step%4===0)tone(n/2,0.9,'sine',0.10); /* warm bass */
- if(step%8===4)tone(n*1.5,0.5,'sine',0.05);
+ var ch=CHORDS[Math.floor(step/8)%CHORDS.length];
+ if(step%8===0){ch.forEach(function(f){tone(f,3.4,'sine',0.045)});tone(ch[0]/2,3.4,'sine',0.09)}
+ var mel=[0,2,1,3,2,1,2,3][step%8];
+ tone(ch[mel]*2,0.5,'triangle',0.07);
+ if(step%4===2)tone(ch[3]*3,0.22,'sine',0.025);
  step++;
 }
 function startMusic(){
@@ -131,7 +132,7 @@ function startMusic(){
  if(!ensureCtx())return;
  if(ctx.state==='suspended')ctx.resume();
  started=true; playStep();
- timer=setInterval(playStep,430);
+ timer=setInterval(playStep,460);try{sessionStorage.setItem('lg_music_on','1')}catch(e){}
  updateBtn();
 }
 function stopMusic(){
@@ -149,7 +150,7 @@ function bubble(){
 }
 var btn=null,slider=null;
 function updateBtn(){
- if(btn)btn.textContent=enabled?(started?'🎵 Music ON':'🎵 Tap anywhere — Music ON'):'🔇 Music OFF';
+ if(btn)btn.textContent=enabled?'🎵 Casino Music ON':'🔇 Music OFF';
  if(slider)slider.value=Math.round(vol*100);
 }
 function buildUI(){
@@ -168,7 +169,7 @@ function buildUI(){
    updateBtn();
  };
  slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.step='1';
- slider.style.cssText='width:74px;accent-color:#f5c542;cursor:pointer';
+ slider.style.cssText='width:52px;accent-color:#f5c542;cursor:pointer';
  slider.setAttribute('aria-label','Music volume');
  slider.oninput=function(){
    vol=(+slider.value)/100;
@@ -181,6 +182,9 @@ function buildUI(){
  document.body.appendChild(box);updateBtn();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buildUI);else buildUI();
+/* Default ON: try autoplay, resume on any interaction (browser rule) */
+setTimeout(function(){if(enabled)startMusic()},600);
+document.addEventListener('visibilitychange',function(){if(enabled&&started&&ctx&&ctx.state==='suspended'&&!document.hidden)ctx.resume()});
 /* Auto-start on first interaction (browser autoplay rule) */
 ['pointerdown','keydown','touchstart'].forEach(function(ev){
  document.addEventListener(ev,function first(){
@@ -208,4 +212,9 @@ window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
 (function(){if(window.__lgPremium)return;window.__lgPremium=1;
 var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=3';document.head.appendChild(l);
 var ic=document.querySelector('link[rel*=icon]')||document.createElement('link');ic.rel='icon';ic.href='/logo-brand.jpg';document.head.appendChild(ic);
-})();
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('.brand,.logo,.lg-logo').forEach(function(el){
+  if(el.querySelector('img,svg')||el.dataset.lgBadge)return;el.dataset.lgBadge=1;
+  var s=document.createElement('span');s.className='lg-premium-badge';
+  s.innerHTML='<img src="/logo-brand.jpg" alt="Lagertha" width="38" height="38" style="border-radius:50%">';
+  el.prepend(s);});});})();
