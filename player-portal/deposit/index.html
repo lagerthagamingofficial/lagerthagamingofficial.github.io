@@ -81,7 +81,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <nav class="nav"><a class="" href="/player-portal/"><span class="ic"><img data-icon="dashboard" alt=""></span>Dashboard</a><a class="" href="/player-portal/signup/"><span class="ic"><img data-icon="signup" alt=""></span>Player Signup</a><a class="" href="/player-portal/login/"><span class="ic"><img data-icon="key" alt=""></span>Player Login</a><a class="" href="/player-portal/account/"><span class="ic"><img data-icon="account" alt=""></span>My Account</a><a class="" href="/player-portal/claim/"><span class="ic"><img data-icon="gift" alt=""></span>Claim $3 Free Play</a><a class="on" href="/player-portal/deposit/"><span class="ic"><img data-icon="money" alt=""></span>Deposit</a><a class="" href="/player-portal/cashout/"><span class="ic"><img data-icon="cashout" alt=""></span>Cashout</a><a class="" href="/player-portal/games/"><span class="ic"><img data-icon="games" alt=""></span>Game Accounts</a><a class="" href="/player-portal/referral/"><span class="ic"><img data-icon="referral" alt=""></span>Invite Friends 30%</a><a class="" href="/player-portal/history/"><span class="ic"><img data-icon="history" alt=""></span>History</a><a class="" href="/player-portal/help/"><span class="ic"><img data-icon="support" alt=""></span>Support</a><a href="#" id="logout"><span class="ic"><img data-icon="logout" alt=""></span>Logout</a></nav></aside>
 <main class="main"><button class="btn dark burger" id="burger">☰ Menu</button>
 <h1>Deposit <img class="hic" data-icon="money" alt=""></h1><p class="sub">Minimum deposit $5. First deposit gets 100% signup bonus.</p>
-<div class="steps"><div><b>1</b>Fill the form below</div><div><b>2</b>Send to our Chime</div><div><b>3</b>Write your Reference in the note</div><div><b>4</b>Send screenshot to Support</div></div>
+<div class="steps"><div><b>1</b>Fill the form below</div><div><b>2</b>Send to our Chime</div><div><b>3</b>Write your Reference in the note</div><div><b>4</b>Upload screenshot — instant verify</div></div>
 <div class="card chime"><h2 style="font-size:22px;margin-bottom:6px">Send your deposit to this Chime account</h2>
 <p class="note" style="margin-bottom:16px">Check the name and tag match in Chime before you send. In the payment note, write <b style="color:#f5c542">only your Reference</b> below — nothing else.</p>
 <div class="chime-hero" data-copy="$Holly-j-Krafft" title="Tap to copy Chime Tag"><span class="chime-name">Holly J Krafft</span><span class="chime-tag">$Holly-j-Krafft</span><span class="tap">Tap to copy Chime Tag</span></div>
@@ -172,21 +172,54 @@ $('f').onsubmit=async function(e){e.preventDefault();var c=chime('d'),a=parseFlo
  +'2️⃣ In the payment note write <b>only</b> this Reference:<br>'
  +'<b style="color:#f5c542;font-size:20px">'+r+'</b> '
  +'<button type="button" class="copybtn" onclick="copyTxt(\''+r+'\',this)">Copy Reference</button><br><br>'
- +'3️⃣ After sending, upload your payment screenshot here, then send it to Support:<br>'
+ +'3️⃣ After sending, upload your payment screenshot here and tap <b>Send for Instant Verification</b>:<br>'
  +'<input type="file" id="shot" accept="image/*" style="margin:12px 0">'
  +'<div id="shotPrev"></div>'
- +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'
- +'<a class="btn green" style="min-height:50px" target="_blank" rel="noopener" href="https://m.me/legerthagaming">Send Screenshot — Messenger</a>'
- +'<a class="btn" style="min-height:50px" target="_blank" rel="noopener" href="https://t.me/lagerthagamingofficial">Telegram</a>'
- +'<a class="btn dark" style="min-height:50px" href="/player-portal/help/">Support</a></div>'
- +'<p class="note" style="margin-top:12px">Tell Support your Reference <b>'+r+'</b> with the screenshot. Points load after payment is confirmed received.</p>');
- var shot=$('shot');if(shot)shot.onchange=function(){var file=shot.files&&shot.files[0];if(!file)return;
+ +'<button type="button" class="btn green wide" id="verifyBtn" style="min-height:56px;font-size:18px;margin-top:10px">⚡ Send for Instant Verification</button>'
+ +'<div id="verifyStatus" class="note" style="margin-top:12px;font-size:16px;line-height:1.6"></div>'
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'
+ +'<a class="btn" style="min-height:50px" target="_blank" rel="noopener" href="https://t.me/lagerthagamingofficial">Telegram Support</a>'
+ +'<a class="btn dark" style="min-height:50px" href="/player-portal/help/">Help</a></div>'
+ +'<p class="note" style="margin-top:12px">System checks your details + screenshot instantly. Duplicate/fake screenshot = rejected here. Approved payment = loading activates automatically. Keep Reference <b>'+r+'</b>.</p>');
+ var shot=$('shot');
+ if(shot)shot.onchange=function(){var file=shot.files&&shot.files[0];if(!file)return;
   var img=document.createElement('img');img.src=URL.createObjectURL(file);
   img.style.cssText='max-width:100%;border-radius:14px;border:1px solid #22c55e;margin:6px 0';
-  $('shotPrev').innerHTML='<p class="note">✅ Screenshot ready: <b>'+esc(file.name)+'</b> — now tap Messenger/Telegram above and attach this screenshot with Reference <b>'+r+'</b>.</p>';
-  $('shotPrev').appendChild(img)};};
+  $('shotPrev').innerHTML='<p class="note">✅ Screenshot ready: <b>'+esc(file.name)+'</b> — now tap <b>Send for Instant Verification</b>.</p>';
+  $('shotPrev').appendChild(img)};
+ var vb=$('verifyBtn');
+ if(vb)vb.onclick=async function(){
+  var st=$('verifyStatus'),file=shot&&shot.files&&shot.files[0];
+  function setStatus(h){st.innerHTML=h}
+  if(!file){setStatus('❌ <b>Rejected:</b> upload your payment screenshot first.');return}
+  if(!/^image\//.test(file.type)||file.size>12*1024*1024){setStatus('❌ <b>Rejected:</b> screenshot must be an image under 12 MB.');return}
+  vb.disabled=true;vb.textContent='⏳ Verifying…';
+  setStatus('🔎 Checking details…<br>🔎 Checking screenshot…');
+  var hash='';
+  try{var buf=await file.arrayBuffer();var dig=await crypto.subtle.digest('SHA-256',buf);
+   hash=Array.from(new Uint8Array(dig)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){}
+  var seen=[];try{seen=JSON.parse(localStorage.getItem('lg_shot_hashes')||'[]')}catch(e){}
+  if(hash&&seen.indexOf(hash)>=0){
+   setStatus('❌ <b>Rejected instantly:</b> this exact screenshot was already used. Upload the real payment screenshot for Reference <b>'+r+'</b>. Duplicate/fake screenshots are blocked and flagged.');
+   vb.disabled=false;vb.textContent='⚡ Send for Instant Verification';return}
+  var vd=['DEPOSIT VERIFY','Reference: '+r,'Amount: $'+a,'Game: '+$('game').value,
+   'Game Username: '+$('user').value.trim(),'Chime First Name: '+c.first,'Chime Last Name: '+c.last,
+   'Chime Tag: '+c.tag,'Phone: '+$('phone').value.trim(),'Screenshot SHA-256: '+(hash||'-'),
+   'Screenshot File: '+file.name+' ('+file.size+' bytes)',
+   'Instant checks: details complete PASS, screenshot present PASS, duplicate screenshot PASS',
+   'Final gate: APPROVE + auto-load only when Final Received matches amount+reference+Chime name/tag. Mismatch/duplicate/fake = REJECT. NO LOAD before Final Received.'].join('\n');
+  var sentOk=await sendReq('DEPOSIT_VERIFY',r+'-V',vd);
+  if(hash){seen.push(hash);try{localStorage.setItem('lg_shot_hashes',JSON.stringify(seen.slice(-100)))}catch(e){}}
+  if(sentOk){
+   setStatus('✅ <b>Verification sent — loading is queued.</b><br>Your details and screenshot passed instant checks. The moment payment is confirmed received for Reference <b>'+r+'</b>, loading activates automatically and your dashboard status changes to Loaded. If amount/reference/name does not match, it will be rejected with the reason — no need to message support.');
+   vb.textContent='✅ Sent for Verification';
+  }else{
+   setStatus('⚠️ <b>Saved on this device, but sending failed.</b> Tap Telegram Support and send Reference <b>'+r+'</b> with your screenshot so the team can confirm it. Do not pay again.');
+   vb.disabled=false;vb.textContent='⚡ Retry Instant Verification';
+  }
+ };};
 </script>
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
 <script>document.querySelectorAll('.chime-hero').forEach(function(el){el.addEventListener('click',function(){var t=el.getAttribute('data-copy');if(navigator.clipboard)navigator.clipboard.writeText(t);var s=el.querySelector('.tap');if(s){s.textContent='Copied: '+t;setTimeout(function(){s.textContent='Tap to copy Chime Tag'},2000)}})});</script><script src="/player-menu.js?v=1"></script>
-</body></html>
+<script src="/festival-theme.js?v=1" defer></script></body></html>

@@ -127,12 +127,12 @@ document.addEventListener("click",function(e){
   if(kind==="FREE PLAY CLAIM"){
     var prev=store("lg_fp_device_claim");
     var sameId=prev&&(prev.email===rec.email||(rec.facebook_id&&prev.facebook_id===rec.facebook_id));
-    var within24=prev&&(Date.now()-prev.ts<24*60*60*1000);
-    if(prev&&prev.device_id===rec.device_id&&(!sameId||within24)){
+    var deposited=false;try{deposited=!!localStorage.getItem("lg_deposit_verified")}catch(e){}
+    if(prev&&prev.device_id===rec.device_id&&!deposited){
       e.preventDefault();e.stopPropagation();
       var err=$(prefix+"Err");if(err){err.style.display="block";err.textContent=!sameId?
         "⛔ Anti-scam check: this device already claimed free play with a different email/Facebook/Gmail. One free play per person and device. Duplicate device/IP/Facebook/Gmail accounts can be blocked. Message support if this is a mistake.":
-        "⏳ You already claimed free play on this device in the last 24 hours. Please come back after 24 hours."}
+        "🔒 Free play already claimed on this device. Deposit (minimum $5) to unlock the next free play — waiting 24 hours does not reset it. Daily Jackpot Spin can still award free play (20% total chance)." }
       return;
     }
     store("lg_fp_device_claim",{device_id:rec.device_id,email:rec.email,facebook_id:rec.facebook_id,player_code:rec.player_code,ts:Date.now()});
@@ -583,7 +583,7 @@ adminWithdrawPanel();
 function supportWidget(){return; /* single support widget lives in final3d.js */
   if(isAdmin||isAgent||$("lgSupportBtn"))return;
   var faqs=[
-   ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device, once every 24 hours. Reach 50 points to redeem 20% ($10)."],
+   ["How do I get $3 free play?","Go to Player Portal → Claim $3, fill name, Gmail, phone, state and game. One free play per person/device until first verified deposit — no 24-hour reset. Daily Jackpot Spin is the only exception (20% total free-play chance). Reach 50 points to redeem 20% ($10)."],
    ["How do I deposit?","Min deposit $5. Payment methods: Chime (active) and BTC (Bitcoin). Support confirms the payment details and your reference number before you pay. Write only the reference number in the payment note. Points load after we check your payment."],
    ["How does cashout work?","$5–$50 deposit: min 5x, max $500. $51+ deposit: min 3x, max $1,000. Account + reference must match and deposit must be checked. One mistake = 1 correction chance."],
    ["What bonuses do I get?","100% signup bonus on first deposit, 20% regular bonus, $3 free play, and 30% referral credit after your invited player's deposit is checked and verified — request load to any game, no extra bonus stacks, cashout wager 3x bonus, max 5x bonus (example $30 → wager $90 → max $150). USA 21+ only, where eligible."]];
@@ -611,7 +611,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function terms(h){
   var amt=parseFloat(h.amount)||0, free=/free/i.test(h.type||"");
   if(free)return{kind:"FREE PLAY LOADED",amt:3,bonusLabel:"Free Play Bonus",bonus:3,total:3,cmin:"50 points",cmax:10,
-    rules:["Reach 50 points to redeem $10 (20%)","Maximum counted points: 50","Next free play unlocks after 24 hours"]};
+    rules:["Reach 50 points to redeem $10 (20%)","Maximum counted points: 50","Next free play unlocks after a verified deposit (Daily Jackpot Spin exception)"]};
   var signup=/signup|100/.test((h.bonus_type||"").toLowerCase());
   var bonus=signup?amt:amt*0.20;
   return{kind:"DEPOSIT INVOICE",amt:amt,bonusLabel:signup?"Signup Bonus 100%":"Regular Bonus 20%",bonus:bonus,
@@ -675,57 +675,44 @@ function render(){
 render();setInterval(render,3000);
 })();
 
-/* Lagertha CRM retention (Lucas 2026-12-28): 24h next-free-play timer +
-   auto-unlock, follow-up preference / opt-out control.
-   Fixes: lg_fp_last was never set (timer always "Ready") and lg_free_claimed
-   blocked re-claim forever. Now claim unlocks exactly 24h after last claim. */
+/* Lagertha freeplay gate (2027-01-01, Ranjan): ONE freeplay per person/device
+   until a VERIFIED deposit. No 24-hour reset. Daily Jackpot Spin is the only
+   exception (20% total free-play chance, about 2 in 10). */
 (function(){
 "use strict";
 if(location.pathname.indexOf("/player-portal/")!==0)return;
-var DAY=86400000;
-function lastClaim(){
-  var a=+localStorage.getItem("lg_fp_last")||0;
-  var b=Date.parse(localStorage.getItem("lg_free_claimed")||"")||0;
-  return Math.max(a,b);
-}
-function remaining(){var l=lastClaim();return l?DAY-(Date.now()-l):0}
-function fmt(ms){var s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
-  return (h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function claimed(){try{return !!(localStorage.getItem("lg_free_claimed")||localStorage.getItem("lg_fp_last"))}catch(e){return false}}
+function deposited(){try{return !!localStorage.getItem("lg_deposit_verified")}catch(e){return false}}
+function locked(){return claimed()&&!deposited()}
 function claimBtns(){
   return Array.prototype.slice.call(document.querySelectorAll("button")).filter(function(b){
     return /makeReq\(['"]FREE PLAY['"]\)/.test(b.getAttribute("onclick")||"")});
 }
 function tick(){
-  var left=remaining(),e=document.getElementById("fpTimer");
-  if(e)e.textContent=left<=0?"Ready 🎁":fmt(left)+" left";
+  var lock=locked(),e=document.getElementById("fpTimer");
+  if(e)e.textContent=lock?"Deposit to unlock 🔒":"Ready 🎁";
   var n=document.getElementById("lgFpNext");
-  if(n)n.innerHTML=left<=0
-    ?"🎁 <b>Your $3 free play is unlocked.</b> Claim it below — next one unlocks 24 hours after this claim."
-    :"⏳ Next $3 free play unlocks in <b>"+fmt(left)+"</b> ("+
-      new Date(lastClaim()+DAY).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})+
-      " your time). It unlocks automatically — no need to message support.";
+  if(n)n.innerHTML=lock
+    ?"🔒 <b>Free play already claimed.</b> Deposit (minimum $5) to unlock your next free play — waiting 24 hours or changing Gmail does not reset it. <a href=\"/player-portal/wheel/\">Daily Jackpot Spin</a> can still award free play (20% total chance, about 2 in 10)."
+    :"🎁 <b>Your $3 free play is ready.</b> Claim it below — after this claim, the next free play unlocks only after a verified deposit. Daily Jackpot Spin is the only exception.";
   claimBtns().forEach(function(b){
     if(!b.dataset.lgLabel)b.dataset.lgLabel=b.textContent;
-    b.disabled=left>0;
-    b.textContent=left>0?"🔒 Next free play in "+fmt(left):b.dataset.lgLabel;
-    b.style.opacity=left>0?"0.55":"";
+    b.disabled=lock;
+    b.textContent=lock?"🔒 Deposit to Unlock Free Play":b.dataset.lgLabel;
+    b.style.opacity=lock?"0.55":"";
   });
 }
-/* Auto-unlock: clear the old permanent block once 24h passed; block early
-   re-claim with exact remaining time; stamp lg_fp_last on a fresh claim. */
 if(typeof window.makeReq==="function"&&!window.__lgCrmWrapped){
   window.__lgCrmWrapped=true;
   var _makeReq=window.makeReq;
   window.makeReq=function(type){
-    if(type==="FREE PLAY"){
-      var left=remaining();
-      if(left>0){lgToast("Your next $3 free play unlocks in "+fmt(left)+". One free play per person/device every 24 hours.");tick();return}
-      localStorage.removeItem("lg_free_claimed");
+    if(type==="FREE PLAY"&&locked()){
+      if(window.lgToast)lgToast("Free play already claimed on this device. Deposit to unlock the next one — no 24-hour reset. Try Daily Jackpot Spin (20% free-play chance).");
+      tick();return;
     }
     var r=_makeReq.apply(this,arguments);
     if(type==="FREE PLAY"){
-      var c=Date.parse(localStorage.getItem("lg_free_claimed")||"")||0;
-      if(c)localStorage.setItem("lg_fp_last",String(c));
+      try{if(!localStorage.getItem("lg_fp_last"))localStorage.setItem("lg_fp_last",String(Date.now()))}catch(e){}
       tick();
     }
     return r;
@@ -1279,7 +1266,7 @@ ready(function(){if(document.getElementById("lgWheelAdmin"))return;
  var adm={dailyCapUsd:2,monthlyCapUsd:40,paused:false};
  try{Object.assign(adm,JSON.parse(localStorage.getItem("lg_wheel_admin")||"{}"))}catch(e){}
  var s=document.createElement("section");s.className="lg-sec card";s.id="lgWheelAdmin";
- s.innerHTML='<h2>🎡 Free Spin Budget</h2><p class="lg-note">No-loss reinvestment ladder by NET profit: $1K→$30-40/mo · $2K→$50-100 · $3K→$100-200 · $4K→$250-300 · $5K→$300-400. Expected cost ≈ $0.33 free play per spin (+ points/bonus). Watcher/admin queue enforces the global cap; this sets the cap + pause.</p>'
+ s.innerHTML='<h2>🎡 Free Spin Budget</h2><p class="lg-note">No-loss reinvestment ladder by NET profit: $1K→$30-40/mo · $2K→$50-100 · $3K→$100-200 · $4K→$250-300 · $5K→$300-400. Expected cost ≈ $0.27 free play per spin ($0.28 during New Year $5 jackpot) (+ points/bonus). Watcher/admin queue enforces the global cap; this sets the cap + pause.</p>'
  +'<label>Profit tier <select id="lgWTier"><option value="">Custom</option><option value="40">$1K net → $40/mo</option><option value="100">$2K net → $100/mo</option><option value="200">$3K net → $200/mo</option><option value="300">$4K net → $300/mo</option><option value="400">$5K net → $400/mo</option></select></label>'
  +'<label>Daily cap ($) <input id="lgWDay" type="number" min="0" step="1" value="'+adm.dailyCapUsd+'"></label>'
  +'<label>Monthly cap ($) <input id="lgWMon" type="number" min="0" step="10" value="'+adm.monthlyCapUsd+'"></label>'

@@ -15,8 +15,8 @@ if(p.indexOf("dashboard")>=0||p==="/player-portal/"){
 }
 // Deposit: bonus terms + cashout calculator
 if(p.indexOf("deposit")>=0){
- var c=el('<section class="bw-box"><h2>🎁 Bonus — Read Before You Deposit</h2><p>$3 Free Play · 100% Signup Bonus · 20% Regular Bonus. Cashout: $5–$50 deposit → wager 5x, max $500 · $51+ → wager 3x, max $1,000. First mistake: we inform you and give 1 correction chance.</p><h3>🧮 Cashout Check</h3><label>Deposit amount ($)<input id="bwCalcAmt" type="number" min="5" value="25" style="width:100%;margin-top:6px"></label><div class="bw-calc"><div><span>Play needed</span><b id="bwWager">$125</b></div><div><span>Most you can cash out</span><b id="bwMax">$500</b></div></div><p>Payment: <b>Chime — Active</b> · <b>₿ BTC — Active</b>. Pay with Chime or BTC. Minimum $5.</p></section>');
+ var c=el('<section class="bw-box"><h2>🎁 Bonus — Read Before You Deposit</h2><p>$3 Free Play · 100% Signup Bonus · 20% Regular Bonus. Cashout: $5–$10 → wager 5x, max $100 · $11–$30 → wager 5x, max $300 · $31–$50 → wager 5x, max $500 · $51+ → wager 3x, max $1,000. Minimum cashout $10. First mistake: we inform you and give 1 correction chance.</p><h3>🧮 Cashout Check</h3><label>Deposit amount ($)<input id="bwCalcAmt" type="number" min="5" value="25" style="width:100%;margin-top:6px"></label><div class="bw-calc"><div><span>Play needed</span><b id="bwWager">$125</b></div><div><span>Most you can cash out</span><b id="bwMax">$300</b></div></div><p>Payment: <b>Chime — Active</b> · <b>₿ BTC — Active</b>. Pay with Chime or BTC. Minimum $5.</p></section>');
  main().appendChild(c);
- var inp=c.querySelector("#bwCalcAmt");function calc(){var a=+inp.value||0;c.querySelector("#bwWager").textContent="$"+(a<=50?a*5:a*3);c.querySelector("#bwMax").textContent=a<=50?"$500":"$1,000"}inp.addEventListener("input",calc);calc();
+ var inp=c.querySelector("#bwCalcAmt");function calc(){var a=+inp.value||0;c.querySelector("#bwWager").textContent="$"+(a<=50?a*5:a*3);c.querySelector("#bwMax").textContent=a<=10?"$100":a<=30?"$300":a<=50?"$500":"$1,000"}inp.addEventListener("input",calc);calc();
 }
 })();

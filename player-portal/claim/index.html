@@ -72,7 +72,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <div class="f"><label>Chime Tag *</label><input id="cTag" placeholder="$John-Smith-123"></div>
 <button class="btn green wide" type="submit"><img class="bic" data-icon="gift" alt="">Claim My $3 Free Play</button>
 <div class="ok" id="ok"></div><div class="err" id="err"></div></form></div>
-<p class="note">One $3 free play per player. USA 21+ only. No deposit needed for free play.</p>
+<p class="note">One $3 free play per person/device until first verified deposit. USA 21+ only. No deposit needed for your first free play; after that, deposit to unlock the next one. Daily Jackpot Spin can still award free play by chance (20% total, about 2 in 10).</p>
 </main></div>
 <script src="/region-gate.js?v=1"></script>
 <script>
@@ -102,15 +102,21 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 $('f').onsubmit=async function(e){e.preventDefault();var c=chime('c');
+ /* Instant freeplay gate: one per device until verified deposit. No 24h reset.
+    Daily Jackpot Spin is the only exception. Backend device_hash check is final. */
+ if((localStorage.getItem('lg_free_claimed')||localStorage.getItem('lg_fp_last'))&&!localStorage.getItem('lg_deposit_verified')){
+  showErr('❌ Free play already claimed on this device. Deposit (minimum $5) to unlock your next free play — waiting 24 hours or changing Gmail does not reset it. You can still try the Daily Jackpot Spin: 20% free-play chance (about 2 in 10).');
+  return}
  if(!c.ok)return showErr('Please fill Chime First Name, Last Name and Tag — all three.');
  var p=player()||{},r=ref('LG-CLAIM');
  var d=['CLAIM $3 FREE PLAY','Game: '+$('game').value,'Game Username: '+$('user').value.trim(),
  'Chime First Name: '+c.first,'Chime Last Name: '+c.last,'Chime Tag: '+c.tag,
  'Player Code: '+(p.player_code||'-'),'Gmail: '+(p.email||'-'),'Phone: '+(p.phone||'-')].join('\n');
- var ok=await sendReq('CLAIM',r,d);
+ var ok=await sendReq('CLAIM',r,d+'\nRule: ONE freeplay per person/device until verified deposit. No 24h reset. Daily Jackpot Spin exception only (20% total). Duplicate device/Gmail/phone = REJECT.');
+ try{localStorage.setItem('lg_free_claimed',r);localStorage.setItem('lg_fp_last',String(Date.now()))}catch(e){}
  showOk((ok?'✅ <b>Claim received!</b>':'⚠️ <b>Send this reference to Support chat now</b> so our team can process it in Signal: <b>'+r+'</b><br><a href="https://m.me/legerthagaming" target="_blank" rel="noopener">Messenger</a> · <a href="https://t.me/lagerthagamingofficial" target="_blank" rel="noopener">Telegram</a><br>')+'<br>Reference: <b>'+r+'</b><br>We will load your $3 free play and message you. Keep this reference.');};
 </script>
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
 <script src="/player-menu.js?v=1"></script>
-</body></html>
+<script src="/festival-theme.js?v=1" defer></script></body></html>

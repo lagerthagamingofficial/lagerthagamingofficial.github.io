@@ -236,7 +236,7 @@ function showInvoice(inv){
   m.querySelector("#lgInvClose").onclick=function(){m.remove()};
 }
 function wagering(dep,amt){
-  var mult=dep>=51?3:5,max=dep>=51?1000:500;
+  var mult=dep>=51?3:5,max=dep>=51?1000:dep>=31?500:dep>=11?300:100;
   return {mult:mult,max:max,required:dep*mult,
     text:"$"+(dep*mult).toLocaleString()+" ("+mult+"x the deposit amount), max cashout $"+max.toLocaleString(),
     over:amt>max};
@@ -284,7 +284,7 @@ function cashoutGate(){
     if(dep>=5){var w=wagering(dep,amt);
       el.textContent="Wagering rule: wager "+w.text+(w.over?" — ⚠️ amount over max, please lower it (1 correction chance, not blocked).":"");
       el.style.color=w.over?"#F6465D":"#F0B90B";}
-    else el.textContent="Wagering: $5–$50 deposit → wager 5x the deposit amount, max $500 · $51+ → wager 3x, max $1,000.";
+    else el.textContent="Wagering: $5–$10 → wager 5x, max $100 · $11–$30 → wager 5x, max $300 · $31–$50 → wager 5x, max $500 · $51+ → wager 3x, max $1,000.";
   }
   ["cdeposit","camt","ccashType","cbonus"].forEach(function(id){var el=document.getElementById(id);
     if(el){el.addEventListener("input",wagerMsg);el.addEventListener("change",wagerMsg)}});wagerMsg();

@@ -48,7 +48,7 @@ input,select{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;
 <a href="/player-portal/dashboard/" style="margin-left:auto">Dashboard</a></header>
 <main><section class="card">
 <h1><img class="hic" data-icon="wheel" alt=""> Free Spin</h1>
-<p class="sub">One spin per player every 24 hours.<br>Bonus prizes only — not cash. USA 21+.</p>
+<p class="sub">Daily Jackpot Spin — one spin per player every 24 hours.<br>Free-play chance 20% total (about 2 in 10 spins), even before deposit. Bonus prizes only — not cash. USA 21+.</p>
 <div class="wheelwrap"><div class="pointer">▼</div><canvas id="wheel" width="760" height="760" aria-label="Bonus wheel"></canvas><div class="hub">LAGERTHA</div></div>
 <div class="result" id="result" aria-live="polite"></div>
 <div class="ref" id="ref"></div>
@@ -105,9 +105,9 @@ input,select{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;
 <a class="alt" href="/player-portal/dashboard/">Open My Dashboard</a>
 
 <table aria-label="Wheel prizes"><tr><th>Prize</th><th>Chance</th></tr>
-<tr><td>Try Again</td><td>35%</td></tr>
+<tr><td>Try Again</td><td>41%</td></tr>
 <tr><td>5 Points</td><td>25%</td></tr>
-<tr><td>$1 Free Play</td><td>20%</td></tr>
+<tr><td>$1 Free Play</td><td>14%</td></tr>
 <tr><td>10% Bonus</td><td>12%</td></tr>
 <tr><td>$2 Free Play</td><td>5%</td></tr>
 <tr><td>20% Bonus</td><td>2%</td></tr>
@@ -119,19 +119,37 @@ input,select{width:100%;height:64px;padding:0 16px;font-size:19px;color:#EAECEF;
 "use strict";
 var API="https://api.lagerthagaming.cv";
 var PRIZES=[
- {label:"Try Again",short:"TRY\nAGAIN",type:"none",value:0,weight:35,color:"#2B3139"},
+ {label:"Try Again",short:"TRY\nAGAIN",type:"none",value:0,weight:41,color:"#2B3139"},
  {label:"5 Points",short:"5\nPOINTS",type:"points",value:5,weight:25,color:"#1E4D3A"},
- {label:"$1 Free Play",short:"$1\nFREE",type:"freeplay",value:1,weight:20,color:"#6B5518"},
+ {label:"$1 Free Play",short:"$1\nFREE",type:"freeplay",value:1,weight:14,color:"#6B5518"},
  {label:"10% Bonus",short:"10%\nBONUS",type:"bonus",value:10,weight:12,color:"#243447"},
  {label:"$2 Free Play",short:"$2\nFREE",type:"freeplay",value:2,weight:5,color:"#7A3B12"},
  {label:"20% Bonus",short:"20%\nBONUS",type:"bonus",value:20,weight:2,color:"#3D2A56"},
  {label:"$3 Free Play",short:"$3\nFREE",type:"freeplay",value:3,weight:1,color:"#8A6D00"}
 ];
+/* New Year jackpot (Dec 26-Jan 7): $3 segment becomes $5 Free Play (1%),
+   $1 drops 14%->13%, so total free-play chance stays exactly 20% (2 in 10).
+   Expected cost $0.27 -> $0.28/spin. Outside New Year it returns to $3. */
+(function(){var d=new Date(),md=(d.getMonth()+1)*100+d.getDate();
+ if(md>=1226||md<=107){
+  PRIZES.forEach(function(p){
+   if(p.label==="$3 Free Play"){p.label="$5 Free Play 🎆";p.short="$5\nFREE";p.value=5}
+   if(p.label==="$1 Free Play")p.weight=13;
+  });
+  document.addEventListener("DOMContentLoaded",function(){
+   document.querySelectorAll("table tr").forEach(function(tr){
+    if(tr.textContent.indexOf("$3 Free Play")>-1)tr.innerHTML="<td>$5 Free Play 🎆 New Year Jackpot</td><td>1%</td>";
+    if(tr.textContent.indexOf("$1 Free Play")>-1)tr.innerHTML="<td>$1 Free Play</td><td>13%</td>";
+   });
+   var sub=document.querySelector(".sub");
+   if(sub)sub.innerHTML="🎆 New Year Daily Jackpot Spin — one spin per player every 24 hours.<br>Win up to <b>$5 Free Play</b>! Free-play chance 20% total (about 2 in 10 spins), even before deposit. Bonus prizes only — not cash. USA 21+.";
+  });
+ }})();
 /* Player reinvestment ladder (Lucas 2026-12-28, from NET profit, no loss):
    $1K net -> $30-40/mo, $2K -> $50-100, $3K -> $100-200,
    $4K -> $250-300, $5K -> $300-400. Default = lowest tier until profit
    proven; admin sets tier/pause (global enforcement watcher/queue + VPS v5). */
-var WHEEL_BUDGET={dailyCapUsd:2,monthlyCapUsd:40,ladder:"1K:30-40 2K:50-100 3K:100-200 4K:250-300 5K:300-400",expectedCostPerSpinUsd:0.33};
+var WHEEL_BUDGET={dailyCapUsd:2,monthlyCapUsd:40,ladder:"1K:30-40 2K:50-100 3K:100-200 4K:250-300 5K:300-400",expectedCostPerSpinUsd:0.27};
 try{var adm=JSON.parse(localStorage.getItem("lg_wheel_admin")||"null");
  if(adm){if(+adm.dailyCapUsd>=0)WHEEL_BUDGET.dailyCapUsd=+adm.dailyCapUsd;
   if(+adm.monthlyCapUsd>=0)WHEEL_BUDGET.monthlyCapUsd=+adm.monthlyCapUsd;
@@ -326,7 +344,7 @@ document.body.appendChild(d);
 document.getElementById('lgAgeYes').onclick=function(){try{sessionStorage.setItem('lagertha_age_verified','true');localStorage.setItem('lagertha_age_verified_until',String(Date.now()+2592000000))}catch(e){}d.remove()};
 document.getElementById('lgAgeNo').onclick=function(){d.querySelector('.box').innerHTML='<h2>Access restricted</h2><p>You must be 21+ to use Lagertha Gaming.</p><a class="btn" href="/">Back to home</a>'};
 }}catch(e){}})();</script>
-<script src="../../security.js?v=3" defer></script><script src="/mobile-fix.js?v=2"></script><script src="/bw-features.js?v=3"></script><script src="/final3d.js?v=9" defer></script><script src="/meta-features.js?v=2" defer></script><script src="/player-clean.js?v=1" defer></script><script src="/player-account.js?v=1"></script>
+<script src="../../security.js?v=99" defer></script><script src="/mobile-fix.js?v=2"></script><script src="/bw-features.js?v=99"></script><script src="/final3d.js?v=11" defer></script><script src="/meta-features.js?v=2" defer></script><script src="/player-clean.js?v=1" defer></script><script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
 <script src="/player-menu.js?v=1"></script>
-</body></html>
+<script src="/festival-theme.js?v=1" defer></script></body></html>
