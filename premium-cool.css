@@ -66,3 +66,5 @@ main,section,.hero{position:relative!important;z-index:2!important}
 .hero h1{margin-top:0!important}.hero{display:flow-root!important}
 #live-extras .wrap{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
 *{animation:none!important;transition:none!important}
+body{padding-left:252px!important}
+@media(max-width:860px){body{padding-left:0!important}}
