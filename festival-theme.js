@@ -215,9 +215,4 @@ window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
 (function(){if(window.__lgPremium)return;window.__lgPremium=1;
 var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=3';document.head.appendChild(l);
 var ic=document.querySelector('link[rel*=icon]')||document.createElement('link');ic.rel='icon';ic.href='/logo-brand.jpg';document.head.appendChild(ic);
-document.addEventListener('DOMContentLoaded',function(){
- document.querySelectorAll('.brand,.logo,.lg-logo').forEach(function(el){
-  if(el.querySelector('img,svg')||el.dataset.lgBadge)return;el.dataset.lgBadge=1;
-  var s=document.createElement('span');s.className='lg-premium-badge';
-  s.innerHTML='<img src="/logo-brand.jpg" alt="Lagertha" width="38" height="38" style="border-radius:50%">';
-  el.prepend(s);});});})();
+})();
