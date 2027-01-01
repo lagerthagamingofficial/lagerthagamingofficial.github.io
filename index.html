@@ -166,7 +166,7 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 ::selection{background:rgba(139,92,255,.5)}
 @media(max-width:860px){.lg-stat .v{font-size:24px}.card{border-radius:16px!important}}
 /*LG-FIGMA-V3-END*/
-</style><link rel="stylesheet" href="/lagertha-ds.css?v=4"><link rel="stylesheet" href="/mobile-fix.css?v=4"><link rel="stylesheet" href="/bw-theme.css?v=1"><link rel="stylesheet" href="/final3d.css?v=8"><link rel="stylesheet" href="/premium-cool.css?v=100"></head><body class="lg-app-main">
+</style><link rel="stylesheet" href="/lagertha-ds.css?v=4"><link rel="stylesheet" href="/mobile-fix.css?v=4"><link rel="stylesheet" href="/bw-theme.css?v=1"><link rel="stylesheet" href="/final3d.css?v=8"><link rel="stylesheet" href="/premium-cool.css?v=101"></head><body class="lg-app-main">
 <div id="gate"><div class="gatebox"><img class="logo-img" src="/icon.svg" width="100" alt="Lagertha Gaming"><h2>Are you 21+?</h2><p>Lagertha Gaming is for USA adults 21+ only, where eligible. Terms apply.</p><button class="btn" onclick="try{sessionStorage.setItem('lagertha_age_verified','true');localStorage.setItem('lagertha_age_verified_until',String(Date.now()+2592000000))}catch(e){}document.getElementById('gate').remove()">Yes, I am 21+</button></div></div><script>/*lg-age-persist*/(function(){try{var e=+localStorage.getItem('lagertha_age_verified_until')||0;if(sessionStorage.getItem('lagertha_age_verified')==='true'||e>Date.now()){sessionStorage.setItem('lagertha_age_verified','true');var g=document.getElementById('gate');if(g)g.remove();}}catch(x){}})();</script>
 <div class="ticker"><span>🎁 $3 FREE PLAY • 100% SIGNUP BONUS • 20% REGULAR BONUS • 11 GAMES • lagerthagaming.cv • USA 21+ • 🎁 $3 FREE PLAY • 100% SIGNUP BONUS • 20% REGULAR BONUS • 11 GAMES • lagerthagaming.cv • USA 21+ •&nbsp;</span></div>
 <header><div class="wrap nav"><a class="brand" href="/"><img class="logo-img" src="/icon.svg" alt="">LAGERTHA <span class="gold">GAMING</span></a>
@@ -234,7 +234,28 @@ header{background:rgba(9,13,36,.92)!important;border-bottom:1px solid var(--line
 <script>
 function spinWheel(){var p=[['Try Again',41],['5 Points',25],['$1 Free Play',14],['10% Bonus',12],['$2 Free Play',5],['20% Bonus',2],['$3 Free Play',1]];var x=Math.random()*100,r=p[0][0];for(var i=0;i<p.length;i++){x-=p[i][1];if(x<0){r=p[i][0];break}}document.getElementById('wheelResult').innerHTML='🎡 Preview: '+r+' — official Daily Jackpot Spin is in Player Portal (free-play chance 20% total, about 2 in 10). <a href="/player-portal/wheel/">Spin for real →</a>';}
 </script>
-<section><h2>🎮 Game Links</h2><p><a class=btn href='/player-portal/games/'>Player Link</a> <a class=btn href='/agent-dashboard/'>Agent Link</a></p><h3>🏆 Yesterday Top Players</h3><p>Play • Win • Reign</p><h3>We Accept</h3><p>Chime • Cash App • Bitcoin</p></section></main>
+<section><h2>🎮 Game Links</h2><p><a class=btn href='/player-portal/games/'>Player Link</a> <a class=btn href='/agent-dashboard/'>Agent Link</a></p><h3>🏆 Yesterday Top Players</h3><p>Play • Win • Reign</p><h3>We Accept</h3><p>Chime • Cash App • Bitcoin</p></section><style id="lg-bigform">/* big easy form - Lucas 2026-12-28 */
+#lg-accounts{padding:28px!important}
+#lg-accounts h2{font-size:clamp(26px,4vw,38px)!important}
+#lg-accounts .note{font-size:17px!important;line-height:1.55}
+#lg-accounts label{display:block!important;font-size:18px!important;font-weight:900!important;margin:20px 0 8px!important}
+#lg-accounts input,#lg-accounts select{display:block!important;width:100%!important;box-sizing:border-box!important;min-height:64px!important;padding:18px 20px!important;font-size:19px!important;border-radius:16px!important}
+#lg-accounts input::placeholder{font-size:19px}
+#lg-accounts .row{display:flex!important;gap:16px!important;flex-wrap:wrap;margin-top:26px}
+#lg-accounts .row .btn{flex:1 1 260px!important;min-height:68px!important;padding:20px 24px!important;font-size:20px!important;font-weight:900!important;border-radius:16px!important}
+@media(max-width:640px){#lg-accounts{padding:20px!important}#lg-accounts .row .btn{flex:1 1 100%!important}}
+</style>
+
+<section class="card lg-sec" id="lg-accounts"><h2>👤 Create Account / 🔑 Single Login</h2>
+<p class="note">Create your account from the main website — Player or Agent. <b>One device/IP = one Gmail account only.</b> Your dashboard opens automatically after login.</p>
+<label>Account type</label><select id="lgRole"><option value="player">👤 Player Account</option><option value="agent">🤝 Agent Account</option></select>
+<label>Full name</label><input id="lgName" placeholder="Your full name">
+<label>Gmail</label><input id="lgMail" type="email" placeholder="you@gmail.com" autocomplete="email">
+<label>Password (min 8)</label><input id="lgPass" type="password" placeholder="••••••••" autocomplete="new-password">
+<label>Agent code (players only, if you have one)</label><input id="lgCode" placeholder="LG-XXXXXX">
+<div class="row"><button class="btn" onclick="lgRegister()">✅ Create Account</button>
+<button class="btn btn2" onclick="lgLogin()"><img data-icon="key" alt="" style="width:26px;height:26px;border-radius:7px;object-fit:cover;vertical-align:-7px;margin-right:6px">Login — My Dashboard</button></div>
+<p class="note" id="lgMsg"></p></section></main>
 
 <footer><div class="wrap"><img class="logo-img" src="/icon.svg" width="70" alt=""><p><b>LAGERTHA GAMING</b> — Play Games Online</p>
 <p><a href="https://t.me/lagerthagamingofficial">Telegram</a> • <a href="https://www.facebook.com/legerthagaming">Facebook</a> • <a href="https://www.facebook.com/groups/1551609163690375">Group</a></p>
@@ -301,28 +322,7 @@ document.getElementById('soundToggle').addEventListener('click',function(){
 });
 </script>
 <!-- LG-PLATFORM-V3 -->
-<style id="lg-bigform">/* big easy form - Lucas 2026-12-28 */
-#lg-accounts{padding:28px!important}
-#lg-accounts h2{font-size:clamp(26px,4vw,38px)!important}
-#lg-accounts .note{font-size:17px!important;line-height:1.55}
-#lg-accounts label{display:block!important;font-size:18px!important;font-weight:900!important;margin:20px 0 8px!important}
-#lg-accounts input,#lg-accounts select{display:block!important;width:100%!important;box-sizing:border-box!important;min-height:64px!important;padding:18px 20px!important;font-size:19px!important;border-radius:16px!important}
-#lg-accounts input::placeholder{font-size:19px}
-#lg-accounts .row{display:flex!important;gap:16px!important;flex-wrap:wrap;margin-top:26px}
-#lg-accounts .row .btn{flex:1 1 260px!important;min-height:68px!important;padding:20px 24px!important;font-size:20px!important;font-weight:900!important;border-radius:16px!important}
-@media(max-width:640px){#lg-accounts{padding:20px!important}#lg-accounts .row .btn{flex:1 1 100%!important}}
-</style>
 
-<section class="card lg-sec" id="lg-accounts"><h2>👤 Create Account / 🔑 Single Login</h2>
-<p class="note">Create your account from the main website — Player or Agent. <b>One device/IP = one Gmail account only.</b> Your dashboard opens automatically after login.</p>
-<label>Account type</label><select id="lgRole"><option value="player">👤 Player Account</option><option value="agent">🤝 Agent Account</option></select>
-<label>Full name</label><input id="lgName" placeholder="Your full name">
-<label>Gmail</label><input id="lgMail" type="email" placeholder="you@gmail.com" autocomplete="email">
-<label>Password (min 8)</label><input id="lgPass" type="password" placeholder="••••••••" autocomplete="new-password">
-<label>Agent code (players only, if you have one)</label><input id="lgCode" placeholder="LG-XXXXXX">
-<div class="row"><button class="btn" onclick="lgRegister()">✅ Create Account</button>
-<button class="btn btn2" onclick="lgLogin()"><img data-icon="key" alt="" style="width:26px;height:26px;border-radius:7px;object-fit:cover;vertical-align:-7px;margin-right:6px">Login — My Dashboard</button></div>
-<p class="note" id="lgMsg"></p></section>
 
 <script>
 var LG_API='https://api.lagerthagaming.cv'; /* platform API (VPS via Caddy HTTPS) */
