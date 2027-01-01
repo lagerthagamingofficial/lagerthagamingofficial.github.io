@@ -51,3 +51,5 @@ section,.card,details{opacity:1!important;visibility:visible!important;transform
 .main,main{flex:1 1 auto!important;min-width:0!important}
 .hero{padding:12px 0!important}
 .hero{display:none!important}
+.hero{display:block!important;padding:8px 0!important}
+#lg-festival-banner img{max-height:320px!important}
