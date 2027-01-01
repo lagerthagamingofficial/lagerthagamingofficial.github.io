@@ -33,3 +33,5 @@ h1,h2,h3{margin:6px 0!important}p{margin:6px 0!important}
 #lg-festival-banner img{height:auto!important;max-height:560px;object-fit:contain!important;background:#fff}
 *{opacity:1!important;visibility:visible!important;transform:none!important}
 .lg-toast{opacity:0!important}
+html,body,.layout,.main{width:100%!important;max-width:none!important}
+.main{flex:1!important}
