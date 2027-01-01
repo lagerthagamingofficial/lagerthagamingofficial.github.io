@@ -69,3 +69,8 @@ main,section,.hero{position:relative!important;z-index:2!important}
 body{padding-left:252px!important}
 @media(max-width:860px){body{padding-left:0!important}}
 body{padding-left:300px!important;box-sizing:border-box!important}
+*,*::before,*::after{box-sizing:border-box!important}
+body{padding-left:0!important}
+main{margin-left:252px!important;width:auto!important;min-width:0!important}
+#live-extras .wrap>*{grid-column:1/-1!important;width:100%!important;max-width:none!important}
+@media(max-width:860px){main{margin-left:0!important}}
