@@ -77,3 +77,5 @@ main{margin-left:252px!important;width:auto!important;min-width:0!important}
 #live-extras .portalgrid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:12px!important}
 #live-extras .card{opacity:1!important;visibility:visible!important}
 main{margin-left:300px!important}
+.lg-side{position:fixed!important;top:0!important;bottom:0!important;height:100vh!important;overflow-y:auto!important;z-index:50!important}
+#lg-accounts{margin-left:300px!important}
