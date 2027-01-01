@@ -91,3 +91,6 @@ html body #installHelp{position:static!important;display:block!important;backgro
 
 #lg-festival-bg{display:none!important}html body main{position:relative!important;z-index:1!important}html body #installHelp{display:none!important}html body main>#bonuses,html body main>#rules,html body main>#faq{display:block!important}
 #lgInstallAdv{display:none!important}
+html body main section,html body .lg-adv{text-align:center!important}
+html body main section .row,html body main section .grid,html body main section .portalgrid{justify-content:center!important;justify-items:center!important}
+html body #lg-support-box{text-align:center!important;margin:auto!important}
