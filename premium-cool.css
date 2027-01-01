@@ -106,3 +106,4 @@ table{display:block!important;overflow-x:auto!important}
 .grid,.portalgrid,.steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
 .layout,main,.main{width:auto!important;max-width:none!important}
 .layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+@media(min-width:901px){.lg-bottomnav,#lg-bottomnav{display:none!important}}
