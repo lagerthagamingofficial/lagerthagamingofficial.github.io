@@ -26,3 +26,6 @@ img{max-width:100%}
 .lg-top,.lg-mnav{display:none!important}
 body{padding-left:252px}
 @media(max-width:900px){body{padding-left:0}}
+body{padding-left:252px!important}
+.lg-side{position:fixed!important;left:0!important;width:252px!important}
+@media(max-width:900px){body{padding-left:0!important}.lg-side{display:none!important}}
