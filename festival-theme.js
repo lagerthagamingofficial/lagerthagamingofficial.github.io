@@ -109,7 +109,7 @@ var ctx=null,master=null,timer=null,step=0,started=false;
 function ensureCtx(){
  if(ctx)return true;
  try{
-  var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
+  return false;var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
   ctx=new AC(); master=ctx.createGain(); master.gain.value=enabled?vol*0.5:0;
   master.connect(ctx.destination); return true;
  }catch(e){return false}
@@ -218,6 +218,6 @@ window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
 
 (function(){if(window.__lgOxyLoad)return;window.__lgOxyLoad=1;var s=document.createElement('script');s.src='/oxygen.js?v=1';s.defer=true;document.head.appendChild(s)})();
 (function(){if(window.__lgPremium)return;window.__lgPremium=1;
-var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=150';document.head.appendChild(l);
+var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=151';document.head.appendChild(l);
 var ic=document.querySelector('link[rel*=icon]')||document.createElement('link');ic.rel='icon';ic.href='/logo-brand.jpg';document.head.appendChild(ic);
 })();
