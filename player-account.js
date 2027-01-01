@@ -1,16 +1,16 @@
 /* Lagertha Player Portal - top right account circle (Gmail style) */
 (function(){
 var css='.lg-acct{position:fixed;top:14px;right:16px;z-index:95;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}'
-+'.lg-acct-btn{display:flex;align-items:center;gap:10px;background:#ffffff;border:2px solid #b08d3e;border-radius:999px;padding:5px 14px 5px 5px;cursor:pointer;color:#000000;box-shadow:0 10px 30px rgba(90,70,30,.18)}'
++'.lg-acct-btn{display:flex;align-items:center;gap:10px;background:#000000;border:2px solid #b08d3e;border-radius:999px;padding:5px 16px 5px 5px;cursor:pointer;color:#ffffff;box-shadow:0 10px 30px rgba(90,70,30,.18)}'
 +'.lg-acct-btn:hover{border-color:#b21820}'
 +'.lg-acct-ava{width:42px;height:42px;border-radius:50%;background:#b21820;display:grid;place-items:center;font-size:19px;font-weight:900;color:#ffffff;flex:0 0 42px}'
 +'.lg-acct-name{font-size:14.5px;font-weight:800;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;line-height:1.25}'
-+'.lg-acct-name small{display:block;font-size:11.5px;color:#555555;font-weight:600;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.lg-acct-name small{display:block;font-size:11.5px;color:#ffd60a;font-weight:600;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
 +'.lg-acct-menu{display:none;position:absolute;top:58px;right:0;width:300px;max-width:calc(100vw - 24px);background:#ffffff;border:2px solid #b08d3e;border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(90,70,30,.2);color:#000000;text-align:center}'
 +'.lg-acct-menu.open{display:block}'
 +'.lg-acct-big{width:72px;height:72px;border-radius:50%;background:#b21820;display:grid;place-items:center;font-size:32px;font-weight:900;color:#ffffff;margin:0 auto 12px}'
 +'.lg-acct-menu h3{font-size:19px;margin:0 0 4px;word-break:break-word}'
-+'.lg-acct-menu p{color:#555555;font-size:14px;margin:0 0 12px;word-break:break-all}'
++'.lg-acct-menu p{color:#ffd60a;font-size:14px;margin:0 0 12px;word-break:break-all}'
 +'.lg-acct-code{display:inline-block;background:#ffffff;border:2px solid #b08d3e;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:800;color:#b21820;margin-bottom:16px;cursor:pointer}'
 +'.lg-acct-menu a,.lg-acct-menu button{display:block;width:100%;box-sizing:border-box;padding:13px;border-radius:12px;font-size:15px;font-weight:800;text-decoration:none;margin-top:9px;cursor:pointer;border:0}'
 +'.lg-acct-menu .pri{background:#b21820;color:#ffffff}'
@@ -34,7 +34,7 @@ var menu=p
   +'<a class="dark" href="/player-portal/signup/"><img data-icon="signup" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;vertical-align:-6px;margin-right:6px">Player Signup — $3 Free</a>';
 wrap.innerHTML='<button class="lg-acct-btn" id="lgAcctBtn" aria-label="My account"><span class="lg-acct-ava">'+esc(initial)+'</span>'
  +(p?'<span class="lg-acct-name">'+esc(name||'Player')+'<small>'+esc(email||code||'')+'</small></span>':'<span class="lg-acct-name">Login<small>Player account</small></span>')
- +'<span style="color:#555555;font-size:13px">▾</span></button>'
+ +'<span style="color:#ffd60a;font-size:13px">▾</span></button>'
  +'<div class="lg-acct-menu" id="lgAcctMenu">'+menu+'</div>';
 document.body.appendChild(wrap);
 var btn=document.getElementById('lgAcctBtn'),m=document.getElementById('lgAcctMenu');
