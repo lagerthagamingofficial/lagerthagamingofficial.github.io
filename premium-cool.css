@@ -85,3 +85,4 @@ html body p,html body li,html body td,html body th,html body label{color:#fff!im
 html body main>section{display:block!important}
 html body h1,html body h2,html body h3,html body h1 *,html body h2 *,html body h3 *{background:none!important;-webkit-text-fill-color:#f8d46c!important;color:#f8d46c!important;opacity:1!important;visibility:visible!important}
 html body .bw-box,html body .lg-meta{display:block!important;opacity:1!important;visibility:visible!important}
+html body h2{font-family:Inter,system-ui,sans-serif!important;font-size:30px!important;font-weight:900!important}
