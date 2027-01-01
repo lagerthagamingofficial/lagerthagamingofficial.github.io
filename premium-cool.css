@@ -330,3 +330,6 @@ section,.card{margin:8px 0!important;padding:14px!important}
 #lg-festival-banner{display:block!important;background:#fff!important}
 #lg-quick{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:10px!important}
 #lg-quick a{background:#b21820!important;color:#fff!important;text-align:center;padding:16px!important;border-radius:14px!important;font-weight:900}
+/* JackpotEntry split poster theme */
+@media(min-width:900px){body{background:linear-gradient(90deg,#070607 0 50%,#fff8ec 50% 100%)!important}}
+.btn,button{clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
