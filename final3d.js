@@ -106,19 +106,19 @@ function openInstall(platform){
   m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Install Lagertha App');
   m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:10002;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
   var canPrompt=platform==='android'&&!!deferred;
-  m.innerHTML='<div style="background:linear-gradient(160deg,#102544,#050a14);color:#fff;border:1px solid #d4af37;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-sizing:border-box;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.65)">'
+  m.innerHTML='<div style="background:#b21820;color:#fff;border:1px solid #d4af37;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-sizing:border-box;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.65)">'
     +'<div style="font-size:44px">👑</div>'
     +'<h2 style="margin:6px 0;font-size:26px;color:#ffe9a8">Install Lagertha App</h2>'
     +(standalone?'<p style="font-size:18px">✅ The app is already installed on this device.</p>'
       :'<p style="font-size:17px;margin:6px 0">Free. One tap opening, like a real app.</p>'
       +'<div style="display:flex;gap:10px;margin:14px 0">'
-      +'<button type="button" data-lg-tab="android" style="flex:1;min-height:56px;font-size:18px;border-radius:14px;cursor:pointer;background:'+(platform==='android'?'linear-gradient(180deg,#ffe9a8,#d4af37)':'#fff')+';color:#231a02;border:2px solid #d4af37;font-weight:900">🤖 Android</button>'
-      +'<button type="button" data-lg-tab="ios" style="flex:1;min-height:56px;font-size:18px;border-radius:14px;cursor:pointer;background:'+(platform==='ios'?'linear-gradient(180deg,#ffe9a8,#d4af37)':'#fff')+';color:#231a02;border:2px solid #d4af37;font-weight:900">🍎 iPhone</button></div>'
-      +(canPrompt?'<button type="button" data-lg-install-now style="width:100%;min-height:64px;font-size:21px;font-weight:900;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;margin:6px 0">⬇️ Install Now</button>':'')
+      +'<button type="button" data-lg-tab="android" style="flex:1;min-height:56px;font-size:18px;border-radius:14px;cursor:pointer;background:'+(platform==='android'?'#b21820':'#fff')+';color:#231a02;border:2px solid #d4af37;font-weight:900">🤖 Android</button>'
+      +'<button type="button" data-lg-tab="ios" style="flex:1;min-height:56px;font-size:18px;border-radius:14px;cursor:pointer;background:'+(platform==='ios'?'#b21820':'#fff')+';color:#231a02;border:2px solid #d4af37;font-weight:900">🍎 iPhone</button></div>'
+      +(canPrompt?'<button type="button" data-lg-install-now style="width:100%;min-height:64px;font-size:21px;font-weight:900;border:0;border-radius:16px;cursor:pointer;background:#b21820;color:#fff;margin:6px 0">⬇️ Install Now</button>':'')
       +'<div data-lg-steps>'+stepsHTML(platform)+'</div>'
       +'<p data-lg-msg aria-live="polite" style="font-size:16px;min-height:22px"></p>'
-      +(inApp?'<button type="button" data-lg-copy style="width:100%;min-height:58px;font-size:18px;font-weight:900;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#ffe9a8,#d4af37);color:#231a02;margin:6px 0">📋 Copy Link</button>':''))
-    +'<a href="'+portal()+'" style="display:block;text-align:center;padding:17px;font-size:19px;font-weight:900;border-radius:16px;margin:10px 0;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;text-decoration:none">▶ Open '+(portal()==='/agent-dashboard/'?'Agent':'Player')+' Portal</a>'
+      +(inApp?'<button type="button" data-lg-copy style="width:100%;min-height:58px;font-size:18px;font-weight:900;border:0;border-radius:16px;cursor:pointer;background:#b21820;color:#231a02;margin:6px 0">📋 Copy Link</button>':''))
+    +'<a href="'+portal()+'" style="display:block;text-align:center;padding:17px;font-size:19px;font-weight:900;border-radius:16px;margin:10px 0;background:#b21820;color:#fff;text-decoration:none">▶ Open '+(portal()==='/agent-dashboard/'?'Agent':'Player')+' Portal</a>'
     +'<button type="button" data-lg-close style="width:100%;min-height:54px;font-size:17px;font-weight:800;border-radius:14px;cursor:pointer;background:transparent;color:#ffe9a8;border:1px solid #d4af37">Close</button>'
     +'<p style="font-size:13px;opacity:.8;margin:10px 0 0">USA 21+ only, where eligible.</p></div>';
   document.body.appendChild(m);
@@ -224,13 +224,13 @@ document.addEventListener('submit',function(e){
 },true);
 /* Bell UI */
 var style=document.createElement('style');
-style.textContent='#lg-bell{position:fixed;right:16px;top:72px;z-index:10001;width:56px;height:56px;border-radius:50%;border:2px solid #d4af37;background:linear-gradient(160deg,#102544,#050a14);color:#ffe9a8;font-size:26px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.5)}'
+style.textContent='#lg-bell{position:fixed;right:16px;top:72px;z-index:10001;width:56px;height:56px;border-radius:50%;border:2px solid #d4af37;background:#b21820;color:#ffe9a8;font-size:26px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.5)}'
 +'#lg-bell .bdg{position:absolute;top:-4px;right:-4px;background:#e02424;color:#fff;border-radius:99px;min-width:24px;height:24px;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 5px}'
 +'#lg-npanel{position:fixed;right:12px;top:136px;z-index:10001;width:min(420px,calc(100vw - 24px));max-height:72vh;overflow:auto;background:#fff;color:#111;border:2px solid #d4af37;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.55);padding:16px;box-sizing:border-box;display:none;font-family:Inter,system-ui,Arial,sans-serif}'
 +'#lg-npanel.open{display:block}#lg-npanel h3{margin:0 0 4px;font-size:21px}'
 +'.lg-nitem{border:1px solid #e5e0cf;border-left:5px solid #d4af37;border-radius:12px;padding:12px;margin:10px 0;cursor:pointer;background:#fffdf4}'
 +'.lg-nitem.read{opacity:.62;border-left-color:#bbb;background:#fff}.lg-nitem b{font-size:16px}.lg-nitem p{margin:4px 0;font-size:14px;color:#333}.lg-nitem small{color:#777}'
-+'.lg-nbtn{width:100%;min-height:52px;font-size:17px;font-weight:900;border:0;border-radius:14px;cursor:pointer;margin:6px 0;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff}'
++'.lg-nbtn{width:100%;min-height:52px;font-size:17px;font-weight:900;border:0;border-radius:14px;cursor:pointer;margin:6px 0;background:#b21820;color:#fff}'
 +'.lg-nbtn2{background:#fff;color:#111;border:2px solid #d4af37}';
 document.head.appendChild(style);
 var bell=document.createElement('button');bell.id='lg-bell';bell.setAttribute('aria-label','Notifications');
@@ -324,18 +324,18 @@ function gate(){
       +'<ol style="font-size:18px;line-height:1.7;text-align:left"><li>In Safari, tap the <b>Share</b> button</li>'
       +'<li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>'
       +'<li>Open the Lagertha app from your Home Screen and return to this page</li></ol>'
-      +'<button id="lg-gate-retry" style="width:100%;min-height:60px;font-size:19px;font-weight:900;border:0;border-radius:16px;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;cursor:pointer">I Added It — Check Again</button>';
+      +'<button id="lg-gate-retry" style="width:100%;min-height:60px;font-size:19px;font-weight:900;border:0;border-radius:16px;background:#b21820;color:#fff;cursor:pointer">I Added It — Check Again</button>';
   }else if(denied){
     body='<p style="font-size:18px;line-height:1.6">Notifications are <b>blocked</b> in your browser/phone settings. Lagertha invoice and deposit updates must reach your phone, so please turn them on:</p>'
       +'<ol style="font-size:17px;line-height:1.7;text-align:left"><li>Tap the <b>lock / site settings</b> icon in the address bar (or phone Settings → Apps → Browser → Notifications)</li>'
       +'<li>Set <b>Notifications → Allow</b> for lagerthagaming.cv</li><li>Come back and tap Check Again</li></ol>'
-      +'<button id="lg-gate-retry" style="width:100%;min-height:60px;font-size:19px;font-weight:900;border:0;border-radius:16px;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;cursor:pointer">Check Again</button>';
+      +'<button id="lg-gate-retry" style="width:100%;min-height:60px;font-size:19px;font-weight:900;border:0;border-radius:16px;background:#b21820;color:#fff;cursor:pointer">Check Again</button>';
   }else{
     body='<p style="font-size:18px;line-height:1.6">Invoice, deposit loaded and cashout updates come to your <b>phone top bar</b>, like WhatsApp. Tap below and choose <b>Allow</b> to continue.</p>'
-      +'<button id="lg-gate-allow" style="width:100%;min-height:64px;font-size:20px;font-weight:900;border:0;border-radius:16px;background:linear-gradient(180deg,#2ee6a6,#067a52);color:#fff;cursor:pointer">🔔 Allow Notifications</button>'
+      +'<button id="lg-gate-allow" style="width:100%;min-height:64px;font-size:20px;font-weight:900;border:0;border-radius:16px;background:#b21820;color:#fff;cursor:pointer">🔔 Allow Notifications</button>'
       +'<p style="font-size:14px;opacity:.85">One time only. Notifications stay always on in the app.</p>';
   }
-  o.innerHTML='<div style="background:linear-gradient(160deg,#102544,#050a14);color:#fff;border:2px solid #d4af37;border-radius:22px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:26px;box-sizing:border-box;text-align:center">'
+  o.innerHTML='<div style="background:#b21820;color:#fff;border:2px solid #d4af37;border-radius:22px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:26px;box-sizing:border-box;text-align:center">'
     +'<div style="font-size:52px">🔔</div><h2 style="margin:8px 0;font-size:27px;color:#ffe9a8">Turn On Notifications</h2>'+body
     +'<p style="font-size:13px;opacity:.8">USA 21+ only, where eligible.</p></div>';
   document.body.appendChild(o);

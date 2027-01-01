@@ -33,7 +33,7 @@ function start(){
  document.head.appendChild(style);
  var bg=document.createElement('div');bg.id='lg-festival-bg';document.body.prepend(bg);
  var banner=document.createElement('div');banner.id='lg-festival-banner';
- banner.innerHTML='<b></b><span></span><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
+ banner.innerHTML='<b></b><div class="lg777"><div class="lg777-card black"><i>7</i><small>LUCKY</small></div><div class="lg777-card red"><i>7</i><small>JACKPOT</small></div><div class="lg777-card black"><i>7</i><small>WINNER</small></div></div><span></span><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
  banner.querySelector('b').textContent=T.label;
  banner.querySelector('span').textContent=T.sub;
  document.body.insertBefore(banner,bg.nextSibling);
@@ -70,4 +70,151 @@ function start(){
  }
  raf=requestAnimationFrame(frame);
 }
-if(document.readyState==='loading')})();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* ---- Festival Music + Bubble Sound v1 ----
+   Auto music: browsers block sound before first tap, so music starts
+   automatically on the player's first tap/click anywhere. Player can
+   turn it OFF and control volume; choice is remembered on the device.
+   Music is generated live (no file, no cost, no copyright track). */
+(function(){
+"use strict";
+if(window.__lgMusic)return; window.__lgMusic=1;
+if(/\/(admin-portal|agent-dashboard)\//.test(location.pathname))return;
+var theme=(window.LG_FESTIVAL_THEME&&window.LG_FESTIVAL_THEME.id)||'lagertha';
+var SCALES={
+ newyear:[523.25,587.33,659.25,783.99,880,1046.5,880,783.99],
+ christmas:[659.25,783.99,659.25,587.33,523.25,587.33,659.25,783.99],
+ halloween:[440,466.16,523.25,622.25,587.33,466.16,440,349.23],
+ valentine:[523.25,659.25,783.99,659.25,587.33,659.25,523.25,440],
+ patrick:[587.33,659.25,783.99,880,783.99,659.25,587.33,493.88],
+ july4:[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,659.25],
+ thanks:[440,523.25,587.33,659.25,587.33,523.25,493.88,440],
+ lagertha:[440,523.25,659.25,783.99,659.25,587.33,523.25,493.88]
+};
+var notes=SCALES[theme]||SCALES.lagertha;
+var enabled=true, vol=0.35;
+try{enabled=localStorage.getItem('lg_music_off')!=='1';
+ var v=parseFloat(localStorage.getItem('lg_music_vol')); if(v>=0&&v<=1)vol=v;}catch(e){}
+var ctx=null,master=null,timer=null,step=0,started=false;
+function ensureCtx(){
+ if(ctx)return true;
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
+  ctx=new AC(); master=ctx.createGain(); master.gain.value=enabled?vol*0.5:0;
+  master.connect(ctx.destination); return true;
+ }catch(e){return false}
+}
+function tone(freq,dur,type,gain,when,slideTo){
+ if(!ctx||!enabled)return;
+ var t=when||ctx.currentTime;
+ var o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type||'triangle'; o.frequency.setValueAtTime(freq,t);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(gain||0.16,t+0.03);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
+}
+var CHORDS=[[220,261.6,329.6,392],[146.8,220,293.7,349.2],[196,246.9,293.7,349.2],[261.6,329.6,392,493.9]];
+function playStep(){
+ if(!ctx||!enabled||document.hidden)return;
+ var ch=CHORDS[Math.floor(step/8)%CHORDS.length];
+ if(step%8===0){ch.forEach(function(f){tone(f,3.4,'sine',0.045)});tone(ch[0]/2,3.4,'sine',0.09)}
+ var mel=[0,2,1,3,2,1,2,3][step%8];
+ tone(ch[mel]*2,0.5,'triangle',0.07);
+ if(step%4===2)tone(ch[3]*3,0.22,'sine',0.025);
+ step++;
+}
+function startMusic(){
+ if(!enabled||started)return;
+ if(!ensureCtx())return;
+ if(ctx.state==='suspended')ctx.resume();
+ started=true; playStep();
+ timer=setInterval(playStep,460);try{sessionStorage.setItem('lg_music_on','1')}catch(e){}
+ updateBtn();
+}
+function stopMusic(){
+ started=false;
+ if(timer){clearInterval(timer);timer=null}
+ if(master)master.gain.value=0;
+ updateBtn();
+}
+function bubble(){
+ if(!enabled||!ensureCtx())return;
+ if(ctx.state==='suspended')ctx.resume();
+ if(!started)startMusic();
+ var base=620+Math.random()*380;
+ tone(base,0.16,'sine',0.10,ctx.currentTime,base*1.9); /* water bubble pop */
+}
+var btn=null,slider=null;
+function updateBtn(){
+ if(btn)btn.textContent=enabled?'🎵 Casino Music ON':'🔇 Music OFF';
+ if(slider)slider.value=Math.round(vol*100);
+}
+function buildUI(){
+ if(!document.body||document.getElementById('lg-music-box'))return;
+ var box=document.createElement('div');box.id='lg-music-box';
+ box.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9998;display:flex;align-items:center;gap:8px;background:#ffffff;border:2px solid #b08d3e;border-radius:999px;padding:8px 12px;color:#000000;font-family:Inter,Arial,sans-serif;box-shadow:0 10px 28px rgba(90,70,30,.15)';
+ btn=document.createElement('button');btn.type='button';
+ btn.style.cssText='background:none;border:0;color:#000000;font-weight:900;font-size:13px;cursor:pointer;padding:4px 2px;white-space:nowrap';
+ btn.setAttribute('aria-label','Turn festival music on or off');
+ btn.onclick=function(ev){
+   ev.stopPropagation();
+   enabled=!enabled;
+   try{localStorage.setItem('lg_music_off',enabled?'0':'1')}catch(e){}
+   if(enabled){if(master)master.gain.value=vol*0.5;startMusic()}
+   else stopMusic();
+   updateBtn();
+ };
+ slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.step='1';
+ slider.style.cssText='width:52px;accent-color:#f5c542;cursor:pointer';
+ slider.setAttribute('aria-label','Music volume');
+ slider.oninput=function(){
+   vol=(+slider.value)/100;
+   try{localStorage.setItem('lg_music_vol',String(vol))}catch(e){}
+   if(master&&enabled)master.gain.value=vol*0.5;
+   if(vol>0&&enabled&&!started)startMusic();
+ };
+ var lab=document.createElement('span');lab.textContent='🔊';lab.style.fontSize='13px';
+ box.appendChild(btn);box.appendChild(lab);box.appendChild(slider);
+ document.body.appendChild(box);updateBtn();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buildUI);else buildUI();
+/* Default ON: try autoplay, resume on any interaction (browser rule) */
+setTimeout(function(){if(enabled)startMusic()},600);
+document.addEventListener('visibilitychange',function(){if(enabled&&started&&ctx&&ctx.state==='suspended'&&!document.hidden)ctx.resume()});
+/* Auto-start on first interaction (browser autoplay rule) */
+['pointerdown','keydown','touchstart'].forEach(function(ev){
+ document.addEventListener(ev,function first(){
+   if(enabled)startMusic();
+ },{once:false,passive:true});
+});
+/* Bubble/water click sound on buttons and links */
+document.addEventListener('click',function(e){
+ var el=e.target&&e.target.closest?e.target.closest('button,a,.btn'):null;
+ if(el&&el!==btn)bubble();
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(!ctx)return;
+ if(document.hidden)ctx.suspend();
+ else if(enabled&&started)ctx.resume();
+});
+window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
+ setVolume:function(v){vol=Math.max(0,Math.min(1,+v||0));if(master&&enabled)master.gain.value=vol*0.5;updateBtn()}};
+})();
+
+/* UI order layer: proper feature placement everywhere player-facing */
+(function(){if(window.__lgUiOrder)return;var s=document.createElement('script');s.src='/ui-order.js?v=1';s.defer=true;document.head.appendChild(s)})();
+
+(function(){if(window.__lgOxyLoad)return;window.__lgOxyLoad=1;var s=document.createElement('script');s.src='/oxygen.js?v=1';s.defer=true;document.head.appendChild(s)})();
+(function(){if(window.__lgPremium)return;window.__lgPremium=1;
+var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=3';document.head.appendChild(l);
+var ic=document.querySelector('link[rel*=icon]')||document.createElement('link');ic.rel='icon';ic.href='/logo-brand.jpg';document.head.appendChild(ic);
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('.brand,.logo,.lg-logo').forEach(function(el){
+  if(el.querySelector('img,svg')||el.dataset.lgBadge)return;el.dataset.lgBadge=1;
+  var s=document.createElement('span');s.className='lg-premium-badge';
+  s.innerHTML='<img src="/logo-brand.jpg" alt="Lagertha" width="38" height="38" style="border-radius:50%">';
+  el.prepend(s);});});})();
