@@ -283,3 +283,8 @@ h1,h2,h3{color:#b21820!important;text-shadow:none!important}
 #lg-festival-banner{background:#fff!important}
 .lg-brandtext strong{color:#111!important;-webkit-text-fill-color:#111}
 .lg-brandtext strong em{color:#b8860b!important;-webkit-text-fill-color:#b8860b}
+/* Cream professional */
+body{background:#fff8ec!important}
+body div,body section,body main,body aside,body header,body footer,body nav{background:#fff8ec!important}
+.card,.panel,.box,section{background:#ffffff!important}
+#lg-festival-banner{background:#ffffff!important}
