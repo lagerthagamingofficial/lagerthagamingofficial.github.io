@@ -82,3 +82,14 @@ section{background:#ffffff!important;color:#000000!important}
 .lg777-card:last-child{transform:rotate(4deg)}
 .lg777-card i{font-style:normal;font-family:Georgia,serif;font-size:64px;font-weight:900;line-height:1;color:#ffffff!important;text-shadow:0 3px 0 rgba(0,0,0,.45)}
 .lg777-card small{font-family:Arial;font-weight:900;letter-spacing:2px;color:#f0d9a0!important}
+
+/* Facebook-easy: profile top bar, normal body font, real brand chips */
+body{font-family:Arial,Helvetica,sans-serif!important}
+h1,h2,h3,.brand b{font-family:Georgia,'Times New Roman',serif!important}
+.lg-topbar{display:flex!important;align-items:center;gap:12px;text-align:left;background:#ffffff!important;border-bottom:2px solid #e6dbc4;padding-bottom:12px;margin-bottom:12px}
+.lg-topbar img{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid #b08d3e}
+.lg-topbar strong{display:block;font-family:Georgia,serif;font-size:21px;color:#000000!important}
+.lg-topbar small{display:block;color:#000000!important;font-weight:700}
+.lg-topbar .lg-topbtn{margin-left:auto!important;background:#b21820!important;color:#ffffff!important;padding:11px 16px!important;border-radius:999px;font-weight:900;text-decoration:none}
+.lg-brands{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px;background:transparent!important}
+.lg-brands span{background:#ffffff!important;color:#000000!important;border:2px solid #b08d3e;border-radius:999px;padding:8px 13px;font-weight:900;font-size:14px}
