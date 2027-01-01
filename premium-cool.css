@@ -15,3 +15,5 @@ input,select,textarea{background:#041a13;color:#fff;border:1px solid #d6a43e;bor
 #lg-chat-support{position:fixed;right:14px;bottom:70px;background:#d6a43e;color:#111;padding:10px 14px;border-radius:20px;font-weight:900;z-index:999;text-decoration:none}
 @media(max-width:899px){.side{display:none}.main{padding:10px 10px 90px}#lg-festival-banner img{height:300px}}
 @media(min-width:900px){#lg-bottomnav{display:none}}
+.lg-topbar img,.lg-brandtext{filter:drop-shadow(0 0 18px #f8d46c)}
+.lg-brandtext strong{font-size:clamp(38px,6vw,72px);background:linear-gradient(#fff,#f8d46c,#d6a43e);-webkit-background-clip:text;color:transparent}
