@@ -33,9 +33,9 @@ function start(){
  document.head.appendChild(style);
  var bg=document.createElement('div');bg.id='lg-festival-bg';document.body.prepend(bg);
  var banner=document.createElement('div');banner.id='lg-festival-banner';
- banner.innerHTML='<div class="lg-topbar"><img src="/logo-brand.jpg" alt="Lagertha Gaming"><div><strong>Lagertha Gaming</strong><small>Play. Win. Reign. · USA 21+</small></div><a class="lg-topbtn" href="/player-portal/help/">🎧 Support</a></div><b></b><div class="lgfan"><div class="lgpc c1"><b>10</b><span>♠</span></div><div class="lgpc c2"><b>J</b><span>♠</span></div><div class="lgpc c3 red"><b>Q</b><span>♥</span></div><div class="lgpc c4"><b>K</b><span>♠</span></div><div class="lgpc c5 ace"><b>A</b><span>♠</span><em>♠</em><small>LAGERTHA</small></div></div><span></span><div class="lg-brands"><span>🎰 Juwa</span><span>🔥 FireKirin</span><span>⭐ Orion Stars</span><span>💚 Chime</span><span>💵 Cash App</span><span>₿ BTC</span></div><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
+ banner.innerHTML='<div class="lg-topbar"><img src="/logo-brand.jpg" alt="Lagertha Gaming"><div><strong>Lagertha Gaming</strong><small>Play. Win. Reign. · USA 21+</small></div><a class="lg-topbtn" href="/player-portal/help/">🎧 Support</a></div><b></b><div class="lgfan"><div class="lgpc c1"><b>10</b><span>♠</span></div><div class="lgpc c2"><b>J</b><span>♠</span></div><div class="lgpc c3 red"><b>Q</b><span>♥</span></div><div class="lgpc c4"><b>K</b><span>♠</span></div><div class="lgpc c5 ace"><b>A</b><span>♠</span><em>♠</em><small>LAGERTHA</small></div></div><span class="lg-offer"></span><div class="lg-brands"><span>🎰 Juwa</span><span>🔥 FireKirin</span><span>⭐ Orion Stars</span><span>💚 Chime</span><span>💵 Cash App</span><span>₿ BTC</span></div><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
  banner.querySelector('b').textContent=T.label;
- banner.querySelector('span').textContent=T.sub;
+ banner.querySelector('.lg-offer').textContent=T.sub;
  document.body.insertBefore(banner,bg.nextSibling);
  var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  if(reduced)return;
