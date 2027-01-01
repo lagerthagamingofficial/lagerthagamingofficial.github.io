@@ -97,3 +97,5 @@ html body #lg-support-box{text-align:center!important;margin:auto!important}
 html body #lgInstallAdv{display:none!important}
 html body main section:has(>h2){margin-left:auto!important;margin-right:auto!important}
 html body #installHelp,html body .lg-adv{margin-left:auto!important;margin-right:auto!important;width:fit-content!important;max-width:90%!important;text-align:center!important}
+html body table{margin-left:auto!important;margin-right:auto!important;width:fit-content!important;max-width:100%!important;text-align:center!important}
+html body th,html body td{text-align:center!important;padding:10px 18px!important}
