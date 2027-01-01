@@ -60,3 +60,9 @@ html body .hero{margin-top:4px!important}
 html body .games{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}
 html body main section,html body .hero{width:100%!important;max-width:none!important}
 html,body{height:auto!important;min-height:0!important;padding-bottom:0!important}
+/* v137 remove top blank repeat, fill inner */
+html body .bw-trust,html body #lgQuick,html body .lg-quick{display:none!important}
+html body .hero img{max-height:130px!important}
+html body .hero>*{margin-top:6px!important;margin-bottom:6px!important}
+html body main section .wrap,html body main section table,html body main section .grid{width:100%!important;max-width:none!important}
+html body main{padding-top:4px!important}
