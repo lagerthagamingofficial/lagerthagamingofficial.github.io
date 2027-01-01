@@ -23,3 +23,4 @@ img{max-width:100%}
 #lg-chat-support{position:fixed;right:14px;bottom:70px;background:#d6a43e;color:#111;padding:10px 14px;border-radius:20px;font-weight:900;z-index:999;text-decoration:none}
 @media(max-width:900px){.side,.lg-side{display:none}main,.main{padding:10px 10px 90px}}
 @media(min-width:901px){#lg-bottomnav{display:none}}
+.lg-top,.lg-mnav{display:none!important}
