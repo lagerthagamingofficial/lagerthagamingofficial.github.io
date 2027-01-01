@@ -177,3 +177,25 @@ body{padding-bottom:76px}
 #lg-music-box{transform:scale(.82);transform-origin:bottom left;padding:5px 9px!important}
 section{margin-top:14px!important;margin-bottom:14px!important;padding-top:18px!important;padding-bottom:18px!important}
 .main>*{margin-top:12px!important}
+/* BLACK design locked 2027-01-01: black bg, white/red/yellow text */
+html,body{background:#000000!important;color:#ffffff!important}
+body div,body section,body main,body aside,body header,body footer,body nav,body article{background-color:#000000!important;color:#ffffff!important}
+body p,body span,body li,body label,body small,body td,body th{color:#ffffff!important}
+body h1,body h2,body h3{color:#ffd60a!important;font-family:Georgia,serif!important}
+body a{color:#ffffff!important}
+#lg-festival-banner{background:#000000!important;border:2px solid #b08d3e!important;color:#ffffff!important}
+#lg-festival-banner b{color:#ffd60a!important}
+#lg-topstrip{background:#b21820!important}#lg-topstrip a{background:transparent!important;color:#ffffff!important}
+.side,.lg-side{background:#000000!important;color:#ffffff!important}
+.side nav a,.lg-side nav a,.side .nav a{background:#b21820!important;color:#ffffff!important;border:0!important;box-shadow:none!important}
+.lg-tag,.brand-sub{background:#000000!important;color:#ffffff!important}
+.card,.panel,.box,.steps,.stat,details{background:#000000!important;border:1px solid #b08d3e!important;color:#ffffff!important}
+input,select,textarea{background:#111111!important;color:#ffffff!important;border:1px solid #b08d3e!important}
+.btn,button[type=submit]{background:#b21820!important;color:#ffffff!important;border:0!important;border-radius:12px!important}
+#lg-bottomnav{background:#000000!important;border-top:2px solid #b08d3e!important}
+#lg-bottomnav a{background:#000000!important;color:#ffffff!important}
+#lg-music-box{background:#000000!important;color:#ffffff!important;border:2px solid #b08d3e!important;transform:scale(.82);transform-origin:bottom left}
+#lg-music-box button{color:#ffffff!important;background:transparent!important}
+.lg-brands .brand{background:#ffffff!important}
+.lg-age{background:#000000!important;color:#ffd60a!important;border:2px solid #b08d3e!important}
+section{margin-top:14px!important;margin-bottom:14px!important}
