@@ -296,3 +296,6 @@ body *:not(img):not(.side nav a):not(.btn):not(button){background-color:#ffffff!
 body{background:#fff8ec!important}
 .side nav a,.btn,button{background:#b21820!important;color:#fff!important}
 h1,h2,h3{color:#b21820!important}
+/* No empty sides full flow */
+.layout,.main,#lg-festival-banner,#lg-quick{max-width:none!important;width:100%!important;margin:0!important}
+body{padding:0!important}
