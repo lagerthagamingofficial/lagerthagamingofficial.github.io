@@ -33,3 +33,5 @@ html body{padding-left:252px!important}
 html .lg-top,html .lg-mnav{display:none!important}
 body,main{background:#070b1f!important;color:#fff!important}
 html body div,html body section{background-color:#070b1f!important;color:#fff!important}
+#lg-festival-canvas{display:none!important}
+html body *{background-color:#070b1f!important}
