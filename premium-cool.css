@@ -125,3 +125,13 @@ h1,h2,h3,.brand b{font-family:Georgia,'Times New Roman',serif!important}
 #lg-bottomnav a span{display:block;font-size:12px;color:#000000!important}
 body{padding-bottom:76px}
 #lg-music-box{bottom:86px!important}
+
+/* Official-style real brand logos */
+.lg-brands .brand{display:inline-flex!important;align-items:center;gap:7px;background:#ffffff!important;border:2px solid #e6dbc4!important;border-radius:999px;padding:7px 14px 7px 8px;font-weight:900}
+.lg-brands .brand i{font-style:normal;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#ffffff!important;font-size:16px;font-weight:900}
+.lg-brands .juwa{color:#111111!important;letter-spacing:1px}.lg-brands .juwa i{background:#111111!important;color:#f5c542!important;border:2px solid #f5c542}
+.lg-brands .firekirin{color:#b21820!important}.lg-brands .firekirin i{background:#b21820!important}
+.lg-brands .orion{color:#14213d!important;letter-spacing:.5px}.lg-brands .orion i{background:#14213d!important;color:#f5c542!important}
+.lg-brands .chime{color:#1ec677!important;font-size:17px}.lg-brands .chime i{background:#1ec677!important}
+.lg-brands .cashapp{color:#00a651!important}.lg-brands .cashapp i{background:#00d632!important;border-radius:8px}
+.lg-brands .btc{color:#f7931a!important}.lg-brands .btc i{background:#f7931a!important}

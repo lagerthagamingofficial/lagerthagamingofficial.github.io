@@ -33,10 +33,13 @@ function start(){
  document.head.appendChild(style);
  var bg=document.createElement('div');bg.id='lg-festival-bg';document.body.prepend(bg);
  var banner=document.createElement('div');banner.id='lg-festival-banner';
- banner.innerHTML='<div class="lg-topbar"><img src="/logo-brand.jpg" alt="Lagertha Gaming"><div><strong>Lagertha Gaming</strong><small>Play. Win. Reign. · USA 21+</small></div><a class="lg-topbtn" href="/player-portal/help/">🎧 Support</a></div><b></b><div class="lgfan"><div class="lgpc c1"><b>10</b><span>♠</span></div><div class="lgpc c2"><b>J</b><span>♠</span></div><div class="lgpc c3 red"><b>Q</b><span>♥</span></div><div class="lgpc c4"><b>K</b><span>♠</span></div><div class="lgpc c5 ace"><b>A</b><span>♠</span><em>♠</em><small>LAGERTHA</small></div></div><span class="lg-offer"></span><div class="lg-brands"><span>🎰 Juwa</span><span>🔥 FireKirin</span><span>⭐ Orion Stars</span><span>💚 Chime</span><span>💵 Cash App</span><span>₿ BTC</span></div><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
+ banner.innerHTML='<div class="lg-topbar"><img src="/logo-brand.jpg" alt="Lagertha Gaming"><div><strong>Lagertha Gaming</strong><small>Play. Win. Reign. · USA 21+</small></div><a class="lg-topbtn" href="/player-portal/help/">🎧 Support</a></div><b></b><div class="lgfan"><div class="lgpc c1"><b>10</b><span>♠</span></div><div class="lgpc c2"><b>J</b><span>♠</span></div><div class="lgpc c3 red"><b>Q</b><span>♥</span></div><div class="lgpc c4"><b>K</b><span>♠</span></div><div class="lgpc c5 ace"><b>A</b><span>♠</span><em>♠</em><small>LAGERTHA</small></div></div><span class="lg-offer"></span><div class="lg-brands"><span class="brand juwa"><i>J</i>JUWA</span><span class="brand firekirin"><i>🔥</i>FireKirin</span><span class="brand orion"><i>★</i>ORION STARS</span><span class="brand chime"><i>◠</i>chime</span><span class="brand cashapp"><i>$</i>Cash App</span><span class="brand btc"><i>₿</i>Bitcoin</span></div><a href="/player-portal/wheel/">🎡 Daily Jackpot Spin</a>';
  banner.querySelector('b').textContent=T.label;
  banner.querySelector('.lg-offer').textContent=T.sub;
  document.body.insertBefore(banner,bg.nextSibling);
+ var nav=document.createElement('nav');nav.id='lg-bottomnav';
+ nav.innerHTML='<a href="/player-portal/">🏠<span>Home</span></a><a href="/player-portal/claim/">🎁<span>Claim $3</span></a><a href="/player-portal/deposit/">💰<span>Deposit</span></a><a href="/player-portal/cashout/">🏧<span>Cashout</span></a><a href="/player-portal/help/">🎧<span>Support</span></a>';
+ document.body.appendChild(nav);
  var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  if(reduced)return;
  var cv=document.createElement('canvas');cv.id='lg-festival-canvas';document.body.appendChild(cv);
@@ -212,4 +215,9 @@ window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
 (function(){if(window.__lgPremium)return;window.__lgPremium=1;
 var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=3';document.head.appendChild(l);
 var ic=document.querySelector('link[rel*=icon]')||document.createElement('link');ic.rel='icon';ic.href='/logo-brand.jpg';document.head.appendChild(ic);
-})();
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('.brand,.logo,.lg-logo').forEach(function(el){
+  if(el.querySelector('img,svg')||el.dataset.lgBadge)return;el.dataset.lgBadge=1;
+  var s=document.createElement('span');s.className='lg-premium-badge';
+  s.innerHTML='<img src="/logo-brand.jpg" alt="Lagertha" width="38" height="38" style="border-radius:50%">';
+  el.prepend(s);});});})();
