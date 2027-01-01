@@ -108,3 +108,4 @@ table{display:block!important;overflow-x:auto!important}
 .layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
 @media(min-width:901px){.lg-bottomnav,#lg-bottomnav{display:none!important}}
 .layout,main,.main{margin-top:0!important;padding-top:8px!important}
+.layout{display:flex!important;gap:12px!important;padding:8px!important;max-width:none!important;margin:0!important}
