@@ -24,3 +24,5 @@ img{max-width:100%}
 @media(max-width:900px){.side,.lg-side{display:none}main,.main{padding:10px 10px 90px}}
 @media(min-width:901px){#lg-bottomnav{display:none}}
 .lg-top,.lg-mnav{display:none!important}
+body{padding-left:252px}
+@media(max-width:900px){body{padding-left:0}}
