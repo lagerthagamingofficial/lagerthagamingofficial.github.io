@@ -228,3 +228,10 @@ section{margin-top:14px!important;margin-bottom:14px!important}
 .lg-brandtext{text-align:center!important}
 .lg-brandtext strong{text-align:center!important}
 .lg-brandtext small{text-align:center!important;padding-left:.55em}
+/* Full screen everywhere */
+html,body{width:100%!important;max-width:none!important;margin:0!important}
+.layout{width:100%!important;max-width:none!important;margin:0!important}
+.main{max-width:none!important;width:100%!important}
+#lg-festival-banner{max-width:none!important;width:calc(100% - 24px)!important}
+#lg-quick{max-width:none!important;width:calc(100% - 24px)!important}
+@media(min-width:1000px){.side{width:320px!important;flex-basis:320px!important}.main{padding:16px 28px 50px!important}}
