@@ -291,3 +291,8 @@ body div,body section,body main,body aside,body header,body footer,body nav{back
 /* Stat boxes golden cream */
 .stat,.pmc{background:#ffffff!important;color:#111!important;border:2px solid #d6a43e!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(214,164,62,.25)!important}
 .stat *,.pmc *{color:#111!important;background:transparent!important}
+/* Fine design everywhere no black boxes */
+body *:not(img):not(.side nav a):not(.btn):not(button){background-color:#ffffff!important;color:#111!important}
+body{background:#fff8ec!important}
+.side nav a,.btn,button{background:#b21820!important;color:#fff!important}
+h1,h2,h3{color:#b21820!important}
