@@ -87,3 +87,5 @@ main{margin-left:200px!important}
 #lg-accounts{margin-left:200px!important}
 .layout{margin-left:200px!important}
 main{margin-left:0!important}
+.layout{width:calc(100vw - 200px)!important}
+main,.main{width:100%!important;max-width:100%!important}
