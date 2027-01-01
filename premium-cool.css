@@ -31,3 +31,4 @@ body{padding-left:252px!important}
 @media(max-width:900px){body{padding-left:0!important}.lg-side{display:none!important}}
 html body{padding-left:252px!important}
 html .lg-top,html .lg-mnav{display:none!important}
+body,main{background:#070b1f!important;color:#fff!important}
