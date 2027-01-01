@@ -301,3 +301,8 @@ h1,h2,h3{color:#b21820!important}
 body{padding:0!important}
 /* Poster full clearly */
 #lg-festival-banner img{max-height:none!important;height:auto!important;object-fit:contain!important;width:100%!important}
+/* Poster center same distance */
+.layout{display:block!important}
+.side{display:none!important}
+.main{max-width:920px!important;margin:0 auto!important;width:100%!important}
+@media(min-width:1000px){.side{display:block!important;position:fixed;left:0;top:0;width:300px;height:100vh;overflow:auto}.main{margin-left:320px!important;margin-right:auto!important;max-width:calc(100% - 340px)!important}}
