@@ -76,3 +76,4 @@ main{margin-left:252px!important;width:auto!important;min-width:0!important}
 @media(max-width:860px){main{margin-left:0!important}}
 #live-extras .portalgrid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:12px!important}
 #live-extras .card{opacity:1!important;visibility:visible!important}
+main{margin-left:300px!important}
