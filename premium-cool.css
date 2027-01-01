@@ -249,3 +249,5 @@ h1,h2,h3{color:#ffd60a!important;text-shadow:0 2px 0 #7a5a12}
 /* Sidebar gaming font bigger */
 .side nav a,.lg-side nav a{font-family:Georgia,'Times New Roman',serif!important;font-size:19px!important;font-weight:900!important;letter-spacing:.04em;padding:14px 16px!important}
 .side nav a img,.lg-side nav a img{width:44px!important;height:44px!important;border:2px solid #ffd60a!important;border-radius:10px!important}
+/* Same gaming font everywhere */
+body,body *{font-family:Georgia,'Times New Roman',serif!important}
