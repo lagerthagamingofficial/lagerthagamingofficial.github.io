@@ -299,3 +299,5 @@ h1,h2,h3{color:#b21820!important}
 /* No empty sides full flow */
 .layout,.main,#lg-festival-banner,#lg-quick{max-width:none!important;width:100%!important;margin:0!important}
 body{padding:0!important}
+/* Poster full clearly */
+#lg-festival-banner img{max-height:none!important;height:auto!important;object-fit:contain!important;width:100%!important}
