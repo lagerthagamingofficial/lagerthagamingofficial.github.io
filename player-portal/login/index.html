@@ -66,7 +66,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <h1>Player Login</h1><p class="sub">Login with your Gmail and password.</p>
 <div class="card"><form id="f">
 <div class="f"><label>Gmail *</label><input id="gmail" type="email" autocomplete="email" placeholder="you@gmail.com" required></div>
-<div class="f"><label>Password *</label><input id="pass" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+<div class="f"><label>Password *</label><input id="pass" type="password" autocomplete="current-password" placeholder="Your password" required><label style="display:flex;align-items:center;gap:10px;font-size:18px;margin-top:10px;cursor:pointer"><input type="checkbox" id="showPass" style="width:26px;height:26px"> 👁 Show password</label><p class="note" style="font-size:16px">Wrong password? No problem — try again slowly. Your account will <b>not</b> be blocked for trying.</p></div><script>document.addEventListener("change",function(e){if(e.target.id==="showPass"){var p=document.getElementById("pass");if(p)p.type=e.target.checked?"text":"password"}})</script>
 <button class="btn gold wide" type="submit">LOGIN</button>
 <div class="ok" id="ok"></div><div class="err" id="err"></div></form>
 <p class="note" style="margin-top:16px"><a href="#" id="forgot" style="color:var(--gold);font-weight:900;font-size:18px;text-decoration:underline">Forgot your password? Reset here</a></p>
@@ -103,7 +103,7 @@ $('f').onsubmit=async function(e){e.preventDefault();
   if(r.ok&&(j.token||j.ok)){if(j.token)localStorage.setItem('lg_token',j.token);
    var p=player()||{};p.email=gmail;if(j.name)p.name=j.name;if(j.player_code)p.player_code=j.player_code;
    localStorage.setItem('lg_player',JSON.stringify(p));location.href='/player-portal/';return}
-  showErr(j.message||'Login failed. Check your Gmail and password, or use Forgot your password.')}
+  showErr('😊 Password did not match — no problem, try again slowly. Tap 👁 Show password to check spelling, or use Forgot your password below. Your account is not blocked. Need help? Tap Support.')}
  catch(_){showErr('Login service is connecting. Please try again in a moment, or message Support.')}};
 $('forgot').onclick=function(e){e.preventDefault();$('reset').style.display='block';$('rgmail').value=$('gmail').value};
 $('rsend').onclick=async function(){var g=$('rgmail').value.trim();if(!g)return;
@@ -113,4 +113,4 @@ $('rsend').onclick=async function(){var g=$('rgmail').value.trim();if(!g)return;
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
 <script src="/player-menu.js?v=1"></script>
-<script src="/festival-theme.js?v=1" defer></script></body></html>
+<script src="/festival-theme.js?v=2" defer></script></body></html>

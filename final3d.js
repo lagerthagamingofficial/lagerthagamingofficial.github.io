@@ -464,4 +464,4 @@ var m=document.querySelector('.lg-mnav');if(m)m.innerHTML=items.slice(0,5).map(f
 })();
 
 /* Festival theme: standalone so player-portal pages can load it too */
-(function(){if(window.__lgFestival||/\/(admin-portal|agent-dashboard)\//.test(location.pathname))return;var s=document.createElement('script');s.src='/festival-theme.js?v=1';s.defer=true;document.head.appendChild(s)})();
+(function(){if(window.__lgFestival||/\/(admin-portal|agent-dashboard)\//.test(location.pathname))return;var s=document.createElement('script');s.src='/festival-theme.js?v=2';s.defer=true;document.head.appendChild(s)})();

@@ -76,7 +76,7 @@ h1 img.hic{width:44px;height:44px;border-radius:11px;object-fit:cover;vertical-a
 <div class="f"><label>Phone Number *</label><input id="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></div>
 <button class="btn gold wide" type="button" id="next1">Next →</button></div>
 <div id="step2" style="display:none">
-<div class="f"><label>Create Password *</label><input id="pass" type="password" autocomplete="new-password" placeholder="8+ characters"></div>
+<div class="f"><label>Create Password *</label><input id="pass" type="password" autocomplete="new-password" placeholder="8+ characters"><label style="display:flex;align-items:center;gap:10px;font-size:18px;margin-top:10px;cursor:pointer"><input type="checkbox" id="showPass" style="width:26px;height:26px"> 👁 Show password</label><p class="note" style="font-size:16px">Write your password safely in your notes. Mistake? No problem — you can try again, nothing gets blocked.</p></div><script>document.addEventListener("change",function(e){if(e.target.id==="showPass"){var p=document.getElementById("pass");if(p)p.type=e.target.checked?"text":"password"}})</script>
 <div class="f"><label>Agent Code (if you have one)</label><input id="agent" placeholder="LG-A-XXXXXX" style="text-transform:uppercase"></div>
 <div class="f"><label class="check"><input type="checkbox" id="terms"><span>I am in the USA, I am 21 or older, and I agree to the <a href="/terms/" style="color:var(--gold)">Terms</a>.</span></label></div>
 <button class="btn gold wide" type="submit">Create My Account</button>
@@ -131,4 +131,4 @@ $('f').onsubmit=async function(e){e.preventDefault();if(window._lgBusy)return;wi
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
 <script src="/player-menu.js?v=1"></script>
-<script src="/festival-theme.js?v=1" defer></script></body></html>
+<script src="/festival-theme.js?v=2" defer></script></body></html>

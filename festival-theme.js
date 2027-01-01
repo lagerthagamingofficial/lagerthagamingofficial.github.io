@@ -200,3 +200,6 @@ document.addEventListener('visibilitychange',function(){
 window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
  setVolume:function(v){vol=Math.max(0,Math.min(1,+v||0));if(master&&enabled)master.gain.value=vol*0.5;updateBtn()}};
 })();
+
+/* UI order layer: proper feature placement everywhere player-facing */
+(function(){if(window.__lgUiOrder)return;var s=document.createElement('script');s.src='/ui-order.js?v=1';s.defer=true;document.head.appendChild(s)})();

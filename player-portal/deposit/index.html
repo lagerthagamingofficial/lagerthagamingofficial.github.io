@@ -191,8 +191,23 @@ $('f').onsubmit=async function(e){e.preventDefault();var c=chime('d'),a=parseFlo
  if(vb)vb.onclick=async function(){
   var st=$('verifyStatus'),file=shot&&shot.files&&shot.files[0];
   function setStatus(h){st.innerHTML=h}
-  if(!file){setStatus('❌ <b>Rejected:</b> upload your payment screenshot first.');return}
-  if(!/^image\//.test(file.type)||file.size>12*1024*1024){setStatus('❌ <b>Rejected:</b> screenshot must be an image under 12 MB.');return}
+  var retry={count:0,until:0};try{retry=JSON.parse(localStorage.getItem('lg_verify_retry')||'{"count":0,"until":0}')}catch(e){}
+  function saveRetry(){try{localStorage.setItem('lg_verify_retry',JSON.stringify(retry))}catch(e){}}
+  if(retry.until&&Date.now()<retry.until){
+   var mins=Math.ceil((retry.until-Date.now())/60000);
+   setStatus('⏳ <b>Take a short break — 15 tries used.</b> Please message <b>Support</b> with your Reference <b>'+r+'</b> — do not pay again. You can retry here again in about <b>'+mins+' minutes</b> (2-hour cooldown).');
+   vb.disabled=true;vb.textContent='⏳ Retry available after cooldown';return}
+  if(retry.until&&Date.now()>=retry.until){retry={count:0,until:0};saveRetry()}
+  function failTry(h){
+   retry.count=(retry.count||0)+1;
+   if(retry.count>=15){retry.until=Date.now()+2*60*60*1000;saveRetry();
+    setStatus(h+'<br><br>⏳ <b>15 tries used — no problem, your account is safe.</b> Please message <b>Support</b> with Reference <b>'+r+'</b>. Retry here opens again after <b>2 hours</b>. Do not pay again.');
+    vb.disabled=true;vb.textContent='⏳ Retry available after 2 hours';return}
+   saveRetry();
+   setStatus(h+'<br><br>🔁 No problem, try again slowly — <b>'+(10-retry.count)+' tries left</b>. Problem still? Message Support.');
+   vb.disabled=false;vb.textContent='⚡ Retry Instant Verification'}
+  if(!file){failTry('❌ <b>Rejected:</b> upload your payment screenshot first.');return}
+  if(!/^image\//.test(file.type)||file.size>12*1024*1024){failTry('❌ <b>Rejected:</b> screenshot must be an image under 12 MB.');return}
   vb.disabled=true;vb.textContent='⏳ Verifying…';
   setStatus('🔎 Checking details…<br>🔎 Checking screenshot…');
   var hash='';
@@ -200,8 +215,7 @@ $('f').onsubmit=async function(e){e.preventDefault();var c=chime('d'),a=parseFlo
    hash=Array.from(new Uint8Array(dig)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){}
   var seen=[];try{seen=JSON.parse(localStorage.getItem('lg_shot_hashes')||'[]')}catch(e){}
   if(hash&&seen.indexOf(hash)>=0){
-   setStatus('❌ <b>Rejected instantly:</b> this exact screenshot was already used. Upload the real payment screenshot for Reference <b>'+r+'</b>. Duplicate/fake screenshots are blocked and flagged.');
-   vb.disabled=false;vb.textContent='⚡ Send for Instant Verification';return}
+   failTry('❌ <b>Rejected instantly:</b> this exact screenshot was already used. Upload the real payment screenshot for Reference <b>'+r+'</b>. No problem — just upload the new screenshot and try again.');return}
   var vd=['DEPOSIT VERIFY','Reference: '+r,'Amount: $'+a,'Game: '+$('game').value,
    'Game Username: '+$('user').value.trim(),'Chime First Name: '+c.first,'Chime Last Name: '+c.last,
    'Chime Tag: '+c.tag,'Phone: '+$('phone').value.trim(),'Screenshot SHA-256: '+(hash||'-'),
@@ -211,15 +225,15 @@ $('f').onsubmit=async function(e){e.preventDefault();var c=chime('d'),a=parseFlo
   var sentOk=await sendReq('DEPOSIT_VERIFY',r+'-V',vd);
   if(hash){seen.push(hash);try{localStorage.setItem('lg_shot_hashes',JSON.stringify(seen.slice(-100)))}catch(e){}}
   if(sentOk){
+   retry={count:0,until:0};saveRetry();
    setStatus('✅ <b>Verification sent — loading is queued.</b><br>Your details and screenshot passed instant checks. The moment payment is confirmed received for Reference <b>'+r+'</b>, loading activates automatically and your dashboard status changes to Loaded. If amount/reference/name does not match, it will be rejected with the reason — no need to message support.');
    vb.textContent='✅ Sent for Verification';
   }else{
-   setStatus('⚠️ <b>Saved on this device, but sending failed.</b> Tap Telegram Support and send Reference <b>'+r+'</b> with your screenshot so the team can confirm it. Do not pay again.');
-   vb.disabled=false;vb.textContent='⚡ Retry Instant Verification';
+   failTry('⚠️ <b>Saved on this device, but sending failed.</b> Tap Telegram Support and send Reference <b>'+r+'</b> with your screenshot so the team can confirm it. Do not pay again.');
   }
  };};
 </script>
 <script src="/player-account.js?v=1"></script>
 <script src="/icons-3d.js?v=1"></script>
 <script>document.querySelectorAll('.chime-hero').forEach(function(el){el.addEventListener('click',function(){var t=el.getAttribute('data-copy');if(navigator.clipboard)navigator.clipboard.writeText(t);var s=el.querySelector('.tap');if(s){s.textContent='Copied: '+t;setTimeout(function(){s.textContent='Tap to copy Chime Tag'},2000)}})});</script><script src="/player-menu.js?v=1"></script>
-<script src="/festival-theme.js?v=1" defer></script></body></html>
+<script src="/festival-theme.js?v=2" defer></script></body></html>
