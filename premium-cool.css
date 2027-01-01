@@ -34,7 +34,6 @@ html .lg-top,html .lg-mnav{display:none!important}
 body,main{background:#070b1f!important;color:#fff!important}
 html body div,html body section{background-color:#070b1f!important;color:#fff!important}
 #lg-festival-canvas{display:none!important}
-html body *{background-color:#070b1f!important}
 #lg-music-box{display:none!important}
 .side{margin-left:0!important}
 /* v133 blank-gap compact */
@@ -53,3 +52,11 @@ html body .games{display:grid!important;grid-template-columns:repeat(auto-fit,mi
 html body .game img,html body .card.game img{max-height:150px!important;width:100%!important;object-fit:contain!important}
 html body main .wrap{max-width:none!important;width:100%!important;margin:0!important}
 html body main section{width:100%!important;max-width:none!important}
+/* v136 fill width, visible top, no trailing blank */
+html body main{margin:0!important;padding:8px!important;width:100%!important}
+html body .bw-trust,html body .lg-quick{color:#fff!important;margin:4px 0!important;padding:6px!important}
+html body .bw-trust *,html body .lg-quick *{color:#fff!important;opacity:1!important;visibility:visible!important}
+html body .hero{margin-top:4px!important}
+html body .games{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}
+html body main section,html body .hero{width:100%!important;max-width:none!important}
+html,body{height:auto!important;min-height:0!important;padding-bottom:0!important}
