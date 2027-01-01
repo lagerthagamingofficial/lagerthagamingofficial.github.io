@@ -150,3 +150,15 @@ body{padding-bottom:76px}
 .lg-brands .vault{color:#111111!important}.lg-brands .vault i{background:#111111!important;color:#f5c542!important}
 .lg-brands .panda{color:#111111!important}.lg-brands .panda i{background:#ffffff!important;border:2px solid #111111}
 .lg-brands .vegas{color:#b21820!important}.lg-brands .vegas i{background:#111111!important;color:#f5c542!important}
+/* Desktop real layout: full width, proper sidebar, no empty sides */
+@media(min-width:1000px){
+ #lg-festival-banner{max-width:1240px!important;width:calc(100% - 48px)!important;margin:18px auto!important;padding:24px 32px!important}
+ #lg-bottomnav{display:none!important}
+ body{padding-bottom:0!important}
+ .layout{display:flex!important;width:100%!important;max-width:1440px;margin:0 auto!important;align-items:flex-start!important}
+ .side{position:sticky!important;top:0;width:290px!important;flex:0 0 290px!important;height:100vh!important;overflow-y:auto!important;transform:none!important}
+ .main{flex:1!important;min-width:0!important;max-width:980px!important;margin:0 auto!important;padding:28px 36px 60px!important}
+ #lg-quick{max-width:1240px;margin:14px auto!important}
+ #lg-music-box{bottom:16px!important;left:16px!important}
+ .burger{display:none!important}
+}
