@@ -89,3 +89,7 @@ main{margin-left:200px!important}
 main{margin-left:0!important}
 .layout{width:calc(100vw - 200px)!important}
 main,.main{width:100%!important;max-width:100%!important}
+body{padding-left:0!important;margin-left:0!important}
+.layout{margin-left:0!important;width:100%!important}
+.side,.lg-side{left:0!important}
+main,.main{margin-left:200px!important;width:calc(100% - 200px)!important}
