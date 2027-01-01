@@ -59,3 +59,5 @@ section,.card,details{opacity:1!important;visibility:visible!important;transform
 main{display:block!important}.lg-side{position:fixed!important}
 #lg-quick,#lg-quick *{opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}
 .grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+.portalgrid,.grid,.steps{display:grid!important;grid-template-columns:repeat(3,1fr)!important}
+.card{opacity:1!important;visibility:visible!important}
