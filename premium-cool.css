@@ -101,3 +101,6 @@ html body table{margin-left:auto!important;margin-right:auto!important;width:fit
 html body th,html body td{text-align:center!important;padding:10px 18px!important}
 html body table{display:table!important;margin-left:auto!important;margin-right:auto!important}
 html body #lgInstallAdv{display:block!important;margin-left:auto!important;margin-right:auto!important;width:fit-content!important;max-width:90%!important;text-align:center!important}
+html body .games{justify-items:center!important}
+html body ul{list-style-position:inside!important;text-align:center!important;padding-left:0!important}
+html body footer{text-align:center!important;margin:auto!important}
