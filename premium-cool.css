@@ -104,3 +104,4 @@ html body #lgInstallAdv{display:block!important;margin-left:auto!important;margi
 html body .games{justify-items:center!important}
 html body ul{list-style-position:inside!important;text-align:center!important;padding-left:0!important}
 html body footer{text-align:center!important;margin:auto!important}
+html body section,html body .card,html body .lg-adv,html body #lgInstallAdv{background:#000!important;background-color:#000!important}
