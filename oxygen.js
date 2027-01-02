@@ -37,7 +37,7 @@ function banner(id,emoji,title,sub,btn,href){
  var b=document.createElement('div');b.id='lgOxy';
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:118px;z-index:9998;max-width:520px;margin:auto;background:#ffffff;border:2px solid #b08d3e;border-radius:18px;padding:14px 16px;color:#000000;box-shadow:0 12px 40px rgba(90,70,30,.15);font-family:inherit';
  b.innerHTML='<button aria-label="Close" style="float:right;background:none;border:0;color:#000000;font-size:20px;cursor:pointer">×</button>'+
- '<div style="font-size:19px;font-weight:800">'+emoji+' '+title+'</div><div style="color:#cbd5e1;font-size:14px;margin:4px 0 10px">'+sub+'</div>'+
+ '<div style="font-size:19px;font-weight:800">'+emoji+' '+title+'</div><div style="color:#000000;font-weight:900;font-size:14px;margin:4px 0 10px">'+sub+'</div>'+
  '<a href="'+href+'" style="display:inline-block;background:#b21820;color:#ffffff;font-weight:800;padding:11px 18px;border-radius:999px;text-decoration:none">'+btn+'</a> '+
  '<button id="lgOxyRemind" style="background:none;border:2px solid #b08d3e;color:#000000;font-weight:700;padding:10px 14px;border-radius:999px;cursor:pointer">🔔 Remind me</button>';
  document.body.appendChild(b); track('reminder_shown_'+id);
