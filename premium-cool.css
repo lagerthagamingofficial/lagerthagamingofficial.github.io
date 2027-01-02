@@ -112,3 +112,5 @@ html body #lg-support-fab{display:none!important}
 html body #lg-chat-support,html body .lg-claim-float{display:none!important}
 html body .lg-side .brand,html body .side .brand,html body .lg-side h1,html body .lg-side h2{font-family:'Cinzel Decorative',serif!important;font-weight:900!important;letter-spacing:2px!important;text-transform:uppercase!important}
 html body .lg-side .brand b{font-size:26px!important;line-height:1.1!important;background:linear-gradient(180deg,#fff7cc,#f5c542 55%,#b8860b)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap');
+html body .lg-side>*:first-child,html body .lg-side .brand,html body .side .brand{font-family:'Cinzel Decorative',serif!important;font-weight:900!important;letter-spacing:2px!important}
