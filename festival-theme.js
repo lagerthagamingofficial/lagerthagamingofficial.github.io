@@ -216,7 +216,7 @@ window.LG_MUSIC={start:startMusic,stop:stopMusic,bubble:bubble,
 /* UI order layer: proper feature placement everywhere player-facing */
 (function(){if(window.__lgUiOrder)return;var s=document.createElement('script');s.src='/ui-order.js?v=12';s.defer=true;document.head.appendChild(s)})();
 
-(function(){if(window.__lgOxyLoad)return;window.__lgOxyLoad=1;var s=document.createElement('script');s.src='/oxygen.js?v=1';s.defer=true;document.head.appendChild(s)})();
+(function(){if(window.__lgOxyLoad)return;window.__lgOxyLoad=1;var s=document.createElement('script');s.src='/oxygen.js?v=2';s.defer=true;document.head.appendChild(s)})();
 (function(){if(window.__lgPremium)return;window.__lgPremium=1;
 var l=document.createElement('link');l.rel='stylesheet';l.href='/premium-cool.css?v=165';document.head.appendChild(l);
 var ic=document.querySelector('link[rel*=icon]')||document.createElement('link');ic.rel='icon';ic.href='/logo-brand.jpg';document.head.appendChild(ic);
