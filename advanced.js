@@ -145,8 +145,8 @@ function loginPanel(){
   var host=$("account")||$("lg-accounts")||$("asignup")||document.querySelector("main");if(!host)return;
   var d=document.createElement("section");d.className="lg-adv";d.id="lgLoginAdv";
   d.innerHTML="<h3>🔑 Easy login</h3>"+
-   '<div class="row"><button type="button" class="btn" id="lgFbBtn" style="background:#1877F2;color:#fff"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877F2" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>&nbsp; Continue with Facebook</button>'+
-   '<button type="button" class="btn btn2" id="lgGmailBtn" style="background:#fff;color:#111"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path fill="#EA4335" d="M12 9L2 2v14h4V8l6 4 6-4v8h4V2z"/><path fill="#FBBC04" d="M2 16h4V8L2 5z"/><path fill="#34A853" d="M18 16h4V5l-4 3z"/><path fill="#4285F4" d="M2 2l10 7L22 2H2z"/></svg>&nbsp; Continue with Gmail</button></div>'+
+   '<div class="row"><button type="button" class="btn" id="lgFbBtn" style="background:#1877F2;color:#fff"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877F2" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>&nbsp; Continue with Facebook</button>'+
+   '<button type="button" class="btn btn2" id="lgGmailBtn" style="background:#fff;color:#111"><svg width="36" height="27" viewBox="0 0 24 18" aria-hidden="true"><path fill="#EA4335" d="M12 9L2 2v14h4V8l6 4 6-4v8h4V2z"/><path fill="#FBBC04" d="M2 16h4V8L2 5z"/><path fill="#34A853" d="M18 16h4V5l-4 3z"/><path fill="#4285F4" d="M2 2l10 7L22 2H2z"/></svg>&nbsp; Continue with Gmail</button></div>'+
    '<p class="lg-note2" id="lgLoginMsg">One tap. We never ask for your Facebook or Gmail password on this page.</p>'+
    (isPlayer?'<p class="lg-note2"><a href="/player-portal/lookup/">🔎 Look up my player / agent code →</a></p>':"");
   host.appendChild(d);
